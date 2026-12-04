@@ -2,20 +2,25 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Judul & deskripsi ini yang muncul saat link dibagikan (WhatsApp, dll). Ganti sesuai undangan. -->
-  <title>Undangan Pernikahan</title>
-  <meta name="description" content="Undangan pernikahan digital.">
-  <meta property="og:title" content="Undangan Pernikahan">
-  <meta property="og:description" content="Undangan pernikahan digital.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Judul & deskripsi ini yang muncul saat link dibagikan (WhatsApp, dll). -->
+  <title>The Wedding of Andine &amp; Monanta</title>
+  <meta name="description" content="Selasa, 12 Januari 2027 · Dira Rustic Kencong. Kami mengundang Anda untuk hadir dan memberikan doa restu.">
+  <meta property="og:title" content="The Wedding of Andine &amp; Monanta">
+  <meta property="og:description" content="Selasa, 12 Januari 2027 · Dira Rustic Kencong">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1a3a">
   <style>
-    html, body { margin: 0; height: 100%; background: #ffffff; }
+    html, body { margin: 0; height: 100%; background: #0b1a3a; }
     iframe { display: block; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
   <!-- Isi undangan ada di folder index/. URL tetap di alamat utama. -->
-  <iframe src="index/" title="Undangan Pernikahan" allow="autoplay; fullscreen"></iframe>
+  <iframe id="inv" title="Undangan Pernikahan Andine &amp; Monanta" allow="autoplay; fullscreen"></iframe>
+  <script>
+    // Teruskan ?to=Nama+Tamu ke undangan di dalam folder index/
+    document.getElementById('inv').src = 'index/' + location.search + location.hash;
+  </script>
 </body>
 </html>

@@ -2,23 +2,1068 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Undangan Pernikahan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Wedding of Andine &amp; Monanta</title>
+  <meta name="description" content="Undangan pernikahan Andine &amp; Monanta · Selasa, 12 Januari 2027 · Dira Rustic Kencong">
+  <meta name="theme-color" content="#0b1a3a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: #f7f3ee; color: #3b3530;
-      font-family: Georgia, "Times New Roman", serif; text-align: center; padding: 16px;
+    :root {
+      --gold: #e8c27a;
+      --gold-2: #f8e2ab;
+      --gold-3: #c08f43;
+      --ink: #f6f1e7;
+      --muted: #c8c0d8;
+      --panel: rgba(11, 17, 40, 0.62);
+      --line: rgba(232, 194, 122, 0.3);
+      --blue: #2a7de1;
+      --green: #43a047;
+      --orange: #f39c12;
+      --rose: #e07a9a;
     }
-    h1 { font-weight: normal; font-size: 2rem; margin: 0 0 8px; }
-    p { margin: 0; color: #7a7068; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.55;
+      background: linear-gradient(180deg, #08142e 0%, #231a3d 45%, #5a3448 75%, #c9725f 100%) fixed;
+      overflow-x: hidden;
+    }
+    body:not(.opened) { overflow: hidden; height: 100svh; }
+    #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+    body.no-webgl #scene { display: none; }
+
+    /* ---------- shared UI ---------- */
+    .kicker {
+      display: inline-block;
+      font: 700 11px/1 Cinzel, serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #24170a;
+      background: linear-gradient(90deg, var(--gold-3), var(--gold-2), var(--gold-3));
+      padding: 8px 22px;
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+    }
+    h2 {
+      font: 700 clamp(24px, 6.4vw, 34px)/1.2 Cinzel, serif;
+      margin: 14px 0 6px;
+      background: linear-gradient(180deg, #fff3d3, var(--gold) 70%, var(--gold-3));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .script { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--gold-2); }
+    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+    .muted { color: var(--muted); }
+    .divider {
+      width: 140px; height: 12px; margin: 14px auto;
+      background:
+        linear-gradient(90deg, transparent, var(--gold) 40%, transparent 40% 60%, var(--gold) 60%, transparent) center/100% 1px no-repeat;
+      position: relative;
+    }
+    .divider::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px;
+      background: var(--gold); transform: translate(-50%, -50%) rotate(45deg);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font: 700 13px/1 Cinzel, serif; letter-spacing: .1em; text-transform: uppercase;
+      color: #2a1a06; text-decoration: none; cursor: pointer;
+      border: 0; padding: 15px 26px; min-height: 48px;
+      background: linear-gradient(180deg, var(--gold-2), var(--gold) 55%, var(--gold-3));
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+      transition: filter .2s, transform .2s;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { filter: grayscale(.7) brightness(.7); cursor: progress; }
+    .btn.ghost { color: var(--gold-2); background: rgba(232, 194, 122, .12); box-shadow: inset 0 0 0 1px var(--gold); }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+
+    /* ---------- cover ---------- */
+    #cover {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+      background: radial-gradient(ellipse at center, rgba(5, 10, 28, .15) 0%, rgba(5, 10, 28, .7) 100%);
+      transition: opacity .9s ease, visibility .9s, transform .9s ease;
+    }
+    body.opened #cover { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; }
+    #cover .names { font-size: clamp(54px, 16vw, 96px); line-height: 1; margin: 18px 0 6px; text-shadow: 0 4px 30px rgba(0,0,0,.5); }
+    #cover .names span { display: inline-block; }
+    #cover .amp { font-size: .6em; color: var(--gold); margin: 0 .15em; }
+    #cover .date { font: 600 14px Cinzel, serif; letter-spacing: .3em; color: var(--gold); }
+    .guest {
+      margin: 22px 0 18px; padding: 14px 18px; min-width: min(320px, 100%);
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .guest small { display: block; color: var(--muted); font-size: 12px; }
+    .guest strong { display: block; font: 600 22px "Cormorant Garamond", serif; margin: 2px 0; word-break: break-word; }
+    .match {
+      display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 18px;
+    }
+    .av {
+      width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+      font: 700 22px Cinzel, serif; color: #fff;
+      border: 2px solid var(--gold); box-shadow: 0 0 18px rgba(232,194,122,.45);
+    }
+    .av.a { background: linear-gradient(160deg, #f19bb5, #a8435f); }
+    .av.m { background: linear-gradient(160deg, #5ea4f5, #1b4f9a); }
+    .match .mid { min-width: 150px; }
+    .match .status { font: 600 13px Inter, sans-serif; letter-spacing: .04em; }
+    .match .timer { font: 500 12px Inter, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .match .heart { width: 18px; height: 18px; fill: var(--rose); margin: 2px auto 0; display: block; opacity: .35; }
+    .match.found .heart { opacity: 1; animation: pulse 1.2s ease-in-out infinite; }
+    .match.found .status { color: var(--gold-2); }
+    @keyframes pulse { 50% { transform: scale(1.25); } }
+
+    /* ---------- sections ---------- */
+    main, footer { transition: opacity .8s ease .3s; }
+    body:not(.opened) main, body:not(.opened) footer { opacity: 0; visibility: hidden; }
+    main { position: relative; z-index: 1; }
+    .s {
+      min-height: 100svh; display: flex; align-items: center; justify-content: center;
+      padding: 64px 16px 120px; scroll-margin-top: 0;
+    }
+    .s.low { align-items: flex-end; }
+    .panel {
+      width: 100%; max-width: 540px; text-align: center;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+      padding: 28px 20px; box-shadow: 0 24px 70px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px) saturate(1.15); -webkit-backdrop-filter: blur(10px) saturate(1.15);
+    }
+    .wide .panel { max-width: 880px; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    .salam { font: 600 15px Cinzel, serif; color: var(--gold-2); letter-spacing: .06em; }
+    .ayat { font: italic 500 clamp(18px, 4.6vw, 21px)/1.5 "Cormorant Garamond", serif; margin: 16px 0 8px; }
+    .scroll-hint { margin-top: 22px; font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+    .scroll-hint svg { display: block; margin: 6px auto 0; width: 18px; height: 18px; stroke: var(--gold); animation: bob 1.6s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(5px); } }
+
+    /* hero cards */
+    .heroes { display: grid; gap: 16px; margin-top: 20px; }
+    .and { font-size: 54px; line-height: 1; margin: -4px 0; }
+    .hero {
+      position: relative; padding: 22px 18px 18px; border-radius: 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(165deg, rgba(42,125,225,.2), rgba(10,16,36,.35) 60%);
+      overflow: hidden;
+    }
+    .hero.f { background: linear-gradient(165deg, rgba(224,122,154,.22), rgba(10,16,36,.35) 60%); }
+    .hero .tag { font: 600 10px Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .hero .avatar { width: 92px; height: 92px; margin: 12px auto 10px; font-size: 38px; }
+    .hero .nick { font-size: 46px; line-height: 1.1; }
+    .hero .full { font: 700 15px Cinzel, serif; letter-spacing: .05em; margin-top: 2px; }
+    .hero .ortu { font: 500 17px/1.4 "Cormorant Garamond", serif; margin: 10px 0 4px; }
+    .hero .ortu b { font-weight: 600; color: var(--gold-2); }
+    .hero .addr { font-size: 12px; color: var(--muted); }
+    .role {
+      position: absolute; top: 14px; right: 14px;
+      font: 700 9px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+      padding: 5px 9px; border-radius: 999px; background: rgba(232,194,122,.16); color: var(--gold-2);
+      border: 1px solid var(--line);
+    }
+    .attrs { margin-top: 14px; display: grid; gap: 7px; text-align: left; }
+    .attr { display: grid; grid-template-columns: 104px 1fr 30px; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+    .attr .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+    .attr .bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--gold-3), var(--gold-2)); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in .attr .bar i { width: var(--v); }
+    .attr b { color: var(--ink); text-align: right; font-weight: 600; }
+
+    /* statistik */
+    .brs { font: 500 11px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .tile {
+      padding: 14px 10px; border-radius: 12px; text-align: center;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-top: 3px solid var(--c, var(--blue));
+    }
+    .tile .num { font: 700 clamp(28px, 8vw, 36px)/1.1 Cinzel, serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .tile .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+    .src { font-size: 11px; color: var(--muted); margin-top: 14px; font-style: italic; }
+
+    /* acara */
+    .datebig { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0 6px; }
+    .datebig .d { font: 700 64px/1 Cinzel, serif; color: var(--gold-2); }
+    .datebig .side { font: 600 13px/1.5 Cinzel, serif; letter-spacing: .16em; text-transform: uppercase; text-align: left; }
+    .datebig .side:first-child { text-align: right; }
+    .datebig .sep { width: 1px; align-self: stretch; background: var(--line); }
+    .info { display: grid; gap: 10px; margin: 18px auto 4px; max-width: 360px; text-align: left; }
+    .info div { display: flex; gap: 12px; align-items: flex-start; }
+    .info svg { width: 20px; height: 20px; flex: none; stroke: var(--gold); margin-top: 2px; }
+    .info b { display: block; font-weight: 600; }
+    .info span { font-size: 13px; color: var(--muted); }
+    .cd-label { margin-top: 22px; font: 600 11px Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .countdown div {
+      padding: 10px 4px; border-radius: 10px;
+      background: linear-gradient(180deg, rgba(232,194,122,.16), rgba(232,194,122,.04));
+      border: 1px solid var(--line);
+    }
+    .countdown b { display: block; font: 700 26px/1.1 Cinzel, serif; font-variant-numeric: tabular-nums; }
+    .countdown small { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+    /* pesan */
+    .hook { width: 34px; height: 54px; margin: 4px auto 0; display: block; stroke: var(--gold); }
+    .pantun { font: italic 500 clamp(19px, 5vw, 23px)/1.6 "Cormorant Garamond", serif; margin: 12px 0; }
+
+    /* penutup */
+    .closing-names { font-size: clamp(48px, 14vw, 78px); line-height: 1.05; margin: 10px 0; }
+    .fam { font: 500 17px/1.5 "Cormorant Garamond", serif; margin-top: 12px; }
+    footer { text-align: center; font-size: 11px; color: var(--muted); padding: 0 16px 110px; position: relative; z-index: 1; }
+
+    /* nav */
+    #nav {
+      position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9;
+      transform: translate(-50%, 140%); opacity: 0;
+      display: flex; gap: 2px; padding: 6px;
+      background: rgba(10, 15, 34, .78); border: 1px solid var(--line); border-radius: 18px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: transform .7s ease .4s, opacity .7s ease .4s;
+      max-width: calc(100% - 24px);
+    }
+    body.opened #nav { transform: translate(-50%, 0); opacity: 1; }
+    #nav a {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      min-width: 58px; padding: 7px 6px; border-radius: 12px;
+      color: var(--muted); text-decoration: none; font-size: 10px; font-weight: 500;
+    }
+    #nav a svg { width: 20px; height: 20px; stroke: currentColor; }
+    #nav a.on { color: #24170a; background: linear-gradient(180deg, var(--gold-2), var(--gold)); }
+
+    svg.i { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (min-width: 760px) {
+      .heroes { grid-template-columns: 1fr auto 1fr; align-items: center; }
+      .and { margin: 0 4px; }
+      .panel { padding: 36px 32px; }
+      #nav a { min-width: 72px; }
+    }
+    @media (max-width: 359px) {
+      #nav a { min-width: 50px; font-size: 9px; }
+      .attr { grid-template-columns: 92px 1fr 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { transition: none; opacity: 1; transform: none; }
+      * { animation: none !important; }
+    }
   </style>
+  <script>
+    // Shared state between the UI script and the 3D scene module.
+    window.__inv = { opened: false, anchors: [0, .2, .4, .6, .8, 1], sceneReady: false, onReady: null,
+      ready() { this.sceneReady = true; if (this.onReady) this.onReady(); } };
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-  <!-- Placeholder: ganti file ini dengan undangan nikah digital Anda. -->
-  <div>
-    <h1>Undangan Pernikahan</h1>
-    <p>Segera hadir.</p>
-  </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- ================= COVER ================= -->
+  <section id="cover" aria-label="Sampul undangan">
+    <span class="kicker">The Wedding of</span>
+    <h1 class="names script"><span>Andine</span> <span class="amp">&amp;</span> <span>Monanta</span></h1>
+    <div class="date">12 · 01 · 2027</div>
+
+    <div class="guest">
+      <small>Kepada Yth.</small>
+      <strong id="guest">Bapak/Ibu/Saudara/i</strong>
+      <small>di tempat</small>
+    </div>
+
+    <div class="match" id="match">
+      <div class="av a">A</div>
+      <div class="mid">
+        <div class="status" id="matchStatus">Mencari pasangan…</div>
+        <div class="timer" id="matchTimer">00:00</div>
+        <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.4-9.6C1.3 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.7 3.4 4.4 6.9C19.5 16.4 12 21 12 21z"/></svg>
+      </div>
+      <div class="av m">M</div>
+    </div>
+
+    <button class="btn" id="openBtn" disabled>
+      <svg class="i" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+      <span id="openTxt">Memuat…</span>
+    </button>
+  </section>
+
+  <main>
+    <!-- ================= PEMBUKA ================= -->
+    <section class="s" id="pembuka">
+      <div class="panel reveal">
+        <div class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
+        <div class="divider"></div>
+        <p class="ayat">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>
+        <div class="muted" style="font: 600 12px Cinzel, serif; letter-spacing: .14em;">QS. Ar-Rum : 21</div>
+        <p class="muted" style="margin-top:18px; font-size:14px;">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p>
+        <div class="scroll-hint">Gulir ke bawah
+          <svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MEMPELAI ================= -->
+    <section class="s wide" id="mempelai">
+      <div class="panel reveal">
+        <span class="kicker">Mempelai</span>
+        <h2>Duo Lane Seumur Hidup</h2>
+        <div class="heroes">
+          <article class="hero f">
+            <span class="role">Role · Support</span>
+            <div class="tag">Mempelai Wanita</div>
+            <div class="av a avatar">A</div>
+            <div class="nick script">Andine</div>
+            <div class="full">Andine Wahyu Agustin</div>
+            <div class="ortu">Putri dari<br><b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b></div>
+            <div class="addr">Kabupaten Jember</div>
+            <div class="attrs">
+              <div class="attr">Kesabaran <span class="bar"><i style="--v:98%"></i></span><b>98</b></div>
+              <div class="attr">Senyuman <span class="bar"><i style="--v:100%"></i></span><b>100</b></div>
+              <div class="attr">Support <span class="bar"><i style="--v:100%"></i></span><b>100</b></div>
+            </div>
+          </article>
+
+          <div class="and script">&amp;</div>
+
+          <article class="hero">
+            <span class="role">Role · Tank</span>
+            <div class="tag">Mempelai Pria</div>
+            <div class="av m avatar">M</div>
+            <div class="nick script">Monanta</div>
+            <div class="full">Monanta Alfiareza</div>
+            <div class="ortu">Putra dari<br><b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b></div>
+            <div class="addr">Kabupaten Wonogiri</div>
+            <div class="attrs">
+              <div class="attr">Kesetiaan <span class="bar"><i style="--v:100%"></i></span><b>100</b></div>
+              <div class="attr">Skill Mancing <span class="bar"><i style="--v:88%"></i></span><b>88</b></div>
+              <div class="attr">Tanggung Jawab <span class="bar"><i style="--v:100%"></i></span><b>100</b></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATISTIK ================= -->
+    <section class="s low" id="statistik">
+      <div class="panel reveal">
+        <span class="kicker">Berita Resmi Statistik</span>
+        <h2>Sensus Cinta 2027</h2>
+        <div class="brs">Rilis · 12 Januari 2027</div>
+        <div class="tiles">
+          <div class="tile" style="--c: var(--blue)"><div class="num" data-to="2">0</div><div class="lbl">Responden yang saling memilih</div></div>
+          <div class="tile" style="--c: var(--green)"><div class="num" data-to="1">0</div><div class="lbl">Rumah tangga baru terbentuk</div></div>
+          <div class="tile" style="--c: var(--orange)"><div class="num" data-to="100" data-suffix="%">0</div><div class="lbl">Tingkat respons “Saya bersedia”</div></div>
+          <div class="tile" style="--c: var(--gold)"><div class="num" data-to="0">0</div><div class="lbl">Margin of error</div></div>
+        </div>
+        <div class="src">Sumber: hati kedua mempelai (data diolah). Angka tetap, bukan angka sementara.</div>
+      </div>
+    </section>
+
+    <!-- ================= ACARA ================= -->
+    <section class="s" id="acara">
+      <div class="panel reveal">
+        <span class="kicker">Akad Nikah &amp; Resepsi</span>
+        <div class="datebig">
+          <div class="side">Selasa</div>
+          <div class="sep"></div>
+          <div class="d">12</div>
+          <div class="sep"></div>
+          <div class="side">Januari<br>2027</div>
+        </div>
+        <div class="info">
+          <div>
+            <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <p style="margin:0"><b>Pukul 10.00 WIB – selesai</b><span>Akad nikah dilanjutkan resepsi</span></p>
+          </div>
+          <div>
+            <svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <p style="margin:0"><b>Dira Rustic Kencong</b><span>Kencong, Kabupaten Jember</span></p>
+          </div>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://maps.app.goo.gl/qiW3UHXPAJ51TYar6?g_st=ac" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Buka Maps
+          </a>
+          <a class="btn ghost" target="_blank" rel="noopener"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Andine%20%26%20Monanta&amp;dates=20270112T030000Z/20270112T070000Z&amp;location=Dira%20Rustic%20Kencong&amp;details=Akad%20Nikah%20%26%20Resepsi%20Andine%20%26%20Monanta">
+            <svg class="i" viewBox="0 0 24 24" stroke="currentColor"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            Simpan Tanggal
+          </a>
+        </div>
+        <div class="cd-label" id="cdLabel">Menuju hari bahagia</div>
+        <div class="countdown" id="countdown">
+          <div><b id="cdD">0</b><small>Hari</small></div>
+          <div><b id="cdH">0</b><small>Jam</small></div>
+          <div><b id="cdM">0</b><small>Menit</small></div>
+          <div><b id="cdS">0</b><small>Detik</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PESAN (MANCING) ================= -->
+    <section class="s low" id="pesan">
+      <div class="panel reveal">
+        <svg class="i hook" viewBox="0 0 34 54"><path d="M17 2v30a8 8 0 1 1-16 0v-4l5 4"/><circle cx="17" cy="4" r="2"/></svg>
+        <p class="pantun">Pagi-pagi pergi ke telaga,<br>pelampung bergoyang umpan dimakan.<br>Hadir dan doa amatlah berharga,<br>bagi kami yang dipersatukan.</p>
+        <div class="divider"></div>
+        <p class="muted" style="font-size:14px; margin:0;">Seperti pemancing yang sabar menunggu di tepi air, kami pun menanti kehadiran Bapak/Ibu/Saudara/i di hari bahagia kami.</p>
+      </div>
+    </section>
+
+    <!-- ================= PENUTUP ================= -->
+    <section class="s" id="penutup">
+      <div class="panel reveal">
+        <p class="serif" style="font-size:19px; line-height:1.5; margin:0;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <div class="divider"></div>
+        <div class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</div>
+        <p class="muted" style="margin:22px 0 0; font-size:13px;">Kami yang berbahagia,</p>
+        <div class="closing-names script">Andine &amp; Monanta</div>
+        <div class="fam">Keluarga Bapak Setyo Wahyudi &amp; Ibu Nuryanti<br>Keluarga Bapak Karman &amp; Ibu Sri Endang Lestari</div>
+      </div>
+    </section>
+  </main>
+  <footer>Andine &amp; Monanta · 12.01.2027</footer>
+
+  <!-- ================= NAV ================= -->
+  <nav id="nav" aria-label="Navigasi undangan">
+    <a href="#pembuka" data-s="pembuka"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Pembuka</a>
+    <a href="#mempelai" data-s="mempelai"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>Mempelai</a>
+    <a href="#statistik" data-s="statistik"><svg class="i" viewBox="0 0 24 24"><path d="M6 20v-7M12 20V5M18 20v-10M3 20h18"/></svg>Statistik</a>
+    <a href="#acara" data-s="acara"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Acara</a>
+    <a href="#penutup" data-s="penutup"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Salam</a>
+  </nav>
+
+  <!-- ================= UI LOGIC ================= -->
+  <script>
+  (function () {
+    const S = window.__inv;
+    const $ = (id) => document.getElementById(id);
+
+    // Guest name from ?to=Nama+Tamu
+    try {
+      const to = new URLSearchParams(location.search).get('to');
+      if (to && to.trim()) $('guest').textContent = to.trim().slice(0, 60);
+    } catch (e) {}
+
+    // Matchmaking loader
+    const t0 = Date.now();
+    let found = false;
+    const timer = setInterval(() => {
+      const s = Math.floor((Date.now() - t0) / 1000);
+      $('matchTimer').textContent = '00:' + String(s).padStart(2, '0');
+    }, 250);
+    function setFound() {
+      if (found) return;
+      const wait = Math.max(0, 1800 - (Date.now() - t0));
+      setTimeout(() => {
+        found = true;
+        clearInterval(timer);
+        $('match').classList.add('found');
+        $('matchStatus').textContent = 'Pasangan ditemukan!';
+        $('matchTimer').textContent = 'Siap menuju pelaminan';
+        $('openBtn').disabled = false;
+        $('openTxt').textContent = 'Buka Undangan';
+      }, wait);
+    }
+    S.onReady = () => { document.body.classList.remove('no-webgl'); setFound(); };
+    if (S.sceneReady) S.onReady();
+    setTimeout(() => { if (!S.sceneReady) { document.body.classList.add('no-webgl'); setFound(); } }, 7000);
+
+    // Open invitation
+    $('openBtn').addEventListener('click', () => {
+      window.scrollTo(0, 0);
+      document.body.classList.add('opened');
+      S.opened = true;
+      requestAnimationFrame(() => {
+        computeAnchors();
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      });
+    });
+
+    // Scroll anchors for the 3D camera path
+    const ids = ['pembuka', 'mempelai', 'statistik', 'acara', 'pesan', 'penutup'];
+    function computeAnchors() {
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      S.anchors = ids.map((id) => {
+        const el = $(id);
+        const mid = el.offsetTop + el.offsetHeight / 2 - innerHeight / 2;
+        return Math.min(1, Math.max(0, mid / max));
+      });
+    }
+    addEventListener('resize', computeAnchors);
+    addEventListener('load', computeAnchors);
+    if (document.fonts) document.fonts.ready.then(computeAnchors);
+    computeAnchors();
+
+    // Reveal + count-up
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        en.target.querySelectorAll('[data-to]').forEach(countUp);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.2 });
+
+    function countUp(el) {
+      const to = +el.dataset.to, suf = el.dataset.suffix || '';
+      const dur = 1400, start = performance.now();
+      (function step(now) {
+        const k = Math.min(1, (now - start) / dur);
+        const e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(to * e) + suf;
+        if (k < 1) requestAnimationFrame(step);
+      })(start);
+    }
+
+    // Active nav item
+    const links = document.querySelectorAll('#nav a');
+    const navIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const id = en.target.id === 'pesan' ? 'acara' : en.target.id;
+        links.forEach((a) => a.classList.toggle('on', a.dataset.s === id));
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    ids.forEach((id) => navIo.observe($(id)));
+
+    // Countdown
+    const target = new Date('2027-01-12T10:00:00+07:00').getTime();
+    function tick() {
+      let d = target - Date.now();
+      if (d <= 0) {
+        $('cdLabel').textContent = 'Hari bahagia telah tiba';
+        $('countdown').style.display = 'none';
+        return;
+      }
+      const day = Math.floor(d / 864e5); d -= day * 864e5;
+      const h = Math.floor(d / 36e5); d -= h * 36e5;
+      const m = Math.floor(d / 6e4); d -= m * 6e4;
+      const s = Math.floor(d / 1e3);
+      $('cdD').textContent = day;
+      $('cdH').textContent = String(h).padStart(2, '0');
+      $('cdM').textContent = String(m).padStart(2, '0');
+      $('cdS').textContent = String(s).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+  </script>
+
+  <!-- ================= 3D SCENE ================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const S = window.__inv;
+    const canvas = document.getElementById('scene');
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      document.body.classList.add('no-webgl');
+      S.ready();
+      throw e;
+    }
+
+    const mobile = Math.min(innerWidth, innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+    renderer.setSize(innerWidth, innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x3a2747, 30, 140);
+    const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 500);
+
+    const MOON_DIR = new THREE.Vector3(0, 0.22, -1).normalize();
+
+    // ---------- helpers ----------
+    const waveH = (x, z, t) => {
+      const y = -z;
+      return Math.sin(x * 0.35 + t * 0.9) * 0.12 + Math.sin(y * 0.5 - t * 1.1) * 0.08 + Math.sin((x + y) * 0.9 + t * 1.7) * 0.04;
+    };
+    const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.8, ...extra });
+
+    function glowTexture() {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const x = c.getContext('2d');
+      const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, 'rgba(255,255,255,1)');
+      g.addColorStop(0.25, 'rgba(255,255,255,.55)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+    const GLOW = glowTexture();
+    function glow(color, scale, opacity) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+      s.scale.setScalar(scale);
+      return s;
+    }
+
+    // ---------- sky ----------
+    const SKY_GLSL = `
+      vec3 skyCol(vec3 d){
+        float h = d.y;
+        vec3 top = vec3(0.03,0.05,0.14), mid = vec3(0.22,0.15,0.36), hor = vec3(0.80,0.47,0.42);
+        vec3 c = mix(hor, mid, smoothstep(0.0, 0.2, h));
+        return mix(c, top, smoothstep(0.2, 0.65, h));
+      }`;
+    const sky = new THREE.Mesh(
+      new THREE.SphereGeometry(220, 32, 16),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false, fog: false,
+        uniforms: { uMoonDir: { value: MOON_DIR } },
+        vertexShader: `varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `uniform vec3 uMoonDir; varying vec3 vDir; ${SKY_GLSL}
+          void main(){
+            vec3 d = normalize(vDir);
+            vec3 c = skyCol(d);
+            float m = max(dot(d, uMoonDir), 0.0);
+            c += vec3(1.0,0.85,0.65) * (pow(m, 40.0) * 0.35 + pow(m, 6.0) * 0.08);
+            c = mix(c, vec3(1.0,0.96,0.86), smoothstep(0.9990, 0.9994, m));
+            gl_FragColor = vec4(c, 1.0);
+          }`
+      })
+    );
+    scene.add(sky);
+
+    // stars
+    {
+      const n = mobile ? 500 : 900, pos = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        const v = new THREE.Vector3().randomDirection();
+        v.y = Math.abs(v.y) * 0.85 + 0.15;
+        v.normalize().multiplyScalar(200);
+        pos.set([v.x, v.y, v.z], i * 3);
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.85, fog: false, depthWrite: false })));
+    }
+
+    // ---------- water ----------
+    const segs = mobile ? 110 : 160;
+    const waterGeo = new THREE.PlaneGeometry(170, 170, segs, segs);
+    const waterMat = new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 }, uMoonDir: { value: MOON_DIR } },
+      extensions: { derivatives: true },
+      vertexShader: `uniform float uTime; varying vec3 vWorld;
+        void main(){
+          vec3 p = position;
+          p.z += sin(p.x*0.35 + uTime*0.9)*0.12 + sin(p.y*0.5 - uTime*1.1)*0.08 + sin((p.x+p.y)*0.9 + uTime*1.7)*0.04;
+          vec4 w = modelMatrix * vec4(p, 1.0);
+          vWorld = w.xyz;
+          gl_Position = projectionMatrix * viewMatrix * w;
+        }`,
+      fragmentShader: `uniform vec3 uMoonDir; varying vec3 vWorld; ${SKY_GLSL}
+        void main(){
+          vec3 n = normalize(cross(dFdx(vWorld), dFdy(vWorld)));
+          if (n.y < 0.0) n = -n;
+          vec3 v = normalize(cameraPosition - vWorld);
+          float fres = pow(1.0 - max(dot(n, v), 0.0), 4.0);
+          vec3 r = reflect(-v, n); r.y = abs(r.y);
+          vec3 deep = vec3(0.03,0.07,0.15);
+          vec3 col = mix(deep, skyCol(r), 0.25 + 0.6 * fres);
+          float s = max(dot(r, uMoonDir), 0.0);
+          col += vec3(1.0,0.88,0.68) * (pow(s, 120.0) * 1.4 + pow(s, 12.0) * 0.12);
+          float d = length(vWorld.xz - cameraPosition.xz);
+          vec3 hz = skyCol(normalize(vec3(-v.x, 0.0, -v.z)));
+          col = mix(col, hz, smoothstep(22.0, 80.0, d));
+          gl_FragColor = vec4(col, 1.0);
+        }`
+    });
+    const water = new THREE.Mesh(waterGeo, waterMat);
+    water.rotation.x = -Math.PI / 2;
+    scene.add(water);
+
+    // distant hills
+    {
+      const mat = std(0x221a35, { roughness: 1 });
+      for (let i = 0; i < 18; i++) {
+        const a = -Math.PI * (0.02 + 0.96 * (i / 17)) + (Math.random() - 0.5) * 0.1;
+        const R = 78 + Math.random() * 25;
+        const h = new THREE.Mesh(new THREE.ConeGeometry(10 + Math.random() * 14, 5 + Math.random() * 10, 6), mat);
+        h.position.set(Math.cos(a) * R, -0.5, Math.sin(a) * R);
+        h.rotation.y = Math.random() * Math.PI;
+        scene.add(h);
+      }
+    }
+
+    // ---------- lights ----------
+    scene.add(new THREE.HemisphereLight(0xaab8ff, 0x302035, 1.1));
+    const moonLight = new THREE.DirectionalLight(0xffd6a8, 1.8); moonLight.position.set(-4, 10, -30); scene.add(moonLight);
+    const fill = new THREE.DirectionalLight(0x8fa6ff, 1.0); fill.position.set(6, 8, 18); scene.add(fill);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+    // ---------- rings (centerpiece) ----------
+    const rings = new THREE.Group();
+    rings.position.set(0, 3.4, 0);
+    scene.add(rings);
+    const gold = new THREE.MeshStandardMaterial({ color: 0xf2c66d, metalness: 1, roughness: 0.22, envMap: envTex, envMapIntensity: 1.3 });
+    const torus = new THREE.TorusGeometry(1, 0.11, 28, 96);
+    const ringA = new THREE.Group(); ringA.position.x = -0.5; rings.add(ringA);
+    ringA.add(new THREE.Mesh(torus, gold));
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0),
+      new THREE.MeshStandardMaterial({ color: 0xdff3ff, emissive: 0x6fa8ff, emissiveIntensity: 0.6, metalness: 0.2, roughness: 0.05, envMap: envTex, flatShading: true }));
+    gem.position.y = 1.18; gem.scale.y = 1.3; ringA.add(gem);
+    const ringB = new THREE.Mesh(torus, gold); ringB.position.x = 0.5; ringB.rotation.y = 1.1; rings.add(ringB);
+    const ringGlow = glow(0xffcf8a, 7, 0.35); rings.add(ringGlow);
+
+    // floating crystals around the rings
+    const crystals = [];
+    {
+      const mat = new THREE.MeshStandardMaterial({ color: 0x8a6cff, emissive: 0x4a2bd0, emissiveIntensity: 1, roughness: 0.3, flatShading: true });
+      for (let i = 0; i < 6; i++) {
+        const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), mat);
+        c.scale.y = 1.6;
+        c.add(glow(0x9a7bff, 1.4, 0.5));
+        scene.add(c);
+        crystals.push(c);
+      }
+    }
+
+    // ---------- statistics island ----------
+    const island = new THREE.Group();
+    island.position.set(-9, 0, -3);
+    island.rotation.y = 0.3;
+    scene.add(island);
+    {
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.9, 1, 9), std(0x2f5141));
+      base.position.y = -0.3; island.add(base);
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.06, 1.2), std(0xdde6f0, { roughness: 0.5 }));
+      plate.position.y = 0.23; island.add(plate);
+      [[-2.2, -1.9], [2.3, -1.6], [-0.6, -2.4]].forEach(([x, z], i) => {
+        const tr = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.5, 5), std(0x5a3d2b));
+        trunk.position.y = 0.45;
+        const leaves = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.2 + i * 0.2, 6), std(0x2e6b4a));
+        leaves.position.y = 1.2 + i * 0.1;
+        tr.add(trunk, leaves); tr.position.set(x, 0, z); island.add(tr);
+      });
+    }
+    const barTargets = [1.2, 1.9, 2.5, 3.3, 4.2];
+    const barColors = [0x2a7de1, 0x43a047, 0xf39c12, 0x2a7de1, 0xe8c27a];
+    const bars = [], dots = [];
+    const barGeo = new THREE.BoxGeometry(0.5, 1, 0.5); barGeo.translate(0, 0.5, 0);
+    const dotMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+    barTargets.forEach((h, i) => {
+      const c = new THREE.Color(barColors[i]);
+      const b = new THREE.Mesh(barGeo, std(c, { emissive: c.clone().multiplyScalar(0.3), roughness: 0.5 }));
+      b.position.set(-1.6 + i * 0.8, 0.26, 0);
+      b.scale.y = 0.05;
+      island.add(b); bars.push(b);
+      const d = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), dotMat);
+      island.add(d); dots.push(d);
+    });
+    const trendGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(15), 3));
+    island.add(new THREE.Line(trendGeo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })));
+
+    function makeLabel(l1, l2) {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 300;
+      const x = c.getContext('2d');
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      const g = x.createLinearGradient(0, 40, 0, 150);
+      g.addColorStop(0, '#fff1c9'); g.addColorStop(1, '#d9a650');
+      x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 18;
+      x.font = '700 70px Cinzel, Georgia, serif'; x.fillStyle = g; x.fillText(l1, 512, 100);
+      if (l2) { x.font = '500 48px Inter, sans-serif'; x.fillStyle = '#dbe7ff'; x.fillText(l2, 512, 205); }
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+      sp.scale.set(5.2, 5.2 * 300 / 1024, 1);
+      return sp;
+    }
+    Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]).then(() => {
+      const label = makeLabel('SENSUS CINTA 2027', '1 rumah tangga baru');
+      label.position.set(0, 5.5, 0);
+      island.add(label);
+    });
+
+    // ---------- boat with two anglers ----------
+    const boat = new THREE.Group();
+    boat.position.set(6, 0, -1);
+    boat.rotation.y = 0.4;
+    scene.add(boat);
+    {
+      const sh = new THREE.Shape();
+      sh.moveTo(-1.5, 0.35); sh.lineTo(1.75, 0.45); sh.lineTo(1.1, -0.25); sh.lineTo(-1.15, -0.25); sh.lineTo(-1.5, 0.35);
+      const hullGeo = new THREE.ExtrudeGeometry(sh, { depth: 1.2, bevelEnabled: false });
+      hullGeo.translate(0, 0, -0.6);
+      hullGeo.rotateY(Math.PI / 2); // bow points toward -z
+      const hull = new THREE.Mesh(hullGeo, std(0x8b5a3c));
+      boat.add(hull);
+      const floor = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.05, 2.7), std(0x4e3122));
+      floor.position.y = 0.22; boat.add(floor);
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 0.35), std(0xa77450));
+      seat.position.set(0, 0.36, 0.2); boat.add(seat);
+    }
+    const skin = std(0xe2b48c);
+    function person(shirt, hair, longHair) {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.28, 4, 8), std(shirt));
+      body.position.y = 0.66;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), skin);
+      head.position.y = 1.04;
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.152, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), std(hair));
+      cap.position.set(0, 1.06, -0.02);
+      g.add(body, head, cap);
+      if (longHair) {
+        const lh = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.24, 4, 8), std(hair));
+        lh.position.set(0, 0.88, -0.09); g.add(lh);
+      }
+      return g;
+    }
+    const mon = person(0x2a7de1, 0x1d1410, false); mon.position.set(-0.3, 0, 0.2); boat.add(mon);
+    const and = person(0xe07a9a, 0x2b1a12, true); and.position.set(0.3, 0, 0.2); boat.add(and);
+
+    // lantern
+    {
+      const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.14), new THREE.MeshBasicMaterial({ color: 0xffc070, toneMapped: false }));
+      lantern.position.set(0, 0.5, -1.1); boat.add(lantern);
+      lantern.add(glow(0xffa94d, 1.8, 0.8));
+      const pl = new THREE.PointLight(0xffb060, 10, 8, 1.6); pl.position.set(0, 0.8, -0.9); boat.add(pl);
+    }
+
+    // rods, lines, bobbers
+    const anglers = [];
+    function addRod(hand, tip) {
+      const a = new THREE.Vector3(...hand), b = new THREE.Vector3(...tip);
+      const dir = b.clone().sub(a); const len = dir.length();
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.028, len, 5), std(0x3b2a1e));
+      rod.position.copy(a).addScaledVector(dir, 0.5);
+      rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      boat.add(rod);
+      const tipObj = new THREE.Object3D(); tipObj.position.copy(b); boat.add(tipObj);
+      const lineGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+      const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xe8eefc, transparent: true, opacity: 0.6 }));
+      scene.add(line);
+      const bob = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff4d4d, toneMapped: false }));
+      scene.add(bob);
+      anglers.push({ tipObj, line, bob, next: 2 + Math.random() * 4, dipT: -1 });
+    }
+    addRod([-0.42, 0.74, 0.35], [-1.9, 1.7, 1.5]);
+    addRod([0.42, 0.74, 0.35], [1.9, 1.7, 1.5]);
+
+    // ---------- splash rings ----------
+    const splashes = [];
+    for (let i = 0; i < 10; i++) {
+      const m = new THREE.Mesh(new THREE.RingGeometry(0.15, 0.22, 32),
+        new THREE.MeshBasicMaterial({ color: 0xcfe3ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+      m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m);
+      splashes.push({ m, life: 1 });
+    }
+    function splash(x, z, t) {
+      const s = splashes.find((s) => s.life >= 1) || splashes[0];
+      s.life = 0; s.m.visible = true; s.m.position.set(x, waveH(x, z, t) + 0.03, z);
+    }
+
+    // ---------- jumping fish ----------
+    const fishes = [];
+    {
+      const bodyGeo = new THREE.SphereGeometry(0.2, 8, 6); bodyGeo.scale(0.6, 0.9, 1.6);
+      const tailGeo = new THREE.ConeGeometry(0.2, 0.32, 4); tailGeo.rotateX(Math.PI / 2); tailGeo.scale(0.25, 1, 1); tailGeo.translate(0, 0, -0.42);
+      [0xf08a3c, 0xc0ccd8, 0xf2b84b].forEach((col) => {
+        const mat = std(col, { metalness: 0.3, roughness: 0.4 });
+        const f = new THREE.Group();
+        f.add(new THREE.Mesh(bodyGeo, mat), new THREE.Mesh(tailGeo, mat));
+        f.visible = false; scene.add(f);
+        fishes.push({ f, active: false, next: 1 + Math.random() * 4, t0: 0, dur: 1.1, a: new THREE.Vector3(), b: new THREE.Vector3(), h: 1 });
+      });
+    }
+    const fishPos = (o, s, out) => out.set(
+      THREE.MathUtils.lerp(o.a.x, o.b.x, s),
+      -0.3 + 4 * o.h * s * (1 - s),
+      THREE.MathUtils.lerp(o.a.z, o.b.z, s)
+    );
+
+    // ---------- fireflies ----------
+    const ffCount = mobile ? 70 : 140;
+    const ffBase = new Float32Array(ffCount * 3), ffPos = new Float32Array(ffCount * 3), ffPh = new Float32Array(ffCount);
+    for (let i = 0; i < ffCount; i++) {
+      ffBase.set([(Math.random() - 0.5) * 40, 0.4 + Math.random() * 6, -16 + Math.random() * 26], i * 3);
+      ffPh[i] = Math.random() * 10;
+    }
+    const ffGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
+    scene.add(new THREE.Points(ffGeo, new THREE.PointsMaterial({ size: 0.22, map: GLOW, color: 0xffd98a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })));
+
+    // ---------- camera path ----------
+    const V = (x, y, z) => new THREE.Vector3(x, y, z);
+    const camCurve = new THREE.CatmullRomCurve3([
+      V(0, 5.5, 19),    // cover
+      V(0, 3.8, 10.5),  // pembuka
+      V(1.6, 3.6, 6.2), // mempelai
+      V(-4.5, 3.6, 7.5),// statistik
+      V(10.5, 2.6, 6.5),// acara
+      V(3, 1.4, 7),     // pesan
+      V(0, 7, 22)       // penutup
+    ], false, 'centripetal');
+    const lookCurve = new THREE.CatmullRomCurve3([
+      V(0, 2.6, -6), V(0, 3.4, 0), V(0, 3.4, 0), V(-9, 2.2, -3), V(6, 0.7, -1), V(4, 0.6, -6), V(0, 2.5, -10)
+    ], false, 'centripetal');
+
+    function scrollU() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? scrollY / max : 0;
+      const a = S.anchors;
+      if (p <= a[0]) return 0;
+      for (let i = 0; i < a.length - 1; i++) {
+        if (p <= a[i + 1]) return i + (p - a[i]) / Math.max(1e-4, a[i + 1] - a[i]);
+      }
+      return a.length - 1;
+    }
+
+    const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+    if (!reduced) addEventListener('pointermove', (e) => {
+      pointer.x = (e.clientX / innerWidth) * 2 - 1;
+      pointer.y = (e.clientY / innerHeight) * 2 - 1;
+    }, { passive: true });
+
+    function resize() {
+      const w = innerWidth, h = innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.fov = camera.aspect < 0.75 ? 66 : 50;
+      camera.updateProjectionMatrix();
+    }
+    addEventListener('resize', resize);
+    resize();
+
+    // ---------- animate ----------
+    const clock = new THREE.Clock();
+    const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), tmpC = new THREE.Vector3(), look = new THREE.Vector3();
+    let uSmooth = 0, openT = 0, grow = 0, first = true;
+    const ease = (k) => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
+    function frame() {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime * (reduced ? 0.4 : 1);
+
+      // camera
+      const u = S.opened ? scrollU() : 0;
+      uSmooth += (u - uSmooth) * Math.min(1, dt * 3);
+      if (S.opened) openT = Math.min(1, openT + dt / 2.2);
+      const param = THREE.MathUtils.lerp(0, (1 + uSmooth) / 6, ease(openT));
+      camCurve.getPointAt(param, camera.position);
+      lookCurve.getPointAt(param, look);
+      if (!S.opened) { camera.position.x += Math.sin(t * 0.15) * 2; camera.position.y += Math.sin(t * 0.2) * 0.3; }
+      if (camera.aspect < 0.75) look.y -= 0.6;
+      pointer.sx += (pointer.x - pointer.sx) * Math.min(1, dt * 2);
+      pointer.sy += (pointer.y - pointer.sy) * Math.min(1, dt * 2);
+      camera.position.x += pointer.sx * 0.5;
+      camera.position.y -= pointer.sy * 0.3;
+      camera.position.y = Math.max(camera.position.y, waveH(camera.position.x, camera.position.z, t) + 0.6);
+      camera.lookAt(look);
+
+      waterMat.uniforms.uTime.value = t;
+
+      // rings + crystals
+      rings.rotation.y = Math.sin(t * 0.4) * 0.6;
+      rings.position.y = 3.4 + Math.sin(t * 1.2) * 0.12;
+      ringGlow.material.opacity = 0.3 + Math.sin(t * 2) * 0.06;
+      gem.rotation.y = t * 1.5;
+      crystals.forEach((c, i) => {
+        const a = (i / crystals.length) * Math.PI * 2 + t * 0.3;
+        c.position.set(Math.cos(a) * 2.5, 3.4 + Math.sin(t * 1.5 + i) * 0.35, Math.sin(a) * 2.5);
+        c.rotation.y = t * 1.2 + i;
+      });
+
+      // bars grow when the stats section is reached
+      const want = THREE.MathUtils.smoothstep(uSmooth, 1.2, 1.9);
+      grow = Math.max(grow, want);
+      bars.forEach((b, i) => {
+        const k = THREE.MathUtils.clamp(grow * 1.6 - i * 0.15, 0, 1);
+        b.scale.y = 0.05 + barTargets[i] * ease(k);
+        const y = 0.26 + b.scale.y + 0.18;
+        dots[i].position.set(b.position.x, y, 0);
+        trendGeo.attributes.position.setXYZ(i, b.position.x, y, 0);
+      });
+      trendGeo.attributes.position.needsUpdate = true;
+
+      // boat bobbing
+      boat.position.y = waveH(6, -1, t) * 0.9 - 0.02;
+      boat.rotation.z = Math.sin(t * 0.9) * 0.04;
+      boat.rotation.x = Math.sin(t * 1.1) * 0.03;
+      anglers.forEach((A) => {
+        A.tipObj.getWorldPosition(tmpA);
+        tmpB.set(tmpA.x - boat.position.x, 0, tmpA.z - boat.position.z).normalize().multiplyScalar(0.5);
+        const bx = tmpA.x + tmpB.x, bz = tmpA.z + tmpB.z;
+        if (t > A.next && A.dipT < 0) { A.dipT = 0; splash(bx, bz, t); }
+        let dip = 0;
+        if (A.dipT >= 0) {
+          A.dipT += dt;
+          dip = Math.sin(Math.min(1, A.dipT / 0.7) * Math.PI) * 0.16;
+          if (A.dipT > 0.7) { A.dipT = -1; A.next = t + 3 + Math.random() * 5; }
+        }
+        A.bob.position.set(bx, waveH(bx, bz, t) + 0.04 - dip, bz);
+        const p = A.line.geometry.attributes.position;
+        p.setXYZ(0, tmpA.x, tmpA.y, tmpA.z);
+        p.setXYZ(1, bx, A.bob.position.y + 0.06, bz);
+        p.needsUpdate = true;
+      });
+
+      // fish
+      fishes.forEach((o) => {
+        if (!o.active && t > o.next) {
+          const x = -2 + Math.random() * 12, z = -10 + Math.random() * 7;
+          const ang = Math.random() * Math.PI * 2, dist = 1.6 + Math.random();
+          o.a.set(x, 0, z); o.b.set(x + Math.cos(ang) * dist, 0, z + Math.sin(ang) * dist);
+          o.h = 0.9 + Math.random() * 0.6; o.t0 = t; o.active = true; o.f.visible = true;
+          splash(x, z, t);
+        }
+        if (o.active) {
+          const s = (t - o.t0) / o.dur;
+          if (s >= 1) {
+            o.active = false; o.f.visible = false; o.next = t + 1.5 + Math.random() * 4;
+            splash(o.b.x, o.b.z, t);
+            return;
+          }
+          fishPos(o, s, o.f.position);
+          fishPos(o, Math.min(1, s + 0.03), tmpC);
+          o.f.lookAt(tmpC);
+        }
+      });
+
+      // splashes
+      splashes.forEach((s) => {
+        if (s.life >= 1) return;
+        s.life = Math.min(1, s.life + dt / 1.2);
+        s.m.scale.setScalar(1 + s.life * 6);
+        s.m.material.opacity = (1 - s.life) * 0.7;
+        if (s.life >= 1) s.m.visible = false;
+      });
+
+      // fireflies
+      for (let i = 0; i < ffCount; i++) {
+        const ph = ffPh[i];
+        ffPos[i * 3] = ffBase[i * 3] + Math.sin(t * 0.3 + ph) * 0.8;
+        ffPos[i * 3 + 1] = ffBase[i * 3 + 1] + Math.sin(t * 0.5 + ph * 2) * 0.4;
+        ffPos[i * 3 + 2] = ffBase[i * 3 + 2] + Math.cos(t * 0.25 + ph) * 0.8;
+      }
+      ffGeo.attributes.position.needsUpdate = true;
+
+      renderer.render(scene, camera);
+      if (first) { first = false; S.ready(); }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
 </body>
 </html>
