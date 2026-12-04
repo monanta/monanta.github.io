@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Di Balik Angka Rata-Rata · Data Story Susenas Maret 2026 Mamuju</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FE6D00;--or2:#F79039;--ye:#FEBD26;--tint:#FFF3E8;--tint2:#FFF9E6;--ink:#1F1F1F;--ink2:#4A4A4A;--muted:#767676;--line:#E7E2DC;--bg:#FCFAF7;
+--s1:#DD5A00;--s2:#3F72A8;--s3:#A88400;--gray:#CFC9C2;--sea:#3F72A8;--leaf:#4E8B3A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;overflow-x:hidden}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--or),var(--ye));z-index:50}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:8px 12px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:60;max-width:260px;line-height:1.4}
+#tip b{color:var(--ye)}
+nav.dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}
+nav.dots a{width:10px;height:10px;border-radius:50%;background:rgba(150,140,130,.45);display:block;position:relative;transition:.2s}
+nav.dots a.on{background:var(--or);transform:scale(1.35)}
+nav.dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:.2s}
+nav.dots a:hover span{opacity:1}
+@media(max-width:900px){nav.dots{display:none}}
+
+/* HERO */
+.hero{height:100vh;min-height:680px;position:relative;overflow:hidden;background:#1E1035;color:#fff}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .layer{will-change:transform}
+.hero .copy{position:absolute;left:6vw;top:12vh;width:min(780px,88vw);z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#FFD9A0;font-weight:700;font-size:12px;padding:7px 14px;border-radius:30px;letter-spacing:1.4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#FFB547;box-shadow:0 0 10px #FFB547}
+.hero h1{font-size:clamp(36px,4.6vw,66px);line-height:1.02;font-weight:800;margin:22px 0 18px;letter-spacing:-1.5px;color:#fff;text-shadow:0 4px 30px rgba(20,5,30,.45)}
+.hero h1 .l1{display:block;opacity:0;animation:rise .9s .2s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l2{display:block;opacity:0;animation:rise .9s .55s cubic-bezier(.2,.8,.2,1) forwards;color:#FFB547}
+.hero .lede{font-size:clamp(16px,1.6vw,19px);line-height:1.65;color:rgba(255,240,225,.92);max-width:540px;opacity:0;animation:rise .9s .9s ease forwards}
+.hooks{display:flex;gap:12px;margin-top:28px;max-width:700px;flex-wrap:wrap;opacity:0;animation:rise .9s 1.2s ease forwards}
+.hooks div{flex:1;min-width:150px;background:rgba(24,10,34,.62);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hooks b{display:block;white-space:nowrap;font-size:30px;line-height:1;color:#FFB547;font-weight:800;margin-bottom:6px}
+.hooks span{font-size:12.5px;line-height:1.4;color:rgba(255,240,225,.88);display:block}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:#FE6D00;color:#fff;font-weight:700;font-size:15px;padding:13px 24px;border-radius:40px;text-decoration:none;box-shadow:0 8px 30px rgba(254,109,0,.45);opacity:0;animation:rise .9s 1.5s ease forwards;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta i{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.star{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:.95}}
+.shimmer{animation:shim 3.5s ease-in-out infinite alternate}
+@keyframes shim{to{transform:translateX(18px);opacity:.55}}
+.fly{animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(18px,-26px);opacity:.3}}
+.bird{animation:fly 22s linear infinite}
+@keyframes fly{from{transform:translate(-150px,0)}to{transform:translate(1650px,-60px)}}
+.boat{animation:bob 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bob{to{transform:translateY(5px)}}
+.win{animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.65}}
+.hero .credit{position:absolute;right:24px;bottom:18px;font-size:11px;color:rgba(255,230,210,.55);z-index:2}
+@media(max-width:800px){.hero .copy{left:5vw;top:7vh}.hooks b{font-size:20px}.hooks div{min-width:0;padding:11px 12px}.hooks{gap:8px}.hooks span{font-size:11.5px}}
+/* generic */
+section.ch{padding:110px 28px;position:relative}
+section.alt{background:#fff}
+.wrap{max-width:1120px;margin:0 auto}
+.kicker{color:var(--or);font-weight:700;font-size:13.5px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.15;font-weight:800;margin:10px 0 18px;max-width:860px}
+h2 em{font-style:normal;color:var(--or)}
+.prose{max-width:720px;color:var(--ink2);font-size:18px}
+.prose b{color:var(--ink)}
+.card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 6px 30px rgba(120,60,0,.07)}
+section.alt .card{background:var(--bg)}
+.ct{font-weight:700;font-size:16px;margin-bottom:2px}
+.cs{font-size:13px;color:var(--muted);margin-bottom:14px}
+.src{font-size:12.5px;color:var(--muted);margin-top:12px;font-style:italic}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+svg text{font-family:Montserrat,Arial,sans-serif}
+.note-ill{font-size:12px;color:var(--muted);font-style:italic}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button,.pill{font-family:inherit;font-size:14px;font-weight:700;border:2px solid var(--or);background:#fff;color:var(--or);padding:9px 18px;border-radius:30px;cursor:pointer;transition:.15s}
+.btns button:hover{background:var(--tint)}
+.btns button.on{background:var(--or);color:#fff}
+
+/* intro personas */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+@media(max-width:800px){.personas{grid-template-columns:1fr}}
+.persona{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 6px 30px rgba(120,60,0,.08)}
+.persona svg{display:block;width:100%;height:auto}
+.persona .tx{padding:22px 26px 26px}
+.persona h3{font-size:20px}
+.persona .n{font-size:34px;font-weight:800;color:var(--or)}
+.persona p{color:var(--ink2);font-size:15px}
+
+/* scrolly */
+.scrolly{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;margin-top:30px}
+.sticky{position:sticky;top:8vh;height:84vh;display:flex;align-items:center;justify-content:center}
+.sticky .stage{width:100%;background:#fff;border-radius:28px;box-shadow:0 6px 30px rgba(120,60,0,.08);padding:20px}
+.steps .step{min-height:78vh;display:flex;align-items:center}
+.steps .step>div{background:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 6px 24px rgba(120,60,0,.08);font-size:17px;color:var(--ink2);opacity:.35;transition:opacity .4s}
+.steps .step.on>div{opacity:1}
+.steps .step b{color:var(--ink)}
+.steps .step .big{display:block;font-size:42px;font-weight:800;color:var(--or);line-height:1.1;margin-bottom:6px}
+@media(max-width:900px){.scrolly{grid-template-columns:1fr}.sticky{top:0;height:54vh;z-index:5}.steps{position:relative;z-index:6}.steps .step{min-height:95vh;align-items:flex-end;padding-bottom:3vh}.steps .step>div{opacity:.9}}
+
+/* quintile explorer */
+.qx{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:22px}
+@media(max-width:900px){.qx{grid-template-columns:1fr}}
+.qstats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qs{background:var(--tint);border-radius:16px;padding:14px 16px}
+.qs .v{font-size:26px;font-weight:800;color:var(--or);line-height:1.15}
+.qs .l{font-size:12.5px;color:var(--ink2)}
+.meter{height:10px;background:#EEE6DD;border-radius:6px;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--s1);border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+
+/* guess */
+.guess{background:var(--ink);color:#fff;border-radius:28px;padding:36px;margin-top:40px}
+.guess h3{font-size:22px;margin-bottom:8px}
+.guess p{color:#ddd}
+.guess input[type=range]{width:100%;margin:28px 0 10px;accent-color:var(--or);height:6px}
+.guess .val{font-size:56px;font-weight:800;color:var(--ye);line-height:1}
+.guess .reveal{margin-top:18px;font-size:17px;display:none}
+.guess .reveal.on{display:block;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.guess button{font-family:inherit;font-weight:700;font-size:15px;background:var(--or);color:#fff;border:0;padding:12px 24px;border-radius:30px;cursor:pointer;margin-top:12px}
+.track{position:relative;height:18px;margin-top:20px}
+.track .mk{position:absolute;top:-6px;width:4px;height:30px;border-radius:2px}
+
+/* isotype */
+.iso{display:grid;gap:6px;justify-content:start}
+.iso svg{width:100%;height:auto;display:block}
+
+/* matrix */
+.mx{display:grid;grid-template-columns:130px 1fr 1fr;gap:12px;margin-top:10px}
+.mx .h{font-weight:700;font-size:14px;text-align:center;align-self:end}
+.mx .rl{font-weight:700;font-size:15px;align-self:center}
+.mx .rl small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.cell{border-radius:18px;padding:20px;min-height:120px;transition:transform .2s}
+.cell:hover{transform:scale(1.03)}
+.cell .n{font-size:34px;font-weight:800;line-height:1}
+.cell .l{font-size:13.5px;margin-top:8px}
+.c-ok{background:var(--ye)}.c-ex{background:var(--or);color:#fff}.c-in{background:var(--or2);color:#fff}.c-ok2{background:var(--tint)}
+@media(max-width:700px){.mx{grid-template-columns:86px 1fr 1fr}.cell .n{font-size:26px}}
+
+/* toggle village */
+.toggle{display:inline-flex;background:#EFE7DE;border-radius:40px;padding:5px;margin:24px 0 10px}
+.toggle button{font-family:inherit;border:0;background:transparent;font-weight:700;font-size:15px;padding:10px 26px;border-radius:30px;cursor:pointer;color:var(--ink2)}
+.toggle button.on{background:var(--or);color:#fff}
+.vgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
+.vscene{border-radius:26px;overflow:hidden;background:#BFE0F5}
+.vscene svg{display:block;width:100%;height:auto}
+.vind{display:grid;gap:10px}
+.vi{display:grid;grid-template-columns:1fr 70px;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 3px 14px rgba(120,60,0,.06)}
+.vi .l{font-size:14px;font-weight:600}
+.vi .v{font-size:22px;font-weight:800;color:var(--or);text-align:right}
+.vi .meter{grid-column:1/3;margin-top:0}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{border-radius:20px;padding:20px;background:var(--tint)}
+.tile.good{background:var(--tint2)}
+.tile .n{font-size:30px;font-weight:800;color:var(--or)}
+.tile.good .n{color:#8a6a00}
+.tile .tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:20px;display:inline-block;margin-bottom:6px}
+.tile .tag.b{background:#fff;color:#8a6a00}.tile .tag.w{background:var(--or);color:#fff}
+.tile .l{font-size:14px;color:var(--ink2)}
+
+/* OPD */
+.opdmap{overflow-x:auto;margin-top:30px}
+.opdmap table{border-collapse:collapse;width:100%;min-width:780px;font-size:13px}
+.opdmap th{font-weight:700;padding:8px 4px;text-align:center;vertical-align:bottom}
+.opdmap td{padding:9px 4px;text-align:center;border-top:1px solid var(--line)}
+.opdmap tr.sel td{background:var(--tint)}
+.opdmap td:first-child{text-align:left;font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
+.dot{display:inline-block;border-radius:50%}
+.dot.m{width:18px;height:18px;background:var(--or)}.dot.s{width:13px;height:13px;background:var(--ye)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:800px){.panel{grid-template-columns:1fr}}
+.panel .box{border-radius:20px;padding:24px}
+.panel .box h4{font-size:15px;color:var(--or);margin-bottom:10px}
+.panel .box ul{padding-left:20px}.panel .box li{margin-bottom:8px;font-size:15.5px}
+.panel .p{background:var(--tint)}.panel .r{background:var(--tint2)}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+@media(max-width:900px){.road{grid-template-columns:1fr}}
+.road .ph{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 30px rgba(120,60,0,.07)}
+.road .ph h4{padding:16px 22px;color:#fff;font-size:17px}
+.road .ph h4 small{font-weight:500;opacity:.9;margin-left:8px}
+.road .ph ul{list-style:none;padding:16px 22px}
+.road .ph li{padding:8px 0 8px 24px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}
+.road .ph li:last-child{border:0}
+.road .ph li:before{content:"";position:absolute;left:0;top:14px;width:11px;height:11px;border-radius:50%;background:var(--or)}
+footer{background:#2A1A0C;color:#e8ddd2;padding:70px 28px;font-size:15px;position:relative;overflow:hidden}
+footer h3{color:#fff;font-size:24px;margin-bottom:16px}
+footer li{margin:6px 0 6px 20px}
+footer .fin{margin-top:28px;color:var(--ye);font-weight:700}
+.chapter-ill{width:100%;max-width:520px;height:auto;display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="progress"></div><div id="tip"></div><nav class="dots" id="dots"></nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top" data-name="Pembuka">
+<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#140A26"/><stop offset=".32" stop-color="#3A1745"/><stop offset=".55" stop-color="#8A2C4A"/><stop offset=".68" stop-color="#D9502F"/><stop offset=".74" stop-color="#FF8A3D"/><stop offset=".78" stop-color="#FFC46B"/></linearGradient>
+  <radialGradient id="sunGlow"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFB25A" stop-opacity=".55"/><stop offset="1" stop-color="#FF7A30" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sunBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset="1" stop-color="#FF9E45"/></linearGradient>
+  <linearGradient id="seaD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A2448"/><stop offset=".4" stop-color="#2E1436"/><stop offset="1" stop-color="#140A1E"/></linearGradient>
+  <radialGradient id="ff"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>
+  <g id="palmS"><path d="M0 0 C 4 -60 -5 -110 2 -160" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/>
+   <g fill="currentColor"><path d="M2 -160 C -40 -175 -75 -160 -98 -128 C -60 -150 -30 -152 2 -160Z"/><path d="M2 -160 C 40 -178 78 -165 100 -133 C 62 -152 32 -155 2 -160Z"/><path d="M2 -160 C -20 -200 -55 -212 -82 -200 C -45 -195 -20 -185 2 -160Z"/><path d="M2 -160 C 25 -200 60 -212 88 -198 C 50 -194 25 -184 2 -160Z"/><path d="M2 -160 C 0 -200 10 -228 32 -244 C 18 -215 12 -190 2 -160Z"/><path d="M2 -160 C -50 -150 -72 -118 -80 -92 C -55 -125 -30 -142 2 -160Z"/><path d="M2 -160 C 50 -150 74 -120 82 -94 C 58 -126 32 -143 2 -160Z"/></g></g>
+  <g id="stiltS"><g stroke="currentColor" stroke-width="6"><line x1="10" y1="0" x2="10" y2="46"/><line x1="60" y1="0" x2="60" y2="46"/><line x1="110" y1="0" x2="110" y2="46"/><line x1="30" y1="0" x2="44" y2="46" stroke-width="4"/></g>
+   <rect x="0" y="-68" width="120" height="70" fill="currentColor"/><path d="M-16 -64 L60 -128 L136 -64Z" fill="currentColor"/>
+   <rect class="win" x="16" y="-48" width="22" height="22" fill="#FFC46B"/><rect class="win" x="82" y="-48" width="22" height="22" fill="#FFB547" style="animation-delay:-2s"/></g>
+ </defs>
+ <rect width="1440" height="900" fill="url(#dusk)"/>
+ <g id="stars"></g>
+ <g class="layer" data-speed="0.12"><circle cx="1060" cy="640" r="330" fill="url(#sunGlow)"/><circle cx="1060" cy="650" r="128" fill="url(#sunBody)"/></g>
+ <g class="bird" fill="none" stroke="#2A0F2E" stroke-width="3" stroke-linecap="round"><path d="M300 300 q12 -12 24 0 q12 -12 24 0"/><path d="M350 275 q9 -9 18 0 q9 -9 18 0"/><path d="M262 322 q8 -8 16 0 q8 -8 16 0"/></g>
+ <g class="layer" data-speed="0.22"><path d="M0 655 L90 600 L170 628 L280 560 L390 615 L470 590 L560 640 L640 655Z" fill="#6E2448" opacity=".85"/><path d="M1240 655 L1320 618 L1390 632 L1440 610 L1440 655Z" fill="#6E2448" opacity=".85"/></g>
+ <rect x="0" y="652" width="1440" height="248" fill="url(#seaD)"/>
+ <g id="reflect"></g>
+ <g transform="translate(760 700)"><g class="boat" fill="#1B0D24"><path d="M0 0 h110 l-16 20 h-78z"/><line x1="54" y1="0" x2="54" y2="-64" stroke="#1B0D24" stroke-width="4"/><path d="M58 -60 L102 -6 L58 -6Z"/><circle cx="26" cy="-12" r="7"/><rect x="21" y="-6" width="10" height="8"/></g></g>
+ <g class="layer" data-speed="0.45" style="color:#1A0B22">
+  <path d="M0 760 Q140 720 300 740 Q420 752 520 790 L520 900 L0 900Z" fill="#1A0B22"/>
+  <path d="M1000 800 Q1150 735 1300 745 Q1380 750 1440 735 L1440 900 L1000 900Z" fill="#1A0B22"/>
+  <g transform="translate(1210 742) scale(.9)"><use href="#stiltS"/></g>
+  <g transform="translate(30 770) scale(.95)"><use href="#palmS"/></g>
+  <g transform="translate(1110 790) scale(1.05)"><use href="#palmS"/></g><g transform="translate(1390 760) scale(.85)"><use href="#palmS"/></g>
+ </g>
+ <g id="flies"></g>
+</svg>
+<div class="copy">
+ <span class="badge">DATA STORY · SUSENAS MARET 2026 · MAMUJU</span>
+ <h1><span class="l1">Rata&#8209;rata bisa menipu.</span><span class="l2">Siapa yang tertinggal?</span></h1>
+ <p class="lede">Di balik satu angka rata-rata, 327 ribu warga Mamuju menjalani hidup yang sangat berbeda: dari piring makan, bangku sekolah, hingga bantuan yang belum tepat alamat.</p>
+ <div class="hooks">
+  <div><b>1 dari 2</b><span>warga pengeluarannya di bawah Rp982 ribu per orang per bulan</span></div>
+  <div><b>58,8%</b><span>rumah tangga 40% terbawah tak menerima bansos tunai</span></div>
+  <div><b>48,5%</b><span>anak 12–23 bulan belum lengkap imunisasi dasar</span></div>
+ </div>
+ <a class="cta" href="#s1">Mulai menelusuri <i>↓</i></a>
+</div>
+<div class="credit">Olahan data mikro Susenas Maret 2026 · BPS Kabupaten Mamuju</div>
+</header>
+
+<!-- ============ 1 DUA RUMAH ============ -->
+<section class="ch" id="s1" data-name="Dua rumah">
+<div class="wrap">
+ <div class="kicker rv">Bab 1 · Dua rumah, dua dunia</div>
+ <h2 class="rv">Rata-rata pengeluaran <em>Rp1,25 juta</em> per orang. Tetapi separuh warga hidup di bawah Rp982 ribu.</h2>
+ <p class="prose rv">Bayangkan dua keluarga. Yang satu di kota, yang lain di desa. Rata-rata, warga kota membelanjakan <b>1,8 kali</b> lebih banyak per orang dibanding warga desa. Dan 20% penduduk teratas menguasai 41,6% total pengeluaran, lebih dari dua kali lipat 40% terbawah. Gini rasio: <b>0,338</b>.</p>
+ <div class="personas">
+  <div class="persona rv"><svg viewBox="0 0 520 260" id="houseCity"></svg>
+   <div class="tx"><h3>Keluarga di kota</h3><div class="n"><span data-count="1867">0</span> ribu</div><p>pengeluaran per orang per bulan · porsi makanan 45%</p></div></div>
+  <div class="persona rv"><svg viewBox="0 0 520 260" id="houseVillage"></svg>
+   <div class="tx"><h3>Keluarga di desa</h3><div class="n"><span data-count="1058">0</span> ribu</div><p>pengeluaran per orang per bulan · porsi makanan 57%</p></div></div>
+ </div>
+ <p class="note-ill" style="margin-top:12px">Ilustrasi keluarga bersifat simbolis; angka adalah rata-rata perkotaan dan perdesaan.</p>
+ <div class="card rv" style="margin-top:30px"><div class="ct">Siapa membelanjakan seberapa besar</div><div class="cs">Porsi total pengeluaran menurut kelompok penduduk. Arahkan kursor ke blok.</div><div id="c_share"></div></div>
+</div>
+</section>
+
+<!-- ============ 2 PIRING (scrolly) ============ -->
+<section class="ch alt" id="s2" data-name="Piring makan">
+<div class="wrap">
+ <div class="kicker rv">Bab 2 · Piring yang belum penuh</div>
+ <h2 class="rv">Dua dari tiga warga makan di bawah <em>standar 2.100 kkal</em></h2>
+ <div class="scrolly">
+  <div class="sticky"><div class="stage"><svg viewBox="0 0 560 520" id="plate" class="chart"></svg></div></div>
+  <div class="steps" id="plateSteps">
+   <div class="step" data-q="std"><div><span class="big">2.100 kkal</span>Itulah kebutuhan minimum energi per orang per hari. Garis putus-putus di piring menandai batas ini.</div></div>
+   <div class="step" data-q="5"><div><span class="big">2.340 kkal</span>Di <b>20% penduduk teratas</b>, piring penuh melampaui standar. Satu rumah tangga rata-rata berisi <b>3,5 orang</b>.</div></div>
+   <div class="step" data-q="3"><div><span class="big">1.964 kkal</span>Di <b>kelompok tengah</b>, piring sudah tak sampai batas. Anggota rumah tangga bertambah menjadi <b>4,4 orang</b>.</div></div>
+   <div class="step" data-q="1"><div><span class="big">1.450 kkal</span>Di <b>20% terbawah</b>, piring hanya terisi dua pertiga kebutuhan, dibagi untuk <b>5,6 orang</b>. 23,2%* penduduk di kelompok ini tinggal di rumah tangga rawan pangan sedang–berat.</div></div>
+   <div class="step" data-q="avg"><div><span class="big">67%</span>Secara keseluruhan rata-rata Mamuju 1.933 kkal, dan <b>67% penduduk</b> tinggal di rumah tangga dengan konsumsi di bawah 2.100 kkal.</div></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- ============ 3 PROFIL KUINTIL (interactive) ============ -->
+<section class="ch" id="s3" data-name="Jelajahi kelompok">
+<div class="wrap">
+ <div class="kicker rv">Bab 3 · Coba sendiri</div>
+ <h2 class="rv">Pilih satu kelompok, lihat <em>bagaimana hidupnya</em></h2>
+ <p class="prose rv">Penduduk Mamuju dibagi menjadi lima kelompok sama besar menurut pengeluaran per orang. Q1 adalah 20% terbawah, Q5 20% teratas. Klik tiap kelompok dan perhatikan rumah, dompet, dan peluang anak-anaknya.</p>
+ <div class="card rv" style="margin-top:30px">
+  <div class="btns" id="qbtns"></div>
+  <div class="qx">
+   <div><svg viewBox="0 0 560 360" id="qscene" class="chart"></svg></div>
+   <div class="qstats" id="qstats"></div>
+  </div>
+  <div class="src">Rokok = belanja rokok & tembakau; lauk hewani = ikan, daging, telur & susu (Blok 41, × 30/7). * RSE 25–50%.</div>
+ </div>
+ <div class="card rv" style="margin-top:28px"><div class="ct">Uang rokok vs uang lauk hewani</div><div class="cs">Rupiah ribu per orang per bulan, menurut kelompok</div>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Rokok &amp; tembakau</span><span><i style="background:var(--s2)"></i>Ikan, daging, telur &amp; susu</span></div>
+  <div id="c_rokok"></div><div class="src">72% rumah tangga membeli rokok; rokok menyerap 8,2% total pengeluaran. 55% laki-laki 15+ merokok.</div></div>
+</div>
+</section>
+
+<!-- ============ 4 BANSOS ============ -->
+<section class="ch alt" id="s4" data-name="Bansos">
+<div class="wrap">
+ <div class="kicker rv">Bab 4 · Bantuan yang salah alamat</div>
+ <h2 class="rv">Berapa banyak keluarga miskin yang <em>terlewat</em> bantuan?</h2>
+ <div class="guess rv" id="guess">
+  <h3>Tebak dulu</h3>
+  <p>Dari setiap 100 rumah tangga di 40% terbawah Mamuju, berapa yang <b>tidak</b> menerima PKH, BPNT, maupun BLTS Kesra?</p>
+  <input type="range" min="0" max="100" value="30" id="gRange" aria-label="Tebakan persen">
+  <div class="val"><span id="gVal">30</span> dari 100</div>
+  <button id="gBtn">Lihat jawabannya</button>
+  <div class="reveal" id="gRev"></div>
+ </div>
+ <div class="grid2">
+  <div class="card rv"><div class="ct">100 rumah tangga di 40% terbawah (Q1–Q2)</div><div class="cs">Setiap rumah = 1% rumah tangga</div><div id="isoHouse"></div>
+   <div class="legend" style="margin-top:10px"><span><i style="background:var(--ye)"></i>Menerima bantuan (41,2%)</span><span><i style="background:var(--s1)"></i>Tidak menerima (58,8%)</span></div></div>
+  <div class="card rv"><div class="ct">Peta ketepatan sasaran</div><div class="cs">Persentase per baris</div>
+   <div class="mx"><div></div><div class="h">Menerima</div><div class="h">Tidak menerima</div>
+    <div class="rl">40% terbawah<small>Q1–Q2</small></div><div class="cell c-ok"><div class="n">41,2%</div><div class="l">Tepat sasaran</div></div><div class="cell c-ex"><div class="n">58,8%</div><div class="l"><b>Exclusion error</b></div></div>
+    <div class="rl">40% teratas<small>Q4–Q5</small></div><div class="cell c-in"><div class="n">16,7%</div><div class="l"><b>Inclusion error</b></div></div><div class="cell c-ok2"><div class="n">83,3%</div><div class="l">Tepat tidak menerima</div></div></div>
+   <div class="src">27,6% penerima berasal dari 40% teratas.</div></div>
+ </div>
+ <div class="card rv" style="margin-top:28px"><div class="ct">Penerima program menurut kelompok</div><div class="cs">Pilih program untuk dibandingkan</div>
+  <div class="btns" id="progBtns" style="margin-bottom:14px"></div><div id="c_prog"></div>
+  <div class="src">Kelompok disusun dari pengeluaran per kapita penduduk Mamuju (bukan desil DTSEN). Per kelompok n = 68–224 rumah tangga.</div></div>
+</div>
+</section>
+
+<!-- ============ 5 SEKOLAH ============ -->
+<section class="ch" id="s5" data-name="Sekolah">
+<div class="wrap">
+ <div class="kicker rv">Bab 5 · Bangku yang kosong</div>
+ <h2 class="rv">Hampir semua anak sampai SMP, lalu <em>3 dari 10</em> berhenti sekolah</h2>
+ <div class="split" style="margin-top:30px">
+  <div class="rv"><svg viewBox="0 0 520 330" id="schoolIll" class="chapter-ill"></svg></div>
+  <div class="rv"><p class="prose">APS anak 7–12 tahun 99,5%. Pada usia 16–18 tahun tinggal <b>70,2%</b>, dan di kelompok 20% terbawah hanya <b>44%*</b>. Alasan terbanyak: <b>tidak ada biaya (41%)</b>, lalu merasa cukup (17%) dan bekerja (14%).</p>
+   <p class="prose" style="margin-top:14px">Program Makan Bergizi Gratis sudah menjangkau <b>82,2%</b> siswa SD–SMA. Tetapi hanya <b>49,4%</b> siswa sarapan setiap hari di rumah.</p></div>
+ </div>
+ <div class="card rv" style="margin-top:34px"><div class="ct">Dari 10 anak di tiap kelompok umur, berapa yang masih bersekolah?</div><div class="cs">Klik kelompok umur</div>
+  <div class="btns" id="ageBtns" style="margin-bottom:16px"></div><div id="isoKids"></div><div id="kidsCap" class="cs" style="margin-top:10px"></div></div>
+ <div class="grid2">
+  <div class="card rv"><div class="ct">APS 16–18 tahun menurut kelompok</div><div class="cs">Persen; Q1 = 20% terbawah</div><div id="c_apsq"></div><div class="src">APS Q1 ber-RSE 37% (*).</div></div>
+  <div class="card rv"><div class="ct">MBG dan sarapan</div><div class="cs">Persen siswa SD–SMA</div><div style="display:flex;gap:10px;justify-content:space-around"><div id="ring1" style="width:45%"></div><div id="ring2" style="width:45%"></div></div>
+   <div style="display:flex;justify-content:space-around;font-size:13.5px;color:var(--ink2);text-align:center"><span style="width:45%">menerima MBG</span><span style="width:45%">sarapan setiap hari</span></div></div>
+ </div>
+</div>
+</section>
+
+<!-- ============ 6 IMUNISASI ============ -->
+<section class="ch alt" id="s6" data-name="Imunisasi">
+<div class="wrap">
+ <div class="kicker rv">Bab 6 · Jadwal yang tak selesai</div>
+ <h2 class="rv">Anak-anak sampai ke posyandu, tetapi <em>hanya separuh</em> yang tuntas imunisasi</h2>
+ <p class="prose rv">Ikuti 100 anak usia 12–23 bulan melewati jadwal imunisasinya. Klik setiap tahap dan lihat berapa yang masih bertahan.</p>
+ <div class="card rv" style="margin-top:30px">
+  <div class="btns" id="vacBtns" style="margin-bottom:16px"></div>
+  <div class="split" style="align-items:start">
+   <div id="isoBaby"></div>
+   <div><div style="font-size:64px;font-weight:800;color:var(--or);line-height:1" id="vacN">83,8%</div><div id="vacL" style="font-size:16px;color:var(--ink2);margin-top:6px"></div>
+    <div style="margin-top:26px" class="ct">Mengapa 16%* balita tidak pernah diimunisasi?</div><div class="cs">Persen dari 34 balita zero-dose, bisa lebih dari satu alasan. Semua ber-RSE tinggi (*); dua terbawah RSE ≥ 50% (**)</div><div id="c_alasan"></div></div>
+  </div>
+  <div class="src">n = 40 anak 12–23 bulan (RSE imunisasi lengkap 18%). Lengkap = HB0, BCG, Polio 4, DPT-HB-Hib 3, IPV 1, MR.</div>
+ </div>
+ <div class="tiles">
+  <div class="tile good rv"><span class="tag b">Baik</span><div class="n">94,5%</div><div class="l">persalinan di fasilitas kesehatan</div></div>
+  <div class="tile good rv"><span class="tag b">Baik</span><div class="n">97,9%</div><div class="l">persalinan ditolong tenaga kesehatan</div></div>
+  <div class="tile good rv"><span class="tag b">Baik</span><div class="n">89%</div><div class="l">bayi 0–5 bulan ASI eksklusif</div></div>
+  <div class="tile rv"><span class="tag w">Perhatian</span><div class="n">41%</div><div class="l">balita yang pernah diimunisasi punya catatan imunisasi (KMS/buku KIA)</div></div>
+  <div class="tile rv"><span class="tag w">Perhatian</span><div class="n">20,5%*</div><div class="l">bayi lahir di bawah 2,5 kg</div></div>
+  <div class="tile rv"><span class="tag w">Perhatian</span><div class="n">45%</div><div class="l">bayi mendapat IMD dalam 1 jam pertama setelah lahir</div></div>
+ </div>
+</div>
+</section>
+
+<!-- ============ 7 PEREMPUAN & DIGITAL ============ -->
+<section class="ch" id="s7" data-name="Perempuan muda">
+<div class="wrap">
+ <div class="kicker rv">Bab 7 · Perempuan muda dan layar ponsel</div>
+ <h2 class="rv">Satu dari tiga perempuan muda <em>tidak bekerja dan tidak sekolah</em></h2>
+ <div class="split" style="margin-top:30px">
+  <div class="rv"><svg viewBox="0 0 520 360" id="womanIll" class="chapter-ill"></svg></div>
+  <div class="rv"><p class="prose">Pada usia 15–24 tahun, <b>37,3%</b> perempuan tidak bekerja dan tidak bersekolah, dibanding 6,3%* laki-laki. Sekitar 1 dari 6 perempuan 20–24 tahun menikah sebelum usia 18 (16,5%*). Hanya 28,9% pekerja di Mamuju berstatus formal; 38,7% bekerja di perkebunan.</p>
+   <p class="prose" style="margin-top:14px">Padahal ponsel sudah di genggaman: <b>85%</b> warga pernah memakai internet. Tetapi baru <b>9,1%</b> pengguna dewasa memakai e-banking dan <b>3,3%*</b> berjualan online.</p></div>
+ </div>
+ <div class="grid2">
+  <div class="card rv"><div class="ct">Laki-laki vs perempuan</div><div class="cs">Persen</div>
+   <div class="legend"><span><i style="background:var(--s2);border-radius:50%"></i>Laki-laki</span><span><i style="background:var(--s1);border-radius:50%"></i>Perempuan</span></div><div id="c_gender"></div></div>
+  <div class="card rv"><div class="ct">Dari ponsel ke transaksi</div><div class="cs">Persen</div><div id="c_digital"></div><div class="src">E-banking dan jualan online dihitung dari pengguna internet 15+.</div></div>
+ </div>
+</div>
+</section>
+
+<!-- ============ 8 DESA TOGGLE ============ -->
+<section class="ch alt" id="s8" data-name="Kota vs desa">
+<div class="wrap">
+ <div class="kicker rv">Bab 8 · Pekerjaan rumah desa</div>
+ <h2 class="rv">Di desa, <em>89% rumah tangga membakar sampah</em> dan lebih dari 1 dari 10 tanpa jamban</h2>
+ <p class="prose rv">Pindahkan sakelar untuk membandingkan lingkungan rumah tangga di kota dan di desa.</p>
+ <div class="toggle rv" id="vtog"><button data-k="kota">Perkotaan</button><button data-k="desa" class="on">Perdesaan</button></div>
+ <div class="vgrid rv">
+  <div class="vscene"><svg viewBox="0 0 640 420" id="vill"></svg></div>
+  <div class="vind" id="vind"></div>
+ </div>
+</div>
+</section>
+
+<!-- ============ 9 DINAS ============ -->
+<section class="ch" id="s9" data-name="Aksi per dinas">
+<div class="wrap">
+ <div class="kicker rv">Bab 9 · Dari temuan ke tindakan</div>
+ <h2 class="rv">Setiap dinas memegang <em>satu potongan</em> cerita ini</h2>
+ <p class="prose rv">Oranye = penanggung jawab utama, kuning = pendukung. Klik nama dinas untuk membuka permasalahan dan rekomendasinya. Bappeda mengoordinasikan semuanya.</p>
+ <div class="card rv opdmap"><table id="opdtable"></table></div>
+ <div class="panel" id="panel"></div>
+ <h2 class="rv" style="margin-top:70px;font-size:30px">Usulan tahapan</h2>
+ <div class="road">
+  <div class="ph rv"><h4 style="background:var(--or)">Segera<small>2026</small></h4><ul><li>Verifikasi penerima bansos, PBI, dan PIP dengan DTSEN</li><li>Pelacakan balita zero-dose dan drop-out lewat posyandu</li></ul></div>
+  <div class="ph rv"><h4 style="background:var(--or2)">Jangka menengah<small>2027</small></h4><ul><li>Bantuan pangan berbasis protein hewani untuk Q1</li><li>Kampanye rokok vs gizi keluarga; KTR di sekolah</li><li>PIP dan beasiswa untuk siswa Q1–Q2 usia 15–18</li></ul></div>
+  <div class="ph rv"><h4 style="background:#C98A00">Berkelanjutan<small>2026–2029</small></h4><ul><li>Pelatihan dan wirausaha digital perempuan muda + KUR</li><li>Jamban sehat, bank sampah, dan TPS3R desa</li></ul></div>
+ </div>
+</div>
+</section>
+
+<footer id="s10" data-name="Catatan">
+<div class="wrap">
+ <h3>Catatan metodologi</h3>
+ <ul>
+  <li>Sumber: data mikro Susenas Maret 2026 Kor dan KP Kabupaten Mamuju (7604), olahan mandiri; bukan angka resmi BPS.</li>
+  <li>Sampel 626 rumah tangga (2.345 individu) di 63 PSU, mewakili 327.723 penduduk dan 75.834 rumah tangga.</li>
+  <li>Penimbang FWT untuk individu dan rumah tangga, WEIND untuk pengeluaran per kapita. Galat baku dengan linearisasi Taylor (strata, PSU).</li>
+  <li>(*) RSE 25–50%, (**) RSE ≥ 50%: indikatif. Kelompok (Q1–Q5) disusun dari pengeluaran per kapita; persentase penduduk miskin tidak dihitung.</li>
+  <li>Rawan pangan sedang–berat didekati dengan skor mentah FIES ≥ 4 dari 8 pertanyaan, bukan metode Rasch resmi FAO; dibaca sebagai persentase penduduk yang tinggal di rumah tangga tersebut.</li>
+  <li>Tokoh dan rumah dalam ilustrasi bersifat simbolis. Rekomendasi adalah usulan untuk dibahas bersama perangkat daerah.</li>
+ </ul>
+ <div class="fin">BPS Kabupaten Mamuju · Sensus Ekonomi 2026</div>
+</div>
+</footer>
+
+<script>
+const C={s1:'#DD5A00',s2:'#3F72A8',s3:'#A88400',gray:'#CFC9C2',ink:'#1F1F1F',ink2:'#4A4A4A',muted:'#767676',line:'#E7E2DC',or:'#FE6D00',ye:'#FEBD26',skin:'#C98B5E',skin2:'#A86E45',hair:'#2B1B10'};
+const NS='http://www.w3.org/2000/svg',id=x=>document.getElementById(x);
+const fmt=(v,d=1)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const tip=id('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+function hover(n,h){n.addEventListener('mousemove',e=>showTip(e,typeof h==='function'?h():h));n.addEventListener('mouseleave',hideTip)}
+function el(t,a,p){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n}
+function txt(p,x,y,t,o={}){const n=el('text',Object.assign({x,y,'font-size':13,fill:C.ink2},o),p);n.textContent=t;return n}
+function svg(host,w,h){const s=el('svg',{viewBox:`0 0 ${w} ${h}`,class:'chart'});id(host).appendChild(s);return s}
+function vbar(x,y,w,h,r=4){r=Math.min(r,h,w/2);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
+function hbar(x,y,w,h,r=4){r=Math.min(r,w,h/2);return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`}
+const animQ=[];
+function countUp(n,to,dec=0,suf=''){const st=performance.now(),dur=1300;(function f(t){const k=Math.min(1,(t-st)/dur),e=1-Math.pow(1-k,3);n.textContent=fmt(to*e,dec)+suf;if(k<1)requestAnimationFrame(f)})(st)}
+
+/* ---------- illustration primitives ---------- */
+function person(g,x,y,s,o={}){ // standing person, feet at (x,y), height ~ 100*s
+  const p=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);
+  const body=o.body||C.s1, skin=o.skin||C.skin;
+  if(o.kid){el('rect',{x:-13,y:-58,width:26,height:34,rx:11,fill:body},p);el('rect',{x:-10,y:-26,width:8,height:26,rx:4,fill:'#3B2A20'},p);el('rect',{x:2,y:-26,width:8,height:26,rx:4,fill:'#3B2A20'},p);el('circle',{cx:0,cy:-72,r:14,fill:skin},p);el('path',{d:'M-14 -74 q14 -22 28 0 q-6 -8 -14 -8 q-8 0 -14 8z',fill:C.hair},p);if(o.bag)el('rect',{x:-20,y:-56,width:9,height:24,rx:3,fill:o.bag},p);return p}
+  el('rect',{x:-11,y:-44,width:9,height:44,rx:4,fill:o.pants||'#3B2A20'},p);el('rect',{x:2,y:-44,width:9,height:44,rx:4,fill:o.pants||'#3B2A20'},p);
+  el('rect',{x:-18,y:-92,width:36,height:52,rx:13,fill:body},p);
+  el('rect',{x:-26,y:-88,width:9,height:40,rx:4.5,fill:body},p);el('rect',{x:17,y:-88,width:9,height:40,rx:4.5,fill:body},p);
+  el('circle',{cx:0,cy:-108,r:16,fill:skin},p);
+  if(o.hijab){el('path',{d:'M-19 -104 q0 -26 19 -26 q19 0 19 26 l4 22 q-23 10 -46 0z',fill:o.hijab},p);el('circle',{cx:0,cy:-106,r:12,fill:skin},p)}
+  else el('path',{d:'M-16 -110 q16 -26 32 0 q-4 -10 -16 -10 q-12 0 -16 10z',fill:C.hair},p);
+  return p}
+function house(g,x,y,s,o={}){const h=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);
+  if(o.stilt){[10,60,110].forEach(px=>el('rect',{x:px-3,y:0,width:6,height:40,fill:'#6B4423'},h));y=-0}
+  const by=o.stilt?-70:-80;
+  el('rect',{x:0,y:by,width:120,height:o.stilt?72:80,fill:o.wall||'#E8B57A'},h);
+  el('path',{d:`M-12 ${by+4} L60 ${by-56} L132 ${by+4}Z`,fill:o.roof||'#B34A12'},h);
+  el('rect',{x:16,y:by+20,width:24,height:24,fill:o.win||'#6B4423'},h);el('rect',{x:80,y:by+20,width:24,height:24,fill:o.win||'#6B4423'},h);
+  el('rect',{x:48,y:by+28,width:24,height:(o.stilt?72:80)-28,fill:o.door||'#8E5A2E'},h);return h}
+function palm(g,x,y,s){const t=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);el('path',{d:'M0 0 C 3 -60 -4 -110 2 -160',stroke:'#6B4423','stroke-width':9,fill:'none','stroke-linecap':'round'},t);
+  ['M2 -160 C -40 -175 -75 -160 -95 -130 C -60 -150 -30 -152 2 -160Z','M2 -160 C 40 -178 78 -165 98 -135 C 62 -152 32 -155 2 -160Z','M2 -160 C -20 -200 -55 -210 -80 -200 C -45 -195 -20 -185 2 -160Z','M2 -160 C 25 -200 60 -210 85 -198 C 50 -194 25 -184 2 -160Z','M2 -160 C -50 -150 -70 -120 -78 -95 C -55 -125 -30 -142 2 -160Z','M2 -160 C 50 -150 72 -122 80 -96 C 58 -126 32 -143 2 -160Z'].forEach((d,i)=>el('path',{d,fill:i>3?'#3E7A2D':'#4E8B3A'},t));return t}
+function tree(g,x,y,s){const t=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);el('rect',{x:-5,y:-40,width:10,height:40,fill:'#6B4423'},t);el('circle',{cx:0,cy:-60,r:30,fill:'#5E9A47'},t);el('circle',{cx:-18,cy:-48,r:20,fill:'#4E8B3A'},t);el('circle',{cx:18,cy:-50,r:22,fill:'#4E8B3A'},t);return t}
+
+/* ---------- HERO mobile framing ---------- */
+(function(){const sc=document.querySelector('.hero svg.scene');function fr(){sc.setAttribute('viewBox',innerWidth<800?'820 0 620 900':'0 0 1440 900')}fr();addEventListener('resize',fr)})();
+/* ---------- HERO sky details ---------- */
+(function(){const st=id('stars');let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let i=0;i<110;i++){const c=el('circle',{cx:r()*1440,cy:r()*430,r:r()*1.6+.4,fill:'#FFF3E0',class:'star'},st);c.style.animationDelay=(-r()*3)+'s';c.style.animationDuration=(2+r()*3)+'s'}
+ const rf=id('reflect');for(let i=0;i<14;i++){const y=664+i*14,w=220-i*12+r()*40;const e=el('rect',{x:1060-w/2+(r()-.5)*30,y,width:w,height:4,rx:2,fill:i<4?'#FFD48A':'#FF9A4A',opacity:(.85-i*.05).toFixed(2),class:'shimmer'},rf);e.style.animationDelay=(-r()*3)+'s'}
+ const fl=id('flies');for(let i=0;i<16;i++){const g=el('circle',{cx:r()*1440,cy:700+r()*180,r:6+r()*6,fill:'url(#ff)',class:'fly'},fl);g.style.animationDelay=(-r()*7)+'s';g.style.animationDuration=(5+r()*5)+'s'}})();
+
+/* ---------- HERO parallax ---------- */
+const layers=[...document.querySelectorAll('.hero .layer')];
+function parallax(){const y=scrollY;if(y>innerHeight*1.2)return;layers.forEach(l=>l.setAttribute('transform',`translate(0 ${-y*+l.dataset.speed*0.6})`))}
+
+/* ---------- Bab 1 houses ---------- */
+(function(){
+ const a=id('houseCity');el('rect',{width:520,height:260,fill:'#DCEBF7'},a);
+ [[20,60,70,160,'#B9C9DA'],[100,30,60,190,'#A9BBCF'],[400,50,80,170,'#B9C9DA'],[470,90,50,130,'#A9BBCF']].forEach(([x,y,w,h,c])=>{el('rect',{x,y,width:w,height:h,fill:c},a);for(let i=y+14;i<y+h-20;i+=22)for(let j=x+10;j<x+w-10;j+=18)el('rect',{x:j,y:i,width:9,height:12,fill:'#EAF2FA'},a)});
+ el('rect',{x:0,y:220,width:520,height:40,fill:'#C8C2BA'},a);
+ house(a,190,222,1.3,{wall:'#FFE3C2',roof:'#DD5A00',win:'#7FB2DD',door:'#8E5A2E'});
+ person(a,385,232,.85,{body:C.s2});person(a,425,232,.8,{body:C.s1,hijab:'#7A3E9A'});person(a,457,232,.5,{kid:1,body:C.ye});
+ const b=id('houseVillage');el('rect',{width:520,height:260,fill:'#FFE7C8'},b);
+ el('path',{d:'M0 170 Q130 120 260 160 T520 150 V260 H0Z',fill:'#9DC27A'},b);
+ palm(b,60,215,.7);palm(b,470,210,.65);
+ house(b,170,200,1.15,{stilt:1});
+ [[345,.8,{body:'#6E8B3D'}],[380,.78,{body:C.s1,hijab:'#3F72A8'}],[408,.5,{kid:1,body:C.ye}],[430,.46,{kid:1,body:C.s2}],[450,.42,{kid:1,body:'#A88400'}]].forEach(([x,s,o])=>person(b,x,240,s,o));
+})();
+/* share bar */
+(function(){const W=900,H=150,s=svg('c_share',W,H),d=[['40% terbawah',19.7,'#F2C9A6'],['40% tengah',38.7,'#E99A5F'],['20% teratas',41.6,C.s1]];let x=0;
+ d.forEach(([n,v,c],i)=>{const w=v/100*W-(i<2?3:0);const r=el('rect',{x,y:16,width:0,height:60,fill:c,rx:6},s);hover(r,`<b>${n}</b> penduduk<br>membelanjakan ${fmt(v,1)}% dari total`);
+  const xx=x;animQ.push({host:'c_share',fn:()=>{r.animate([{width:0},{width:w}],{duration:900,delay:i*250,fill:'forwards',easing:'ease-out'});r.setAttribute('width',w)}});
+  txt(s,xx,108,fmt(v,1)+'%',{'font-size':24,'font-weight':800,fill:C.ink});txt(s,xx,132,n+' penduduk',{'font-size':13.5});x+=v/100*W})})();
+
+/* ---------- Bab 2 plate scrolly ---------- */
+const QD={1:{kal:1450,art:5.6},2:{kal:1794,art:4.8},3:{kal:1964,art:4.4},4:{kal:2112,art:4.0},5:{kal:2340,art:3.5},avg:{kal:1933,art:4.2},std:{kal:2100,art:0}};
+const plate=(function(){const s=id('plate');const cx=280,cy=230,R=165;
+ el('ellipse',{cx,cy:cy+12,rx:R+28,ry:R+20,fill:'#EDE3D8'},s);
+ el('circle',{cx,cy,r:R+22,fill:'#fff',stroke:'#E5DACE','stroke-width':3},s);
+ el('circle',{cx,cy,r:R,fill:'#FAF5EF'},s);
+ const food=el('g',{},s);
+ const rice=el('path',{fill:'#F3E3BF',stroke:'#fff','stroke-width':3},food);
+ const veg=el('path',{fill:'#6FAE4F',stroke:'#fff','stroke-width':3},food);const fish=el('path',{fill:'#E9843B',stroke:'#fff','stroke-width':3},food);
+ const std=el('circle',{cx,cy,r:R*2100/2340,fill:'none',stroke:C.ink,'stroke-width':2,'stroke-dasharray':'7 6'},s);
+ txt(s,cx,cy-R*2100/2340-10,'standar 2.100 kkal',{'text-anchor':'middle','font-size':13,'font-weight':700,fill:C.ink});
+ const big=txt(s,cx,cy+12,'',{'text-anchor':'middle','font-size':40,'font-weight':800,fill:C.ink});
+ const sm=txt(s,cx,cy+38,'kkal per orang per hari',{'text-anchor':'middle','font-size':13,fill:C.ink2});
+ // fork & spoon
+ el('rect',{x:62,y:110,width:8,height:220,rx:4,fill:'#B8ADA1'},s);el('path',{d:'M54 110 v-40 M62 110 v-40 M70 110 v-40 M78 110 v-40',stroke:'#B8ADA1','stroke-width':5,'stroke-linecap':'round'},s);el('path',{d:'M54 110 h24',stroke:'#B8ADA1','stroke-width':8},s);
+ el('rect',{x:490,y:120,width:8,height:210,rx:4,fill:'#B8ADA1'},s);el('ellipse',{cx:494,cy:95,rx:18,ry:30,fill:'#B8ADA1'},s);
+ const fam=el('g',{},s);
+ function arc(r,a0,a1){const p=(a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${cx},${cy}L${x0},${y0}A${r},${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1},${y1}Z`}
+ let cur=0;
+ function set(k){const d=QD[k];const r=R*Math.sqrt(d.kal/2340)*0.98;
+  const a=-Math.PI/2;rice.setAttribute('d',arc(r,a,a+Math.PI*1.25));veg.setAttribute('d',arc(r,a+Math.PI*1.25,a+Math.PI*1.65));fish.setAttribute('d',arc(r,a+Math.PI*1.65,a+Math.PI*2-0.0001));
+  food.style.transition='opacity .4s';food.style.opacity=k==='std'?0.15:1;
+  const from=cur;const st=performance.now();(function f(t){const q=Math.min(1,(t-st)/700);big.textContent=fmt(from+(d.kal-from)*(1-Math.pow(1-q,3)),0);if(q<1)requestAnimationFrame(f)})(st);cur=d.kal;
+  while(fam.firstChild)fam.firstChild.remove();
+  if(d.art){const n=Math.ceil(d.art),w=40;const x0=cx-(n-1)*w/2;for(let i=0;i<n;i++){const pp=person(fam,x0+i*w,505,.42,{body:i%2?C.s2:C.s1,hijab:i===1?'#7A3E9A':null});if(i===n-1&&d.art%1)pp.setAttribute('opacity',(d.art%1).toFixed(2))}
+   txt(fam,cx,520,fmt(d.art,1)+' orang per rumah tangga',{'text-anchor':'middle','font-size':13,'font-weight':700,fill:C.ink})}}
+ set('std');return {set}})();
+const stepIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#plateSteps .step').forEach(s=>s.classList.remove('on'));e.target.classList.add('on');plate.set(e.target.dataset.q)}}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('#plateSteps .step').forEach(s=>stepIO.observe(s));
+
+/* ---------- Bab 3 quintile explorer ---------- */
+const QX={
+ 1:{exp:513,kal:1450,art:5.6,food:67,rok:50.2,lauk:57.8,rokSh:9.8,ban:47.6,aps:44.0,rek:27.5,fies:23.2,label:'20% terbawah'},
+ 2:{exp:728,kal:1794,art:4.8,food:64,rok:59.9,lauk:79.5,rokSh:8.2,ban:35.7,aps:64.8,rek:36.9,fies:10.6,label:'20% kedua'},
+ 3:{exp:986,kal:1964,art:4.4,food:62,rok:111.3,lauk:101.8,rokSh:11.3,ban:33.6,aps:79.4,rek:39.7,fies:0,label:'20% tengah'},
+ 4:{exp:1423,kal:2112,art:4.0,food:55,rok:132.4,lauk:147.1,rokSh:9.3,ban:25.4,aps:72.6,rek:50.0,fies:0,label:'20% keempat'},
+ 5:{exp:2596,kal:2340,art:3.5,food:42,rok:158.3,lauk:245.6,rokSh:6.1,ban:9.1,aps:89.0,rek:72.5,fies:0,label:'20% teratas'}};
+(function(){const s=id('qscene'),bb=id('qbtns'),st=id('qstats');
+ for(let k=1;k<=5;k++){const b=document.createElement('button');b.textContent='Q'+k+(k==1?' · terbawah':k==5?' · teratas':'');b.onclick=()=>draw(k);bb.appendChild(b)}
+ function draw(k){[...bb.children].forEach((b,i)=>b.classList.toggle('on',i+1===k));const d=QX[k];
+  while(s.firstChild)s.firstChild.remove();
+  el('rect',{width:560,height:360,rx:22,fill:k<=2?'#FFE7C8':k==3?'#FFF0DA':'#E3EEF8'},s);
+  el('path',{d:'M0 270 Q140 240 280 262 T560 255 V360 H0Z',fill:k<=2?'#9DC27A':'#C9D7C0'},s);
+  if(k<=2){palm(s,40,280,.55);palm(s,515,275,.5)}else{tree(s,50,280,.9);tree(s,515,280,.8)}
+  house(s,75,262,k<=2?1.0:1.1,k<=2?{stilt:1}:{wall:k==5?'#FFE3C2':'#F4D2A6',roof:k==5?'#DD5A00':'#B34A12',win:'#7FB2DD'});
+  const n=Math.ceil(d.art);for(let i=0;i<n;i++){const kid=i>=2;const pp=person(s,250+i*42,292,kid?.5:.72,{kid,body:[C.s2,C.s1,C.ye,'#6E8B3D','#A88400','#7A3E9A'][i],hijab:i===1?'#7A3E9A':null});if(i===n-1&&d.art%1)pp.setAttribute('opacity',(d.art%1+.15).toFixed(2))}
+  // wallet: rokok vs lauk
+  const wx=262,wy=36;el('rect',{x:wx,y:wy,width:282,height:96,rx:16,fill:'#fff',opacity:.92},s);
+  txt(s,wx+16,wy+24,'Belanja per orang per bulan',{'font-size':12.5,'font-weight':700,fill:C.ink});
+  const mx=250;[[d.rok,C.s1,'Rokok'],[d.lauk,C.s2,'Lauk hewani']].forEach(([v,c,l],i)=>{const y=wy+38+i*26;txt(s,wx+16,y+13,l,{'font-size':12,fill:C.ink2});const w=v/mx*95;const r=el('rect',{x:wx+100,y,width:0,height:16,rx:4,fill:c},s);r.animate([{width:0},{width:w}],{duration:700,fill:'forwards',easing:'ease-out'});r.setAttribute('width',w);txt(s,wx+106+w,y+13,'Rp'+fmt(v,1)+' rb',{'font-size':12,'font-weight':700,fill:C.ink})});
+  txt(s,20,30,'Q'+k+' · '+d.label,{'font-size':16,'font-weight':800,fill:C.ink});
+  txt(s,20,52,fmt(d.art,1)+' orang per rumah tangga',{'font-size':13,fill:C.ink2});
+  const items=[['Rp'+fmt(d.exp,0)+' rb','pengeluaran per orang per bulan',d.exp/2600*100],[fmt(d.kal,0)+' kkal','kalori per orang per hari',d.kal/2340*100],[fmt(d.food,0)+'%','pengeluaran untuk makanan',d.food],[fmt(d.rokSh,1)+'%','pengeluaran untuk rokok',d.rokSh*5],[fmt(d.aps,1)+'%'+(k==1?'*':''),'remaja 16–18 th masih sekolah',d.aps],[fmt(d.ban,1)+'%','rumah tangga terima PKH/BPNT/BLTS',d.ban],[fmt(d.rek,1)+'%','warga 15+ punya rekening',d.rek],[d.fies?fmt(d.fies,1)+'%*':'≈ 0%','penduduk di rumah tangga rawan pangan sedang–berat',d.fies*3]];
+  st.innerHTML=items.map(([v,l,p])=>`<div class="qs"><div class="v">${v}</div><div class="l">${l}</div><div class="meter"><i style="width:0"></i></div></div>`).join('');
+  requestAnimationFrame(()=>[...st.querySelectorAll('.meter i')].forEach((m,i)=>m.style.width=Math.min(100,items[i][2])+'%'))}
+ draw(1)})();
+
+/* columns generic */
+function columns(host,cats,series,o={}){const W=o.w||640,H=o.h||330,m={t:28,r:10,b:40,l:10},pw=W-m.l-m.r,ph=H-m.t-m.b;const s=svg(host,W,H),max=o.max||Math.max(...series.flatMap(x=>x.v))*1.12;
+ const gw=pw/cats.length,inner=gw*(o.gap??.62),bw=inner/series.length-2;el('line',{x1:m.l,x2:W-m.r,y1:m.t+ph,y2:m.t+ph,stroke:C.line},s);
+ cats.forEach((c,i)=>{txt(s,m.l+gw*i+gw/2,m.t+ph+22,c,{'text-anchor':'middle',fill:C.ink,'font-size':14});
+  series.forEach((se,j)=>{const v=se.v[i],h=v/max*ph,x=m.l+gw*i+(gw-inner)/2+j*(bw+2),y=m.t+ph-h,col=se.colors?se.colors[i]:se.c;
+   const p=el('path',{d:vbar(x,m.t+ph,bw,0),fill:col},s);const lab=txt(s,x+bw/2,y-7,fmt(v,o.dec??0),{'text-anchor':'middle','font-weight':700,fill:C.ink,'font-size':13,opacity:0});
+   hover(p,`<b>${c}</b><br>${se.n}: ${fmt(v,o.dec??0)}${o.unit||''}`);
+   animQ.push({host,fn:()=>{p.animate([{d:`path("${vbar(x,m.t+ph,bw,0)}")`},{d:`path("${vbar(x,y,bw,h)}")`}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards',delay:i*80});p.setAttribute('d',vbar(x,y,bw,h));lab.animate([{opacity:0},{opacity:1}],{duration:400,delay:700+i*80,fill:'forwards'})}})})})}
+function hbars(host,cats,vals,o={}){const W=o.w||600,rh=o.rh||40,lw=o.lw||170,H=cats.length*rh+10,max=o.max||Math.max(...vals)*1.15,pw=W-lw-56;const s=svg(host,W,H);
+ cats.forEach((c,i)=>{const y=i*rh+6,bh=rh-14,w=vals[i]/max*pw,col=o.colors?o.colors[i]:C.s1;txt(s,lw-10,y+bh/2+5,c,{'text-anchor':'end',fill:C.ink,'font-size':14});
+  const p=el('path',{d:hbar(lw,y,.1,bh),fill:col},s);const lab=txt(s,lw+w+7,y+bh/2+5,fmt(vals[i],1),{'font-weight':700,fill:C.ink,opacity:0,'font-size':14});hover(p,`<b>${c}</b><br>${fmt(vals[i],1)}${o.unit||''}`);
+  animQ.push({host,fn:()=>{p.animate([{d:`path("${hbar(lw,y,.1,bh)}")`},{d:`path("${hbar(lw,y,w,bh)}")`}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards',delay:i*70});p.setAttribute('d',hbar(lw,y,w,bh));lab.animate([{opacity:0},{opacity:1}],{duration:400,delay:700+i*70,fill:'forwards'})}})});
+ el('line',{x1:lw,x2:lw,y1:0,y2:H,stroke:C.line},s)}
+function dumbbell(host,cats,a,b,o={}){const W=o.w||640,rh=50,lw=o.lw||200,H=cats.length*rh+30,pw=W-lw-40,max=100;const s=svg(host,W,H),X=v=>lw+v/max*pw;
+ [0,25,50,75,100].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:0,y2:H-24,stroke:C.line},s);txt(s,X(v),H-6,v+'%',{'text-anchor':'middle','font-size':11.5,fill:C.muted})});
+ cats.forEach((c,i)=>{const y=i*rh+24;txt(s,lw-14,y+5,c,{'text-anchor':'end',fill:C.ink,'font-size':14});const left=a[i]<b[i];
+  const ln=el('line',{x1:X(a[i]),x2:X(a[i]),y1:y,y2:y,stroke:C.gray,'stroke-width':4,'stroke-linecap':'round'},s);
+  const da=el('circle',{cx:X(a[i]),cy:y,r:9,fill:C.s2,stroke:'#fff','stroke-width':2},s),db=el('circle',{cx:X(a[i]),cy:y,r:9,fill:C.s1,stroke:'#fff','stroke-width':2},s);
+  const la=txt(s,X(a[i])+(left?-14:14),y-13,fmt(a[i],1),{'text-anchor':left?'end':'start','font-size':13,'font-weight':700,fill:C.ink,opacity:0}),lb=txt(s,X(b[i])+(left?14:-14),y-13,fmt(b[i],1),{'text-anchor':left?'start':'end','font-size':13,'font-weight':700,fill:C.ink,opacity:0});
+  [da,db,ln].forEach(n=>hover(n,`<b>${c}</b><br>${o.na}: ${fmt(a[i],1)}%<br>${o.nb}: ${fmt(b[i],1)}%`));
+  animQ.push({host,fn:()=>{db.animate([{cx:X(a[i])},{cx:X(b[i])}],{duration:1000,delay:i*90,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});db.setAttribute('cx',X(b[i]));ln.animate([{x2:X(a[i])},{x2:X(b[i])}],{duration:1000,delay:i*90,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});ln.setAttribute('x2',X(b[i]));[la,lb].forEach(l=>l.animate([{opacity:0},{opacity:1}],{duration:400,delay:900+i*90,fill:'forwards'}))}})})}
+function ring(host,v,col){const s=svg(host,220,220),r=86,c=2*Math.PI*r;el('circle',{cx:110,cy:110,r,fill:'none',stroke:'#EFEAE4','stroke-width':26},s);
+ const a=el('circle',{cx:110,cy:110,r,fill:'none',stroke:col,'stroke-width':26,'stroke-dasharray':c,'stroke-dashoffset':c,transform:'rotate(-90 110 110)'},s);const t=txt(s,110,122,'0%',{'text-anchor':'middle','font-size':34,'font-weight':800,fill:C.ink});
+ animQ.push({host,fn:()=>{a.animate([{strokeDashoffset:c},{strokeDashoffset:c*(1-v/100)}],{duration:1300,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});a.setAttribute('stroke-dashoffset',c*(1-v/100));countUp(t,v,1,'%')}})}
+
+columns('c_rokok',['Q1','Q2','Q3','Q4','Q5'],[{n:'Rokok & tembakau',c:C.s1,v:[50.2,59.9,111.3,132.4,158.3]},{n:'Lauk hewani',c:C.s2,v:[57.8,79.5,101.8,147.1,245.6]}],{w:900,h:320,unit:' ribu'});
+
+/* ---------- Bab 4 guess + isotype + program switch ---------- */
+(function(){const r=id('gRange'),v=id('gVal'),b=id('gBtn'),rev=id('gRev');r.oninput=()=>v.textContent=r.value;
+ b.onclick=()=>{const g=+r.value,diff=Math.abs(g-58.8);rev.innerHTML=`Jawabannya <b style="color:var(--ye);font-size:28px">58,8 dari 100</b>. ${diff<6?'Tebakan Anda sangat dekat!':g<58.8?'Lebih banyak dari yang Anda kira.':'Sedikit lebih rendah dari tebakan Anda, tetapi tetap lebih dari separuh.'} Sementara itu, 27,6% rumah tangga penerima justru berasal dari 40% teratas.
+  <div class="track"><div style="position:absolute;inset:6px 0;background:#444;border-radius:4px"></div><div class="mk" style="left:calc(${g}% - 2px);background:#fff"></div><div class="mk" style="left:calc(58.8% - 2px);background:var(--or)"></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#bbb;margin-top:6px"><span>Putih: tebakan Anda</span><span>Oranye: hasil Susenas</span></div>`;rev.classList.add('on');b.textContent='Tebak lagi?';isoHouse(true)}})();
+function houseIcon(g,x,y,s,c){const h=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);el('path',{d:'M2 12 L14 2 L26 12 V26 H2Z',fill:c},h);el('rect',{x:11,y:16,width:6,height:10,fill:'#fff',opacity:.6},h);return h}
+let isoDone=false;
+function isoHouse(go){const host=id('isoHouse');if(!host.firstChild){const s=svg('isoHouse',340,340);for(let i=0;i<100;i++){houseIcon(s,(i%10)*34,Math.floor(i/10)*34,1.1,'#E6DED5').classList.add('ih')}}
+ if(go&&!isoDone){isoDone=true;[...host.querySelectorAll('.ih')].forEach((h,i)=>setTimeout(()=>h.querySelectorAll('path')[0].setAttribute('fill',i<41?C.ye:C.s1),i*18))}}
+isoHouse(false);
+animQ.push({host:'isoHouse',fn:()=>isoHouse(true)});
+(function(){const P={'PKH/BPNT/BLTS':[47.6,35.7,33.6,25.4,9.1],'PBI JKN':[80.8,86.1,81.8,67.0,43.4],'PIP':[63.6,72.8,67.4,64.1,46.2],'BLT Desa':[8.0,8.1,6.1,9.6,0.6]},U={'PKH/BPNT/BLTS':'rumah tangga','PBI JKN':'penduduk','PIP':'siswa 6–21 th','BLT Desa':'rumah tangga'};
+ const bb=id('progBtns'),s=svg('c_prog',900,300),W=900,ph=230,top=30,bars=[],labs=[];
+ el('line',{x1:0,x2:W,y1:top+ph,y2:top+ph,stroke:C.line},s);
+ for(let i=0;i<5;i++){const x=40+i*170;bars.push(el('path',{d:vbar(x,top+ph,90,0),fill:C.s1},s));labs.push(txt(s,x+45,top+ph-8,'',{'text-anchor':'middle','font-size':15,'font-weight':800,fill:C.ink}));txt(s,x+45,top+ph+24,'Q'+(i+1),{'text-anchor':'middle',fill:C.ink,'font-size':14})}
+ let prev=[0,0,0,0,0];
+ function show(k){[...bb.children].forEach(b=>b.classList.toggle('on',b.textContent===k));P[k].forEach((v,i)=>{const x=40+i*170,h=v/100*ph,ph0=prev[i]/100*ph;
+  bars[i].animate([{d:`path("${vbar(x,top+ph-ph0,90,ph0)}")`},{d:`path("${vbar(x,top+ph-h,90,h)}")`}],{duration:700,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});bars[i].setAttribute('d',vbar(x,top+ph-h,90,h));
+  labs[i].setAttribute('y',top+ph-h-8);labs[i].textContent=fmt(v,1)+'%';hover(bars[i],`<b>Q${i+1}</b><br>${k}: ${fmt(v,1)}% ${U[k]}`)});prev=P[k].slice()}
+ Object.keys(P).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);bb.appendChild(b)});
+ animQ.push({host:'c_prog',fn:()=>show('PKH/BPNT/BLTS')})})();
+
+/* ---------- Bab 5 school ---------- */
+(function(){const s=id('schoolIll');el('rect',{width:520,height:330,rx:24,fill:'#E3EEF8'},s);
+ el('path',{d:'M0 250 Q260 220 520 250 V330 H0Z',fill:'#9DC27A'},s);
+ // school building
+ el('rect',{x:250,y:120,width:230,height:130,fill:'#FFF3E0'},s);el('path',{d:'M238 124 L365 60 L492 124Z',fill:'#DD5A00'},s);
+ for(let i=0;i<3;i++)el('rect',{x:270+i*70,y:150,width:44,height:34,fill:'#7FB2DD'},s);el('rect',{x:345,y:200,width:40,height:50,fill:'#8E5A2E'},s);
+ el('rect',{x:300,y:96,width:130,height:22,rx:4,fill:'#fff'},s);txt(s,365,112,'SEKOLAH',{'text-anchor':'middle','font-size':13,'font-weight':800,fill:C.s1});
+ el('line',{x1:240,y1:250,x2:240,y2:100,stroke:'#888','stroke-width':3},s);el('rect',{x:241,y:100,width:36,height:12,fill:'#E53935'},s);el('rect',{x:241,y:112,width:36,height:12,fill:'#fff'},s);
+ // road
+ el('path',{d:'M0 300 Q200 270 330 262 L380 262 Q220 290 120 330 H0Z',fill:'#D9CFC3'},s);
+ // kids walking toward school, last ones turning away
+ [[60,300,C.s2,'#FEBD26',1],[115,293,C.s1,'#3F72A8',1],[170,285,'#6E8B3D','#DD5A00',1],[215,280,C.ye,'#3F72A8',1]].forEach(([x,y,b,bag,o])=>person(s,x,y,.62,{kid:1,body:b,bag}));
+ const gone=person(s,40,250,.6,{kid:1,body:'#A88400'});gone.setAttribute('opacity',.35);
+ const gone2=person(s,95,240,.6,{kid:1,body:'#7A3E9A'});gone2.setAttribute('opacity',.35);
+ txt(s,24,212,'tidak lanjut',{'font-size':12,'font-weight':700,fill:C.muted});
+ tree(s,505,252,.6)})();
+(function(){const A={'7–12':99.5,'13–15':93.8,'16–18':70.2,'19–23':22.3},bb=id('ageBtns'),s=svg('isoKids',700,130),cap=id('kidsCap'),kids=[];
+ for(let i=0;i<10;i++){const g=el('g',{},s);person(g,35+i*68,120,.95,{kid:1,body:[C.s1,C.s2,C.ye,'#6E8B3D','#A88400'][i%5],bag:'#3B2A20'});kids.push(g)}
+ function show(k){[...bb.children].forEach(b=>b.classList.toggle('on',b.textContent===k+' th'));const v=A[k],n=v/10;
+  kids.forEach((g,i)=>{const op=i<Math.floor(n)?1:(i<n?0.25+0.75*(n%1):0.15);g.style.transition='opacity .5s';g.style.opacity=op;g.style.filter=i<n?'':'grayscale(1)'});
+  cap.innerHTML=`Usia ${k} tahun: <b style="color:var(--or);font-size:18px">${fmt(v,1)}%</b> masih bersekolah, sekitar ${fmt(n,1)} dari 10 anak.`}
+ Object.keys(A).forEach(k=>{const b=document.createElement('button');b.textContent=k+' th';b.onclick=()=>show(k);bb.appendChild(b)});show('16–18')})();
+hbars('c_apsq',['Q1','Q2','Q3','Q4','Q5'],[44.0,64.8,79.4,72.6,89.0],{w:480,lw:50,max:100,unit:'%',rh:50,colors:[C.s1,C.gray,C.gray,C.gray,C.gray]});
+ring('ring1',82.2,C.s1);ring('ring2',49.4,'#E99A5F');
+
+/* ---------- Bab 6 babies ---------- */
+(function(){const V=[['BCG',83.8],['HB0',77.2],['Polio 4',67.2],['IPV 1',65.5],['MR',65.3],['DPT-HB-Hib 3',62.9],['Lengkap',51.5]],bb=id('vacBtns'),s=svg('isoBaby',400,400),babies=[];
+ for(let i=0;i<100;i++){const x=(i%10)*40+20,y=Math.floor(i/10)*40+22,g=el('g',{transform:`translate(${x} ${y})`},s);
+  el('circle',{cx:0,cy:-6,r:8,fill:'#E6DED5',class:'bh'},g);el('path',{d:'M-9 14 q0 -14 9 -14 q9 0 9 14z',fill:'#E6DED5',class:'bb'},g);babies.push(g)}
+ function show(i){[...bb.children].forEach((b,k)=>b.classList.toggle('on',k===i));const v=V[i][1];
+  babies.forEach((g,k)=>{const on=k<Math.round(v);g.querySelector('.bh').setAttribute('fill',on?C.skin:'#E6DED5');g.querySelector('.bb').setAttribute('fill',on?(i===6?C.s1:C.s2):'#E6DED5')});
+  const n=id('vacN');const from=parseFloat(n.textContent.replace(',','.'))||0;const st=performance.now();(function f(t){const q=Math.min(1,(t-st)/600);n.textContent=fmt(from+(v-from)*q,1)+'%';if(q<1)requestAnimationFrame(f)})(st);
+  id('vacL').innerHTML=i===6?'anak 12–23 bulan sudah <b>lengkap</b> imunisasi dasarnya':`anak 12–23 bulan sudah menerima <b>${V[i][0]}</b>`+(i>0?` · turun ${fmt(83.8-v,1)} poin dari BCG`:'')}
+ V.forEach(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(i);bb.appendChild(b)});
+ animQ.push({host:'isoBaby',fn:()=>{let i=0;const t=setInterval(()=>{show(i++);if(i>=V.length)clearInterval(t)},650)}});show(0)})();
+hbars('c_alasan',['Khawatir efek samping','Ragu efektivitas','Khawatir kandungan','Tidak tahu manfaat','Tidak ada biaya'],[55.1,45.8,43.0,19.3,1.2],{w:470,lw:190,max:70,unit:'%',rh:40,colors:[C.s1,C.s1,C.s1,C.gray,C.gray]});
+
+/* ---------- Bab 7 woman + phone ---------- */
+(function(){const s=id('womanIll');el('rect',{width:520,height:360,rx:24,fill:'#FFF0DE'},s);el('circle',{cx:380,cy:120,r:90,fill:'#FFE0B8'},s);
+ el('path',{d:'M0 300 Q260 280 520 300 V360 H0Z',fill:'#F3D9AE'},s);
+ const p=person(s,200,320,2.1,{body:'#3F72A8',hijab:'#DD5A00',pants:'#2E3A55'});
+ // phone in hand
+ el('rect',{x:228,y:118,width:40,height:70,rx:7,fill:'#222'},s);el('rect',{x:232,y:124,width:32,height:56,rx:4,fill:'#7FB2DD'},s);
+ // floating icons
+ const ic=[[360,70,'Rp','#A88400'],[430,150,'🛒','#DD5A00'],[350,200,'@','#3F72A8'],[440,250,'✓','#6E8B3D']];
+ ic.forEach(([x,y,t,c],i)=>{const g=el('g',{class:'float'},s);g.style.animation=`bob ${2.5+i*.4}s ease-in-out infinite alternate`;el('circle',{cx:x,cy:y,r:26,fill:'#fff',stroke:c,'stroke-width':3},g);txt(g,x,y+7,t,{'text-anchor':'middle','font-size':20,'font-weight':800,fill:c})});
+ el('path',{d:'M270 130 Q320 90 340 80',stroke:'#C9B8A6','stroke-width':2,'stroke-dasharray':'4 5',fill:'none'},s);
+ palm(s,60,310,.55)})();
+dumbbell('c_gender',['Bekerja (15+)','NEET (15–24)'],[86.3,6.3],[53.7,37.3],{na:'Laki-laki',nb:'Perempuan',w:460,lw:130});
+hbars('c_digital',['Menggunakan HP','Pernah internet','E-banking','Jualan online'],[87.4,85.0,9.1,3.3],{w:470,lw:150,max:100,unit:'%',rh:50,colors:[C.gray,C.gray,C.s1,C.s1]});
+
+/* ---------- Bab 8 village toggle ---------- */
+(function(){const s=id('vill'),D={kota:[['Tanpa fasilitas BAB',2.8],['Air minum tidak terlindung',0.3],['Masak dengan kayu bakar',0.9],['Sampah dibakar',64.1],['Sampah dibuang sembarangan',19.6],['Tanpa layanan angkut sampah',58.1]],
+  desa:[['Tanpa fasilitas BAB',11.7],['Air minum tidak terlindung',22.4],['Masak dengan kayu bakar',15.2],['Sampah dibakar',89.0],['Sampah dibuang sembarangan',39.7],['Tanpa layanan angkut sampah',99.6]]};
+ const box=id('vind');box.innerHTML=D.desa.map(([l])=>`<div class="vi"><div class="l">${l}</div><div class="v">0</div><div class="meter"><i style="width:0"></i></div></div>`).join('');
+ const sky=el('rect',{width:640,height:420,fill:'#BFE0F5'},s);const city=el('g',{},s),vil=el('g',{},s);
+ // city
+ [[20,90,90,240],[120,50,80,280],[220,120,70,210],[480,70,100,260],[590,140,50,190]].forEach(([x,y,w,h])=>{el('rect',{x,y,width:w,height:h,fill:'#9FB3C9'},city);for(let i=y+14;i<y+h-20;i+=24)for(let j=x+10;j<x+w-12;j+=20)el('rect',{x:j,y:i,width:10,height:13,fill:'#EAF2FA'},city)});
+ el('rect',{x:0,y:330,width:640,height:90,fill:'#C8C2BA'},city);house(city,310,332,1.2,{wall:'#FFE3C2',roof:'#DD5A00',win:'#7FB2DD'});
+ const truck=el('g',{transform:'translate(470 330)'},city);el('rect',{x:0,y:-40,width:80,height:40,rx:4,fill:'#4E8B3A'},truck);el('rect',{x:80,y:-28,width:30,height:28,rx:4,fill:'#6FAE4F'},truck);[18,62,96].forEach(cx=>el('circle',{cx,cy:2,r:9,fill:'#333'},truck));txt(truck,40,-15,'SAMPAH',{'text-anchor':'middle','font-size':10,'font-weight':800,fill:'#fff'});
+ el('rect',{x:440,y:296,width:16,height:34,rx:3,fill:'#3F72A8'},city);
+ // village
+ el('path',{d:'M0 250 Q160 200 320 240 T640 230 V420 H0Z',fill:'#9DC27A'},vil);el('path',{d:'M0 320 Q320 300 640 330 V420 H0Z',fill:'#86B063'},vil);
+ palm(vil,60,300,.7);palm(vil,580,290,.65);palm(vil,520,310,.5);
+ house(vil,180,300,1.2,{stilt:1});
+ // smoke & trash fire
+ const fire=el('g',{transform:'translate(420 345)'},vil);el('path',{d:'M-20 0 q20 -40 40 0z',fill:'#E9843B'},fire);el('path',{d:'M-10 0 q10 -25 20 0z',fill:'#FEBD26'},fire);
+ [0,1,2].forEach(i=>{const c=el('circle',{cx:0,cy:-50-i*30,r:14+i*6,fill:'#9A948D',opacity:.5-i*.12},fire);c.style.animation=`bob ${2+i*.5}s ease-in-out infinite alternate`});
+ txt(vil,420,375,'sampah dibakar',{'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#3B2A20'});
+ // well & jerrycan
+ el('rect',{x:80,y:340,width:40,height:30,fill:'#A9A39B'},vil);el('path',{d:'M76 340 h48 M84 340 v-34 M116 340 v-34 M78 306 h44',stroke:'#6B4423','stroke-width':4},vil);
+ // firewood
+ el('g',{},vil);[0,1,2].forEach(i=>el('rect',{x:300+i*4,y:352-i*8,width:60,height:8,rx:4,fill:'#8E5A2E',transform:`rotate(${-8+i*8} 330 350)`},vil));txt(vil,330,385,'kayu bakar',{'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#3B2A20'});
+ function show(k){[...id('vtog').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));city.style.transition=vil.style.transition='opacity .6s';city.style.opacity=k==='kota'?1:0;vil.style.opacity=k==='desa'?1:0;sky.setAttribute('fill',k==='kota'?'#D6E6F4':'#BFE0F5');
+  [...box.children].forEach((r,i)=>{const v=D[k][i][1];const vv=r.querySelector('.v');const from=parseFloat(vv.textContent.replace(',','.'))||0;const st=performance.now();(function f(t){const q=Math.min(1,(t-st)/600);vv.textContent=fmt(from+(v-from)*q,1)+'%';if(q<1)requestAnimationFrame(f)})(st);r.querySelector('.meter i').style.width=v+'%'})}
+ [...id('vtog').children].forEach(b=>b.onclick=()=>show(b.dataset.k));animQ.push({host:'vill',fn:()=>show('desa')});city.style.opacity=0})();
+
+/* ---------- Bab 9 OPD ---------- */
+const ISU=['Bansos','Gizi & pangan','Rokok','Imunisasi & KIA','Pendidikan','Gender & anak','Kerja & UMKM','Digital','Sanitasi & sampah'];
+const OPD=[
+ ['Dinas Sosial',{0:2,1:1,4:1},['58,8% rumah tangga 40% terbawah tidak menerima PKH, BPNT, maupun BLTS','27,6% penerima bansos berasal dari 40% teratas; 18,6% penerima PKH dari Q4–Q5','BPNT hanya tercatat pada 0,6%** rumah tangga (Jan 2026); 6,4% penduduk tanpa jaminan kesehatan'],['Pemutakhiran DTSEN dan verifikasi-validasi berkala bersama desa','Usulkan rumah tangga Q1–Q2 yang belum menerima; graduasi penerima yang sudah mampu','Bersama Dinkes: verifikasi PBI JKN (43% penduduk Q5 masih PBI)']],
+ ['Dinas Kesehatan',{0:1,1:1,2:2,3:2},['Imunisasi dasar lengkap 51,5%; drop-out BCG 84% ke DPT-3 63%','16%* balita zero-dose karena khawatir efek samping dan kandungan vaksin','28,3% penduduk 15+ merokok; pada laki-laki 55%','Sekitar 1 dari 5 bayi lahir < 2,5 kg (BBLR 20,5%*, perlu konfirmasi data Dinkes)'],['Pelacakan by name by address balita zero-dose dan drop-out lewat posyandu','Edukasi vaksin bersama tokoh agama; buku KIA wajib terisi dan dibawa','KTR di sekolah dan faskes; layanan berhenti merokok di puskesmas','Pantau gizi ibu hamil (KEK, tablet tambah darah) dan validasi data BBLR puskesmas']],
+ ['Dinas Pendidikan',{1:1,4:2,5:1},['APS 16–18 tahun 70,2%; di kelompok terbawah hanya 44%*','41% anak 7–18 tahun tidak sekolah karena biaya; 14% karena bekerja','PIP diterima 46% siswa Q5; hanya 49% siswa sarapan setiap hari'],['Retargeting PIP dan beasiswa daerah ke siswa Q1–Q2 usia 15–18 tahun','Gerakan kembali bersekolah dan Paket C; koordinasi SMA/SMK dengan Disdik Provinsi','Integrasikan edukasi sarapan dan gizi dengan pelaksanaan MBG']],
+ ['Dinas Ketahanan Pangan',{0:1,1:2},['Rata-rata kalori 1.933 kkal/kapita/hari; Q1 hanya 1.450 kkal','23,2%* penduduk Q1 tinggal di rumah tangga rawan pangan sedang–berat (FIES)','Belanja lauk hewani Q1 Rp57.800/kapita/bulan, nyaris sama dengan rokok'],['Bantuan pangan berbasis protein hewani lokal (telur, ikan) untuk rumah tangga Q1','Pekarangan pangan lestari dan kolam/ternak skala rumah tangga','Pantau kerawanan pangan desa (SKPG) dan pasok MBG dari pangan lokal']],
+ ['DP3AP2KB',{4:1,5:2,6:1},['37,3% perempuan 15–24 tahun tidak bekerja dan tidak sekolah (laki-laki 6,3%*)','16,5%* perempuan 20–24 tahun menikah sebelum 18 tahun (desa 19,2%*)','Partisipasi kerja perempuan 53,7% vs laki-laki 86,3%'],['Pencegahan perkawinan anak: konseling, pengetatan dispensasi kawin, PUSPAGA','Pelatihan keterampilan dan wirausaha bagi perempuan muda','Kelas pengasuhan dan gizi keluarga bagi pasangan muda']],
+ ['Disnaker & Koperasi UKM',{5:1,6:2,7:1},['Hanya 28,9% pekerja formal; 26,3% pekerja keluarga tidak dibayar','25,3% pekerja bekerja < 35 jam/minggu; 38,7% pekerja di perkebunan','Akses KUR 8,2% rumah tangga; 23,6% rumah tangga punya usaha mikro/kecil'],['Hilirisasi komoditas perkebunan dan pelatihan vokasi berbasis kebutuhan lokal','Perluasan KUR dan pendampingan UMK: perizinan, pemasaran, pembukuan','Perluasan kepesertaan BPJS Ketenagakerjaan pekerja informal']],
+ ['Dinas Kominfo',{6:1,7:2},['85% penduduk 5+ pernah memakai internet, tetapi e-banking hanya 9,1%','Jualan online hanya 3,3%* pengguna internet 15+','Belum online: tidak punya perangkat 36%, tidak tahu caranya 33%'],['Literasi digital produktif di desa: transaksi, pemasaran, keamanan','Pojok digital/akses perangkat di kantor desa dan sekolah','Bersama Koperasi UKM: onboarding UMK ke marketplace dan QRIS']],
+ ['DPMD',{0:1,6:1,8:2},['BLT Desa diterima merata Q1–Q4 (6–10%), sasaran belum berbasis kesejahteraan','Hanya 0,4%** rumah tangga desa terlayani angkutan sampah; 89% rumah tangga desa membakar sampah','11,7% rumah tangga desa tanpa fasilitas BAB'],['Kriteria BLT Desa tertulis berbasis DTSEN dan ditetapkan lewat musdes','Arahkan Dana Desa untuk jamban sehat dan bank sampah','Peningkatan kapasitas pendamping desa dalam pendataan']],
+ ['Perkim & DLH',{8:2},['22,4% rumah tangga desa air minumnya tidak terlindung; 15,2%* masak dengan kayu bakar','35,2% rumah tangga membuang sampah sembarangan (desa 39,7%)','45,7% rumah milik sendiri belum ber-SHM atas nama anggota rumah tangga'],['STBM dan bantuan jamban sehat; SPAM perdesaan','TPS3R dan bank sampah per kecamatan; edukasi pemilahan','Bersama BPN: percepatan PTSL bagi rumah tangga Q1–Q2']],
+ ['Dukcapil',{3:1,5:1},['15,1% anak 0–4 tahun belum memiliki akta kelahiran','22,8% penduduk berstatus kawin di desa belum punya buku/akta nikah','Dokumen kependudukan menjadi syarat masuk DTSEN dan bansos'],['Akta kelahiran terbit langsung di faskes dan posyandu','Isbat nikah terpadu bersama Pengadilan Agama dan KUA','Jemput bola adminduk di desa terpencil, terintegrasi pendataan DTSEN']]];
+(function(){const tb=id('opdtable'),panel=id('panel');
+ tb.innerHTML='<tr><th></th>'+ISU.map(i=>`<th>${i}</th>`).join('')+'</tr>'+OPD.map(([n,m],r)=>`<tr data-r="${r}"><td>▸ ${n}</td>`+ISU.map((_,j)=>`<td>${m[j]?`<span class="dot ${m[j]==2?'m':'s'}"></span>`:''}</td>`).join('')+'</tr>').join('');
+ function pick(i){[...tb.querySelectorAll('tr[data-r]')].forEach(t=>t.classList.toggle('sel',+t.dataset.r===i));const [n,,p,r]=OPD[i];
+  panel.innerHTML=`<div class="box p"><h4>⚠ Permasalahan · ${n}</h4><ul>${p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="box r"><h4>✓ Rekomendasi</h4><ul>${r.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+ tb.querySelectorAll('tr[data-r]').forEach(t=>t.onclick=()=>pick(+t.dataset.r));pick(0)})();
+
+/* ---------- scroll mechanics ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+ t.querySelectorAll('[data-count]').forEach(n=>{if(n.dataset.done)return;n.dataset.done=1;countUp(n,+n.dataset.count,0)});
+ animQ.filter(a=>!a.done&&t.contains(id(a.host))).forEach(a=>{a.done=1;a.fn()});io.unobserve(t)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+const secs=[...document.querySelectorAll('[data-name]')],dots=id('dots');
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML=`<span>${s.dataset.name}</span>`;dots.appendChild(a)});
+addEventListener('scroll',()=>{const h=document.documentElement;id('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';parallax();
+ let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)cur=i});[...dots.children].forEach((a,i)=>a.classList.toggle('on',i===cur))},{passive:true});
+</script>
+</body>
+</html>
