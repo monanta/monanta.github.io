@@ -3,1067 +3,969 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Wedding of Andine &amp; Monanta</title>
+  <title>The Wedding Quest · Andine &amp; Monanta</title>
   <meta name="description" content="Undangan pernikahan Andine &amp; Monanta · Selasa, 12 Januari 2027 · Dira Rustic Kencong">
-  <meta name="theme-color" content="#0b1a3a">
+  <meta name="theme-color" content="#0b1026">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.iconify.design" crossorigin>
+  <link rel="preconnect" href="https://api.dicebear.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@600;700;900&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3.5.0/tsparticles.slim.bundle.min.js"></script>
   <style>
     :root {
-      --gold: #e8c27a;
-      --gold-2: #f8e2ab;
-      --gold-3: #c08f43;
-      --ink: #f6f1e7;
-      --muted: #c8c0d8;
-      --panel: rgba(11, 17, 40, 0.62);
-      --line: rgba(232, 194, 122, 0.3);
-      --blue: #2a7de1;
-      --green: #43a047;
-      --orange: #f39c12;
-      --rose: #e07a9a;
+      --bg: #0b1026;
+      --bg-2: #151b3d;
+      --panel: rgba(22, 28, 62, .86);
+      --line: rgba(255, 255, 255, .1);
+      --text: #f4f2ff;
+      --muted: #b4bbe0;
+      --gold: #ffd166;
+      --gold-2: #f4a259;
+      --cyan: #4cc9f0;
+      --pink: #ff6b9a;
+      --green: #4ee3a0;
+      --red: #ff5d6c;
+      --common: #a7b0d4;
+      --rare: #4cc9f0;
+      --epic: #b583ff;
+      --legendary: #ffd166;
+      --ease: cubic-bezier(.2, .8, .2, 1);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; }
     body {
-      margin: 0;
-      color: var(--ink);
-      font-family: Inter, system-ui, sans-serif;
-      line-height: 1.55;
-      background: linear-gradient(180deg, #08142e 0%, #231a3d 45%, #5a3448 75%, #c9725f 100%) fixed;
+      min-height: 100svh; color: var(--text);
+      font: 500 16px/1.55 "Exo 2", system-ui, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(181,131,255,.28), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(76,201,240,.22), transparent 60%),
+        radial-gradient(800px 600px at 50% 120%, rgba(255,107,154,.22), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
       overflow-x: hidden;
     }
-    body:not(.opened) { overflow: hidden; height: 100svh; }
-    #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
-    body.no-webgl #scene { display: none; }
+    body.lock { overflow: hidden; }
+    #bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    iconify-icon { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; }
+    button { font: inherit; color: inherit; }
+    a { color: inherit; }
+    .frame { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; min-height: 100svh; }
+    .screen { display: none; min-height: 100svh; padding: calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom)); }
+    .screen.on { display: block; animation: enter .6s var(--ease); }
+    @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
 
-    /* ---------- shared UI ---------- */
-    .kicker {
-      display: inline-block;
-      font: 700 11px/1 Cinzel, serif;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: #24170a;
-      background: linear-gradient(90deg, var(--gold-3), var(--gold-2), var(--gold-3));
-      padding: 8px 22px;
-      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
-    }
-    h2 {
-      font: 700 clamp(24px, 6.4vw, 34px)/1.2 Cinzel, serif;
-      margin: 14px 0 6px;
-      background: linear-gradient(180deg, #fff3d3, var(--gold) 70%, var(--gold-3));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .script { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--gold-2); }
-    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
-    .muted { color: var(--muted); }
-    .divider {
-      width: 140px; height: 12px; margin: 14px auto;
-      background:
-        linear-gradient(90deg, transparent, var(--gold) 40%, transparent 40% 60%, var(--gold) 60%, transparent) center/100% 1px no-repeat;
-      position: relative;
-    }
-    .divider::after {
-      content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px;
-      background: var(--gold); transform: translate(-50%, -50%) rotate(45deg);
-    }
+    /* ---------------------------------------------------------- buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font: 700 13px/1 Cinzel, serif; letter-spacing: .1em; text-transform: uppercase;
-      color: #2a1a06; text-decoration: none; cursor: pointer;
-      border: 0; padding: 15px 26px; min-height: 48px;
-      background: linear-gradient(180deg, var(--gold-2), var(--gold) 55%, var(--gold-3));
-      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
-      transition: filter .2s, transform .2s;
+      appearance: none; border: 0; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 22px; border-radius: 16px;
+      font: 800 16px/1 "Exo 2", sans-serif; letter-spacing: .04em; text-transform: uppercase;
+      transition: transform .15s var(--ease), filter .2s, box-shadow .2s;
     }
-    .btn:hover { filter: brightness(1.08); }
-    .btn:active { transform: translateY(1px); }
-    .btn:disabled { filter: grayscale(.7) brightness(.7); cursor: progress; }
-    .btn.ghost { color: var(--gold-2); background: rgba(232, 194, 122, .12); box-shadow: inset 0 0 0 1px var(--gold); }
-    .btn svg { width: 16px; height: 16px; flex: none; }
-    .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+    .btn:active { transform: translateY(2px) scale(.99); }
+    .btn:focus-visible, .quest:focus-visible, .opt:focus-visible, .icon-btn:focus-visible, .dialog:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .btn.gold {
+      color: #2a1600;
+      background: linear-gradient(180deg, #ffe39a 0%, var(--gold) 45%, var(--gold-2) 100%);
+      box-shadow: 0 4px 0 #b86a1c, 0 10px 30px -6px rgba(255,180,80,.6), inset 0 1px 0 rgba(255,255,255,.7);
+      position: relative; overflow: hidden;
+    }
+    .btn.gold::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+      animation: shine 2.8s ease-in-out infinite;
+    }
+    @keyframes shine { 60%, 100% { left: 130%; } }
+    .btn.gold:active { box-shadow: 0 2px 0 #b86a1c, 0 6px 20px -6px rgba(255,180,80,.6); }
+    .btn.ghost { color: var(--text); background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); }
+    .btn.cyan { color: #04202b; background: linear-gradient(180deg, #9be7ff, var(--cyan)); box-shadow: 0 4px 0 #1d7fa0, inset 0 1px 0 rgba(255,255,255,.6); }
+    .btn:disabled { filter: grayscale(.8) brightness(.7); cursor: not-allowed; }
+    .btn:disabled::after { display: none; }
+    .btn.block { width: 100%; }
+    .btn.big { min-height: 62px; font-size: 20px; border-radius: 18px; }
+    .link-btn { appearance: none; background: none; border: 0; cursor: pointer; color: var(--muted); font: 600 15px "Exo 2", sans-serif; text-decoration: underline; text-underline-offset: 4px; padding: 12px; min-height: 44px; }
+    .icon-btn {
+      appearance: none; border: 0; cursor: pointer; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none;
+      background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px var(--line); font-size: 22px;
+    }
 
-    /* ---------- cover ---------- */
-    #cover {
-      position: fixed; inset: 0; z-index: 10;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
-      background: radial-gradient(ellipse at center, rgba(5, 10, 28, .15) 0%, rgba(5, 10, 28, .7) 100%);
-      transition: opacity .9s ease, visibility .9s, transform .9s ease;
+    /* ---------------------------------------------------------- boot */
+    #boot.on { display: grid; place-items: center; text-align: center; }
+    .crest { position: relative; width: 132px; height: 132px; margin: 0 auto 22px; display: grid; place-items: center; }
+    .crest::before {
+      content: ""; position: absolute; inset: 0; border-radius: 34px; transform: rotate(45deg);
+      background: linear-gradient(135deg, rgba(255,209,102,.25), rgba(181,131,255,.25));
+      box-shadow: inset 0 0 0 2px rgba(255,209,102,.6), 0 0 40px rgba(255,209,102,.25);
     }
-    body.opened #cover { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; }
-    #cover .names { font-size: clamp(54px, 16vw, 96px); line-height: 1; margin: 18px 0 6px; text-shadow: 0 4px 30px rgba(0,0,0,.5); }
-    #cover .names span { display: inline-block; }
-    #cover .amp { font-size: .6em; color: var(--gold); margin: 0 .15em; }
-    #cover .date { font: 600 14px Cinzel, serif; letter-spacing: .3em; color: var(--gold); }
-    .guest {
-      margin: 22px 0 18px; padding: 14px 18px; min-width: min(320px, 100%);
-      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    }
-    .guest small { display: block; color: var(--muted); font-size: 12px; }
-    .guest strong { display: block; font: 600 22px "Cormorant Garamond", serif; margin: 2px 0; word-break: break-word; }
-    .match {
-      display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 18px;
-    }
-    .av {
-      width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
-      font: 700 22px Cinzel, serif; color: #fff;
-      border: 2px solid var(--gold); box-shadow: 0 0 18px rgba(232,194,122,.45);
-    }
-    .av.a { background: linear-gradient(160deg, #f19bb5, #a8435f); }
-    .av.m { background: linear-gradient(160deg, #5ea4f5, #1b4f9a); }
-    .match .mid { min-width: 150px; }
-    .match .status { font: 600 13px Inter, sans-serif; letter-spacing: .04em; }
-    .match .timer { font: 500 12px Inter, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .match .heart { width: 18px; height: 18px; fill: var(--rose); margin: 2px auto 0; display: block; opacity: .35; }
-    .match.found .heart { opacity: 1; animation: pulse 1.2s ease-in-out infinite; }
-    .match.found .status { color: var(--gold-2); }
-    @keyframes pulse { 50% { transform: scale(1.25); } }
+    .crest iconify-icon { position: relative; font-size: 64px; color: var(--gold); filter: drop-shadow(0 0 12px rgba(255,209,102,.5)); }
+    .boot-title { font: 900 22px/1.2 Cinzel, serif; letter-spacing: .12em; color: var(--gold); }
+    .bar { position: relative; height: 12px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+    .bar > i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--epic), var(--pink)); transition: width .5s var(--ease); }
+    .bar > i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: shine 1.6s linear infinite; }
+    .boot-bar { width: min(300px, 80vw); margin: 22px auto 12px; }
+    .tip { color: var(--muted); font-size: 15px; max-width: 320px; margin: 0 auto; min-height: 48px; }
+    .tip b { color: var(--gold); }
 
-    /* ---------- sections ---------- */
-    main, footer { transition: opacity .8s ease .3s; }
-    body:not(.opened) main, body:not(.opened) footer { opacity: 0; visibility: hidden; }
-    main { position: relative; z-index: 1; }
-    .s {
-      min-height: 100svh; display: flex; align-items: center; justify-content: center;
-      padding: 64px 16px 120px; scroll-margin-top: 0;
+    /* ---------------------------------------------------------- lobby */
+    #lobby.on { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; text-align: center; }
+    .mode { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--line); font: 700 13px "Exo 2", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+    .game-logo { font: 900 clamp(30px, 9vw, 40px)/1.05 Cinzel, serif; letter-spacing: .04em; margin: 14px 0 0; background: linear-gradient(180deg, #fff6d6, var(--gold) 55%, var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 18px rgba(255,180,80,.35)); }
+    .game-sub { margin: 4px 0 0; color: var(--muted); font-weight: 600; }
+    .duo { position: relative; display: flex; justify-content: center; align-items: center; margin: 8px 0 0; }
+    .portrait {
+      width: 132px; height: 132px; border-radius: 50%; overflow: hidden; position: relative; flex: none;
+      box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--c), 0 18px 50px -10px var(--c);
+      background: var(--bg-2);
     }
-    .s.low { align-items: flex-end; }
-    .panel {
-      width: 100%; max-width: 540px; text-align: center;
-      background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
-      padding: 28px 20px; box-shadow: 0 24px 70px rgba(0,0,0,.35);
-      backdrop-filter: blur(10px) saturate(1.15); -webkit-backdrop-filter: blur(10px) saturate(1.15);
+    .portrait img { width: 100%; height: 100%; display: block; }
+    .portrait.a { --c: var(--pink); margin-right: -18px; }
+    .portrait.m { --c: var(--cyan); margin-left: -18px; }
+    .medal {
+      position: relative; z-index: 2; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; flex: none;
+      background: radial-gradient(circle at 35% 30%, #fff1c2, var(--gold) 50%, var(--gold-2));
+      box-shadow: 0 0 0 4px var(--bg), 0 8px 30px rgba(255,180,80,.6); color: #7a2b10; font-size: 32px;
+      animation: pulse 1.8s var(--ease) infinite;
     }
-    .wide .panel { max-width: 880px; }
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-
-    .salam { font: 600 15px Cinzel, serif; color: var(--gold-2); letter-spacing: .06em; }
-    .ayat { font: italic 500 clamp(18px, 4.6vw, 21px)/1.5 "Cormorant Garamond", serif; margin: 16px 0 8px; }
-    .scroll-hint { margin-top: 22px; font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
-    .scroll-hint svg { display: block; margin: 6px auto 0; width: 18px; height: 18px; stroke: var(--gold); animation: bob 1.6s ease-in-out infinite; }
-    @keyframes bob { 50% { transform: translateY(5px); } }
-
-    /* hero cards */
-    .heroes { display: grid; gap: 16px; margin-top: 20px; }
-    .and { font-size: 54px; line-height: 1; margin: -4px 0; }
-    .hero {
-      position: relative; padding: 22px 18px 18px; border-radius: 16px;
-      border: 1px solid var(--line);
-      background: linear-gradient(165deg, rgba(42,125,225,.2), rgba(10,16,36,.35) 60%);
-      overflow: hidden;
+    @keyframes pulse { 50% { transform: scale(1.08); } }
+    .names { font: 700 clamp(30px, 8.6vw, 38px)/1.1 Cinzel, serif; margin: 16px 0 8px; }
+    .names span { color: var(--gold); }
+    .date-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 14px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--line); font-weight: 700; }
+    .player {
+      display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px; border-radius: 20px;
+      background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -20px rgba(0,0,0,.6);
     }
-    .hero.f { background: linear-gradient(165deg, rgba(224,122,154,.22), rgba(10,16,36,.35) 60%); }
-    .hero .tag { font: 600 10px Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-    .hero .avatar { width: 92px; height: 92px; margin: 12px auto 10px; font-size: 38px; }
-    .hero .nick { font-size: 46px; line-height: 1.1; }
-    .hero .full { font: 700 15px Cinzel, serif; letter-spacing: .05em; margin-top: 2px; }
-    .hero .ortu { font: 500 17px/1.4 "Cormorant Garamond", serif; margin: 10px 0 4px; }
-    .hero .ortu b { font-weight: 600; color: var(--gold-2); }
-    .hero .addr { font-size: 12px; color: var(--muted); }
-    .role {
-      position: absolute; top: 14px; right: 14px;
-      font: 700 9px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase;
-      padding: 5px 9px; border-radius: 999px; background: rgba(232,194,122,.16); color: var(--gold-2);
-      border: 1px solid var(--line);
+    .p-av { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none; font: 900 22px Cinzel, serif; color: #2a1600; background: linear-gradient(135deg, var(--gold), var(--gold-2)); }
+    .player small { display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .player strong { display: block; font-size: 19px; font-weight: 800; line-height: 1.25; word-break: break-word; }
+    .rank { margin-left: auto; display: flex; flex-direction: column; align-items: center; color: var(--gold); font-size: 30px; line-height: 1; }
+    .rank small { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+
+    /* ---------------------------------------------------------- hud */
+    #game.on { padding-top: 0; }
+    .hud {
+      position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+      background: linear-gradient(180deg, rgba(11,16,38,.97), rgba(11,16,38,.86));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
     }
-    .attrs { margin-top: 14px; display: grid; gap: 7px; text-align: left; }
-    .attr { display: grid; grid-template-columns: 104px 1fr 30px; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
-    .attr .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
-    .attr .bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--gold-3), var(--gold-2)); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
-    .reveal.in .attr .bar i { width: var(--v); }
-    .attr b { color: var(--ink); text-align: right; font-weight: 600; }
+    .hud-row { display: flex; align-items: center; gap: 12px; }
+    .lv { position: relative; width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
+    .lv::before { content: ""; position: absolute; inset: 6px; border-radius: 10px; transform: rotate(45deg); background: linear-gradient(135deg, var(--epic), var(--cyan)); box-shadow: 0 0 18px rgba(181,131,255,.5); }
+    .lv b { position: relative; font: 900 18px Cinzel, serif; }
+    .hud-mid { flex: 1; min-width: 0; }
+    .hud-name { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 15px; }
+    .hud-name span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hud-name span:last-child { color: var(--gold); flex: none; }
+    .hud .bar { margin-top: 6px; height: 10px; }
+    .hud-title { color: var(--muted); font-size: 13px; font-weight: 600; margin-top: 4px; }
 
-    /* statistik */
-    .brs { font: 500 11px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-    .tile {
-      padding: 14px 10px; border-radius: 12px; text-align: center;
-      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
-      border-top: 3px solid var(--c, var(--blue));
+    .sec-h { display: flex; align-items: baseline; justify-content: space-between; margin: 22px 2px 12px; }
+    .sec-h h2 { margin: 0; font: 700 20px Cinzel, serif; letter-spacing: .04em; }
+    .sec-h span { color: var(--muted); font-weight: 700; font-size: 14px; }
+    .quests { display: grid; gap: 12px; }
+    .quest {
+      --r: var(--common);
+      appearance: none; cursor: pointer; text-align: left; width: 100%;
+      display: grid; grid-template-columns: 60px 1fr auto; gap: 14px; align-items: center;
+      padding: 14px; border-radius: 20px; position: relative;
+      background: linear-gradient(var(--bg-2), var(--bg-2)) padding-box, linear-gradient(135deg, var(--r), rgba(255,255,255,.06) 60%) border-box;
+      border: 1.5px solid transparent;
+      box-shadow: 0 16px 30px -20px rgba(0,0,0,.7);
+      transition: transform .2s var(--ease);
     }
-    .tile .num { font: 700 clamp(28px, 8vw, 36px)/1.1 Cinzel, serif; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .tile .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
-    .src { font-size: 11px; color: var(--muted); margin-top: 14px; font-style: italic; }
+    .quest:active { transform: scale(.985); }
+    .quest.rare { --r: var(--rare); } .quest.epic { --r: var(--epic); } .quest.legendary { --r: var(--legendary); }
+    .q-ic { --r: var(--gold); width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center; font-size: 32px; color: var(--r); background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.14), rgba(255,255,255,.03)); box-shadow: inset 0 0 0 1.5px var(--r), 0 0 24px -8px var(--r); }
+    .quest .q-ic, .sheet-panel .q-ic { --r: inherit; }
+    .q-meta small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--r); }
+    .q-meta strong { display: block; font-size: 17px; font-weight: 800; line-height: 1.25; margin: 2px 0; }
+    .q-meta span { display: block; color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .q-st { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 64px; }
+    .xp-chip { font: 800 12px "Exo 2", sans-serif; padding: 5px 8px; border-radius: 8px; color: #2a1600; background: var(--gold); white-space: nowrap; }
+    .st { font-size: 24px; }
+    .quest.done .xp-chip { background: var(--green); color: #032a19; }
+    .quest.locked { filter: saturate(.35); }
+    .quest.locked .xp-chip { background: rgba(255,255,255,.15); color: var(--muted); }
 
-    /* acara */
-    .datebig { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0 6px; }
-    .datebig .d { font: 700 64px/1 Cinzel, serif; color: var(--gold-2); }
-    .datebig .side { font: 600 13px/1.5 Cinzel, serif; letter-spacing: .16em; text-transform: uppercase; text-align: left; }
-    .datebig .side:first-child { text-align: right; }
-    .datebig .sep { width: 1px; align-self: stretch; background: var(--line); }
-    .info { display: grid; gap: 10px; margin: 18px auto 4px; max-width: 360px; text-align: left; }
-    .info div { display: flex; gap: 12px; align-items: flex-start; }
-    .info svg { width: 20px; height: 20px; flex: none; stroke: var(--gold); margin-top: 2px; }
-    .info b { display: block; font-weight: 600; }
-    .info span { font-size: 13px; color: var(--muted); }
-    .cd-label { margin-top: 22px; font: 600 11px Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-    .countdown div {
-      padding: 10px 4px; border-radius: 10px;
-      background: linear-gradient(180deg, rgba(232,194,122,.16), rgba(232,194,122,.04));
-      border: 1px solid var(--line);
+    .badges { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .badge { aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--line); color: rgba(255,255,255,.25); }
+    .badge.got { color: var(--gold); background: radial-gradient(circle at 30% 25%, rgba(255,209,102,.3), rgba(255,209,102,.06)); box-shadow: inset 0 0 0 1.5px rgba(255,209,102,.6), 0 0 20px -6px var(--gold); }
+    .badge-names { margin-top: 10px; color: var(--muted); font-size: 14px; text-align: center; }
+
+    .info-strip { margin-top: 18px; padding: 16px; border-radius: 20px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+    .info-strip h3 { margin: 0 0 6px; font: 700 17px Cinzel, serif; color: var(--gold); }
+    .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
+    .cd div { padding: 10px 4px; border-radius: 12px; background: rgba(255,255,255,.06); }
+    .cd b { display: block; font: 800 24px/1 "Exo 2", sans-serif; font-variant-numeric: tabular-nums; }
+    .cd small { color: var(--muted); font-size: 13px; font-weight: 700; }
+
+    /* ---------------------------------------------------------- sheets */
+    .sheet { position: fixed; inset: 0; z-index: 20; display: none; }
+    .sheet.on { display: block; }
+    .sheet-bg { position: absolute; inset: 0; background: rgba(5,8,20,.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: fade .3s; }
+    @keyframes fade { from { opacity: 0; } }
+    .sheet-panel {
+      --r: var(--gold);
+      position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; max-height: 94svh; overflow-y: auto; overscroll-behavior: contain;
+      border-radius: 26px 26px 0 0; padding: 0 18px calc(24px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, #1b2250, #121733); box-shadow: 0 -20px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12);
+      animation: up .45s var(--ease);
     }
-    .countdown b { display: block; font: 700 26px/1.1 Cinzel, serif; font-variant-numeric: tabular-nums; }
-    .countdown small { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    @keyframes up { from { transform: translate(-50%, 40px); opacity: 0; } }
+    .sheet-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 16px 0 12px; background: linear-gradient(180deg, #1b2250 82%, rgba(27,34,80,0)); }
+    .sheet-head .q-ic { width: 46px; height: 46px; font-size: 26px; border-radius: 13px; }
+    .sheet-head h2 { margin: 0; font: 700 20px/1.2 Cinzel, serif; }
+    .sheet-head small { display: block; font: 800 12px "Exo 2", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--r); }
+    .stage-lead { color: var(--muted); margin: 0 0 16px; }
+    .stage-lead b { color: var(--text); }
 
-    /* pesan */
-    .hook { width: 34px; height: 54px; margin: 4px auto 0; display: block; stroke: var(--gold); }
-    .pantun { font: italic 500 clamp(19px, 5vw, 23px)/1.6 "Cormorant Garamond", serif; margin: 12px 0; }
+    /* dialogue */
+    .dialog { position: relative; margin-top: 14px; padding: 22px 18px 26px; border-radius: 20px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1.5px rgba(255,209,102,.35); min-height: 190px; cursor: pointer; }
+    .speaker { position: absolute; top: -13px; left: 16px; padding: 4px 12px; border-radius: 8px; font: 800 13px "Exo 2", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #2a1600; background: var(--gold); }
+    .dialog p { margin: 6px 0 0; font-size: 18px; line-height: 1.55; }
+    .dialog .arab { font: 400 30px/1.7 Amiri, serif; color: var(--gold); text-align: center; direction: rtl; }
+    .dialog .more { position: absolute; right: 14px; bottom: 8px; color: var(--gold); font-size: 20px; animation: bob 1s infinite; }
+    @keyframes bob { 50% { transform: translateY(3px); } }
+    .steps { display: flex; gap: 6px; justify-content: center; margin: 14px 0; }
+    .steps i { width: 24px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); }
+    .steps i.on { background: var(--gold); }
 
-    /* penutup */
-    .closing-names { font-size: clamp(48px, 14vw, 78px); line-height: 1.05; margin: 10px 0; }
-    .fam { font: 500 17px/1.5 "Cormorant Garamond", serif; margin-top: 12px; }
-    footer { text-align: center; font-size: 11px; color: var(--muted); padding: 0 16px 110px; position: relative; z-index: 1; }
+    /* heroes */
+    .heroes { display: grid; gap: 14px; }
+    .hero { --c: var(--pink); padding: 16px; border-radius: 22px; position: relative; overflow: hidden; background: linear-gradient(160deg, rgba(255,107,154,.2), rgba(255,255,255,.03) 55%); box-shadow: inset 0 0 0 1.5px rgba(255,107,154,.5); }
+    .hero.m { --c: var(--cyan); background: linear-gradient(160deg, rgba(76,201,240,.2), rgba(255,255,255,.03) 55%); box-shadow: inset 0 0 0 1.5px rgba(76,201,240,.5); }
+    .hero-top { display: flex; gap: 14px; align-items: center; }
+    .hero .portrait { width: 84px; height: 84px; box-shadow: 0 0 0 3px var(--c); margin: 0; }
+    .role { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; font: 800 12px "Exo 2", sans-serif; letter-spacing: .06em; text-transform: uppercase; background: var(--c); color: #0b1026; }
+    .hero h3 { margin: 6px 0 0; font: 700 24px/1.1 Cinzel, serif; }
+    .hero .full { color: var(--muted); font-weight: 700; font-size: 15px; }
+    .hero .ortu { margin: 12px 0 0; font-size: 15px; line-height: 1.5; }
+    .hero .ortu b { color: var(--c); }
+    .hero .from { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .stats { display: grid; gap: 8px; margin-top: 12px; }
+    .stat { display: grid; grid-template-columns: 118px 1fr 34px; gap: 10px; align-items: center; font-size: 14px; font-weight: 700; }
+    .stat .bar { height: 8px; }
+    .stat .bar > i { background: var(--c); }
+    .stat .bar > i::after { display: none; }
+    .stat b { text-align: right; }
+    .synergy { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0; font-weight: 800; color: var(--gold); }
 
-    /* nav */
-    #nav {
-      position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9;
-      transform: translate(-50%, 140%); opacity: 0;
-      display: flex; gap: 2px; padding: 6px;
-      background: rgba(10, 15, 34, .78); border: 1px solid var(--line); border-radius: 18px;
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      transition: transform .7s ease .4s, opacity .7s ease .4s;
-      max-width: calc(100% - 24px);
+    /* quiz */
+    .q-count { display: flex; justify-content: space-between; color: var(--muted); font-weight: 700; font-size: 14px; }
+    .q-text { font: 700 20px/1.35 "Exo 2", sans-serif; margin: 10px 0 16px; }
+    .opts { display: grid; gap: 10px; }
+    .opt {
+      appearance: none; border: 0; cursor: pointer; text-align: left; min-height: 56px; padding: 12px 16px; border-radius: 16px;
+      display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700;
+      background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14);
+      transition: background .2s, box-shadow .2s;
     }
-    body.opened #nav { transform: translate(-50%, 0); opacity: 1; }
-    #nav a {
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      min-width: 58px; padding: 7px 6px; border-radius: 12px;
-      color: var(--muted); text-decoration: none; font-size: 10px; font-weight: 500;
-    }
-    #nav a svg { width: 20px; height: 20px; stroke: currentColor; }
-    #nav a.on { color: #24170a; background: linear-gradient(180deg, var(--gold-2), var(--gold)); }
+    .opt:disabled { cursor: default; }
+    .opt .k { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; background: rgba(255,255,255,.1); font-weight: 800; }
+    .opt.ok { background: rgba(78,227,160,.16); box-shadow: inset 0 0 0 2px var(--green); }
+    .opt.ok .k { background: var(--green); color: #032a19; }
+    .opt.no { background: rgba(255,93,108,.14); box-shadow: inset 0 0 0 2px var(--red); animation: shake .4s; }
+    @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+    .explain { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(78,227,160,.12); color: #c9f7e3; font-size: 16px; }
+    .explain.bad { background: rgba(255,93,108,.12); color: #ffd0d5; }
+    .brs-band { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 10px 12px; border-radius: 12px; background: rgba(76,201,240,.12); color: #bfeeff; font-size: 13px; font-weight: 700; }
 
-    svg.i { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-    @media (min-width: 760px) {
-      .heroes { grid-template-columns: 1fr auto 1fr; align-items: center; }
-      .and { margin: 0 4px; }
-      .panel { padding: 36px 32px; }
-      #nav a { min-width: 72px; }
+    /* fishing */
+    .pond {
+      position: relative; height: 190px; border-radius: 22px; overflow: hidden; margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffb37a 0%, #f08a7e 22%, #6c5ba7 40%, #1d4e89 41%, #0f2f5c 100%);
+      box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.12);
     }
-    @media (max-width: 359px) {
-      #nav a { min-width: 50px; font-size: 9px; }
-      .attr { grid-template-columns: 92px 1fr 26px; }
+    .pond .sun { position: absolute; left: 50%; top: 18%; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; background: radial-gradient(circle, #fff3c4, #ffc36b 60%, transparent 70%); }
+    .pond .rod { position: absolute; left: 6px; bottom: 30px; font-size: 96px; color: #23170f; }
+    .pond .line { position: absolute; left: 96px; top: 62px; width: 1.5px; height: 84px; background: rgba(255,255,255,.75); }
+    .pond .bob { position: absolute; left: 90px; top: 142px; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(180deg, var(--red) 50%, #fff 50%); animation: float 1.6s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(4px); } }
+    .pond .fish { position: absolute; right: 26px; bottom: 22px; font-size: 64px; color: var(--gold); filter: drop-shadow(0 0 12px rgba(255,209,102,.5)); animation: swim 3s ease-in-out infinite; }
+    @keyframes swim { 50% { transform: translateX(-24px) rotate(-6deg); } }
+    .pond.tug .bob { animation: tug .2s 3; }
+    @keyframes tug { 50% { transform: translateY(10px); } }
+    .pond.caught .fish { animation: jump 1s var(--ease) forwards; }
+    @keyframes jump { 40% { transform: translate(-80px, -100px) rotate(-30deg); } 100% { transform: translate(-150px, -56px) rotate(20deg) scale(1.2); } }
+    .strike { position: absolute; inset: 0; display: grid; place-items: center; font: 900 48px Cinzel, serif; color: var(--gold); text-shadow: 0 4px 0 #b86a1c, 0 0 30px rgba(255,209,102,.8); opacity: 0; transform: scale(.6); transition: all .4s var(--ease); pointer-events: none; }
+    .pond.caught .strike { opacity: 1; transform: scale(1); }
+    .catch { display: flex; align-items: center; justify-content: space-between; font-weight: 700; margin-bottom: 10px; }
+    .pips { display: flex; gap: 6px; }
+    .pips i { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px var(--line); font-size: 18px; color: transparent; font-style: normal; font-weight: 900; }
+    .pips i.on { background: var(--green); color: #032a19; }
+    .track { position: relative; height: 38px; border-radius: 12px; background: linear-gradient(90deg, rgba(255,93,108,.25), rgba(255,209,102,.18), rgba(255,93,108,.25)); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.15); overflow: hidden; }
+    .track.miss { animation: shake .35s; }
+    .zone { position: absolute; top: 0; bottom: 0; background: rgba(78,227,160,.45); box-shadow: inset 0 0 0 2px var(--green); border-radius: 8px; transition: left .3s var(--ease), width .3s var(--ease); }
+    .marker { position: absolute; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; border-radius: 3px; background: #fff; box-shadow: 0 0 12px #fff; }
+    .feedback { min-height: 28px; margin: 10px 0; text-align: center; font-weight: 800; font-size: 17px; }
+    .feedback.ok { color: var(--green); } .feedback.no { color: var(--red); }
+
+    /* ticket */
+    .ticket {
+      position: relative; margin-top: 4px; padding: 18px; border-radius: 20px; color: #2a1600;
+      background: linear-gradient(160deg, #fff4d6, #ffe0a3); box-shadow: 0 20px 40px -18px rgba(255,180,80,.6);
+    }
+    .ticket::before, .ticket::after { content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #161c40; }
+    .ticket::before { left: -11px; } .ticket::after { right: -11px; }
+    .t-head { display: flex; justify-content: space-between; font: 800 12px "Exo 2", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #9a5a12; border-bottom: 2px dashed rgba(154,90,18,.35); padding-bottom: 10px; }
+    .t-date { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+    .t-date b { font: 900 60px/.9 Cinzel, serif; }
+    .t-date span { font-weight: 800; font-size: 18px; line-height: 1.25; }
+    .t-row { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .t-row iconify-icon { font-size: 20px; color: #b4553a; flex: none; }
+    .t-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .t-actions .btn { min-height: 48px; font-size: 14px; padding: 0 12px; }
+    .ticket .btn.ghost { color: #2a1600; background: rgba(42,22,0,.06); box-shadow: inset 0 0 0 1.5px rgba(42,22,0,.3); }
+
+    /* tasks */
+    .task { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 10px; }
+    .task .q-ic { --r: var(--rare); width: 46px; height: 46px; font-size: 24px; }
+    .task.done .q-ic { --r: var(--green); }
+    .task > div:nth-child(2) { flex: 1; min-width: 0; }
+    .task strong { display: block; font-weight: 800; }
+    .task span { color: var(--muted); font-size: 14px; }
+    .task .btn { min-height: 44px; padding: 0 14px; font-size: 13px; flex: none; }
+
+    /* final */
+    .scroll { padding: 18px; border-radius: 20px; background: linear-gradient(180deg, rgba(255,209,102,.12), rgba(255,209,102,.04)); box-shadow: inset 0 0 0 1.5px rgba(255,209,102,.35); font-size: 17px; }
+    .scroll p { margin: 0 0 12px; }
+    .fam { display: grid; gap: 8px; margin-top: 12px; }
+    .fam div { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.06); }
+    .fam small { display: block; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .locked-msg { text-align: center; padding: 20px 6px; }
+    .locked-msg iconify-icon { font-size: 56px; color: var(--muted); }
+
+    /* victory */
+    #victory .sheet-panel { text-align: center; background: radial-gradient(600px 300px at 50% 0%, rgba(255,209,102,.25), transparent 70%), linear-gradient(180deg, #1b2250, #121733); padding-top: 26px; }
+    .victory-title { font: 900 clamp(46px, 14vw, 64px)/1 Cinzel, serif; letter-spacing: .06em; background: linear-gradient(180deg, #fff6d6, var(--gold) 50%, var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 24px rgba(255,180,80,.5)); margin: 6px 0 10px; }
+    .laurel { font-size: 64px; color: var(--gold); }
+    .mvp { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px; background: var(--gold); color: #2a1600; font-weight: 900; letter-spacing: .04em; }
+    .v-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+    .v-stats div { padding: 12px 6px; border-radius: 14px; background: rgba(255,255,255,.06); }
+    .v-stats b { display: block; font: 800 22px "Exo 2", sans-serif; color: var(--gold); }
+    .v-stats small { color: var(--muted); font-weight: 700; font-size: 13px; }
+
+    /* toast */
+    #toasts { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 40; width: min(440px, calc(100% - 24px)); display: grid; gap: 8px; pointer-events: none; }
+    .toast {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px;
+      background: linear-gradient(90deg, rgba(48,38,12,.97), rgba(30,26,64,.97)); box-shadow: inset 0 0 0 1.5px rgba(255,209,102,.6), 0 16px 40px rgba(0,0,0,.5);
+      animation: toastIn .5s var(--ease), toastOut .4s ease 3.2s forwards;
+    }
+    @keyframes toastIn { from { transform: translateY(-30px); opacity: 0; } }
+    @keyframes toastOut { to { transform: translateY(-20px); opacity: 0; } }
+    .toast .t-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; color: #2a1600; background: linear-gradient(135deg, #ffe39a, var(--gold-2)); flex: none; }
+    .toast small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+    .toast strong { font-weight: 800; font-size: 16px; }
+
+    .credits { margin-top: 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    @media (min-width: 560px) {
+      .sheet-panel { bottom: auto; top: 50%; transform: translate(-50%, -50%); border-radius: 26px; max-height: 90vh; animation: pop .4s var(--ease); }
+      @keyframes pop { from { transform: translate(-50%, calc(-50% + 30px)); opacity: 0; } }
+    }
+    @media (max-width: 360px) {
+      .stat { grid-template-columns: 100px 1fr 30px; font-size: 13px; }
+      .portrait { width: 112px; height: 112px; }
+      .quest { grid-template-columns: 52px 1fr auto; gap: 10px; }
+      .q-ic { width: 52px; height: 52px; font-size: 28px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { transition: none; opacity: 1; transform: none; }
-      * { animation: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <script>
-    // Shared state between the UI script and the 3D scene module.
-    window.__inv = { opened: false, anchors: [0, .2, .4, .6, .8, 1], sceneReady: false, onReady: null,
-      ready() { this.sceneReady = true; if (this.onReady) this.onReady(); } };
-  </script>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
-<body>
-  <canvas id="scene" aria-hidden="true"></canvas>
+<body class="lock">
+  <div id="bg" aria-hidden="true"></div>
 
-  <!-- ================= COVER ================= -->
-  <section id="cover" aria-label="Sampul undangan">
-    <span class="kicker">The Wedding of</span>
-    <h1 class="names script"><span>Andine</span> <span class="amp">&amp;</span> <span>Monanta</span></h1>
-    <div class="date">12 · 01 · 2027</div>
-
-    <div class="guest">
-      <small>Kepada Yth.</small>
-      <strong id="guest">Bapak/Ibu/Saudara/i</strong>
-      <small>di tempat</small>
-    </div>
-
-    <div class="match" id="match">
-      <div class="av a">A</div>
-      <div class="mid">
-        <div class="status" id="matchStatus">Mencari pasangan…</div>
-        <div class="timer" id="matchTimer">00:00</div>
-        <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.4-9.6C1.3 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.7 3.4 4.4 6.9C19.5 16.4 12 21 12 21z"/></svg>
-      </div>
-      <div class="av m">M</div>
-    </div>
-
-    <button class="btn" id="openBtn" disabled>
-      <svg class="i" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-      <span id="openTxt">Memuat…</span>
-    </button>
-  </section>
-
-  <main>
-    <!-- ================= PEMBUKA ================= -->
-    <section class="s" id="pembuka">
-      <div class="panel reveal">
-        <div class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
-        <div class="divider"></div>
-        <p class="ayat">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>
-        <div class="muted" style="font: 600 12px Cinzel, serif; letter-spacing: .14em;">QS. Ar-Rum : 21</div>
-        <p class="muted" style="margin-top:18px; font-size:14px;">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p>
-        <div class="scroll-hint">Gulir ke bawah
-          <svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
+  <div class="frame">
+    <!-- ================================================= BOOT -->
+    <section class="screen on" id="boot" aria-label="Memuat">
+      <div>
+        <div class="crest"><iconify-icon icon="game-icons:diamond-ring"></iconify-icon></div>
+        <div class="boot-title">THE WEDDING QUEST</div>
+        <div class="bar boot-bar"><i id="bootBar"></i></div>
+        <p class="tip" id="tip"></p>
       </div>
     </section>
 
-    <!-- ================= MEMPELAI ================= -->
-    <section class="s wide" id="mempelai">
-      <div class="panel reveal">
-        <span class="kicker">Mempelai</span>
-        <h2>Duo Lane Seumur Hidup</h2>
-        <div class="heroes">
-          <article class="hero f">
-            <span class="role">Role · Support</span>
-            <div class="tag">Mempelai Wanita</div>
-            <div class="av a avatar">A</div>
-            <div class="nick script">Andine</div>
-            <div class="full">Andine Wahyu Agustin</div>
-            <div class="ortu">Putri dari<br><b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b></div>
-            <div class="addr">Kabupaten Jember</div>
-            <div class="attrs">
-              <div class="attr">Kesabaran <span class="bar"><i style="--v:98%"></i></span><b>98</b></div>
-              <div class="attr">Senyuman <span class="bar"><i style="--v:100%"></i></span><b>100</b></div>
-              <div class="attr">Support <span class="bar"><i style="--v:100%"></i></span><b>100</b></div>
-            </div>
-          </article>
+    <!-- ================================================= LOBBY -->
+    <section class="screen" id="lobby" aria-label="Lobby">
+      <div>
+        <span class="mode"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Mode: Duo Seumur Hidup</span>
+        <h1 class="game-logo">The Wedding Quest</h1>
+        <p class="game-sub">Undangan Pernikahan</p>
+      </div>
 
-          <div class="and script">&amp;</div>
-
-          <article class="hero">
-            <span class="role">Role · Tank</span>
-            <div class="tag">Mempelai Pria</div>
-            <div class="av m avatar">M</div>
-            <div class="nick script">Monanta</div>
-            <div class="full">Monanta Alfiareza</div>
-            <div class="ortu">Putra dari<br><b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b></div>
-            <div class="addr">Kabupaten Wonogiri</div>
-            <div class="attrs">
-              <div class="attr">Kesetiaan <span class="bar"><i style="--v:100%"></i></span><b>100</b></div>
-              <div class="attr">Skill Mancing <span class="bar"><i style="--v:88%"></i></span><b>88</b></div>
-              <div class="attr">Tanggung Jawab <span class="bar"><i style="--v:100%"></i></span><b>100</b></div>
-            </div>
-          </article>
+      <div>
+        <div class="duo">
+          <div class="portrait a"><img alt="Avatar Andine" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Andine2&amp;hair=variant30&amp;mouth=happy10&amp;backgroundColor=ffd1dc"></div>
+          <div class="medal"><iconify-icon icon="game-icons:heart-tower"></iconify-icon></div>
+          <div class="portrait m"><img alt="Avatar Monanta" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Monanta2&amp;hair=variant12&amp;beardProbability=0&amp;mouth=happy10&amp;backgroundColor=bde4ff"></div>
         </div>
+        <div class="names">Andine <span>&amp;</span> Monanta</div>
+        <div class="date-chip"><iconify-icon icon="lucide:calendar-heart"></iconify-icon>Selasa, 12 Januari 2027</div>
+      </div>
+
+      <div>
+        <div class="player">
+          <div class="p-av" id="pAv">T</div>
+          <div><small>Player · Kepada Yth.</small><strong id="pName">Bapak/Ibu/Saudara/i</strong></div>
+          <div class="rank"><iconify-icon icon="game-icons:laurel-crown"></iconify-icon><small>VIP</small></div>
+        </div>
+        <button class="btn gold big block" id="startBtn" style="margin-top:16px"><iconify-icon icon="lucide:play"></iconify-icon>Mulai Quest</button>
+        <button class="link-btn" id="lobbyInfo">Lewati game, langsung lihat info acara</button>
       </div>
     </section>
 
-    <!-- ================= STATISTIK ================= -->
-    <section class="s low" id="statistik">
-      <div class="panel reveal">
-        <span class="kicker">Berita Resmi Statistik</span>
-        <h2>Sensus Cinta 2027</h2>
-        <div class="brs">Rilis · 12 Januari 2027</div>
-        <div class="tiles">
-          <div class="tile" style="--c: var(--blue)"><div class="num" data-to="2">0</div><div class="lbl">Responden yang saling memilih</div></div>
-          <div class="tile" style="--c: var(--green)"><div class="num" data-to="1">0</div><div class="lbl">Rumah tangga baru terbentuk</div></div>
-          <div class="tile" style="--c: var(--orange)"><div class="num" data-to="100" data-suffix="%">0</div><div class="lbl">Tingkat respons “Saya bersedia”</div></div>
-          <div class="tile" style="--c: var(--gold)"><div class="num" data-to="0">0</div><div class="lbl">Margin of error</div></div>
-        </div>
-        <div class="src">Sumber: hati kedua mempelai (data diolah). Angka tetap, bukan angka sementara.</div>
-      </div>
-    </section>
-
-    <!-- ================= ACARA ================= -->
-    <section class="s" id="acara">
-      <div class="panel reveal">
-        <span class="kicker">Akad Nikah &amp; Resepsi</span>
-        <div class="datebig">
-          <div class="side">Selasa</div>
-          <div class="sep"></div>
-          <div class="d">12</div>
-          <div class="sep"></div>
-          <div class="side">Januari<br>2027</div>
-        </div>
-        <div class="info">
-          <div>
-            <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <p style="margin:0"><b>Pukul 10.00 WIB – selesai</b><span>Akad nikah dilanjutkan resepsi</span></p>
+    <!-- ================================================= GAME -->
+    <section class="screen" id="game" aria-label="Daftar quest">
+      <div class="hud">
+        <div class="hud-row">
+          <div class="lv" aria-label="Level"><b id="lvNum">1</b></div>
+          <div class="hud-mid">
+            <div class="hud-name"><span id="hudName">Tamu</span><span id="xpText">0 XP</span></div>
+            <div class="bar"><i id="xpBar"></i></div>
+            <div class="hud-title" id="lvTitle">Tamu Baru</div>
           </div>
-          <div>
-            <svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            <p style="margin:0"><b>Dira Rustic Kencong</b><span>Kencong, Kabupaten Jember</span></p>
-          </div>
-        </div>
-        <div class="btns">
-          <a class="btn" href="https://maps.app.goo.gl/qiW3UHXPAJ51TYar6?g_st=ac" target="_blank" rel="noopener">
-            <svg class="i" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            Buka Maps
-          </a>
-          <a class="btn ghost" target="_blank" rel="noopener"
-             href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Andine%20%26%20Monanta&amp;dates=20270112T030000Z/20270112T070000Z&amp;location=Dira%20Rustic%20Kencong&amp;details=Akad%20Nikah%20%26%20Resepsi%20Andine%20%26%20Monanta">
-            <svg class="i" viewBox="0 0 24 24" stroke="currentColor"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-            Simpan Tanggal
-          </a>
-        </div>
-        <div class="cd-label" id="cdLabel">Menuju hari bahagia</div>
-        <div class="countdown" id="countdown">
-          <div><b id="cdD">0</b><small>Hari</small></div>
-          <div><b id="cdH">0</b><small>Jam</small></div>
-          <div><b id="cdM">0</b><small>Menit</small></div>
-          <div><b id="cdS">0</b><small>Detik</small></div>
+          <button class="icon-btn" id="infoBtn" aria-label="Info acara"><iconify-icon icon="lucide:calendar-days"></iconify-icon></button>
         </div>
       </div>
-    </section>
 
-    <!-- ================= PESAN (MANCING) ================= -->
-    <section class="s low" id="pesan">
-      <div class="panel reveal">
-        <svg class="i hook" viewBox="0 0 34 54"><path d="M17 2v30a8 8 0 1 1-16 0v-4l5 4"/><circle cx="17" cy="4" r="2"/></svg>
-        <p class="pantun">Pagi-pagi pergi ke telaga,<br>pelampung bergoyang umpan dimakan.<br>Hadir dan doa amatlah berharga,<br>bagi kami yang dipersatukan.</p>
-        <div class="divider"></div>
-        <p class="muted" style="font-size:14px; margin:0;">Seperti pemancing yang sabar menunggu di tepi air, kami pun menanti kehadiran Bapak/Ibu/Saudara/i di hari bahagia kami.</p>
+      <div class="sec-h"><h2>Daftar Quest</h2><span id="qCount">0/6</span></div>
+      <div class="quests" id="questList"></div>
+
+      <div class="sec-h"><h2>Koleksi Badge</h2><span id="bCount">0/6</span></div>
+      <div class="badges" id="badgeList"></div>
+      <div class="badge-names" id="badgeNames">Selesaikan quest untuk membuka badge.</div>
+
+      <div class="info-strip">
+        <h3>Menuju Hari H</h3>
+        <div style="color:var(--muted);font-size:15px">Selasa, 12 Januari 2027 · 10.00 WIB · Dira Rustic Kencong</div>
+        <div class="cd" id="cdMain"></div>
+        <button class="btn ghost block" style="margin-top:12px" id="infoBtn2"><iconify-icon icon="lucide:map-pin"></iconify-icon>Info acara &amp; lokasi</button>
       </div>
     </section>
+  </div>
 
-    <!-- ================= PENUTUP ================= -->
-    <section class="s" id="penutup">
-      <div class="panel reveal">
-        <p class="serif" style="font-size:19px; line-height:1.5; margin:0;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-        <div class="divider"></div>
-        <div class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</div>
-        <p class="muted" style="margin:22px 0 0; font-size:13px;">Kami yang berbahagia,</p>
-        <div class="closing-names script">Andine &amp; Monanta</div>
-        <div class="fam">Keluarga Bapak Setyo Wahyudi &amp; Ibu Nuryanti<br>Keluarga Bapak Karman &amp; Ibu Sri Endang Lestari</div>
+  <!-- ================================================= SHEETS -->
+  <div class="sheet" id="stage" role="dialog" aria-modal="true" aria-labelledby="stageTitle">
+    <div class="sheet-bg" data-close></div>
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div class="q-ic" id="stageIc"></div>
+        <div style="flex:1"><small id="stageRarity"></small><h2 id="stageTitle"></h2></div>
+        <button class="icon-btn" data-close aria-label="Tutup"><iconify-icon icon="lucide:x"></iconify-icon></button>
       </div>
-    </section>
-  </main>
-  <footer>Andine &amp; Monanta · 12.01.2027</footer>
+      <div id="stageBody"></div>
+    </div>
+  </div>
 
-  <!-- ================= NAV ================= -->
-  <nav id="nav" aria-label="Navigasi undangan">
-    <a href="#pembuka" data-s="pembuka"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Pembuka</a>
-    <a href="#mempelai" data-s="mempelai"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>Mempelai</a>
-    <a href="#statistik" data-s="statistik"><svg class="i" viewBox="0 0 24 24"><path d="M6 20v-7M12 20V5M18 20v-10M3 20h18"/></svg>Statistik</a>
-    <a href="#acara" data-s="acara"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Acara</a>
-    <a href="#penutup" data-s="penutup"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Salam</a>
-  </nav>
+  <div class="sheet" id="info" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="sheet-bg" data-close></div>
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div class="q-ic"><iconify-icon icon="game-icons:treasure-map"></iconify-icon></div>
+        <div style="flex:1"><small>Info Acara</small><h2 id="infoTitle">Akad Nikah &amp; Resepsi</h2></div>
+        <button class="icon-btn" data-close aria-label="Tutup"><iconify-icon icon="lucide:x"></iconify-icon></button>
+      </div>
+      <div id="infoBody"></div>
+    </div>
+  </div>
 
-  <!-- ================= UI LOGIC ================= -->
+  <div class="sheet" id="victory" role="dialog" aria-modal="true" aria-label="Victory">
+    <div class="sheet-bg" data-close></div>
+    <div class="sheet-panel" id="victoryBody"></div>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+
   <script>
   (function () {
-    const S = window.__inv;
-    const $ = (id) => document.getElementById(id);
-
-    // Guest name from ?to=Nama+Tamu
-    try {
-      const to = new URLSearchParams(location.search).get('to');
-      if (to && to.trim()) $('guest').textContent = to.trim().slice(0, 60);
-    } catch (e) {}
-
-    // Matchmaking loader
-    const t0 = Date.now();
-    let found = false;
-    const timer = setInterval(() => {
-      const s = Math.floor((Date.now() - t0) / 1000);
-      $('matchTimer').textContent = '00:' + String(s).padStart(2, '0');
-    }, 250);
-    function setFound() {
-      if (found) return;
-      const wait = Math.max(0, 1800 - (Date.now() - t0));
-      setTimeout(() => {
-        found = true;
-        clearInterval(timer);
-        $('match').classList.add('found');
-        $('matchStatus').textContent = 'Pasangan ditemukan!';
-        $('matchTimer').textContent = 'Siap menuju pelaminan';
-        $('openBtn').disabled = false;
-        $('openTxt').textContent = 'Buka Undangan';
-      }, wait);
-    }
-    S.onReady = () => { document.body.classList.remove('no-webgl'); setFound(); };
-    if (S.sceneReady) S.onReady();
-    setTimeout(() => { if (!S.sceneReady) { document.body.classList.add('no-webgl'); setFound(); } }, 7000);
-
-    // Open invitation
-    $('openBtn').addEventListener('click', () => {
-      window.scrollTo(0, 0);
-      document.body.classList.add('opened');
-      S.opened = true;
-      requestAnimationFrame(() => {
-        computeAnchors();
-        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-      });
-    });
-
-    // Scroll anchors for the 3D camera path
-    const ids = ['pembuka', 'mempelai', 'statistik', 'acara', 'pesan', 'penutup'];
-    function computeAnchors() {
-      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      S.anchors = ids.map((id) => {
-        const el = $(id);
-        const mid = el.offsetTop + el.offsetHeight / 2 - innerHeight / 2;
-        return Math.min(1, Math.max(0, mid / max));
-      });
-    }
-    addEventListener('resize', computeAnchors);
-    addEventListener('load', computeAnchors);
-    if (document.fonts) document.fonts.ready.then(computeAnchors);
-    computeAnchors();
-
-    // Reveal + count-up
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('in');
-        en.target.querySelectorAll('[data-to]').forEach(countUp);
-        io.unobserve(en.target);
-      });
-    }, { threshold: 0.2 });
-
-    function countUp(el) {
-      const to = +el.dataset.to, suf = el.dataset.suffix || '';
-      const dur = 1400, start = performance.now();
-      (function step(now) {
-        const k = Math.min(1, (now - start) / dur);
-        const e = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(to * e) + suf;
-        if (k < 1) requestAnimationFrame(step);
-      })(start);
-    }
-
-    // Active nav item
-    const links = document.querySelectorAll('#nav a');
-    const navIo = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        const id = en.target.id === 'pesan' ? 'acara' : en.target.id;
-        links.forEach((a) => a.classList.toggle('on', a.dataset.s === id));
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    ids.forEach((id) => navIo.observe($(id)));
-
-    // Countdown
-    const target = new Date('2027-01-12T10:00:00+07:00').getTime();
-    function tick() {
-      let d = target - Date.now();
-      if (d <= 0) {
-        $('cdLabel').textContent = 'Hari bahagia telah tiba';
-        $('countdown').style.display = 'none';
-        return;
-      }
-      const day = Math.floor(d / 864e5); d -= day * 864e5;
-      const h = Math.floor(d / 36e5); d -= h * 36e5;
-      const m = Math.floor(d / 6e4); d -= m * 6e4;
-      const s = Math.floor(d / 1e3);
-      $('cdD').textContent = day;
-      $('cdH').textContent = String(h).padStart(2, '0');
-      $('cdM').textContent = String(m).padStart(2, '0');
-      $('cdS').textContent = String(s).padStart(2, '0');
-    }
-    tick();
-    setInterval(tick, 1000);
-  })();
-  </script>
-
-  <!-- ================= 3D SCENE ================= -->
-  <script type="module">
-    import * as THREE from 'three';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-    const S = window.__inv;
-    const canvas = document.getElementById('scene');
-
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    } catch (e) {
-      document.body.classList.add('no-webgl');
-      S.ready();
-      throw e;
-    }
-
-    const mobile = Math.min(innerWidth, innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);
+    'use strict';
+    const $ = (s, el = document) => el.querySelector(s);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
-    renderer.setSize(innerWidth, innerHeight, false);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
 
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x3a2747, 30, 140);
-    const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 500);
+    /* --------------------------------------------------------- data */
+    const MAPS = 'https://maps.app.goo.gl/qiW3UHXPAJ51TYar6?g_st=ac';
+    const CAL = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan%20Andine%20%26%20Monanta&dates=20270112T030000Z/20270112T070000Z&location=Dira%20Rustic%20Kencong&details=Akad%20Nikah%20%26%20Resepsi%20Andine%20%26%20Monanta';
+    const EVENT = new Date('2027-01-12T10:00:00+07:00').getTime();
+    const AV_A = 'https://api.dicebear.com/9.x/lorelei/svg?seed=Andine2&hair=variant30&mouth=happy10&backgroundColor=ffd1dc';
+    const AV_M = 'https://api.dicebear.com/9.x/lorelei/svg?seed=Monanta2&hair=variant12&beardProbability=0&mouth=happy10&backgroundColor=bde4ff';
 
-    const MOON_DIR = new THREE.Vector3(0, 0.22, -1).normalize();
+    const QUESTS = [
+      { id: 'prolog',   title: 'Prolog',                sub: 'Salam pembuka dari mempelai',        icon: 'game-icons:scroll-unfurled', xp: 50,  rarity: 'common',    badge: 'Pembuka Jalan',      badgeIcon: 'game-icons:scroll-unfurled' },
+      { id: 'hero',     title: 'Pilih Hero',            sub: 'Kenali duo mempelai',                icon: 'game-icons:crossed-swords',  xp: 100, rarity: 'rare',      badge: 'Kenal Mempelai',     badgeIcon: 'game-icons:crossed-swords' },
+      { id: 'sensus',   title: 'Sensus Cinta',          sub: 'Kuis singkat ala BPS',               icon: 'game-icons:chart',           xp: 150, rarity: 'epic',      badge: 'Enumerator Teladan', badgeIcon: 'game-icons:checked-shield' },
+      { id: 'mancing',  title: 'Mancing Mania',         sub: 'Tangkap ikan, dapatkan tiket acara', icon: 'game-icons:fishing-pole',    xp: 200, rarity: 'epic',      badge: 'Strike!',            badgeIcon: 'game-icons:angler-fish' },
+      { id: 'strategi', title: 'Atur Strategi',         sub: 'Simpan tanggal & cek rute',          icon: 'game-icons:treasure-map',    xp: 100, rarity: 'rare',      badge: 'Anti-AFK',           badgeIcon: 'game-icons:stopwatch' },
+      { id: 'final',    title: 'Final Boss: Doa Restu', sub: 'Terbuka setelah 3 quest selesai',    icon: 'game-icons:laurel-crown',    xp: 200, rarity: 'legendary', badge: 'Saksi Bahagia',      badgeIcon: 'game-icons:laurel-crown' }
+    ];
+    const RARITY = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
+    const LEVELS = [
+      { xp: 0, name: 'Tamu Baru' }, { xp: 150, name: 'Tamu Setia' }, { xp: 350, name: 'Sahabat Mempelai' },
+      { xp: 550, name: 'Saksi Bahagia' }, { xp: 800, name: 'Legenda Keluarga' }
+    ];
+    const TIPS = [
+      'Tips: simpan tanggal <b>12.01.2027</b> supaya tidak AFK di hari H.',
+      'Tips: duo <b>Support + Tank</b> adalah kombinasi paling stabil.',
+      'Tips: angka di rilis ini <b>angka tetap</b>, bukan angka sementara.',
+      'Tips: pemancing yang sabar selalu dapat <b>Strike!</b>',
+      'Lore: kisah ini dimulai di <b>Mamuju, Sulawesi Barat</b>.'
+    ];
 
-    // ---------- helpers ----------
-    const waveH = (x, z, t) => {
-      const y = -z;
-      return Math.sin(x * 0.35 + t * 0.9) * 0.12 + Math.sin(y * 0.5 - t * 1.1) * 0.08 + Math.sin((x + y) * 0.9 + t * 1.7) * 0.04;
+    /* --------------------------------------------------------- guest + save */
+    let guest = 'Bapak/Ibu/Saudara/i';
+    try { const t = new URLSearchParams(location.search).get('to'); if (t && t.trim()) guest = t.trim().slice(0, 60); } catch (e) {}
+    const KEY = 'wq:' + guest;
+    let state = { done: {}, xp: 0, tasks: {} };
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done) state = Object.assign(state, s); } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+    $('#pName').textContent = guest;
+    $('#hudName').textContent = guest;
+    $('#pAv').textContent = (guest.replace(/^(bapak|ibu|bpk|sdr|saudara)[./\s]*/i, '').trim()[0] || 'T').toUpperCase();
+
+    /* --------------------------------------------------------- background particles + confetti */
+    function startParticles() {
+      if (reduced || !window.tsParticles) return;
+      (async () => {
+        if (window.loadSlim) await window.loadSlim(window.tsParticles);
+        await window.tsParticles.load({ id: 'bg', options: {
+          fullScreen: { enable: false }, fpsLimit: 45, detectRetina: true,
+          particles: {
+            number: { value: innerWidth < 600 ? 40 : 80 },
+            color: { value: ['#ffd166', '#ff6b9a', '#4cc9f0', '#ffffff'] },
+            shape: { type: ['circle', 'star'] },
+            opacity: { value: { min: 0.15, max: 0.7 }, animation: { enable: true, speed: 0.6 } },
+            size: { value: { min: 1, max: 3 } },
+            move: { enable: true, speed: 0.5, direction: 'top', outModes: { default: 'out' } }
+          }
+        } });
+      })().catch(() => {});
+    }
+    const boom = (opts) => {
+      if (reduced || !window.confetti) return;
+      window.confetti(Object.assign({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors: ['#ffd166', '#ff6b9a', '#4cc9f0', '#b583ff', '#4ee3a0'], zIndex: 50 }, opts));
     };
-    const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.8, ...extra });
 
-    function glowTexture() {
-      const c = document.createElement('canvas'); c.width = c.height = 128;
-      const x = c.getContext('2d');
-      const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-      g.addColorStop(0, 'rgba(255,255,255,1)');
-      g.addColorStop(0.25, 'rgba(255,255,255,.55)');
-      g.addColorStop(1, 'rgba(255,255,255,0)');
-      x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-    }
-    const GLOW = glowTexture();
-    function glow(color, scale, opacity) {
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
-      s.scale.setScalar(scale);
-      return s;
+    /* --------------------------------------------------------- screens */
+    function show(id) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+      window.scrollTo(0, 0);
     }
 
-    // ---------- sky ----------
-    const SKY_GLSL = `
-      vec3 skyCol(vec3 d){
-        float h = d.y;
-        vec3 top = vec3(0.03,0.05,0.14), mid = vec3(0.22,0.15,0.36), hor = vec3(0.80,0.47,0.42);
-        vec3 c = mix(hor, mid, smoothstep(0.0, 0.2, h));
-        return mix(c, top, smoothstep(0.2, 0.65, h));
-      }`;
-    const sky = new THREE.Mesh(
-      new THREE.SphereGeometry(220, 32, 16),
-      new THREE.ShaderMaterial({
-        side: THREE.BackSide, depthWrite: false, fog: false,
-        uniforms: { uMoonDir: { value: MOON_DIR } },
-        vertexShader: `varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `uniform vec3 uMoonDir; varying vec3 vDir; ${SKY_GLSL}
-          void main(){
-            vec3 d = normalize(vDir);
-            vec3 c = skyCol(d);
-            float m = max(dot(d, uMoonDir), 0.0);
-            c += vec3(1.0,0.85,0.65) * (pow(m, 40.0) * 0.35 + pow(m, 6.0) * 0.08);
-            c = mix(c, vec3(1.0,0.96,0.86), smoothstep(0.9990, 0.9994, m));
-            gl_FragColor = vec4(c, 1.0);
-          }`
-      })
-    );
-    scene.add(sky);
+    // boot: wait for fonts + icon component, at most 4s
+    (function boot() {
+      let i = 0;
+      const tip = $('#tip');
+      const setTip = () => { tip.innerHTML = TIPS[i++ % TIPS.length]; };
+      setTip();
+      const tipTimer = setInterval(setTip, 1600);
+      let p = 0;
+      const bar = $('#bootBar');
+      const fill = setInterval(() => { p = Math.min(92, p + 6 + Math.random() * 10); bar.style.width = p + '%'; }, 180);
+      const ready = Promise.all([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        window.customElements ? customElements.whenDefined('iconify-icon') : Promise.resolve(),
+        new Promise((r) => setTimeout(r, 1400))
+      ]);
+      Promise.race([ready, new Promise((r) => setTimeout(r, 4000))]).then(() => {
+        clearInterval(fill); bar.style.width = '100%';
+        setTimeout(() => {
+          clearInterval(tipTimer);
+          document.body.classList.remove('lock');
+          show(Object.keys(state.done).length ? 'game' : 'lobby');
+          renderGame();
+          startParticles();
+        }, 350);
+      });
+    })();
 
-    // stars
-    {
-      const n = mobile ? 500 : 900, pos = new Float32Array(n * 3);
-      for (let i = 0; i < n; i++) {
-        const v = new THREE.Vector3().randomDirection();
-        v.y = Math.abs(v.y) * 0.85 + 0.15;
-        v.normalize().multiplyScalar(200);
-        pos.set([v.x, v.y, v.z], i * 3);
-      }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.85, fog: false, depthWrite: false })));
-    }
-
-    // ---------- water ----------
-    const segs = mobile ? 110 : 160;
-    const waterGeo = new THREE.PlaneGeometry(170, 170, segs, segs);
-    const waterMat = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uMoonDir: { value: MOON_DIR } },
-      extensions: { derivatives: true },
-      vertexShader: `uniform float uTime; varying vec3 vWorld;
-        void main(){
-          vec3 p = position;
-          p.z += sin(p.x*0.35 + uTime*0.9)*0.12 + sin(p.y*0.5 - uTime*1.1)*0.08 + sin((p.x+p.y)*0.9 + uTime*1.7)*0.04;
-          vec4 w = modelMatrix * vec4(p, 1.0);
-          vWorld = w.xyz;
-          gl_Position = projectionMatrix * viewMatrix * w;
-        }`,
-      fragmentShader: `uniform vec3 uMoonDir; varying vec3 vWorld; ${SKY_GLSL}
-        void main(){
-          vec3 n = normalize(cross(dFdx(vWorld), dFdy(vWorld)));
-          if (n.y < 0.0) n = -n;
-          vec3 v = normalize(cameraPosition - vWorld);
-          float fres = pow(1.0 - max(dot(n, v), 0.0), 4.0);
-          vec3 r = reflect(-v, n); r.y = abs(r.y);
-          vec3 deep = vec3(0.03,0.07,0.15);
-          vec3 col = mix(deep, skyCol(r), 0.25 + 0.6 * fres);
-          float s = max(dot(r, uMoonDir), 0.0);
-          col += vec3(1.0,0.88,0.68) * (pow(s, 120.0) * 1.4 + pow(s, 12.0) * 0.12);
-          float d = length(vWorld.xz - cameraPosition.xz);
-          vec3 hz = skyCol(normalize(vec3(-v.x, 0.0, -v.z)));
-          col = mix(col, hz, smoothstep(22.0, 80.0, d));
-          gl_FragColor = vec4(col, 1.0);
-        }`
+    $('#startBtn').addEventListener('click', () => {
+      show('game');
+      renderGame();
+      if (!state.done.prolog) setTimeout(() => openQuest('prolog'), 450);
     });
-    const water = new THREE.Mesh(waterGeo, waterMat);
-    water.rotation.x = -Math.PI / 2;
-    scene.add(water);
+    $('#lobbyInfo').addEventListener('click', openInfo);
+    $('#infoBtn').addEventListener('click', openInfo);
+    $('#infoBtn2').addEventListener('click', openInfo);
 
-    // distant hills
-    {
-      const mat = std(0x221a35, { roughness: 1 });
-      for (let i = 0; i < 18; i++) {
-        const a = -Math.PI * (0.02 + 0.96 * (i / 17)) + (Math.random() - 0.5) * 0.1;
-        const R = 78 + Math.random() * 25;
-        const h = new THREE.Mesh(new THREE.ConeGeometry(10 + Math.random() * 14, 5 + Math.random() * 10, 6), mat);
-        h.position.set(Math.cos(a) * R, -0.5, Math.sin(a) * R);
-        h.rotation.y = Math.random() * Math.PI;
-        scene.add(h);
+    /* --------------------------------------------------------- progress */
+    const levelOf = (xp) => { let i = 0; LEVELS.forEach((l, k) => { if (xp >= l.xp) i = k; }); return i; };
+    const doneCount = () => QUESTS.filter((q) => state.done[q.id]).length;
+    const sideDone = () => QUESTS.filter((q) => q.id !== 'final' && state.done[q.id]).length;
+    const finalOpen = () => sideDone() >= 3;
+
+    function renderHud() {
+      const li = levelOf(state.xp), cur = LEVELS[li], next = LEVELS[li + 1];
+      $('#lvNum').textContent = li + 1;
+      $('#lvTitle').textContent = next ? cur.name + ' · ' + (next.xp - state.xp) + ' XP lagi ke ' + next.name : cur.name + ' · level maksimal';
+      $('#xpText').textContent = state.xp + ' XP';
+      $('#xpBar').style.width = (next ? ((state.xp - cur.xp) / (next.xp - cur.xp)) * 100 : 100) + '%';
+    }
+
+    function renderGame() {
+      renderHud();
+      $('#qCount').textContent = doneCount() + '/' + QUESTS.length;
+      $('#questList').innerHTML = QUESTS.map((q) => {
+        const done = state.done[q.id], locked = q.id === 'final' && !finalOpen() && !done;
+        const st = done ? '<iconify-icon class="st" icon="lucide:circle-check" style="color:var(--green)"></iconify-icon>'
+          : locked ? '<iconify-icon class="st" icon="lucide:lock" style="color:var(--muted)"></iconify-icon>'
+          : '<iconify-icon class="st" icon="lucide:circle-play" style="color:var(--gold)"></iconify-icon>';
+        const sub = done ? 'Selesai · ketuk untuk lihat lagi' : locked ? 'Selesaikan ' + (3 - sideDone()) + ' quest lagi untuk membuka' : q.sub;
+        return `<button class="quest ${q.rarity}${done ? ' done' : ''}${locked ? ' locked' : ''}" data-q="${q.id}">
+          <span class="q-ic"><iconify-icon icon="${q.icon}"></iconify-icon></span>
+          <span class="q-meta"><small>${RARITY[q.rarity]}</small><strong>${q.title}</strong><span>${sub}</span></span>
+          <span class="q-st"><span class="xp-chip">${done ? 'Selesai' : '+' + q.xp + ' XP'}</span>${st}</span>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('.quest').forEach((b) => b.addEventListener('click', () => openQuest(b.dataset.q)));
+      const got = QUESTS.filter((q) => state.done[q.id]);
+      $('#bCount').textContent = got.length + '/' + QUESTS.length;
+      $('#badgeList').innerHTML = QUESTS.map((q) => `<div class="badge${state.done[q.id] ? ' got' : ''}" title="${q.badge}"><iconify-icon icon="${state.done[q.id] ? q.badgeIcon : 'lucide:lock'}"></iconify-icon></div>`).join('');
+      $('#badgeNames').textContent = got.length ? got.map((q) => q.badge).join(' · ') : 'Selesaikan quest untuk membuka badge.';
+    }
+
+    function toast(label, title, icon) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = `<div class="t-ic"><iconify-icon icon="${icon}"></iconify-icon></div><div><small>${label}</small><strong>${title}</strong></div>`;
+      $('#toasts').appendChild(t);
+      setTimeout(() => t.remove(), 3800);
+    }
+
+    function complete(id) {
+      if (state.done[id]) return;
+      const q = QUESTS.find((x) => x.id === id);
+      const before = levelOf(state.xp);
+      state.done[id] = true;
+      state.xp += q.xp;
+      save();
+      toast('Achievement unlocked · +' + q.xp + ' XP', q.badge, q.badgeIcon);
+      const after = levelOf(state.xp);
+      if (after > before) setTimeout(() => toast('Level up!', 'Lv ' + (after + 1) + ' · ' + LEVELS[after].name, 'game-icons:podium'), 700);
+      if (id !== 'final' && finalOpen() && !state.done.final && sideDone() === 3) setTimeout(() => toast('Quest terbuka', 'Final Boss: Doa Restu', 'game-icons:laurel-crown'), 1400);
+      boom({ particleCount: 70 });
+      renderGame();
+    }
+
+    /* --------------------------------------------------------- sheets */
+    let cleanup = null, lastFocus = null;
+    function openSheet(el) {
+      lastFocus = document.activeElement;
+      el.classList.add('on');
+      document.body.classList.add('lock');
+      const f = el.querySelector('.sheet-panel button, .sheet-panel a');
+      if (f) f.focus({ preventScroll: true });
+    }
+    function closeSheet(el) {
+      el.classList.remove('on');
+      if (!document.querySelector('.sheet.on')) document.body.classList.remove('lock');
+      if (el.id === 'stage' && cleanup) { cleanup(); cleanup = null; }
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('.sheet').forEach((s) => s.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeSheet(s); }));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.sheet.on').forEach(closeSheet); });
+
+    function openQuest(id) {
+      const q = QUESTS.find((x) => x.id === id);
+      const st = $('#stage');
+      st.querySelector('.sheet-panel').style.setProperty('--r', `var(--${q.rarity})`);
+      $('#stageIc').innerHTML = `<iconify-icon icon="${q.icon}"></iconify-icon>`;
+      $('#stageRarity').textContent = RARITY[q.rarity] + ' · +' + q.xp + ' XP';
+      $('#stageTitle').textContent = q.title;
+      const body = $('#stageBody');
+      if (cleanup) { cleanup(); cleanup = null; }
+      if (id === 'final' && !finalOpen() && !state.done.final) {
+        body.innerHTML = `<div class="locked-msg"><iconify-icon icon="lucide:lock"></iconify-icon>
+          <p style="font-size:19px;font-weight:800;margin:10px 0 4px">Final Boss masih terkunci</p>
+          <p class="stage-lead">Selesaikan minimal 3 quest lain untuk membukanya. Sudah selesai: <b>${sideDone()}</b>.</p>
+          <button class="btn ghost" data-close>Kembali</button></div>`;
+      } else {
+        STAGES[id](body, q);
       }
+      openSheet(st);
+      st.querySelector('.sheet-panel').scrollTop = 0;
+    }
+    const claimBtn = (id, label) => state.done[id]
+      ? '<button class="btn ghost block" data-close style="margin-top:16px"><iconify-icon icon="lucide:circle-check"></iconify-icon>Sudah diklaim</button>'
+      : `<button class="btn gold block" data-claim="${id}" style="margin-top:16px">${label}</button>`;
+    function wireClaim(body, id, after) {
+      const b = body.querySelector('[data-claim]');
+      if (!b) return;
+      b.addEventListener('click', () => { complete(id); closeSheet($('#stage')); if (after) after(); });
     }
 
-    // ---------- lights ----------
-    scene.add(new THREE.HemisphereLight(0xaab8ff, 0x302035, 1.1));
-    const moonLight = new THREE.DirectionalLight(0xffd6a8, 1.8); moonLight.position.set(-4, 10, -30); scene.add(moonLight);
-    const fill = new THREE.DirectionalLight(0x8fa6ff, 1.0); fill.position.set(6, 8, 18); scene.add(fill);
+    /* --------------------------------------------------------- stages */
+    const STAGES = {
+      prolog(body) {
+        const lines = [
+          { who: 'Narator', html: '<div class="arab">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><p style="text-align:center">Assalamu\'alaikum Warahmatullahi Wabarakatuh.</p>' },
+          { who: 'QS. Ar-Rum · 21', html: '<p>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>' },
+          { who: 'Mempelai', html: `<p>Halo, <b>${esc(guest)}</b>! Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Anda ke pernikahan kami. Kisah kami dimulai di Mamuju, dan kini berlanjut ke pelaminan.</p><p>Selesaikan quest untuk mengenal kami, dapatkan tiket acara, dan kumpulkan badge. Info acara juga bisa dibuka kapan saja lewat ikon kalender di pojok kanan atas.</p>` }
+        ];
+        let i = 0;
+        const render = () => {
+          body.innerHTML = `
+            <div class="dialog" id="dlg" role="button" tabindex="0" aria-label="Lanjut dialog"><span class="speaker">${lines[i].who}</span>${lines[i].html}${i < lines.length - 1 ? '<iconify-icon class="more" icon="lucide:chevron-down"></iconify-icon>' : ''}</div>
+            <div class="steps">${lines.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
+            ${i < lines.length - 1 ? '<button class="btn gold block" id="next">Lanjut</button>' : claimBtn('prolog', 'Mulai petualangan · +50 XP')}`;
+          const adv = () => { if (i < lines.length - 1) { i++; render(); } };
+          $('#dlg', body).addEventListener('click', adv);
+          $('#dlg', body).addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); adv(); } });
+          const n = $('#next', body); if (n) n.addEventListener('click', adv);
+          wireClaim(body, 'prolog');
+        };
+        render();
+      },
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+      hero(body) {
+        const hero = (k, av, role, roleIcon, nick, full, ortu, from, stats) => `
+          <div class="hero ${k}">
+            <div class="hero-top">
+              <div class="portrait"><img alt="Avatar ${nick}" src="${av}"></div>
+              <div><span class="role"><iconify-icon icon="${roleIcon}"></iconify-icon>${role}</span><h3>${nick}</h3><div class="full">${full}</div></div>
+            </div>
+            <p class="ortu">${ortu}</p>
+            <div class="from"><iconify-icon icon="lucide:map-pin"></iconify-icon>${from}</div>
+            <div class="stats">${stats.map(([n, v]) => `<div class="stat">${n}<span class="bar"><i style="width:${v}%"></i></span><b>${v}</b></div>`).join('')}</div>
+          </div>`;
+        body.innerHTML = `
+          <p class="stage-lead">Duo ini sudah <b>match</b>. Kenali hero-nya sebelum masuk arena.</p>
+          <div class="brs-band" style="background:rgba(255,209,102,.12);color:#ffe7b0"><span><iconify-icon icon="game-icons:treasure-map"></iconify-icon> Lore: dua hero dari Jember dan Wonogiri, dipertemukan di Mamuju, Sulawesi Barat.</span></div>
+          <div class="heroes">
+            ${hero('a', AV_A, 'Support', 'game-icons:heart-tower', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember · berkarya di Mamuju', [['Kesabaran', 98], ['Senyuman', 100], ['Heal hati', 100]])}
+            <div class="synergy"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Duo synergy +100%</div>
+            ${hero('m', AV_M, 'Tank', 'game-icons:shield', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri · berkarya di Mamuju', [['Kesetiaan', 100], ['Skill mancing', 88], ['Tanggung jawab', 100]])}
+          </div>
+          ${claimBtn('hero', 'Duo terbentuk · +100 XP')}`;
+        wireClaim(body, 'hero');
+      },
 
-    // ---------- rings (centerpiece) ----------
-    const rings = new THREE.Group();
-    rings.position.set(0, 3.4, 0);
-    scene.add(rings);
-    const gold = new THREE.MeshStandardMaterial({ color: 0xf2c66d, metalness: 1, roughness: 0.22, envMap: envTex, envMapIntensity: 1.3 });
-    const torus = new THREE.TorusGeometry(1, 0.11, 28, 96);
-    const ringA = new THREE.Group(); ringA.position.x = -0.5; rings.add(ringA);
-    ringA.add(new THREE.Mesh(torus, gold));
-    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0),
-      new THREE.MeshStandardMaterial({ color: 0xdff3ff, emissive: 0x6fa8ff, emissiveIntensity: 0.6, metalness: 0.2, roughness: 0.05, envMap: envTex, flatShading: true }));
-    gem.position.y = 1.18; gem.scale.y = 1.3; ringA.add(gem);
-    const ringB = new THREE.Mesh(torus, gold); ringB.position.x = 0.5; ringB.rotation.y = 1.1; rings.add(ringB);
-    const ringGlow = glow(0xffcf8a, 7, 0.35); rings.add(ringGlow);
-
-    // floating crystals around the rings
-    const crystals = [];
-    {
-      const mat = new THREE.MeshStandardMaterial({ color: 0x8a6cff, emissive: 0x4a2bd0, emissiveIntensity: 1, roughness: 0.3, flatShading: true });
-      for (let i = 0; i < 6; i++) {
-        const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), mat);
-        c.scale.y = 1.6;
-        c.add(glow(0x9a7bff, 1.4, 0.5));
-        scene.add(c);
-        crystals.push(c);
-      }
-    }
-
-    // ---------- statistics island ----------
-    const island = new THREE.Group();
-    island.position.set(-9, 0, -3);
-    island.rotation.y = 0.3;
-    scene.add(island);
-    {
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.9, 1, 9), std(0x2f5141));
-      base.position.y = -0.3; island.add(base);
-      const plate = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.06, 1.2), std(0xdde6f0, { roughness: 0.5 }));
-      plate.position.y = 0.23; island.add(plate);
-      [[-2.2, -1.9], [2.3, -1.6], [-0.6, -2.4]].forEach(([x, z], i) => {
-        const tr = new THREE.Group();
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.5, 5), std(0x5a3d2b));
-        trunk.position.y = 0.45;
-        const leaves = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.2 + i * 0.2, 6), std(0x2e6b4a));
-        leaves.position.y = 1.2 + i * 0.1;
-        tr.add(trunk, leaves); tr.position.set(x, 0, z); island.add(tr);
-      });
-    }
-    const barTargets = [1.2, 1.9, 2.5, 3.3, 4.2];
-    const barColors = [0x2a7de1, 0x43a047, 0xf39c12, 0x2a7de1, 0xe8c27a];
-    const bars = [], dots = [];
-    const barGeo = new THREE.BoxGeometry(0.5, 1, 0.5); barGeo.translate(0, 0.5, 0);
-    const dotMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
-    barTargets.forEach((h, i) => {
-      const c = new THREE.Color(barColors[i]);
-      const b = new THREE.Mesh(barGeo, std(c, { emissive: c.clone().multiplyScalar(0.3), roughness: 0.5 }));
-      b.position.set(-1.6 + i * 0.8, 0.26, 0);
-      b.scale.y = 0.05;
-      island.add(b); bars.push(b);
-      const d = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), dotMat);
-      island.add(d); dots.push(d);
-    });
-    const trendGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(15), 3));
-    island.add(new THREE.Line(trendGeo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })));
-
-    function makeLabel(l1, l2) {
-      const c = document.createElement('canvas'); c.width = 1024; c.height = 300;
-      const x = c.getContext('2d');
-      x.textAlign = 'center'; x.textBaseline = 'middle';
-      const g = x.createLinearGradient(0, 40, 0, 150);
-      g.addColorStop(0, '#fff1c9'); g.addColorStop(1, '#d9a650');
-      x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 18;
-      x.font = '700 70px Cinzel, Georgia, serif'; x.fillStyle = g; x.fillText(l1, 512, 100);
-      if (l2) { x.font = '500 48px Inter, sans-serif'; x.fillStyle = '#dbe7ff'; x.fillText(l2, 512, 205); }
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
-      sp.scale.set(5.2, 5.2 * 300 / 1024, 1);
-      return sp;
-    }
-    Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]).then(() => {
-      const label = makeLabel('SENSUS CINTA 2027', '1 rumah tangga baru');
-      label.position.set(0, 5.5, 0);
-      island.add(label);
-    });
-
-    // ---------- boat with two anglers ----------
-    const boat = new THREE.Group();
-    boat.position.set(6, 0, -1);
-    boat.rotation.y = 0.4;
-    scene.add(boat);
-    {
-      const sh = new THREE.Shape();
-      sh.moveTo(-1.5, 0.35); sh.lineTo(1.75, 0.45); sh.lineTo(1.1, -0.25); sh.lineTo(-1.15, -0.25); sh.lineTo(-1.5, 0.35);
-      const hullGeo = new THREE.ExtrudeGeometry(sh, { depth: 1.2, bevelEnabled: false });
-      hullGeo.translate(0, 0, -0.6);
-      hullGeo.rotateY(Math.PI / 2); // bow points toward -z
-      const hull = new THREE.Mesh(hullGeo, std(0x8b5a3c));
-      boat.add(hull);
-      const floor = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.05, 2.7), std(0x4e3122));
-      floor.position.y = 0.22; boat.add(floor);
-      const seat = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.08, 0.35), std(0xa77450));
-      seat.position.set(0, 0.36, 0.2); boat.add(seat);
-    }
-    const skin = std(0xe2b48c);
-    function person(shirt, hair, longHair) {
-      const g = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.28, 4, 8), std(shirt));
-      body.position.y = 0.66;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), skin);
-      head.position.y = 1.04;
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.152, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), std(hair));
-      cap.position.set(0, 1.06, -0.02);
-      g.add(body, head, cap);
-      if (longHair) {
-        const lh = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.24, 4, 8), std(hair));
-        lh.position.set(0, 0.88, -0.09); g.add(lh);
-      }
-      return g;
-    }
-    const mon = person(0x2a7de1, 0x1d1410, false); mon.position.set(-0.3, 0, 0.2); boat.add(mon);
-    const and = person(0xe07a9a, 0x2b1a12, true); and.position.set(0.3, 0, 0.2); boat.add(and);
-
-    // lantern
-    {
-      const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.14), new THREE.MeshBasicMaterial({ color: 0xffc070, toneMapped: false }));
-      lantern.position.set(0, 0.5, -1.1); boat.add(lantern);
-      lantern.add(glow(0xffa94d, 1.8, 0.8));
-      const pl = new THREE.PointLight(0xffb060, 10, 8, 1.6); pl.position.set(0, 0.8, -0.9); boat.add(pl);
-    }
-
-    // rods, lines, bobbers
-    const anglers = [];
-    function addRod(hand, tip) {
-      const a = new THREE.Vector3(...hand), b = new THREE.Vector3(...tip);
-      const dir = b.clone().sub(a); const len = dir.length();
-      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.028, len, 5), std(0x3b2a1e));
-      rod.position.copy(a).addScaledVector(dir, 0.5);
-      rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-      boat.add(rod);
-      const tipObj = new THREE.Object3D(); tipObj.position.copy(b); boat.add(tipObj);
-      const lineGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
-      const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xe8eefc, transparent: true, opacity: 0.6 }));
-      scene.add(line);
-      const bob = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff4d4d, toneMapped: false }));
-      scene.add(bob);
-      anglers.push({ tipObj, line, bob, next: 2 + Math.random() * 4, dipT: -1 });
-    }
-    addRod([-0.42, 0.74, 0.35], [-1.9, 1.7, 1.5]);
-    addRod([0.42, 0.74, 0.35], [1.9, 1.7, 1.5]);
-
-    // ---------- splash rings ----------
-    const splashes = [];
-    for (let i = 0; i < 10; i++) {
-      const m = new THREE.Mesh(new THREE.RingGeometry(0.15, 0.22, 32),
-        new THREE.MeshBasicMaterial({ color: 0xcfe3ff, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
-      m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m);
-      splashes.push({ m, life: 1 });
-    }
-    function splash(x, z, t) {
-      const s = splashes.find((s) => s.life >= 1) || splashes[0];
-      s.life = 0; s.m.visible = true; s.m.position.set(x, waveH(x, z, t) + 0.03, z);
-    }
-
-    // ---------- jumping fish ----------
-    const fishes = [];
-    {
-      const bodyGeo = new THREE.SphereGeometry(0.2, 8, 6); bodyGeo.scale(0.6, 0.9, 1.6);
-      const tailGeo = new THREE.ConeGeometry(0.2, 0.32, 4); tailGeo.rotateX(Math.PI / 2); tailGeo.scale(0.25, 1, 1); tailGeo.translate(0, 0, -0.42);
-      [0xf08a3c, 0xc0ccd8, 0xf2b84b].forEach((col) => {
-        const mat = std(col, { metalness: 0.3, roughness: 0.4 });
-        const f = new THREE.Group();
-        f.add(new THREE.Mesh(bodyGeo, mat), new THREE.Mesh(tailGeo, mat));
-        f.visible = false; scene.add(f);
-        fishes.push({ f, active: false, next: 1 + Math.random() * 4, t0: 0, dur: 1.1, a: new THREE.Vector3(), b: new THREE.Vector3(), h: 1 });
-      });
-    }
-    const fishPos = (o, s, out) => out.set(
-      THREE.MathUtils.lerp(o.a.x, o.b.x, s),
-      -0.3 + 4 * o.h * s * (1 - s),
-      THREE.MathUtils.lerp(o.a.z, o.b.z, s)
-    );
-
-    // ---------- fireflies ----------
-    const ffCount = mobile ? 70 : 140;
-    const ffBase = new Float32Array(ffCount * 3), ffPos = new Float32Array(ffCount * 3), ffPh = new Float32Array(ffCount);
-    for (let i = 0; i < ffCount; i++) {
-      ffBase.set([(Math.random() - 0.5) * 40, 0.4 + Math.random() * 6, -16 + Math.random() * 26], i * 3);
-      ffPh[i] = Math.random() * 10;
-    }
-    const ffGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
-    scene.add(new THREE.Points(ffGeo, new THREE.PointsMaterial({ size: 0.22, map: GLOW, color: 0xffd98a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })));
-
-    // ---------- camera path ----------
-    const V = (x, y, z) => new THREE.Vector3(x, y, z);
-    const camCurve = new THREE.CatmullRomCurve3([
-      V(0, 5.5, 19),    // cover
-      V(0, 3.8, 10.5),  // pembuka
-      V(1.6, 3.6, 6.2), // mempelai
-      V(-4.5, 3.6, 7.5),// statistik
-      V(10.5, 2.6, 6.5),// acara
-      V(3, 1.4, 7),     // pesan
-      V(0, 7, 22)       // penutup
-    ], false, 'centripetal');
-    const lookCurve = new THREE.CatmullRomCurve3([
-      V(0, 2.6, -6), V(0, 3.4, 0), V(0, 3.4, 0), V(-9, 2.2, -3), V(6, 0.7, -1), V(4, 0.6, -6), V(0, 2.5, -10)
-    ], false, 'centripetal');
-
-    function scrollU() {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      const p = max > 0 ? scrollY / max : 0;
-      const a = S.anchors;
-      if (p <= a[0]) return 0;
-      for (let i = 0; i < a.length - 1; i++) {
-        if (p <= a[i + 1]) return i + (p - a[i]) / Math.max(1e-4, a[i + 1] - a[i]);
-      }
-      return a.length - 1;
-    }
-
-    const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-    if (!reduced) addEventListener('pointermove', (e) => {
-      pointer.x = (e.clientX / innerWidth) * 2 - 1;
-      pointer.y = (e.clientY / innerHeight) * 2 - 1;
-    }, { passive: true });
-
-    function resize() {
-      const w = innerWidth, h = innerHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.fov = camera.aspect < 0.75 ? 66 : 50;
-      camera.updateProjectionMatrix();
-    }
-    addEventListener('resize', resize);
-    resize();
-
-    // ---------- animate ----------
-    const clock = new THREE.Clock();
-    const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), tmpC = new THREE.Vector3(), look = new THREE.Vector3();
-    let uSmooth = 0, openT = 0, grow = 0, first = true;
-    const ease = (k) => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-
-    function frame() {
-      const dt = Math.min(clock.getDelta(), 0.05);
-      const t = clock.elapsedTime * (reduced ? 0.4 : 1);
-
-      // camera
-      const u = S.opened ? scrollU() : 0;
-      uSmooth += (u - uSmooth) * Math.min(1, dt * 3);
-      if (S.opened) openT = Math.min(1, openT + dt / 2.2);
-      const param = THREE.MathUtils.lerp(0, (1 + uSmooth) / 6, ease(openT));
-      camCurve.getPointAt(param, camera.position);
-      lookCurve.getPointAt(param, look);
-      if (!S.opened) { camera.position.x += Math.sin(t * 0.15) * 2; camera.position.y += Math.sin(t * 0.2) * 0.3; }
-      if (camera.aspect < 0.75) look.y -= 0.6;
-      pointer.sx += (pointer.x - pointer.sx) * Math.min(1, dt * 2);
-      pointer.sy += (pointer.y - pointer.sy) * Math.min(1, dt * 2);
-      camera.position.x += pointer.sx * 0.5;
-      camera.position.y -= pointer.sy * 0.3;
-      camera.position.y = Math.max(camera.position.y, waveH(camera.position.x, camera.position.z, t) + 0.6);
-      camera.lookAt(look);
-
-      waterMat.uniforms.uTime.value = t;
-
-      // rings + crystals
-      rings.rotation.y = Math.sin(t * 0.4) * 0.6;
-      rings.position.y = 3.4 + Math.sin(t * 1.2) * 0.12;
-      ringGlow.material.opacity = 0.3 + Math.sin(t * 2) * 0.06;
-      gem.rotation.y = t * 1.5;
-      crystals.forEach((c, i) => {
-        const a = (i / crystals.length) * Math.PI * 2 + t * 0.3;
-        c.position.set(Math.cos(a) * 2.5, 3.4 + Math.sin(t * 1.5 + i) * 0.35, Math.sin(a) * 2.5);
-        c.rotation.y = t * 1.2 + i;
-      });
-
-      // bars grow when the stats section is reached
-      const want = THREE.MathUtils.smoothstep(uSmooth, 1.2, 1.9);
-      grow = Math.max(grow, want);
-      bars.forEach((b, i) => {
-        const k = THREE.MathUtils.clamp(grow * 1.6 - i * 0.15, 0, 1);
-        b.scale.y = 0.05 + barTargets[i] * ease(k);
-        const y = 0.26 + b.scale.y + 0.18;
-        dots[i].position.set(b.position.x, y, 0);
-        trendGeo.attributes.position.setXYZ(i, b.position.x, y, 0);
-      });
-      trendGeo.attributes.position.needsUpdate = true;
-
-      // boat bobbing
-      boat.position.y = waveH(6, -1, t) * 0.9 - 0.02;
-      boat.rotation.z = Math.sin(t * 0.9) * 0.04;
-      boat.rotation.x = Math.sin(t * 1.1) * 0.03;
-      anglers.forEach((A) => {
-        A.tipObj.getWorldPosition(tmpA);
-        tmpB.set(tmpA.x - boat.position.x, 0, tmpA.z - boat.position.z).normalize().multiplyScalar(0.5);
-        const bx = tmpA.x + tmpB.x, bz = tmpA.z + tmpB.z;
-        if (t > A.next && A.dipT < 0) { A.dipT = 0; splash(bx, bz, t); }
-        let dip = 0;
-        if (A.dipT >= 0) {
-          A.dipT += dt;
-          dip = Math.sin(Math.min(1, A.dipT / 0.7) * Math.PI) * 0.16;
-          if (A.dipT > 0.7) { A.dipT = -1; A.next = t + 3 + Math.random() * 5; }
-        }
-        A.bob.position.set(bx, waveH(bx, bz, t) + 0.04 - dip, bz);
-        const p = A.line.geometry.attributes.position;
-        p.setXYZ(0, tmpA.x, tmpA.y, tmpA.z);
-        p.setXYZ(1, bx, A.bob.position.y + 0.06, bz);
-        p.needsUpdate = true;
-      });
-
-      // fish
-      fishes.forEach((o) => {
-        if (!o.active && t > o.next) {
-          const x = -2 + Math.random() * 12, z = -10 + Math.random() * 7;
-          const ang = Math.random() * Math.PI * 2, dist = 1.6 + Math.random();
-          o.a.set(x, 0, z); o.b.set(x + Math.cos(ang) * dist, 0, z + Math.sin(ang) * dist);
-          o.h = 0.9 + Math.random() * 0.6; o.t0 = t; o.active = true; o.f.visible = true;
-          splash(x, z, t);
-        }
-        if (o.active) {
-          const s = (t - o.t0) / o.dur;
-          if (s >= 1) {
-            o.active = false; o.f.visible = false; o.next = t + 1.5 + Math.random() * 4;
-            splash(o.b.x, o.b.z, t);
+      sensus(body) {
+        const Q = [
+          { q: 'Berapa rumah tangga baru yang tercatat pada 12 Januari 2027?', o: ['0', '1', '2'], a: 1, e: 'Tepat! Dua responden, satu rumah tangga baru.' },
+          { q: 'Di kota mana Andine dan Monanta pertama kali bertemu?', o: ['Jember, Jawa Timur', 'Mamuju, Sulawesi Barat', 'Wonogiri, Jawa Tengah'], a: 1, e: 'Benar! Keduanya sama-sama berkarya di Mamuju, dan di sanalah mereka dipertemukan.' },
+          { q: 'Apa status angka pada rilis Sensus Cinta ini?', o: ['Angka sementara', 'Angka sangat sementara', 'Angka tetap'], a: 2, e: 'Betul, angka tetap. Tidak ada revisi.' }
+        ];
+        let i = 0, wrong = 0;
+        const render = () => {
+          if (i >= Q.length) {
+            body.innerHTML = `
+              <div class="brs-band"><span>Berita Resmi Statistik</span><span>No. 01/01/Th. I · 2027</span></div>
+              <div style="text-align:center;padding:8px 0">
+                <iconify-icon icon="game-icons:checked-shield" style="font-size:64px;color:var(--epic)"></iconify-icon>
+                <p style="font:800 22px 'Exo 2';margin:8px 0 4px">${wrong === 0 ? 'Perfect! 3/3' : 'Kuis selesai'}</p>
+                <p class="stage-lead">Rumah tangga baru: <b>1</b>. Tingkat respons “saya bersedia”: <b>100%</b>. Sumber: hati kedua mempelai, data diolah di Mamuju.</p>
+              </div>
+              ${claimBtn('sensus', 'Kirim hasil pencacahan · +150 XP')}`;
+            wireClaim(body, 'sensus');
             return;
           }
-          fishPos(o, s, o.f.position);
-          fishPos(o, Math.min(1, s + 0.03), tmpC);
-          o.f.lookAt(tmpC);
-        }
-      });
+          const it = Q[i];
+          body.innerHTML = `
+            <div class="brs-band"><span>Berita Resmi Statistik</span><span>Sensus Cinta 2027</span></div>
+            <div class="q-count"><span>Pertanyaan ${i + 1} dari ${Q.length}</span><span>${wrong ? 'Salah: ' + wrong : ''}</span></div>
+            <div class="q-text">${it.q}</div>
+            <div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${'ABC'[k]}</span>${o}</button>`).join('')}</div>
+            <div id="ex" aria-live="polite"></div>`;
+          body.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+            const k = +b.dataset.k;
+            if (k === it.a) {
+              b.classList.add('ok');
+              body.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
+              $('#ex', body).innerHTML = `<div class="explain">${it.e}</div><button class="btn cyan block" style="margin-top:12px" id="nx">${i < Q.length - 1 ? 'Pertanyaan berikutnya' : 'Lihat hasil'}</button>`;
+              $('#nx', body).addEventListener('click', () => { i++; render(); });
+              $('#nx', body).focus({ preventScroll: false });
+            } else {
+              wrong++;
+              b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+              $('#ex', body).innerHTML = '<div class="explain bad">Belum tepat, coba jawaban lain.</div>';
+            }
+          }));
+        };
+        render();
+      },
 
-      // splashes
-      splashes.forEach((s) => {
-        if (s.life >= 1) return;
-        s.life = Math.min(1, s.life + dt / 1.2);
-        s.m.scale.setScalar(1 + s.life * 6);
-        s.m.material.opacity = (1 - s.life) * 0.7;
-        if (s.life >= 1) s.m.visible = false;
-      });
+      mancing(body) {
+        if (state.done.mancing) { body.innerHTML = ticketHtml() + claimBtn('mancing', ''); return; }
+        body.innerHTML = `
+          <p class="stage-lead">Ketuk <b>TARIK!</b> saat penanda putih berada di <b>zona hijau</b>. Tiga kali tepat, ikannya tertangkap.</p>
+          <div class="pond" id="pond">
+            <div class="sun"></div>
+            <iconify-icon class="rod" icon="game-icons:fishing-pole"></iconify-icon>
+            <div class="line"></div>
+            <div class="bob"></div>
+            <div class="fish"><iconify-icon icon="game-icons:angler-fish"></iconify-icon></div>
+            <div class="strike">STRIKE!</div>
+          </div>
+          <div class="catch"><span>Tarikan tepat</span><div class="pips" id="pips"><i>✓</i><i>✓</i><i>✓</i></div></div>
+          <div class="track" id="track"><div class="zone" id="zone"></div><div class="marker" id="marker"></div></div>
+          <div class="feedback" id="fb" aria-live="polite"></div>
+          <button class="btn gold big block" id="pull"><iconify-icon icon="game-icons:fishing-hook"></iconify-icon>Tarik!</button>
+          <div style="text-align:center"><button class="link-btn" id="skip">Lewati mini-game</button></div>`;
+        const zone = $('#zone', body), marker = $('#marker', body), fb = $('#fb', body), track = $('#track', body), pond = $('#pond', body);
+        const pips = body.querySelectorAll('#pips i');
+        let pos = 0, dir = 1, hits = 0, zl = 0, zw = 0, raf = 0, last = performance.now(), over = false;
+        const newZone = () => { zw = 28 - hits * 6; zl = 8 + Math.random() * (84 - zw); zone.style.left = zl + '%'; zone.style.width = zw + '%'; };
+        const loop = (now) => {
+          const dt = Math.min(0.05, (now - last) / 1000); last = now;
+          pos += dir * (62 + hits * 22) * dt;
+          if (pos >= 100) { pos = 100; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; }
+          marker.style.left = pos + '%';
+          raf = requestAnimationFrame(loop);
+        };
+        newZone(); raf = requestAnimationFrame(loop);
+        const win = () => {
+          over = true; cancelAnimationFrame(raf);
+          pond.classList.add('caught');
+          fb.className = 'feedback ok'; fb.textContent = 'Ikan tertangkap! Ada tiket di mulutnya…';
+          boom({ particleCount: 60, origin: { y: 0.4 } });
+          const t = setTimeout(() => {
+            body.innerHTML = `<p class="stage-lead" style="text-align:center"><b>Tiket undangan</b> berhasil didapat!</p>${ticketHtml()}${claimBtn('mancing', 'Simpan tiket · +200 XP')}`;
+            wireClaim(body, 'mancing');
+          }, 1400);
+          cleanup = () => clearTimeout(t);
+        };
+        const pull = () => {
+          if (over) return;
+          pond.classList.remove('tug'); void pond.offsetWidth; pond.classList.add('tug');
+          if (pos >= zl && pos <= zl + zw) {
+            hits++;
+            pips[hits - 1].classList.add('on');
+            if (navigator.vibrate) navigator.vibrate(30);
+            if (hits >= 3) return win();
+            fb.className = 'feedback ok'; fb.textContent = ['Mantap! Terus tarik!', 'Hampir dapat!'][hits - 1];
+            newZone();
+          } else {
+            fb.className = 'feedback no'; fb.textContent = 'Lepas! Tunggu penanda masuk zona hijau.';
+            track.classList.remove('miss'); void track.offsetWidth; track.classList.add('miss');
+          }
+        };
+        $('#pull', body).addEventListener('click', pull);
+        $('#skip', body).addEventListener('click', () => { if (over) return; pips.forEach((p) => p.classList.add('on')); win(); });
+        cleanup = () => cancelAnimationFrame(raf);
+      },
 
-      // fireflies
-      for (let i = 0; i < ffCount; i++) {
-        const ph = ffPh[i];
-        ffPos[i * 3] = ffBase[i * 3] + Math.sin(t * 0.3 + ph) * 0.8;
-        ffPos[i * 3 + 1] = ffBase[i * 3 + 1] + Math.sin(t * 0.5 + ph * 2) * 0.4;
-        ffPos[i * 3 + 2] = ffBase[i * 3 + 2] + Math.cos(t * 0.25 + ph) * 0.8;
+      strategi(body) {
+        const did = state.tasks;
+        const render = () => {
+          const ready = did.cal || did.map;
+          body.innerHTML = `
+            <p class="stage-lead">Pemain pro tidak pernah telat. Selesaikan <b>minimal satu</b> misi di bawah.</p>
+            <div class="task ${did.cal ? 'done' : ''}">
+              <div class="q-ic"><iconify-icon icon="${did.cal ? 'lucide:circle-check' : 'game-icons:stopwatch'}"></iconify-icon></div>
+              <div><strong>Simpan tanggal</strong><span>Selasa, 12 Januari 2027 · 10.00 WIB</span></div>
+              <a class="btn cyan" data-t="cal" href="${CAL}" target="_blank" rel="noopener">Simpan</a>
+            </div>
+            <div class="task ${did.map ? 'done' : ''}">
+              <div class="q-ic"><iconify-icon icon="${did.map ? 'lucide:circle-check' : 'game-icons:treasure-map'}"></iconify-icon></div>
+              <div><strong>Cek rute</strong><span>Dira Rustic Kencong, Jember</span></div>
+              <a class="btn cyan" data-t="map" href="${MAPS}" target="_blank" rel="noopener">Rute</a>
+            </div>
+            <div class="info-strip" style="margin-top:6px"><h3>Hitung mundur</h3><div class="cd" data-cd></div></div>
+            ${state.done.strategi ? claimBtn('strategi', '') : `<button class="btn gold block" data-claim="strategi" style="margin-top:16px" ${ready ? '' : 'disabled'}>${ready ? 'Strategi siap · +100 XP' : 'Selesaikan satu misi dulu'}</button>`}`;
+          body.querySelectorAll('[data-t]').forEach((a) => a.addEventListener('click', () => {
+            did[a.dataset.t] = true; save(); setTimeout(render, 300);
+          }));
+          tickAll();
+          wireClaim(body, 'strategi');
+        };
+        render();
+      },
+
+      final(body) {
+        body.innerHTML = `
+          <div class="scroll">
+            <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+            <p style="margin:0">Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+            <div class="fam">
+              <div><small>Keluarga mempelai wanita</small>Bapak Setyo Wahyudi &amp; Ibu Nuryanti</div>
+              <div><small>Keluarga mempelai pria</small>Bapak Karman &amp; Ibu Sri Endang Lestari</div>
+            </div>
+          </div>
+          ${state.done.final
+            ? '<button class="btn gold block" id="again" style="margin-top:16px"><iconify-icon icon="game-icons:laurel-crown"></iconify-icon>Lihat layar Victory</button>'
+            : '<button class="btn gold big block" data-claim="final" style="margin-top:16px"><iconify-icon icon="lucide:heart-handshake"></iconify-icon>Aamiin, kirim doa restu</button>'}`;
+        wireClaim(body, 'final', () => setTimeout(openVictory, 400));
+        const again = $('#again', body);
+        if (again) again.addEventListener('click', () => { closeSheet($('#stage')); openVictory(); });
       }
-      ffGeo.attributes.position.needsUpdate = true;
+    };
 
-      renderer.render(scene, camera);
-      if (first) { first = false; S.ready(); }
-      requestAnimationFrame(frame);
+    function ticketHtml() {
+      return `<div class="ticket">
+        <div class="t-head"><span>Tiket Undangan · VIP</span><span>Duo Queue</span></div>
+        <div class="t-date"><b>12</b><span>Selasa<br>Januari 2027</span></div>
+        <div class="t-row"><iconify-icon icon="lucide:clock"></iconify-icon>10.00 WIB – selesai</div>
+        <div class="t-row"><iconify-icon icon="lucide:map-pin"></iconify-icon>Dira Rustic Kencong, Jember</div>
+        <div class="t-row"><iconify-icon icon="lucide:sparkles"></iconify-icon>Akad nikah &amp; resepsi</div>
+        <div class="t-actions">
+          <a class="btn gold" href="${MAPS}" target="_blank" rel="noopener"><iconify-icon icon="lucide:navigation"></iconify-icon>Rute</a>
+          <a class="btn ghost" href="${CAL}" target="_blank" rel="noopener"><iconify-icon icon="lucide:calendar-plus"></iconify-icon>Simpan</a>
+        </div>
+      </div>`;
     }
-    requestAnimationFrame(frame);
+
+    function openInfo() {
+      $('#infoBody').innerHTML = `
+        ${ticketHtml()}
+        <div class="info-strip"><h3>Hitung mundur</h3><div class="cd" data-cd></div></div>
+        <div class="info-strip">
+          <h3>Mempelai</h3>
+          <p style="margin:0 0 10px;color:var(--muted)">Keduanya berkarya dan bertemu di Mamuju, Sulawesi Barat.</p>
+          <p style="margin:0 0 10px"><b>Andine Wahyu Agustin</b><br><span style="color:var(--muted)">Putri dari Bapak Setyo Wahyudi &amp; Ibu Nuryanti · Jember</span></p>
+          <p style="margin:0"><b>Monanta Alfiareza</b><br><span style="color:var(--muted)">Putra dari Bapak Karman &amp; Ibu Sri Endang Lestari · Wonogiri</span></p>
+        </div>
+        <p class="credits">Ikon: game-icons.net (CC BY 3.0) &amp; Lucide via Iconify · Avatar: DiceBear Lorelei (CC0) · Efek: canvas-confetti, tsParticles.</p>`;
+      tickAll();
+      openSheet($('#info'));
+    }
+
+    function openVictory() {
+      const li = levelOf(state.xp);
+      $('#victoryBody').innerHTML = `
+        <iconify-icon class="laurel" icon="game-icons:laurel-crown"></iconify-icon>
+        <div class="victory-title">VICTORY</div>
+        <span class="mvp"><iconify-icon icon="game-icons:trophy-cup"></iconify-icon>MVP: Andine &amp; Monanta</span>
+        <div class="v-stats">
+          <div><b>${state.xp}</b><small>Total XP</small></div>
+          <div><b>Lv ${li + 1}</b><small>${LEVELS[li].name}</small></div>
+          <div><b>${doneCount()}/6</b><small>Badge</small></div>
+        </div>
+        <p class="stage-lead">Terima kasih, <b>${esc(guest)}</b>. Sampai jumpa di pertandingan sesungguhnya!</p>
+        <div class="cd" data-cd></div>
+        <div class="t-actions" style="margin-top:16px">
+          <a class="btn gold" href="${MAPS}" target="_blank" rel="noopener"><iconify-icon icon="lucide:navigation"></iconify-icon>Rute</a>
+          <a class="btn ghost" href="${CAL}" target="_blank" rel="noopener"><iconify-icon icon="lucide:calendar-plus"></iconify-icon>Simpan</a>
+        </div>
+        <button class="btn ghost block" data-close style="margin-top:12px">Kembali ke daftar quest</button>`;
+      tickAll();
+      openSheet($('#victory'));
+      boom({ particleCount: 160, spread: 100 });
+      setTimeout(() => boom({ particleCount: 90, angle: 60, origin: { x: 0, y: 0.6 } }), 300);
+      setTimeout(() => boom({ particleCount: 90, angle: 120, origin: { x: 1, y: 0.6 } }), 500);
+    }
+
+    /* --------------------------------------------------------- countdown */
+    const pad = (n) => String(n).padStart(2, '0');
+    function cdHtml() {
+      let d = EVENT - Date.now();
+      if (d <= 0) return '<div style="grid-column:1/-1"><b>Hari H telah tiba!</b></div>';
+      const D = Math.floor(d / 864e5); d -= D * 864e5;
+      const H = Math.floor(d / 36e5); d -= H * 36e5;
+      const M = Math.floor(d / 6e4); d -= M * 6e4;
+      const S = Math.floor(d / 1e3);
+      return `<div><b>${D}</b><small>Hari</small></div><div><b>${pad(H)}</b><small>Jam</small></div><div><b>${pad(M)}</b><small>Menit</small></div><div><b>${pad(S)}</b><small>Detik</small></div>`;
+    }
+    function tickAll() { const h = cdHtml(); $('#cdMain').innerHTML = h; document.querySelectorAll('[data-cd]').forEach((el) => (el.innerHTML = h)); }
+    tickAll();
+    setInterval(tickAll, 1000);
+  })();
   </script>
 </body>
 </html>
