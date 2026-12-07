@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Asynchronous — PMA Interaktif</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body data-topic="async">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Pertemuan 13 &middot; Materi Pelengkap</div>
+      <h1>Bedah Video Asynchronous</h1>
+      <p>Tujuh video dari kanal <strong>AfiaKenkyu</strong> &mdash; kanal dosen pengampu sendiri. Isinya bukan tutorial umum: satu presentasi paper riset tentang navigasi robot, dan enam video yang menjadi fondasi langsung Pertemuan 14.</p>
+      <div class="meta"><span>Deep RL &middot; 45 menit</span><span>Intro Clustering &middot; 34 menit</span><span>K-means &middot; 41 menit</span></div>
+    </div>
+
+    <h2 id="daftar"><span class="num">1</span>Apa yang Sebenarnya Ada di Dalamnya</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:26%">Video</th><th style="width:12%">Durasi</th><th>Isi sebenarnya</th></tr>
+      <tr><td><strong>A Framework for DRL Navigation</strong></td><td>45:38</td><td><strong>Presentasi paper riset</strong> oleh penulisnya: Chandra Kusuma Dewa (Toyohashi University of Technology; dosen Informatika UII) bersama Prof. Jun Miura. Terbit di <strong>IEEE Access Vol. 8 (2020)</strong>. Bukan pengantar Deep RL umum.</td></tr>
+      <tr><td><strong>Introduction to Clustering</strong> Part 1&ndash;3</td><td>12:14 + 15:02 + 6:44</td><td>Pengantar unsupervised learning, definisi cluster, asal-usul dari John Snow, proximity measure, evaluasi cluster, dan taksonomi algoritma.</td></tr>
+      <tr><td><strong>K-means Clustering Algorithm</strong> Part 1&ndash;3</td><td>14:33 + 13:28 + 13:08</td><td>Algoritma dan hitungan manual, kode <em>from scratch</em> vs sklearn, analisis kelebihan dan kelemahan, elbow method, aplikasi, dan tugas.</td></tr>
+    </table></div>
+    <div class="note"><span class="tag">Catatan silabus</span>Reinforcement Learning dipelajari tuntas di <strong>Kapita Selekta</strong>, dan Neural Network di <strong>Pembelajaran Mesin Mendalam Lanjut</strong>. Di mata kuliah ini sifatnya <strong>pengayaan</strong> &mdash; yang diuji tetap materi Pertemuan 8 sampai 14.</div>
+
+    <h2 id="drl"><span class="num">2</span>Video 1 &mdash; Deep RL untuk Navigasi Robot</h2>
+    <p><strong>Pertanyaan risetnya:</strong> bisakah robot dilatih bernavigasi <strong>cepat tetapi tetap aman</strong> (<em>fast yet safe navigation</em>)? Robot harus bergerak dari posisinya menuju target berupa seorang manusia, menghindari rintangan di antaranya.</p>
+    <div class="grid g2">
+      <div class="card"><h4>Kerangka RL yang dipakai</h4>
+        <ul><li><strong>Agent</strong> (robot) berinteraksi dengan <strong>environment</strong> &rarr; terbentuk <strong>policy</strong>.</li>
+        <li><strong>Policy</strong> diimplementasikan sebagai <strong>jaringan saraf tiruan</strong>.</li>
+        <li><strong>Input</strong> = <em>state</em>, yaitu data sensor robot (laser, odometri).</li>
+        <li><strong>Output</strong> = <em>action</em>: <strong>linear velocity</strong> (maju) dan <strong>angular velocity</strong> (belok).</li>
+        <li><strong>DRL = teknik untuk melatih policy network itu.</strong></li></ul>
+        <h4>Dua kontribusi papernya</h4>
+        <p class="small" style="margin-bottom:0">Mekanisme RL standar di-<em>extend</em> di dua tempat: <strong>State Transition Checking</strong> pada <em>navigation environment</em>, dan <strong>Velocity Increment Scheduling</strong> pada <em>RL agent</em>.</p></div>
+      <div class="card" style="border-left:4px solid #b24a3a"><h4>Masalahnya: time step size</h4>
+        <ul style="margin-bottom:0"><li><strong>Time step size</strong> = rentang waktu yang diberikan untuk mengeksekusi sebuah aksi. Beri 2 detik? 3 detik? 2,5?</li>
+        <li>Merujuk <strong>Ramstedt &amp; Pal (2019)</strong>: salah satu kelemahan DRL adalah keharusan menentukan hyperparameter yang tepat &mdash; salah satunya time step size.</li>
+        <li>Merujuk <strong>Tallec dkk. (2019)</strong>: algoritma DRL <strong>tidak robus terhadap time step size</strong>. Pada DDPG, mengubah &Delta;t menghasilkan policy yang berbeda-beda.</li>
+        <li>Kalau waktu eksekusi <strong>terlalu singkat</strong>, <strong>Q function praktis berubah menjadi V function</strong> &mdash; jaringan tidak punya cukup informasi tentang aksinya.</li></ul></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9881;</span><h3>Lab 1 &mdash; Time Step Size &amp; State Transition Checking</h3><span class="hint">geser &Delta;t, matikan STC</span></div>
+      <div class="lab-body" id="lab-robot"></div>
+    </div>
+    <div class="note warn"><span class="tag">Percobaan yang menjelaskan seluruh paper</span>
+      <ol style="margin-bottom:0">
+        <li>Set &Delta;t ke <strong>0,30</strong> dengan STC <strong>aktif</strong>, jalankan. Robot menghindari rintangan dan sampai tujuan.</li>
+        <li>Naikkan &Delta;t ke <strong>1,00</strong>, STC tetap aktif. Lintasannya kasar, tetapi tabrakan tetap <strong>terdeteksi tepat waktu</strong> dan episode berakhir di titik yang benar.</li>
+        <li>Sekarang <strong>matikan STC</strong> dengan &Delta;t besar. Robot <strong>menembus rintangan</strong> tanpa environment menyadarinya. Transisi state yang dicatat menjadi salah, reward-nya salah, dan <strong>seluruh proses training ikut rusak</strong>.</li>
+        <li>Turunkan &Delta;t ke <strong>0,05</strong>. Aksi nyaris tak mengubah apa pun &mdash; inilah kondisi Q function merosot menjadi V function.</li>
+      </ol></div>
+    <div class="note"><span class="tag">Apa yang diperbaiki dari framework yang sudah ada</span><strong>OpenAI ROS</strong> adalah framework gratis (GitHub, dimuat di situs resmi ROS) untuk melatih robot dengan simulator <strong>Gazebo</strong>. Time step size-nya <strong>sudah dinamis</strong> memakai sensor odometri &mdash; tetapi ia <strong>tidak melakukan pengecekan terminal condition dengan baik</strong>. Bila robot menabrak saat aksi sedang dieksekusi, trainingnya bermasalah. Itulah celah yang ditutup paper ini.</div>
+
+    <h3>Aturan transisi State Transition Checking</h3>
+    <div class="card">
+      <p><strong>Next state menjadi terminal</strong> bila salah satu terpenuhi: (a) jarak ke obstacle &lt; konstanta tertentu; (b) jarak ke goal sudah sangat dekat; (c) jumlah step atau episode sudah terpenuhi.</p>
+      <p style="margin-bottom:0"><strong>Next state maju</strong> bila kecepatan terbaca di odometri sudah <strong>mendekati kecepatan yang diperintahkan</strong>. Bila belum, state <strong>tidak berpindah</strong> &mdash; inilah yang membuat time step size menjadi dinamis dan otomatis.</p>
+    </div>
+
+    <h2 id="curriculum"><span class="num">3</span>Velocity Increment Scheduling</h2>
+    <p>Salah satu implementasi <strong>curriculum learning</strong>: agen dilatih <strong>dari yang paling mudah ke yang paling sulit</strong>. Di kasus navigasi, <strong>mudah = kecepatan rendah</strong> dan <strong>sulit = kecepatan tinggi</strong>, karena peluang <em>collision</em> makin besar. Maka kecepatan maksimum robot <strong>dinaikkan sedikit demi sedikit</strong> selama training, bukan langsung diset tinggi.</p>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#8599;</span><h3>Lab 2 &mdash; Kenapa Bertahap Lebih Baik</h3><span class="hint">geser kecepatan akhir</span></div>
+      <div class="lab-body" id="lab-cur"></div>
+    </div>
+
+    <h3>Desain environment dan hasil eksperimen</h3>
+    <div class="grid g2">
+      <div class="card"><h4>State space (14 nilai) &rarr; action space (2 nilai)</h4>
+        <table class="tbl"><tr><th style="width:36%">Komponen</th><th>Keterangan</th></tr>
+          <tr><td>10 nilai laser sensor</td><td>tidak semua dipakai; diambil <strong>rata-ratanya</strong></td></tr>
+          <tr><td>p<sub>x</sub>, p<sub>y</sub></td><td>koordinat <strong>goal</strong></td></tr>
+          <tr><td>v<sub>t&minus;1</sub>, &omega;<sub>t&minus;1</sub></td><td>linear &amp; angular velocity <strong>sebelumnya</strong></td></tr></table>
+        <p class="small"><strong>Reward function</strong> mengikuti Sampedro dkk. (2018), dirancang dari <strong>Artificial Potential Field</strong> yang diusulkan Khatib. Reward besar saat mencapai goal, negatif besar saat menabrak; selebihnya makin dekat ke goal makin besar &mdash; sehingga robot <strong>terbimbing</strong> mendekati tujuan.</p>
+        <p class="small" style="margin-bottom:0"><strong>Algoritma:</strong> <strong>Soft Actor-Critic</strong> (Haarnoja, 2018), dipilih karena outputnya <strong>kontinu</strong>. Memakai <em>replay buffer</em>, dan terdiri dari <strong>5 neural network</strong>: 1 policy network sebagai <em>actor</em>, serta 2 Q network, 1 value network dan 1 target value network sebagai <em>critic</em>. Saat validasi, <strong>hanya policy network yang dipakai</strong>.</p></div>
+      <div class="card"><h4>Hasil</h4>
+        <table class="tbl"><tr><th style="width:38%">Metode</th><th>Success rate</th><th>Avg time to goal</th></tr>
+          <tr class="hi"><td><strong>Usulan paper</strong> (training)</td><td><strong>96,79</strong></td><td>&mdash;</td></tr>
+          <tr class="hi"><td><strong>Usulan paper</strong> (validasi)</td><td><strong>91,10</strong></td><td>16</td></tr>
+          <tr><td>gym-gazebo (validasi)</td><td>32</td><td><strong>12,89</strong></td></tr></table>
+        <ul style="margin-bottom:0" class="small">
+          <li>Menjadwalkan dari <strong>speed A &rarr; speed D</strong> (hanya <strong>linear velocity</strong> yang dijadwalkan) memberi success rate tertinggi. Bila rentang <strong>angular velocity</strong> ikut diset tinggi, success rate justru turun.</li>
+          <li>Tanpa velocity increment scheduling: <strong>makin cepat robot bernavigasi, makin rendah success rate</strong> &mdash; makin cepat berarti makin tidak aman.</li>
+          <li><strong>OpenAI ROS</strong>: time step dinamis, tetapi tidak robus terhadap terminal condition &rarr; gagal saat kecepatan tinggi.</li>
+          <li><strong>gym-gazebo</strong>: memakai <strong>fixed time step</strong> &rarr; pola success rate-nya tidak menentu. Lebih cepat sampai tujuan, tetapi success rate hanya 32.</li>
+          <li><strong>Plot trajectory:</strong> tanpa VIS pada kecepatan tinggi, lintasan <strong>berkelok-kelok</strong>. Dengan STC + VIS, lintasannya hampir sebagus pada kecepatan rendah &mdash; cepat tetapi tetap rapi.</li></ul></div>
+    </div>
+    <div class="note ok"><span class="tag">Kesimpulan penulis</span>Metode usulan bekerja baik di training maupun validasi. <strong>State Transition Checking krusial</strong> agar proses training robus terhadap berbagai kecepatan; <strong>Velocity Increment Scheduling</strong> membantu agen mempelajari task yang lebih kompleks, yaitu bernavigasi cepat dengan tingkat kesuksesan tinggi.</div>
+    <p class="small">Nama rujukan (Ramstedt &amp; Pal, Tallec, Sampedro, Khatib, Haarnoja) ditulis sesuai penyebutan lisan di video; periksa ejaan persisnya pada paper aslinya bila hendak dikutip.</p>
+
+    <h2 id="intro"><span class="num">4</span>Video 2 &mdash; Introduction to Clustering</h2>
+    <p>Tiga bagian yang menjadi <strong>fondasi langsung Pertemuan 14</strong>. Beberapa hal di sini tidak muncul di slide PPT14, jadi layak dibaca sebelum mengerjakan soal clustering.</p>
+    <div class="grid g3">
+      <div class="card"><h4>Part 1 &mdash; Intuisi</h4>
+        <p class="small">Analogi 50 mahasiswa dibagi tiga kelompok tanpa ditentukan anggotanya. Supervised = ada label (contoh: customer <em>risiko rendah</em> vs <em>risiko tinggi</em>); unsupervised = tidak ada label, yang perlu ditentukan hanya jumlah cluster.</p>
+        <p class="small" style="margin-bottom:0"><strong>Asal-usul:</strong> John Snow memetakan kematian kolera di London. <strong>Aplikasi:</strong> object detection pada self-driving car lewat image segmentation.</p></div>
+      <div class="card"><h4>Part 2 &mdash; Aplikasi &amp; proximity</h4>
+        <p class="small">Deteksi kanker payudara: memisahkan sel kanker dan sel normal lewat segmentasi. Segmentasi pelanggan dengan <em>annual income</em> dan <em>spending score</em>; titik kuning = centroid.</p>
+        <p class="small" style="margin-bottom:0"><strong>Poin terpenting:</strong> output algoritma hanya &ldquo;Cluster 1, 2, 3&rdquo;. Pekerjaannya belum selesai &mdash; langkah berikutnya adalah <strong>interpreting the clustering</strong>, yang menuntut <em>domain knowledge</em>.</p></div>
+      <div class="card"><h4>Part 3 &mdash; Evaluasi &amp; taksonomi</h4>
+        <p class="small"><strong>Intra-cluster cohesion</strong> (diukur dengan SSE) dan <strong>inter-cluster separation</strong>. Dua pendekatan menentukan jumlah cluster: ditetapkan di muka, atau dicari yang terbaik lewat <em>criterion function</em>.</p>
+        <p class="small" style="margin-bottom:0">Taksonomi: Hierarchical (divisive, agglomerative), Bayesian, dan Partitional (centroid, model-based, graph-theoretic, spectral).</p></div>
+    </div>
+
+    <h2 id="kmeans"><span class="num">5</span>Video 3 &mdash; K-means Clustering Algorithm</h2>
+    <div class="grid g2">
+      <div class="card"><h4>Part 1 &mdash; Algoritma &amp; hitungan</h4>
+        <p class="small">Diusulkan <strong>MacQueen, 1967</strong>. Tiga langkah: pilih K centroid acak &rarr; assign ke terdekat &rarr; hitung ulang centroid; ulangi sampai konvergen. Tiga kriteria konvergen: tidak ada perpindahan anggota, centroid tidak berubah, atau penurunan SSE minimum.</p>
+        <p class="small" style="margin-bottom:0">Contoh hitung 5 data dengan K = 2, lengkap sampai pengecekan konvergensi di akhir iterasi kedua &mdash; bagian yang paling sering dilewatkan mahasiswa.</p></div>
+      <div class="card" style="border-left:4px solid #0f6d8c"><h4>Part 2 &mdash; Kode dan analisis</h4>
+        <p class="small">Video menampilkan dua versi berdampingan: <strong>from scratch</strong> (kiri) dan <strong>sklearn KMeans</strong> (kanan, disebut <em>black box</em>).</p>
+        <div class="note" style="margin:0"><span class="tag">Pernyataan dosen</span>Untuk tugas, yang diminta adalah <strong>versi kiri &mdash; yang mendesain sendiri</strong>, <em>&ldquo;karena kita computer scientist&rdquo;</em>. Kode from scratch itu memakai <strong>kriteria konvergensi nomor 2</strong>: mengecek apakah centroid iterasi ini sama dengan iterasi sebelumnya.</div></div>
+    </div>
+    <div class="note warn"><span class="tag">Part 3 &mdash; tugas dan pola penilaiannya</span>
+      <p style="margin:0 0 8px">Dua dataset: citra <strong>panoramic</strong> (pemandangan pantai) dan citra <strong>biomedis</strong> dari penelitian dosen tentang <strong>deteksi kerusakan DNA</strong>, di mana clustering dipakai untuk tahap <em>image segmentation</em>, bukan klasifikasi.</p>
+      <p style="margin:0 0 8px"><strong>Yang diminta:</strong> (1) implementasi me-load citra; (2) <strong>mendesain sendiri fungsi k-means</strong>, tidak boleh dari <code>sklearn.cluster</code>; (3) terapkan dengan <strong>K = 2</strong> dan <strong>K = 3</strong>; (4) <strong>visualisasikan dan analisis</strong> hasilnya &mdash; harus ada pembahasan, bukan sekadar gambar.</p>
+      <p style="margin:0"><strong>Bonus tidak wajib:</strong> mencoba <strong>elbow method</strong> untuk mencari K terbaik tiap dataset &rarr; tambahan <strong>20 dari 100</strong>. Dikumpulkan dalam bentuk notebook Python <em>dan</em> PDF.</p></div>
+    <div class="note ok"><span class="tag">Penilaian dosen atas k-means</span>Walaupun kelemahannya banyak, k-means tetap paling banyak dipakai karena <strong>sederhana dan efisien</strong>, dan <strong>tidak ada bukti jelas bahwa metode lain lebih baik</strong>. Sebabnya: ini unsupervised &mdash; membandingkan hasil clustering itu sulit, karena <em>no one knows the correct cluster</em>.</div>
+    <p>Seluruh isi kedua playlist clustering dibahas tuntas, lengkap dengan lab interaktifnya, di <a href="clustering.html"><strong>halaman Clustering</strong></a>.</p>
+
+    <h2 id="kuis"><span class="num">6</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah mencoba mematikan State Transition Checking dan melihat akibatnya?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="fraud.html"><span>Sebelumnya</span>&larr; Fraud Detection</a><a class="next" href="clustering.html"><span>Berikutnya</span>Clustering &rarr;</a></div>
+    <footer class="ft">Sumber: PPT13 Asynchronous &mdash; tujuh video kanal AfiaKenkyu, dibedah dari transkrip resmi tiap video.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/async.js"></script>
+<script>
+PMA.init('async');
+document.addEventListener('DOMContentLoaded',()=>{
+  function labs(){ASY.robot('lab-robot');ASY.curriculum('lab-cur');}
+  labs(); PMA.onTheme(labs);
+  PMA.quiz('kuis',[
+    {q:'Apa itu <em>time step size</em> dalam konteks paper ini?',
+     opts:['Jumlah episode training','Rentang waktu yang diberikan untuk mengeksekusi satu aksi di environment','Ukuran replay buffer','Kecepatan maksimum robot'],a:1,
+     exp:'Time step size menentukan berapa lama environment diberi waktu untuk menjalankan sebuah aksi sebelum state dibaca ulang. Ia adalah <strong>hyperparameter</strong>, dan algoritma DRL terbukti <strong>tidak robus</strong> terhadapnya.'},
+    {q:'Apa yang terjadi bila time step size terlalu kecil?',
+     opts:['Robot menabrak lebih sering','Q function praktis berubah menjadi V function','Reward menjadi negatif','Policy network gagal dilatih sama sekali'],a:1,
+     exp:'Bila aksi hanya dieksekusi sangat singkat, hasilnya nyaris tidak berbeda apa pun aksinya. Akibatnya jaringan <strong>tidak punya cukup informasi tentang aksi</strong>, dan Q(s,a) merosot menjadi V(s) yang hanya bergantung state.'},
+    {q:'Apa masalah utama OpenAI ROS yang diperbaiki paper ini?',
+     opts:['Time step size-nya tetap, tidak dinamis','Tidak melakukan pengecekan terminal condition dengan baik','Tidak mendukung simulator Gazebo','Tidak bisa dipakai untuk navigasi'],a:1,
+     exp:'Time step size OpenAI ROS <strong>sudah dinamis</strong> lewat sensor odometri. Celahnya ada di <strong>terminal condition</strong>: bila robot menabrak di tengah eksekusi aksi, kejadian itu tidak tertangkap dan transisi state yang dicatat menjadi salah. Coba matikan STC di Lab 1 untuk melihatnya.'},
+    {q:'Velocity Increment Scheduling adalah implementasi dari konsep apa?',
+     opts:['Transfer learning','Curriculum learning','Federated learning','Active learning'],a:1,
+     exp:'<strong>Curriculum learning</strong>: agen dilatih dari yang paling mudah ke yang paling sulit, kesulitan dinaikkan bertahap. Di sini &ldquo;mudah&rdquo; berarti kecepatan rendah, karena peluang collision-nya kecil.'},
+    {q:'Berapa jumlah neural network dalam Soft Actor-Critic menurut video?',type:'num',ans:5,tol:0.1,
+     exp:'<strong>Lima</strong>: satu policy network sebagai <em>actor</em>, serta dua Q network, satu value network dan satu target value network sebagai <em>critic</em>. Saat validasi, hanya policy network yang dipakai.'},
+    {q:'Pada video k-means, apa yang diminta dosen untuk tugas?',
+     opts:['Memakai sklearn.cluster.KMeans agar cepat','Mendesain sendiri fungsi k-means dari nol','Hanya membuat visualisasi','Membandingkan dengan DBSCAN'],a:1,
+     exp:'Dosen menyatakan tegas bahwa yang diminta adalah versi <strong>from scratch</strong>, <em>&ldquo;karena kita computer scientist&rdquo;</em>, diterapkan pada K = 2 dan K = 3, lalu divisualisasikan <strong>dan dianalisis</strong>. Mencoba elbow method memberi bonus 20 dari 100.'},
+  ]);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Soal — PMA Interaktif</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+</head>
+<body data-topic="latihan">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Simulasi Ujian &amp; Bank Soal</div>
+      <h1>Latihan Soal</h1>
+      <p>Lima tipe soal yang benar-benar keluar di ujian After-Mid, dikerjakan tuntas langkah demi langkah &mdash; plus bank soal acak lintas materi. Kerjakan dulu di kertas, baru buka pembahasannya.</p>
+      <div class="meta"><span>5 tipe soal ujian</span><span>40+ soal bank</span><span>Pembahasan bertahap</span></div>
+    </div>
+
+    <div class="note warn"><span class="tag">Cara memakai halaman ini</span>Jangan langsung membuka pembahasan. Kerjakan dulu di kertas, lalu tekan <strong>&ldquo;Tampilkan langkah berikutnya&rdquo;</strong> satu per satu dan bandingkan dengan pekerjaanmu. Mengingat kembali jauh lebih efektif daripada membaca jawaban yang sudah jadi.</div>
+
+    <h2 id="tipe"><span class="num">1</span>Lima Tipe Soal Ujian</h2>
+    <p class="lead">Dari naskah <em>Machine Learning and Its Applications &mdash; AfterMID</em>.</p>
+    <div id="exam"></div>
+
+    <div class="note bad"><span class="tag">Perhatian: satu tipe soal di luar folder Setelah UTS</span>Soal nomor 4 menampilkan potongan kode <code>naive_bayes.CategoricalNB()</code>. <strong>Naive Bayes tidak muncul di slide PPT8 sampai PPT14 mana pun</strong> &mdash; artinya soal itu menarik materi dari sebelum UTS. Siapkan bagian itu sendiri; kanal <strong>AfiaKenkyu</strong> punya rekaman <em>Naive Bayes Classifier</em> (19:54) dan <em>Decision Tree Classifier</em> (23:54).</div>
+
+    <h2 id="bank"><span class="num">2</span>Bank Soal Acak</h2>
+    <p>Pilih materi yang ingin diuji, lalu susun latihan baru. Setiap sesi diacak ulang, jadi kamu bisa mengulang sampai mantap.</p>
+    <div id="sel"></div>
+    <div id="bankquiz" style="margin-top:16px"></div>
+
+    <h2 id="rumus"><span class="num">3</span>Lembar Rumus</h2>
+    <div class="grid g2">
+      <div class="card"><h4>Jarak</h4>
+        <div class="formula" style="font-size:16px;margin-top:0">Euclidean = &radic;(&Sigma;(x<sub>i</sub>&minus;y<sub>i</sub>)&sup2;)<br>Manhattan = &Sigma;|x<sub>i</sub>&minus;y<sub>i</sub>|<br>Minkowski = (&Sigma;|x<sub>i</sub>&minus;y<sub>i</sub>|<sup>p</sup>)<sup>1/p</sup></div>
+        <h4>Impurity</h4>
+        <div class="formula" style="font-size:16px">Gini = 1 &minus; &Sigma;p<sub>k</sub>&sup2; &nbsp;(maks 0,5 untuk 2 kelas)<br>Entropy = &minus;&Sigma;p<sub>k</sub> log<sub>2</sub> p<sub>k</sub> &nbsp;(maks 1)<br>GI(atribut) = &Sigma;<sub>v</sub> (n<sub>v</sub>/n) &middot; Gini(v)</div></div>
+      <div class="card"><h4>SVM</h4>
+        <div class="formula" style="font-size:16px;margin-top:0">margin d = 2 / &#8214;w&#8214;<br>minimalkan &frac12;&#8214;w&#8214;&sup2; + C &Sigma;&xi;<sub>i</sub><br>K(x<sub>i</sub>,x<sub>j</sub>) = &Phi;(x<sub>i</sub>) &middot; &Phi;(x<sub>j</sub>)</div>
+        <h4>Ensemble</h4>
+        <div class="formula" style="font-size:16px">Bagging: F(x) = sign(&Sigma; f<sub>i</sub>(x))<br>Bootstrap unik &asymp; 63,21%<br>&epsilon;<sub>t</sub> = &Sigma;<sub>salah</sub> D<sup>(t)</sup>(i)<br>&alpha;<sub>t</sub> = &frac12; ln((1&minus;&epsilon;<sub>t</sub>)/&epsilon;<sub>t</sub>)<br>F(x) = sign(&Sigma; &alpha;<sub>t</sub> f<sub>t</sub>(x))</div></div>
+      <div class="card"><h4>Clustering</h4>
+        <div class="formula" style="font-size:16px;margin-top:0">WCSS = &Sigma;<sub>k</sub> &Sigma;<sub>x&isin;c<sub>k</sub></sub> &#8214;x &minus; &mu;<sub>k</sub>&#8214;&sup2;<br>centroid &mu;<sub>k</sub> = rata-rata anggota<br>DBSCAN: core bila |N<sub>&epsilon;</sub>(p)| &ge; minPts</div></div>
+      <div class="card"><h4>Fraud &amp; Naive Bayes</h4>
+        <div class="formula" style="font-size:16px;margin-top:0">bps = (loss / revenue) &times; 10.000<br>s(x) = 2<sup>&minus;E[h(x)]/c(n)</sup><br>&#375; = argmax<sub>y</sub> P(y) &prod; P(x<sub>i</sub>|y)<br>Laplace: (count + 1) / (total + #kategori)</div></div>
+    </div>
+
+    <h2 id="kartu"><span class="num">4</span>Kartu Ingatan Campuran</h2>
+    <div id="fc"></div>
+
+    <div class="markdone"><p>Sudah mengerjakan kelima tipe soal tanpa membuka pembahasan?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="clustering.html"><span>Sebelumnya</span>&larr; Clustering</a><a class="next" href="index.html"><span>Kembali ke</span>Beranda &rarr;</a></div>
+    <footer class="ft">Soal diambil dari naskah ujian <em>Machine Learning and Its Applications &mdash; AfterMID</em> (Afiahayati, S.Kom., M.Cs., Ph.D.); pembahasan disusun dari slide PPT8&ndash;PPT14.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/latihan.js"></script>
+<script>
+PMA.init('latihan');
+document.addEventListener('DOMContentLoaded',()=>{
+LAT.steps('exam',[
+{t:'Soal 1 &mdash; Decision Tree: prediksi D11',
+ q:`<p>Terapkan metode decision tree untuk memprediksi <em>playtennis</em> pada <strong>D11: Outlook = Rain, Temperature = Mild, Humidity = Normal, Wind = Strong</strong>, dari 10 data latih D1&ndash;D10.</p>
+    <p class="small">Data: D1 Sunny/Hot/High/Weak/NO &middot; D2 Overcast/Hot/High/Weak/YES &middot; D3 Rain/Cool/Normal/Weak/YES &middot; D4 Overcast/Cool/Normal/Strong/YES &middot; D5 Sunny/Cool/Normal/Weak/YES &middot; D6 Sunny/Mild/Normal/Strong/YES &middot; D7 Overcast/Hot/Normal/Weak/YES &middot; D8 Sunny/Hot/High/Strong/NO &middot; D9 Rain/Mild/High/Weak/YES &middot; D10 Rain/Cool/Normal/Strong/NO</p>
+    <p class="small"><a href="decision-tree.html#gini">Buka Lab Kalkulator Gini</a> untuk memverifikasi tiap angka sendiri.</p>`,
+ s:[['Hitung Gini node induk','10 data: 7 YES, 3 NO. Gini = 1 &minus; (7/10)&sup2; &minus; (3/10)&sup2; = 1 &minus; 0,49 &minus; 0,09 = <strong>0,42</strong>.'],
+    ['Hitung GI berbobot tiap atribut','<strong>Outlook:</strong> Sunny (2:2) Gini 0,5 &middot; Overcast (3:0) Gini 0 &middot; Rain (2:1) Gini 0,4444 &rarr; 4/10(0,5) + 3/10(0) + 3/10(0,4444) = <strong>0,3333</strong>.<br>Temperature = 0,3500 &middot; Humidity = 0,3667 &middot; Wind = 0,3667.'],
+    ['Tentukan root','Gini terendah adalah <strong>Outlook (0,3333)</strong> &rarr; menjadi ROOT. Sebagian besar keunggulannya datang dari cabang Overcast yang murni.'],
+    ['Pecah cabang Rain &mdash; jalur yang dilewati D11','Cabang Rain berisi D3 (YES), D9 (YES), D10 (NO), Gini 0,4444.<br>GI(Temperature|Rain) = 0,3333 &middot; GI(Humidity|Rain) = 0,3333 &middot; <strong>GI(Wind|Rain) = 0</strong> &rarr; pilih <strong>Wind</strong>.'],
+    ['Telusuri D11','Outlook = <strong>Rain</strong> &rarr; turun ke node <strong>Wind</strong>. Wind = <strong>Strong</strong> &rarr; daun.'],
+    ['Jawaban','<strong style="font-size:17px">PlayTennis = NO.</strong> Tambahkan catatan: Temperature dan Humidity milik D11 <strong>tidak pernah diperiksa</strong> karena tidak berada di jalur itu. Menuliskan ini sering jadi nilai tambah.'],
+    ['Bila diminta pohon lengkap','Cabang Sunny: GI(Humidity|Sunny) = 0 <em>dan</em> GI(Temperature|Sunny) = 0 &mdash; <strong>seri</strong>. Pilih Humidity karena hanya menghasilkan 2 cabang sehingga pohon lebih sederhana, dan tulis alasannya. Overcast murni YES, tidak perlu dipecah.']]},
+
+{t:'Soal 2 &mdash; k-NN: dua data uji dan satu jebakan',
+ q:`<p>Tentukan kelas (Y) data uji dengan k-NN dan Euclidean distance; cari k terbaik.</p>
+    <table class="tbl"><tr><th>Data</th><th colspan="6">Training</th><th colspan="2" style="background:#fdece2">Testing</th></tr>
+    <tr><td><b>X1</b></td><td>2</td><td>1</td><td>2</td><td>3</td><td>1</td><td>3</td><td>2</td><td>1</td></tr>
+    <tr><td><b>X2</b></td><td>2</td><td>2</td><td>3</td><td>3</td><td>0</td><td>2</td><td>1</td><td>1</td></tr>
+    <tr><td><b>Y</b></td><td>&minus;1</td><td>+1</td><td>&minus;1</td><td>+1</td><td>+1</td><td>&minus;1</td><td>???</td><td>???</td></tr></table>
+    <p class="small"><a href="knn.html#cara">Buka Playground k-NN</a>, pilih <em>Dataset soal ujian</em>, lalu geser titik uji untuk memverifikasi.</p>`,
+ s:[['Baca tabelnya per kolom','Titik latih: (2,2,&minus;1), (1,2,+1), (2,3,&minus;1), (3,3,+1), (1,0,+1), (3,2,&minus;1). Titik uji: <strong>A(2,1)</strong> dan <strong>B(1,1)</strong>.'],
+    ['Hitung jarak untuk A(2,1)','(2,2) &rarr; 1,000 (&minus;1) &middot; (1,2) &rarr; &radic;2 = 1,414 (+1) &middot; (1,0) &rarr; 1,414 (+1) &middot; (3,2) &rarr; 1,414 (&minus;1) &middot; (2,3) &rarr; 2,000 (&minus;1) &middot; (3,3) &rarr; 2,236 (+1).'],
+    ['Sadari jebakannya','<strong>Tiga titik berjarak sama persis &radic;2.</strong> Pada k = 3, &ldquo;dua dari tiga yang mana&rdquo; bersifat sembarang. <strong>Tulis fakta ini di lembar jawab</strong> &mdash; itu menunjukkan kamu teliti, bukan asal menghitung.'],
+    ['Pecahkan serinya untuk A','Ambil keempatnya: &minus;1, +1, +1, &minus;1 &rarr; 2 : 2, masih seri &rarr; pakai pemecah seri tetangga paling dekat (d = 1, kelas &minus;1). k = 1 &rarr; &minus;1; k = 5 &rarr; 3 : 2 &rarr; &minus;1. <strong>Jawaban A = &minus;1</strong>, konsisten.'],
+    ['Hitung untuk B(1,1)','(1,0) &rarr; 1,000 (+1) &middot; (1,2) &rarr; 1,000 (+1) &middot; (2,2) &rarr; 1,414 (&minus;1) &middot; (2,3) &rarr; 2,236 &middot; (3,2) &rarr; 2,236 &middot; (3,3) &rarr; 2,828.<br>k = 1 &rarr; +1; k = 3 &rarr; 2 : 1 &rarr; <strong>+1</strong>; k = 5 &rarr; 2 : 3 &rarr; &minus;1.'],
+    ['Jawab &ldquo;cari k terbaik&rdquo; dengan argumen, bukan tebakan','(1) k kecil &rarr; sensitif noise; (2) k besar &rarr; tetangga memuat kelas lain &mdash; di sini N hanya 6, jadi k = 5 berarti 83% data ikut memilih; (3) pilih <strong>k ganjil</strong> agar tidak seri. Aturan praktis k &asymp; &radic;N = &radic;6 &asymp; 2,45 &rarr; <strong>k = 3</strong>.'],
+    ['Kesimpulan','<strong>A(2,1) = &minus;1 &middot; B(1,1) = +1, dengan k = 3.</strong> Sebutkan juga bahwa Euclidean menuntut normalisasi bila skala fitur berbeda jauh &mdash; di sini skalanya sudah sama, jadi tidak perlu. Nilai tambah untuk alasan itu.']]},
+
+{t:'Soal 3 &mdash; Uraian: untuk data seperti apa SVM cocok?',
+ q:`<p>Jelaskan untuk data seperti apa Support Vector Machine cocok dipakai.</p>
+    <p class="small">Soal uraian. Yang dinilai bukan panjangnya, melainkan apakah tiap sifat disertai <strong>alasan</strong>.</p>`,
+ s:[['Buka dengan prinsipnya','&ldquo;SVM mencari hyperplane dengan margin terbesar lewat strategi Structural Risk Minimization.&rdquo; Satu kalimat ini menentukan nada seluruh jawaban.'],
+    ['Cocok: klasifikasi dua kelas','Prinsip dasarnya memang biner; multiclass memerlukan One-vs-Rest atau struktur pohon.'],
+    ['Cocok: dimensi tinggi dengan sampel terbatas','Vapnik membuktikan tingkat generalisasi SVM <strong>tidak dipengaruhi dimensi vektor input</strong>, sehingga SVM tahan <em>curse of dimensionality</em>. Contoh klasik: <strong>data biomedis</strong>, yang jumlahnya sedikit dan mahal diperoleh.'],
+    ['Cocok: margin pemisah jelas, linear maupun non-linear','Yang dicari adalah hyperplane bermargin maksimum. Data non-linear ditangani <strong>kernel trick</strong>, dengan memetakan ke ruang berdimensi lebih tinggi sesuai teori Cover.'],
+    ['Cocok: numerik dan ternormalisasi, serta tidak harus terpisah sempurna','Perhitungannya berbasis dot product dan jarak, jadi skala fitur harus sebanding. Data yang tumpang tindih tetap bisa ditangani lewat <strong>soft margin</strong> dengan slack &xi; dan parameter C.'],
+    ['Tutup dengan keterbatasan','<strong>Sulit untuk jumlah sampel yang sangat besar</strong> (penyelesaian QP jadi mahal), dan <strong>multiclass masih tema riset terbuka</strong>. Menyebut batas kemampuan menunjukkan pemahaman yang matang.']]},
+
+{t:'Soal 4 &mdash; Membaca code snippet: Naive Bayes',
+ q:`<pre class="readout">from sklearn import naive_bayes
+nb = naive_bayes.CategoricalNB()
+nb.fit(X_train, y_train)
+y_pred = nb.predict(X_test)</pre>
+    <p>Jelaskan bagaimana metode machine learning pada potongan kode itu bekerja.</p>`,
+ s:[['Sebut nama metodenya dan untuk data apa','<strong>Naive Bayes untuk fitur kategorik</strong>. <code>CategoricalNB</code> menuntut fitur sudah dikodekan sebagai bilangan bulat 0, 1, 2, &hellip; (misalnya lewat <code>OrdinalEncoder</code>), bukan string mentah.'],
+    ['Tulis dasar teorinya','P(y | x) &prop; P(y) &middot; P(x<sub>1</sub>,&hellip;,x<sub>n</sub> | y). Penyebut Bayes sama untuk semua kelas sehingga boleh diabaikan saat membandingkan.'],
+    ['Jelaskan asumsi &ldquo;naive&rdquo;','Semua fitur dianggap <strong>saling bebas bila kelasnya diketahui</strong>, sehingga peluang gabungan menjadi perkalian: <strong>&#375; = argmax<sub>y</sub> P(y) &prod; P(x<sub>i</sub>|y)</strong>.'],
+    ['Jelaskan apa yang terjadi saat fit','Menghitung <strong>prior</strong> P(y) dari proporsi kelas, dan <strong>probabilitas bersyarat</strong> tiap kategori fitur per kelas. Tidak ada iterasi, tidak ada optimasi &mdash; hanya <strong>menghitung frekuensi</strong>. Itulah yang membuatnya sangat cepat dilatih; sebutkan hal ini.'],
+    ['Jelaskan apa yang terjadi saat predict','Untuk tiap baris uji, hitung posterior tiap kelas lalu ambil yang terbesar.'],
+    ['Sebut Laplace smoothing','Parameter <code>alpha</code> (default 1) ditambahkan agar kategori yang tidak pernah muncul tidak membuat seluruh perkalian menjadi <strong>nol</strong> &mdash; <em>zero-frequency problem</em>. Contoh: P(Mild|NO) = (0+1)/(3+3) = 1/6 untuk atribut Temperature yang punya 3 kategori.'],
+    ['Tutup dengan satu kelebihan dan satu keterbatasan','<strong>Cepat</strong> dan bekerja baik pada data latih sedikit maupun fitur banyak. Tetapi <strong>asumsi kebebasan antar fitur jarang benar</strong> &mdash; pada Play Tennis, Humidity dan Outlook jelas berkorelasi.']]},
+
+{t:'Soal 5 &mdash; Ensemble: uraian, parameter AdaBoost, dan hitung bagging',
+ q:`<p><strong>(a)</strong> Jelaskan algoritma bagging, boosting dan stacking beserta perbedaannya.<br>
+    <strong>(b)</strong> Jelaskan arti <code>base_classifier</code>, <code>n_estimators</code> dan <code>learning_rate</code> pada <code>AdaBoostClassifier(base_classifier, n_estimators=50, learning_rate=1.0, random_state=42)</code>.<br>
+    <strong>(c)</strong> Implementasikan bagging dengan <strong>3 bootstrap</strong> untuk data berikut, tulis prediksi akhir dan hitung akurasinya.</p>
+    <table class="tbl"><tr><th>x</th><td>2,4</td><td>3,1</td><td>3,7</td><td>4,4</td><td>5,2</td><td>5,8</td></tr>
+    <tr><th>y</th><td>+1</td><td>+1</td><td>+1</td><td>&minus;1</td><td>&minus;1</td><td>&minus;1</td></tr></table>
+    <p class="small"><a href="ensemble.html#bagging">Buka Simulator Bagging</a> untuk menjalankan bootstrap acak berulang kali.</p>`,
+ s:[['(a) Bagging','Dari data sumber berukuran m, buat T subset lewat <strong>bootstrap</strong> (<em>sampling with replacement</em>, distribusi uniform, P = 1/N). Latih satu model per subset, semuanya <strong>paralel dan independen</strong>. Gabungkan: F(x) = sign(&Sigma; f<sub>i</sub>(x)) &mdash; <strong>voting tanpa bobot</strong>. Menekan <strong>variance</strong>; tiap bootstrap memuat &plusmn;63,21% data unik.'],
+    ['(a) Boosting','Inisialisasi D<sup>(1)</sup>(i) = 1/m. Untuk t = 1..T: latih model lemah dengan distribusi D<sup>(t)</sup>, hitung &epsilon;<sub>t</sub>, hitung &alpha;<sub>t</sub> = &frac12; ln((1&minus;&epsilon;<sub>t</sub>)/&epsilon;<sub>t</sub>), <strong>naikkan bobot data yang salah</strong>, normalisasi. Hasil: F(x) = sign(&Sigma; &alpha;<sub>t</sub> f<sub>t</sub>(x)) &mdash; <strong>voting berbobot akurasi</strong>. <strong>Sekuensial</strong>, menekan <strong>bias</strong>.'],
+    ['(a) Stacking','Latih beberapa model <strong>berbeda jenis</strong> pada seluruh data dan tuning masing-masing. Prediksi mereka menjadi <strong>input bagi model baru</strong> (<em>meta-classifier</em>) yang <strong>belajar cara menggabungkan</strong>. Bisa berlapis.'],
+    ['(a) Kalimat pembeda paling padat','Bagging mengubah <strong>data</strong> dan menggabung dengan suara setara; boosting mengubah <strong>bobot data</strong> secara berurutan dan menggabung dengan suara berbobot; stacking membiarkan <strong>sebuah model lain belajar</strong> cara menggabungkan.'],
+    ['(b) base_classifier','Model <strong>lemah</strong> yang dipakai berulang sebagai batu bata ensemble &mdash; yaitu f<sub>t</sub> pada algoritma. Default sklearn: <strong>decision stump</strong> (<code>max_depth=1</code>). Syaratnya hanya satu: akurasinya <strong>&gt; 0,5</strong>, dan ia harus bisa menerima bobot sampel.'],
+    ['(b) n_estimators = 50','<strong>Jumlah maksimum model lemah</strong> yang dilatih berurutan &mdash; yaitu <strong>T</strong>. Proses bisa berhenti lebih awal bila error nol. Sesuai slide: 50 model umumnya cukup; menambah sampai 100 tidak lagi menaikkan akurasi.'],
+    ['(b) learning_rate = 1.0','Faktor penyusut yang mengalikan <strong>kontribusi &alpha;<sub>t</sub></strong> tiap model. Makin kecil &rarr; tiap model menyumbang sedikit &rarr; <strong>butuh n_estimators lebih banyak</strong>, tetapi lebih tahan overfitting. Keduanya <strong>saling tukar</strong> dan biasanya di-tuning berpasangan. (<code>random_state</code> hanya untuk reproduksibilitas.)'],
+    ['(c) Langkah 1 &mdash; buat 3 bootstrap','Ambil 6 kali <em>dengan pengembalian</em>, jadi boleh berulang dan boleh ada yang tidak terambil. Contoh: B1 = [2,4 &nbsp;2,4 &nbsp;3,1 &nbsp;4,4 &nbsp;5,2 &nbsp;5,8]; B2 = [3,1 &nbsp;3,7 &nbsp;3,7 &nbsp;4,4 &nbsp;4,4 &nbsp;5,8]; B3 = [2,4 &nbsp;3,7 &nbsp;5,2 &nbsp;5,2 &nbsp;5,8 &nbsp;5,8].'],
+    ['(c) Langkah 2 &mdash; latih satu stump per bootstrap','Ambil titik tengah antara dua kelas bersebelahan. M1: <code>if x &lt; 3,75 &rarr; +1</code>; M2: <code>if x &lt; 4,05 &rarr; +1</code>; M3: <code>if x &lt; 4,45 &rarr; +1</code>. <strong>B3 tidak memuat x = 4,4</strong>, sehingga batasnya melompat ke 4,45 &mdash; model ini akan salah di titik itu.'],
+    ['(c) Langkah 3 &mdash; tabel prediksi untuk SELURUH 6 data asli','M1: +1 +1 +1 &minus;1 &minus;1 &minus;1 &rarr; 6/6. M2: +1 +1 +1 &minus;1 &minus;1 &minus;1 &rarr; 6/6. M3: +1 +1 +1 <strong>+1</strong> &minus;1 &minus;1 &rarr; <strong>5/6</strong>.'],
+    ['(c) Langkah 4 &mdash; Sum dan Sign','Sum: +3, +3, +3, <strong>&minus;1</strong>, &minus;3, &minus;3. Sign: +1, +1, +1, &minus;1, &minus;1, &minus;1. Di x = 4,4, suara <strong>2 lawan 1</strong> memperbaiki kesalahan M3.'],
+    ['(c) Jawaban akhir','Prediksi akhir cocok sempurna dengan label asli &rarr; <strong>akurasi bagging = 6/6 = 100%</strong>, sedangkan M3 sendirian hanya 83,3%. Inilah bukti bahwa bagging <strong>menurunkan variance</strong> ketika model tunggalnya tidak stabil namun saling melengkapi.'],
+    ['(c) Catatan jujur','Karena bootstrap bersifat acak, <strong>jawaban tiap orang akan berbeda</strong> &mdash; dan itu sah. Yang dinilai adalah prosedurnya benar dan perhitungannya konsisten. Data ini terpisah sempurna antara 3,7 dan 4,4, sehingga satu-satunya kesalahan yang mungkin ada di <strong>x = 4,4</strong>.']]},
+]);
+LAT.selector('sel','bankquiz');
+PMA.cards('fc',[
+ {q:'Gini terendah atau tertinggi yang dipilih?',a:'<b>Terendah.</b> Kalau soal memakai information gain, yang dipilih yang <b>tertinggi</b> — keduanya memilih atribut yang sama.'},
+ {q:'Peluang sebuah objek terpilih dalam bootstrap?',a:'63,21%. Dari Q = (1&minus;1/N)<sup>N</sup> &rarr; 1/e &asymp; 0,368 sebagai peluang tidak terpilih.'},
+ {q:'Rumus margin SVM?',a:'d = 2 / &#8214;w&#8214;. Memaksimalkan margin = meminimalkan &#8214;w&#8214;, yang menjadikannya masalah Quadratic Programming.'},
+ {q:'&alpha;<sub>t</sub> pada AdaBoost?',a:'&alpha;<sub>t</sub> = &frac12; ln((1 &minus; &epsilon;<sub>t</sub>) / &epsilon;<sub>t</sub>). Pada &epsilon; = 0,5 maka &alpha; = 0 — model setara tebakan acak tidak mendapat hak suara.'},
+ {q:'Tiga kriteria konvergensi k-means?',a:'Tidak ada perpindahan anggota; centroid tidak berubah signifikan; penurunan SSE minimum.'},
+ {q:'Core, border, noise pada DBSCAN?',a:'Core: &ge; minPts titik dalam eps. Border: bukan core tetapi punya core dalam eps. Noise: bukan keduanya.'},
+ {q:'Kenapa ensemble gagal bila akurasi model &lt; 0,5?',a:'Karena menggabungkan model yang lebih buruk dari tebakan acak hanya memperbesar kesalahan — kurvanya berbalik turun. Itulah syarat weak learner.'},
+ {q:'Apa itu prediksi out-of-fold (OOF)?',a:'Prediksi untuk tiap baris yang dihasilkan model dari fold tempat baris itu <b>tidak</b> ikut dilatih. Berbeda dari skor CV, yang merupakan rata-rata metrik antar fold.'},
+ {q:'Kenapa fold harus dipecah per kelompok pada Spaceship Titanic?',a:'Karena anggota satu travel group berbagi kabin, keluarga dan perilaku. Fold acak membuat model melihat jawabannya — CV 0,814 vs leaderboard 0,807.'},
+ {q:'Rumus skor isolation forest?',a:'s(x) = 2<sup>&minus;E[h(x)]/c(n)</sup>. Path pendek &rarr; skor mendekati 1 (anomali); path rata-rata &rarr; sekitar 0,5 (normal).'},
+]);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hands-On & Hackathon — PMA Interaktif</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body data-topic="hackathon">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Pertemuan 10 &amp; 12 &middot; Praktik</div>
+      <h1>Hands-On &amp; Mini Hackathon</h1>
+      <p>Di sinilah seluruh teori dari Pertemuan 8 dan 9 dipakai sungguhan: Kaggle Spaceship Titanic, dari data mentah sampai berkas submission. Halaman ini membedah notebook kelompok secara utuh &mdash; termasuk satu temuan yang menyangkal mitos populer tentang ensemble.</p>
+      <div class="meta"><span>Spaceship Titanic</span><span>StratifiedGroupKFold</span><span>CatBoost</span><span>Multiseed</span></div>
+    </div>
+
+    <h2 id="jadwal"><span class="num">1</span>Aturan Main</h2>
+    <div class="grid g2">
+      <div class="card"><h4>Jadwal</h4>
+        <table class="tbl"><tr><th style="width:42%">Waktu</th><th>Kegiatan</th></tr>
+          <tr><td>Selasa 3 Nov, 08.00&ndash;09.00</td><td><strong>Hands On</strong> &mdash; notebook Google Colab</td></tr>
+          <tr><td>Selasa 3 Nov, 09.00&ndash;10.00</td><td><strong>Hackathon</strong></td></tr>
+          <tr><td>Rabu 4 Nov, 10.30</td><td><strong>Submit ke leaderboard</strong> Kaggle</td></tr>
+          <tr><td>Selasa 10 Nov, 10.00</td><td>Slide diunggah ke <strong>SIMASTER</strong></td></tr></table>
+        <p class="small" style="margin-bottom:0">Kompetisi: Kaggle <em>competition for beginners</em> <strong>Spaceship Titanic</strong>. Enam kelompok, masing-masing tiga orang; nama submission <strong>MKA-UGM-1</strong> sampai <strong>MKA-UGM-6</strong>.</p></div>
+      <div class="card"><h4>Struktur slide wajib</h4>
+        <table class="tbl"><tr><th style="width:24%">Halaman</th><th>Isi</th></tr>
+          <tr><td><strong>1</strong></td><td>Identitas</td></tr>
+          <tr><td><strong>2</strong></td><td>Job description setiap anggota</td></tr>
+          <tr><td><strong>3</strong></td><td>URL kode program</td></tr>
+          <tr><td><strong>4&ndash;5</strong></td><td>Metode</td></tr>
+          <tr><td><strong>6&ndash;7</strong></td><td>Hasil dan diskusi</td></tr></table>
+        <p class="small" style="margin-bottom:0">Hanya tujuh halaman. Artinya tiap klaim metode dan hasil harus <strong>langsung bisa dipertanggungjawabkan</strong> saat presentasi &mdash; tidak ada ruang untuk basa-basi.</p></div>
+    </div>
+
+    <h2 id="pipeline"><span class="num">2</span>Membedah Notebook, Tahap demi Tahap</h2>
+    <p>Klik tiap tahap untuk melihat apa yang dikerjakan, angka sebenarnya, dan pertanyaan yang mungkin muncul saat presentasi.</p>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9654;</span><h3>Lab 1 &mdash; Delapan Tahap Pipeline</h3><span class="hint">klik tiap tahap</span></div>
+      <div class="lab-body" id="lab-pipe"></div>
+    </div>
+
+    <h2 id="leak"><span class="num">3</span>Jebakan Validasi yang Paling Mahal</h2>
+    <p>Ini bagian terpenting dari seluruh notebook, dan pelajaran yang paling mudah dibawa ke proyek lain. Penumpang bepergian dalam <strong>kelompok</strong>, dan anggota satu kelompok berbagi kabin, keluarga, serta perilaku. Kalau satu kelompok terbelah antara data latih dan data validasi, model praktis <strong>melihat jawabannya</strong>.</p>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9888;</span><h3>Lab 2 &mdash; Simulator Kebocoran Kelompok</h3><span class="hint">geser ukuran kelompok</span></div>
+      <div class="lab-body" id="lab-leak"></div>
+    </div>
+    <div class="note warn"><span class="tag">Cara mengenalinya di proyekmu sendiri</span>Kapan pun data punya <strong>unit yang lebih besar dari satu baris</strong> &mdash; pasien dengan banyak kunjungan, pengguna dengan banyak transaksi, kalimat dari satu dokumen, foto dari satu pasien &mdash; pembagian fold acak <strong>hampir pasti bocor</strong>. Pakai <code>GroupKFold</code> atau <code>StratifiedGroupKFold</code>, dan verifikasi dengan satu baris: hitung irisan grup antara train dan test. Di notebook ini hasilnya <code>0</code>.</div>
+
+    <h2 id="model"><span class="num">4</span>Perbandingan Model</h2>
+    <p>Setiap model dievaluasi dengan <strong>fold yang sama persis</strong> agar perbandingannya adil, dan tiga model boosting diulang untuk <strong>tiga seed</strong>.</p>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9636;</span><h3>Lab 3 &mdash; Hasil CV dan Pita Signifikansi</h3><span class="hint">klik tiap batang</span></div>
+      <div class="lab-body" id="lab-models"></div>
+    </div>
+    <div class="note"><span class="tag">Pola yang terbaca</span>Linear (0,790) &lt; bagging (0,798) &lt; boosting (0,806&ndash;0,814). Urutan ini <strong>persis teori Pertemuan 9B</strong>: boosting umumnya mengungguli bagging, dan keduanya mengungguli model linear pada data tabular yang hubungannya non-linear.</div>
+    <div class="note bad"><span class="tag">Temuan jujur yang wajib disebut saat presentasi</span><strong>Ensemble justru lebih rendah dari CatBoost sendirian</strong> &mdash; 0,8101 vs 0,8140. Merata-ratakan tiga model menarik turun anggota terbaiknya, sehingga yang disubmit adalah CatBoost tunggal. Ini bukan kegagalan; ini hasil eksperimen yang sah, dan <strong>jauh lebih bernilai daripada mengklaim &ldquo;ensemble selalu lebih baik&rdquo;</strong> ketika angkamu sendiri membantahnya.</div>
+
+    <h2 id="revisi"><span class="num">5</span>Dua Catatan Revisi Kelompok 4</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:34%">Catatan dosen</th><th>Jawabannya di notebook</th></tr>
+      <tr><td><strong>&ldquo;Seed averaging &rarr; seharusnya multiseed&rdquo;</strong></td><td><code>SEEDS = [42, 7, 2024]</code>. LightGBM, XGBoost dan CatBoost <strong>dilatih ulang penuh</strong> untuk tiap seed &times; tiap fold, lalu probabilitasnya dirata-rata: <code>oof[valid_idx] += predict_proba(...)/len(seeds)</code>. Jadi 3 seed &times; 5 fold = <strong>15 pelatihan per model</strong>.</td></tr>
+      <tr><td><strong>&ldquo;Ensemble perlu diperjelas varian apa&rdquo;</strong></td><td>Varian yang dipakai: <strong>soft voting</strong> &mdash; rata-rata <em>probabilitas</em> (bukan label) dari <strong>LightGBM + XGBoost + CatBoost</strong>, lalu ambang 0,5. Random Forest, Gradient Boosting dan Logistic Regression <strong>sengaja dikeluarkan</strong> karena cenderung menarik turun rata-rata.</td></tr>
+    </table></div>
+    <div class="note ok"><span class="tag">Kalimat siap pakai saat ditanya</span>&ldquo;Ensemble yang kami pakai adalah <strong>soft voting tanpa bobot</strong> atas probabilitas dari tiga implementasi gradient boosting &mdash; LightGBM, XGBoost dan CatBoost. Model yang lebih lemah kami keluarkan karena menurunkan rata-rata. Hasilnya 0,8101, <strong>masih di bawah CatBoost tunggal 0,8140</strong>, sehingga yang kami submit adalah CatBoost.&rdquo;</div>
+
+    <h2 id="pelajaran"><span class="num">6</span>Checklist dari Umpan Balik Enam Kelompok</h2>
+    <div class="grid g2">
+      <div class="card"><h4>Validasi &amp; eksperimen</h4><ul style="margin-bottom:0">
+        <li><strong>Gunakan cross-validation</strong>, jangan hanya satu kali train/test split.</li>
+        <li>Nyatakan dengan jelas <strong>pembagian data</strong>: train/valid/test dan jumlah fold.</li>
+        <li>Beri label yang benar: hasil <strong>OOF</strong> atau hasil <strong>CV</strong> pada tiap grafik.</li>
+        <li>Pakai <strong>multiseed</strong>, bukan sekadar <em>seed averaging</em>, bila ingin menunjukkan kestabilan.</li>
+        <li>Uji signifikansi beda model dengan <strong>McNemar test</strong>, dan jelaskan bila memakai <strong>parameter sweep</strong>.</li></ul></div>
+      <div class="card"><h4>Pelaporan model</h4><ul style="margin-bottom:0">
+        <li><strong>Lakukan tuning</strong> untuk tiap model &mdash; jangan pakai default tanpa penjelasan.</li>
+        <li><strong>Tuliskan parameter terbaik</strong> hasil tuning untuk setiap model.</li>
+        <li>Perjelas <strong>varian ensemble</strong>: soft vs hard voting, ExtraTrees, CatBoost, dan seterusnya.</li>
+        <li>Jelaskan <strong>tujuan</strong> grafik feature importance, bukan sekadar menampilkannya.</li>
+        <li>Sebutkan <strong>confusion matrix dihitung pada data apa</strong> &mdash; training atau testing.</li>
+        <li><strong>Submit ulang</strong> ke leaderboard setelah model direvisi.</li></ul></div>
+    </div>
+    <details class="acc"><summary>Istilah yang ditanyakan dosen &mdash; definisi siap pakai</summary><div class="acc-body">
+      <table class="tbl"><tr><th style="width:26%">Istilah</th><th>Yang dimaksud</th></tr>
+      <tr><td><strong>Multiseed</strong></td><td>Melatih ulang pipeline <strong>penuh</strong> dengan beberapa random seed lalu melaporkan rata-rata &plusmn; simpangannya &mdash; bukan sekadar merata-ratakan prediksi beberapa seed dari satu konfigurasi.</td></tr>
+      <tr><td><strong>OOF vs CV</strong></td><td>Skor <strong>out-of-fold</strong> = prediksi untuk tiap baris dari fold tempat ia tidak dilatih. Skor CV = rata-rata metrik antar fold. Sebutkan yang mana di setiap grafik.</td></tr>
+      <tr><td><strong>Soft vs hard voting</strong></td><td><em>Hard</em> memilih label mayoritas; <em>soft</em> merata-rata probabilitas lalu mengambil argmax.</td></tr>
+      <tr><td><strong>ExtraTrees</strong></td><td><em>Extremely Randomized Trees</em> &mdash; seperti random forest, tetapi threshold split juga <strong>dipilih acak</strong>, bukan dicari yang terbaik.</td></tr>
+      <tr><td><strong>CatBoost</strong></td><td>Gradient boosting dengan penanganan <strong>fitur kategorik</strong> bawaan dan skema <em>ordered boosting</em>.</td></tr>
+      <tr><td><strong>Parameter sweep</strong></td><td>Penelusuran sistematis ruang hyperparameter (grid, random, atau Bayesian), dengan ruang pencarian dan anggaran percobaan dilaporkan.</td></tr>
+      <tr><td><strong>McNemar test</strong></td><td>Uji signifikansi beda <strong>dua classifier</strong> pada data uji yang sama, berdasarkan pola benar/salah yang berpasangan.</td></tr></table>
+    </div></details>
+
+    <h2 id="future"><span class="num">7</span>Langkah Lanjutan yang Dicatat Notebook</h2>
+    <div class="card"><ul style="margin-bottom:0">
+      <li>Tuning <strong>Optuna</strong> di atas group-CV (CatBoost <code>depth</code>, <code>learning_rate</code>, <code>l2_leaf_reg</code>).</li>
+      <li>Menambah seed, atau <strong>memberi bobot</strong> anggota ensemble sesuai akurasi CV-nya.</li>
+      <li>Imputasi <code>Age</code> dan <code>CabinNum</code> yang lebih cerdas, misalnya lewat kelompok dan tetangga kabin.</li>
+      <li><strong>Pseudo-labelling</strong> atau <strong>stacking</strong> dengan meta-model logistic regression.</li>
+      <li>Bandingkan skor group-CV dengan public leaderboard &mdash; keduanya kini seharusnya berdekatan. <strong>Bila masih jauh berbeda, percayai CV.</strong></li>
+    </ul></div>
+
+    <h2 id="kuis"><span class="num">8</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah paham kenapa group-aware CV wajib di data ini?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="ensemble.html"><span>Sebelumnya</span>&larr; Ensemble Learning</a><a class="next" href="fraud.html"><span>Berikutnya</span>Fraud Detection &rarr;</a></div>
+    <footer class="ft">Sumber: PPT10 Hands On and Hackathon &amp; PPT12 Review Presentasi (Afiahayati), serta notebook hackathon kelompok untuk Kaggle Spaceship Titanic.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/hack.js"></script>
+<script>
+PMA.init('hackathon');
+document.addEventListener('DOMContentLoaded',()=>{
+  function labs(){HACK.leak('lab-leak');HACK.models('lab-models');}
+  labs(); PMA.onTheme(labs);
+  HACK.pipeline('lab-pipe');
+  PMA.quiz('kuis',[
+    {q:'Kenapa <code>StratifiedGroupKFold</code> dipakai, bukan <code>StratifiedKFold</code> biasa?',
+     opts:['Karena datanya tidak seimbang','Karena anggota satu kelompok berbagi informasi, sehingga fold acak membuat model melihat jawabannya','Karena lebih cepat dihitung','Karena jumlah foldnya harus lima'],a:1,
+     exp:'Penumpang satu kelompok berbagi kabin, keluarga dan perilaku. Bila kelompok terbelah antara train dan validasi, skor CV menjadi terlalu optimistis &mdash; di notebook ini muncul sebagai <strong>CV 0,814 tetapi leaderboard 0,807</strong>. Data uji sebenarnya hanya berisi kelompok yang belum pernah dilihat (<code>Groups in both train and test: 0</code>).'},
+    {q:'Model mana yang akhirnya disubmit, dan mengapa?',
+     opts:['Ensemble, karena menggabungkan tiga model','CatBoost, karena CV-nya tertinggi','Random Forest, karena paling stabil','LightGBM, karena paling cepat'],a:1,
+     exp:'<strong>CatBoost</strong> dengan CV 0,8140 &mdash; tertinggi. Ensemble soft voting hanya 0,8101, <em>lebih rendah</em>. Merata-ratakan tiga model justru menarik turun anggota terbaiknya.'},
+    {q:'Apa arti kalimat &ldquo;selisih di bawah &plusmn;0,5% antar model tidak bermakna&rdquo;?',
+     opts:['Model-model itu identik','Perbedaan sekecil itu bisa saja hanya derau, jadi butuh uji statistik seperti McNemar','Model harus dilatih ulang','CV-nya salah hitung'],a:1,
+     exp:'Public leaderboard punya derau sekitar &plusmn;0,6%, dan memilih yang terbaik dari beberapa model membuat CV-nya sedikit optimistis. Maka CatBoost 0,8140, Ensemble 0,8101 dan LightGBM 0,8088 <strong>secara statistik belum tentu berbeda</strong>. Di sinilah McNemar test masuk.'},
+    {q:'Kolom <code>Group</code> dibuang dari fitur, tetapi tetap dipakai. Untuk apa?',
+     opts:['Untuk mengisi missing value saja','Sebagai kunci agregasi fitur dan kunci pembagian fold','Sebagai target kedua','Tidak dipakai sama sekali'],a:1,
+     exp:'<code>Group</code> dipakai untuk membangun <code>GroupSize</code>, <code>GroupSpentMean</code> dan sejenisnya, <em>serta</em> sebagai kunci <code>StratifiedGroupKFold</code>. Tetapi ID mentahnya dibuang dari fitur karena akan <strong>dihafal</strong> model dan mengundang overfitting.'},
+    {q:'Berapa kali tiap model boosting dilatih, dengan 3 seed dan 5 fold?',type:'num',ans:15,tol:0.1,
+     exp:'3 &times; 5 = <strong>15 pelatihan penuh per model</strong>. Itulah arti <em>multiseed</em> yang diminta dosen &mdash; melatih ulang pipeline sepenuhnya untuk tiap seed, bukan sekadar merata-ratakan prediksi dari satu konfigurasi.'},
+    {q:'Aturan &ldquo;CryoSleep = True maka pengeluaran yang hilang diisi 0&rdquo; berasal dari mana?',
+     opts:['Asumsi umum tentang data perjalanan','Bukti di data: pengeluaran maksimum penumpang cryosleep adalah 0,0','Dokumentasi Kaggle','Hasil tuning hyperparameter'],a:1,
+     exp:'Notebook memeriksanya langsung dan mencetak <code>Max total spending among CryoSleep passengers: 0.0</code>. Imputasi yang berdasar bukti di data jauh lebih kuat daripada mengisi semuanya dengan median &mdash; dan inilah salah satu sumber kenaikan akurasi terbesar di kompetisi ini.'},
+  ]);
+});
+</script>
+</body>
+</html>

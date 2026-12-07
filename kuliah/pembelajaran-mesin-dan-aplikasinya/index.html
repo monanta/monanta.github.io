@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pembelajaran Mesin dan Aplikasinya — Web Interaktif Setelah UTS</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+</head>
+<body data-topic="index">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Magister Kecerdasan Artifisial &middot; UGM</div>
+      <h1>Pembelajaran Mesin dan Aplikasinya</h1>
+      <p>Ruang belajar interaktif untuk seluruh materi <strong>setelah UTS</strong>, Pertemuan 8 sampai 14. Setiap konsep punya laboratorium yang bisa kamu mainkan sendiri: geser slider, klik data, jalankan algoritmanya langkah demi langkah, lalu uji diri dengan latihan soal bergaya ujian.</p>
+      <div class="meta"><span>7 pertemuan</span><span>26 lab interaktif</span><span>100+ soal latihan</span><span>Jalan tanpa internet</span></div>
+    </div>
+
+    <div class="progwrap">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <strong style="font-size:15px">Progres belajarmu</strong>
+        <span class="small" id="progtxt" style="margin-left:auto">0 dari 9 materi</span>
+      </div>
+      <div class="progbar"><i id="progbar"></i></div>
+      <p class="small" style="margin:0">Tersimpan otomatis di browser ini. Tandai materi sebagai selesai lewat tombol di bawah tiap halaman.</p>
+    </div>
+
+    <h2 id="materi"><span class="num">1</span>Peta Materi</h2>
+    <p class="lead">Urutannya mengikuti kuliah. Kalau waktumu sempit, tiga materi bertanda <strong>inti</strong> adalah yang paling sering keluar sebagai soal hitung.</p>
+    <div class="tiles" id="tiles"></div>
+
+    <h2 id="cara"><span class="num">2</span>Cara Memakai Situs Ini</h2>
+    <div class="grid g3">
+      <div class="card"><h3>1. Baca &rarr; mainkan</h3><p class="small">Tiap bagian teori diikuti sebuah <strong>lab</strong>. Jangan lewati labnya: menggeser slider dan melihat hasilnya berubah membuat konsep melekat jauh lebih lama daripada membaca rumus.</p></div>
+      <div class="card"><h3>2. Tebak dulu, baru klik</h3><p class="small">Sebelum menggeser kontrol, <strong>tebak</strong> apa yang akan terjadi. Rasa terkejut saat tebakan meleset itulah yang membentuk ingatan. Lab-lab di sini sengaja memancing tebakan.</p></div>
+      <div class="card"><h3>3. Uji tanpa melihat catatan</h3><p class="small">Akhiri tiap halaman dengan kuisnya, lalu kerjakan <a href="latihan.html">Latihan Soal</a>. Mengingat kembali jauh lebih efektif daripada membaca ulang.</p></div>
+    </div>
+
+    <h2 id="peta"><span class="num">3</span>Satu Gambar untuk Seluruh Materi</h2>
+    <p>Semua algoritma setelah UTS duduk di dua cabang besar machine learning. Mengetahui posisi tiap metode membuat soal uraian jauh lebih mudah dijawab.</p>
+    <div class="card" style="padding:10px">
+      <svg viewBox="0 0 900 390" style="width:100%;height:auto">
+        <defs><style>
+          .bx{rx:9;ry:9} .lb{font:600 13px system-ui;fill:#fff;text-anchor:middle}
+          .lb2{font:600 12px system-ui;fill:#16212c;text-anchor:middle}
+          .sm{font:11px system-ui;fill:#5b6572;text-anchor:middle}
+          .ln{stroke:#b9c1ca;stroke-width:1.5;fill:none}
+        </style></defs>
+        <rect class="bx" x="370" y="8" width="160" height="34" fill="#132033"/><text class="lb" x="450" y="30">Machine Learning</text>
+        <path class="ln" d="M450,42 V62 H190 V84"/><path class="ln" d="M450,42 V62 H660 V84"/><path class="ln" d="M450,42 V84"/>
+        <rect class="bx" x="100" y="84" width="180" height="32" fill="#2f6fae"/><text class="lb" x="190" y="105">Supervised</text>
+        <rect class="bx" x="370" y="84" width="160" height="32" fill="#a4502b"/><text class="lb" x="450" y="105">Reinforcement</text>
+        <rect class="bx" x="570" y="84" width="180" height="32" fill="#7a3a94"/><text class="lb" x="660" y="105">Unsupervised</text>
+        <text class="sm" x="450" y="132">Pertemuan 13 (video)</text>
+
+        <path class="ln" d="M190,116 V140 H80 V162"/><path class="ln" d="M190,116 V140 H190 V162"/><path class="ln" d="M190,116 V140 H300 V162"/>
+        <rect class="bx" x="20" y="162" width="120" height="30" fill="#0d7a74"/><text class="lb" x="80" y="182">k-NN</text>
+        <rect class="bx" x="150" y="162" width="120" height="30" fill="#3c7a34"/><text class="lb" x="210" y="182">Decision Tree</text>
+        <rect class="bx" x="280" y="162" width="120" height="30" fill="#4a4bb5"/><text class="lb" x="340" y="182">SVM</text>
+        <text class="sm" x="80" y="206">lazy, berbasis jarak</text><text class="sm" x="210" y="206">aturan, Gini</text><text class="sm" x="340" y="206">margin, kernel</text>
+
+        <path class="ln" d="M210,192 V224 H210 V246"/>
+        <rect class="bx" x="120" y="246" width="180" height="30" fill="#9a6212"/><text class="lb" x="210" y="266">Ensemble Learning</text>
+        <path class="ln" d="M210,276 V296 H70 V318"/><path class="ln" d="M210,276 V296 H210 V318"/><path class="ln" d="M210,276 V296 H350 V318"/>
+        <rect class="bx" x="10" y="318" width="120" height="28" fill="#fbf1e0" stroke="#9a6212"/><text class="lb2" x="70" y="337">Bagging / RF</text>
+        <rect class="bx" x="150" y="318" width="120" height="28" fill="#fbf1e0" stroke="#9a6212"/><text class="lb2" x="210" y="337">Boosting</text>
+        <rect class="bx" x="290" y="318" width="120" height="28" fill="#fbf1e0" stroke="#9a6212"/><text class="lb2" x="350" y="337">Stacking</text>
+        <text class="sm" x="210" y="368">dipakai di Hackathon (P10, P12) dan Fraud Detection (P11)</text>
+
+        <path class="ln" d="M660,116 V140 H560 V162"/><path class="ln" d="M660,116 V140 H700 V162"/><path class="ln" d="M660,116 V140 H840 V162"/>
+        <rect class="bx" x="500" y="162" width="120" height="30" fill="#7a3a94"/><text class="lb" x="560" y="182">K-Means</text>
+        <rect class="bx" x="640" y="162" width="120" height="30" fill="#7a3a94"/><text class="lb" x="700" y="182">Hierarchical</text>
+        <rect class="bx" x="780" y="162" width="110" height="30" fill="#7a3a94"/><text class="lb" x="835" y="182">DBSCAN</text>
+        <text class="sm" x="560" y="206">partitional</text><text class="sm" x="700" y="206">dendrogram</text><text class="sm" x="835" y="206">density</text>
+        <path class="ln" d="M700,192 V224 H700 V246"/>
+        <rect class="bx" x="590" y="246" width="220" height="30" fill="#a63a31"/><text class="lb" x="700" y="266">Anomaly / Isolation Forest</text>
+        <text class="sm" x="700" y="292">fraud tanpa label &rarr; Pertemuan 11</text>
+      </svg>
+    </div>
+    <div class="note"><span class="tag">Cara membaca</span>Garis dari <strong>Decision Tree ke Ensemble</strong> itu bukan hiasan: Random Forest, Gradient Boosting, XGBoost, LightGBM dan CatBoost semuanya <strong>kumpulan decision tree</strong>. Kalau pohonnya belum kamu kuasai, seluruh Pertemuan 9B, 11 dan 12 akan terasa kabur.</div>
+
+    <h2 id="siap"><span class="num">4</span>Seberapa Siap Kamu? Tes 60 Detik</h2>
+    <p>Enam pertanyaan cepat lintas materi. Jawablah jujur tanpa membuka catatan &mdash; hasilnya menunjukkan bagian mana yang perlu dibaca lebih dulu.</p>
+    <div id="pretest"></div>
+
+    <footer class="ft">Disusun dari slide kuliah PPT8&ndash;PPT14, notebook hackathon kelompok, dan rekaman video asynchronous kanal AfiaKenkyu. Dibuat untuk belajar mandiri.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script>
+PMA.init('index');
+document.addEventListener('DOMContentLoaded',()=>{
+  const meta={
+    knn:{d:'Lazy learner berbasis jarak. Hitung manual yang paling sering keluar di ujian.',tags:['Euclidean','Memilih k','Inti']},
+    tree:{d:'Gini index, membangun pohon, dan menelusuri satu data uji sampai daun.',tags:['Gini','Pruning','Inti']},
+    svm:{d:'Margin maksimum, soft margin dengan C, dan kernel trick untuk data non-linear.',tags:['Margin','Kernel','SRM']},
+    ensemble:{d:'Bagging, boosting, random forest, stacking. Jantung semua solusi kompetisi.',tags:['AdaBoost','Voting','Inti']},
+    hackathon:{d:'Spaceship Titanic: dari EDA sampai submission, plus jebakan validasi.',tags:['Group CV','CatBoost']},
+    fraud:{d:'Kuliah tamu: metrik fraud, isolation forest tanpa label, Spark & Airflow.',tags:['Recall','Anomali']},
+    async:{d:'Bedah tiga video: Deep RL untuk navigasi robot, pengantar clustering, k-means.',tags:['Deep RL','Elbow']},
+    clustering:{d:'K-Means, hierarchical dengan dendrogram, dan DBSCAN untuk bentuk sembarang.',tags:['WCSS','Dendrogram','DBSCAN']},
+    latihan:{d:'Simulasi lima tipe soal ujian lengkap dengan pembahasan bertahap.',tags:['Hitung','Uraian']},
+  };
+  const prog=PMA.load();
+  document.getElementById('tiles').innerHTML=PMA.PAGES.filter(p=>p.id!=='index').map(p=>{
+    const m=meta[p.id];
+    return `<a class="tile ${prog[p.id]?'is-done':''}" href="${p.file}" style="--c:${p.c}">
+      <span class="bar"></span><span class="done">&#10003;</span>
+      <div class="pt">${p.pt}</div><h3>${p.t}</h3><p>${m.d}</p>
+      <div class="foot">${m.tags.map(t=>`<span>${t}</span>`).join('')}</div></a>`;
+  }).join('');
+  const total=PMA.PAGES.length-1, done=PMA.PAGES.filter(p=>p.id!=='index'&&prog[p.id]).length;
+  document.getElementById('progbar').style.width=(done/total*100)+'%';
+  document.getElementById('progtxt').textContent=`${done} dari ${total} materi selesai`;
+});
+PMA.quiz('pretest',[
+  {q:'Manakah yang termasuk <em>lazy learner</em>?',opts:['Decision Tree','k-NN','SVM','Random Forest'],a:1,
+   exp:'k-NN tidak membangun model saat training. Ia menyimpan seluruh data dan baru menghitung jarak ketika ada data uji masuk. Decision Tree dan SVM adalah <em>eager learner</em>: modelnya dibangun lebih dulu.'},
+  {q:'Pada Decision Tree, atribut dengan Gini Index seperti apa yang dipilih sebagai node?',opts:['Gini tertinggi','Gini terendah','Gini mendekati 0,5','Gini sama dengan jumlah kelas'],a:1,
+   exp:'Gini mengukur <strong>ketidakmurnian</strong>. Semakin kecil, semakin homogen hasil pemecahannya, jadi yang dipilih adalah yang <strong>terendah</strong>. Hati-hati: kalau soal memakai <em>information gain</em>, yang dipilih justru yang <strong>tertinggi</strong>.'},
+  {q:'Apa yang membedakan boosting dari bagging?',opts:['Boosting memakai data numerik saja','Boosting melatih model secara paralel','Boosting mengubah bobot data dan menggabung dengan suara berbobot','Boosting tidak memakai decision tree'],a:2,
+   exp:'Bagging: bootstrap paralel, bobot data seragam, voting tanpa bobot. Boosting: sekuensial, bobot data yang salah dinaikkan, dan model yang akurat mendapat bobot suara lebih besar lewat &alpha;<sub>t</sub>.'},
+  {q:'Berapa persen data unik yang rata-rata termuat dalam satu sampel bootstrap?',opts:['50%','63,21%','75%','100%'],a:1,
+   exp:'Peluang sebuah objek <em>tidak</em> terpilih dalam N pengambilan adalah (1&minus;1/N)<sup>N</sup>, yang menuju 1/e &asymp; 0,368 untuk N besar. Jadi yang terpilih &asymp; 63,21%; sisanya duplikat.'},
+  {q:'Metode clustering mana yang <strong>tidak</strong> perlu menentukan jumlah cluster di awal?',opts:['K-Means','Fuzzy C-Means','Hierarchical clustering','Semuanya perlu'],a:2,
+   exp:'Hierarchical clustering membangun seluruh hierarki penggabungan; jumlah cluster ditentukan <em>setelahnya</em> dengan memotong dendrogram. DBSCAN juga tidak memerlukan K, tetapi menuntut eps dan minPts.'},
+  {q:'Kenapa SVM cocok untuk data berdimensi tinggi dengan sampel sedikit?',opts:['Karena memakai semua data sebagai support vector','Karena generalisasinya tidak dipengaruhi dimensi input','Karena selalu linear','Karena tidak butuh normalisasi'],a:1,
+   exp:'Vapnik membuktikan tingkat generalisasi SVM tidak bergantung pada dimensi vektor input, melainkan pada margin. Itu sebabnya SVM jadi andalan untuk data biomedis yang dimensinya besar tetapi sampelnya sedikit.'},
+],{title:'Tes diagnostik'});
+</script>
+</body>
+</html>

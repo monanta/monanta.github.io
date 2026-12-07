@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fraud Detection & Tree Models — PMA Interaktif</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body data-topic="fraud">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Pertemuan 11 &middot; Kuliah Tamu</div>
+      <h1>Fraud Detection &amp; Tree Models</h1>
+      <p>Reetabrata (Reeto), Ph.D. &mdash; <em>From Machine Learning to Federated Learning</em>, Lecture 5. Satu-satunya materi di mata kuliah ini yang datang dari industri, dan karenanya penuh kendala yang tidak pernah muncul di soal latihan: milidetik, regulasi, dan label yang baru datang berbulan-bulan kemudian.</p>
+      <div class="meta"><span>Recall vs Precision</span><span>Class imbalance</span><span>Isolation Forest</span><span>Spark &amp; Airflow</span></div>
+    </div>
+
+    <h2 id="konteks"><span class="num">1</span>Konteks Bisnis</h2>
+    <p>Deteksi fraud dalam skala besar <strong>mustahil tanpa machine learning</strong>: hanya ML yang bisa menemukan pola langka di dalam data yang besar dan bergerak cepat.</p>
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid #a63a31"><h4>Recall</h4>
+        <p>Persentase fraud aktual yang juga diprediksi fraud. <strong>Recall rendah berarti fraud lolos</strong> &rarr; kerugian finansial dan <strong>kerusakan reputasi</strong> bagi organisasi.</p></div>
+      <div class="card" style="border-left:4px solid #b8902a"><h4>Precision</h4>
+        <p>Persentase prediksi fraud yang memang benar fraud. <strong>Precision rendah berarti false positive menumpuk</strong> &rarr; biaya investigasi naik, pelanggan tidak puas, lalu churn.</p></div>
+    </div>
+    <div class="formula">Fraud Loss (bps) = (Total Fraud Loss / Total Revenue) &times; 10.000<span class="why">Fraud diukur dalam <strong>basis point</strong> (0,01% = 1 per sepuluh ribu). Contoh dari slide: volume transaksi $500 juta per bulan dengan kerugian fraud $250.000 &rarr; <strong>5 bps</strong>.</span></div>
+    <div class="note warn"><span class="tag">MCQ dari slide</span>Jendela settlement BI-Fast memberi sekitar <strong>25 detik</strong> end-to-end. Setelah dikurangi <em>network round-trip</em>, pemeriksaan compliance/AML, dan penanganan respons di pipeline pembayaran &mdash; berapa sisa waktu realistis untuk langkah <em>scoring</em> model? (a) &plusmn;1 detik &nbsp;(b) &plusmn;500 ms &nbsp;(c) &plusmn;100 ms &nbsp;(d) &plusmn;50 ms.<br><br>Intinya bukan huruf jawabannya, melainkan kesadaran bahwa <strong>anggaran waktu model hanya orde milidetik</strong>. Itulah yang membunuh banyak arsitektur canggih sebelum sempat dicoba.</div>
+
+    <h2 id="bukan-ds"><span class="num">2</span>Bukan Masalah Data Science Tersendiri</h2>
+    <p>Data mentah hanya memberi sedikit kolom: amount, timestamp, merchant ID. Fitur yang benar-benar menentukan <strong>membutuhkan masukan dari luar tim data</strong>.</p>
+    <div class="grid g3">
+      <div class="card"><h4>Bisnis &amp; legal</h4><ul style="margin-bottom:0" class="small">
+        <li>Apa yang <strong>disebut fraud</strong>? <em>Confirmed fraud</em> vs <em>chargeback</em> vs <em>policy violation</em> adalah keputusan bisnis/legal, bukan keputusan data.</li>
+        <li>Kategori merchant atau wilayah mana yang sedang jadi <strong>hotspot</strong> &mdash; hanya analis fraud yang tahu.</li>
+        <li>Fitur mana yang <strong>boleh dipakai secara hukum</strong>.</li></ul></div>
+      <div class="card"><h4>Product</h4><p class="small" style="margin-bottom:0">Setelah fraud terdeteksi, apa yang terjadi? Blokir transaksi, tahan untuk review, atau tandai diam-diam? Tiap pilihan menukar <em>friction</em> pelanggan dengan risiko &mdash; keputusan produk, bukan pemodelan.</p></div>
+      <div class="card"><h4>Engineering</h4><p class="small" style="margin-bottom:0">Model tidak berjalan di ruang hampa: butuh <strong>real-time risk engine</strong> yang menskor dalam milidetik, <strong>feedback loop</strong> untuk mengembalikan label guna retraining, dan infrastruktur skala produksi.</p></div>
+    </div>
+
+    <h2 id="sulit"><span class="num">3</span>Lima Alasan Fraud Detection Sulit</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:26%">Tantangan</th><th>Akibatnya</th></tr>
+      <tr><td><strong>Class imbalance</strong></td><td>Fraud kurang dari <strong>0,1%</strong> data, dan labelnya langka.</td></tr>
+      <tr><td><strong>Concept drift &amp; lawan adaptif</strong></td><td>Pelaku berganti taktik, sehingga pola kemarin menjadi basi.</td></tr>
+      <tr><td><strong>Label delay</strong></td><td>Hasil sebenarnya butuh <strong>berbulan-bulan</strong> untuk dikonfirmasi, menunda umpan balik dan retraining.</td></tr>
+      <tr><td><strong>Biaya error asimetris</strong></td><td>Fraud yang lolos = kerugian finansial dan regulatif. Memblokir pelanggan baik = merusak kepercayaan dan pendapatan.</td></tr>
+      <tr><td><strong>Explainability &amp; regulasi</strong></td><td>Harus bisa menjelaskan alasan sebuah transaksi ditandai, kepada auditor, regulator, atau pelanggan.</td></tr>
+    </table></div>
+    <div class="note"><span class="tag">Kenapa label begitu langka</span>Fraud jarang, jadi contoh positifnya sedikit. Label datang terlambat, setelah sengketa atau investigasi selesai. Dan <strong>hanya fraud yang tertangkap yang mendapat label</strong> &mdash; jenis fraud baru tidak punya label sama sekali. Karena pola baru sering tidak mirip pola lama, <strong>anomaly detection tak berlabel tetap diperlukan</strong> meski model supervised sudah berjalan.</div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9878;</span><h3>Lab 1 &mdash; Recall vs Precision: Tidak Ada Ambang yang Menang</h3><span class="hint">geser ambang skor</span></div>
+      <div class="lab-body" id="lab-thr"></div>
+    </div>
+    <div class="note warn"><span class="tag">Yang harus kamu rasakan</span>Set fraud rate ke <strong>0,1%</strong> dan kualitas model ke <strong>sedang</strong>. Sekarang coba cari ambang yang memberi recall di atas 80% <em>sekaligus</em> precision di atas 50%. Kamu tidak akan menemukannya. Inilah kenyataan sehari-hari tim fraud &mdash; dan alasan mengapa pipeline-nya berakhir pada <strong>daftar alert terurut</strong> untuk analis, bukan pada keputusan otomatis.</div>
+
+    <h2 id="galton"><span class="num">4</span>Galton Board: Keteraturan dari Keacakan</h2>
+    <p><strong>Sir Francis Galton</strong> (1822&ndash;1911) membangun papan ini pada tahun 1870-an untuk menunjukkan bahwa <strong>keacakan murni bisa menghasilkan keteraturan</strong>. Pantulan satu bola tak bisa diduga, tetapi tumpukan yang terbentuk <strong>bisa diduga</strong>.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:26%">Elemen papan</th><th>Padanan statistiknya</th></tr>
+      <tr><td>Peg (pasak)</td><td><strong>Bernoulli trial</strong> &mdash; satu pilihan kiri atau kanan</td></tr>
+      <tr><td>Row (baris)</td><td>satu <em>time step</em></td></tr>
+      <tr><td>Position</td><td><em>running total</em> dari seluruh pilihan</td></tr>
+      <tr><td>Sistem secara keseluruhan</td><td><strong>random walk</strong> &mdash; sebuah <em>Markov chain</em>: posisi berikutnya hanya bergantung pada posisi sekarang</td></tr>
+    </table></div>
+    <div class="formula">X<sub>n</sub> = S<sub>1</sub> + &hellip; + S<sub>n</sub> &nbsp;&middot;&nbsp; E[S<sub>i</sub>] = 0 &rarr; E[X<sub>n</sub>] = 0 &nbsp;&middot;&nbsp; Var(S<sub>i</sub>) = 1 &rarr; <strong>Var(X<sub>n</sub>) = n</strong><span class="why">Karena S<sub>i</sub>&sup2; selalu 1, variansnya 1. Pantulan independen, sehingga varians <strong>dijumlahkan</strong>. Tumpukan terpusat di 0 dan melebar sebanding <strong>&radic;n</strong> &mdash; dan dengan banyak langkah independen, bentuknya menjadi kurva lonceng.</span></div>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9733;</span><h3>Lab 2 &mdash; Galton Board</h3><span class="hint">jatuhkan bolanya</span></div>
+      <div class="lab-body" id="lab-galton"></div>
+    </div>
+    <div class="note"><span class="tag">Micro vs macro</span>Pilihan satu orang tampak acak; perilaku populasi membentuk pola. Lalu muncul pertanyaan pancingan di slide: <em>kalau data sekadar berbentuk lonceng, cukup tandai apa pun yang lebih dari 3 standar deviasi dari mean.</em> <strong>Tapi apakah data nyata sesederhana itu?</strong></div>
+
+    <h2 id="kenapa-ml"><span class="num">5</span>Kalau Aturan Sederhana Cukup, Kenapa Perlu ML?</h2>
+    <div class="grid g3">
+      <div class="card"><h4>Struktur yang tak terlihat aturan</h4><ul class="small" style="margin-bottom:0">
+        <li>Data tidak selalu berbentuk lonceng, bahkan setelah transformasi log.</li>
+        <li>Fraud bersembunyi di <strong>kombinasi fitur</strong>.</li>
+        <li>Fraud hidup di <strong>jaringan akun</strong>, bukan transaksi tunggal.</li>
+        <li>Fraud hidup di <strong>urutan kejadian</strong>, bukan kejadian tunggal.</li></ul></div>
+      <div class="card"><h4>Dunia berubah</h4><ul class="small" style="margin-bottom:0">
+        <li>Pelaku <strong>beradaptasi</strong> terhadap aturan yang diketahui.</li>
+        <li>Perilaku bergeser, sehingga aturan menjadi basi.</li></ul></div>
+      <div class="card"><h4>Aturan mahal dijalankan</h4><ul class="small" style="margin-bottom:0">
+        <li>Saling tumpang tindih dan berkonflik, sulit dirawat dalam skala besar.</li>
+        <li>Aturan ketat memicu <strong>false alarm</strong>; aturan longgar <strong>meloloskan fraud</strong>.</li></ul></div>
+    </div>
+
+    <h2 id="tree"><span class="num">6</span>Kenapa Tree Model Masih Relevan di Era LLM</h2>
+    <div class="grid g3">
+      <div class="card"><h4>Latency</h4><p class="small" style="margin-bottom:0">Fraud harus diskor dalam milidetik. Tree model menskor satu transaksi dalam <strong>milidetik di CPU biasa</strong>; panggilan LLM jauh lebih lama dan waktunya bervariasi.</p></div>
+      <div class="card"><h4>Cost</h4><p class="small" style="margin-bottom:0">Tree dilatih dan dijalankan di server biasa, <strong>tanpa GPU</strong>. LLM butuh GPU atau bayar per token di <em>setiap</em> transaksi &mdash; tagihannya naik seiring volume.</p></div>
+      <div class="card"><h4>Data tabular</h4><p class="small" style="margin-bottom:0">Transaksi adalah baris dan kolom, dan tree model masih <strong>sangat sulit dikalahkan</strong> di sana. LLM dibangun untuk teks, bukan tabel.</p></div>
+    </div>
+    <div class="note ok"><span class="tag">Kenapa tree cocok untuk data fraud</span>Dengan ratusan fitur yang saling bergantung dengan cara yang tak bisa dituliskan di muka, <em>joint probability</em> sulit diestimasi. Metode parametrik <strong>mengasumsikan bentuk hubungan</strong> fitur dengan target, dan data hanya mengisi parameternya. Tree justru <strong>mempelajari dependensi dari data</strong> &mdash; tetapi satu tree adalah dugaan yang berisik. Rata-ratakan ratusan tree, dan menurut <strong>hukum bilangan besar</strong> noise-nya sebagian besar hilang.</div>
+
+    <h2 id="imbalance"><span class="num">7</span>Kenapa Tree Kesulitan pada Class Imbalance</h2>
+    <div class="formula">Reduction = Gini(parent) &minus; [ (n<sub>left</sub>/n) &middot; Gini(left) + (n<sub>right</sub>/n) &middot; Gini(right) ]<span class="why">Dengan fraud rate p, Gini(parent) &asymp; <strong>2p</strong>. Bahkan bila fraud rate setinggi 1%, Gini induk hanya &plusmn;0,02 &mdash; sehingga <strong>reduction terbesar yang mungkin juga hanya &plusmn;0,02</strong>.</span></div>
+    <p>Misalkan sebuah split menguntungkan kelas minoritas: anak kiri mengumpulkan hampir semua fraud sehingga Gini-nya tidak nol; anak kanan hampir seluruhnya mayoritas sehingga Gini-nya &asymp; 0. Tetapi anak kiri hanya memuat <strong>sedikit baris</strong>, sehingga bobot n<sub>left</sub>/n kecil dan suku berbobotnya <strong>hampir tidak bergerak</strong>. Akibatnya tree <strong>cenderung memprediksi kelas mayoritas</strong>.</p>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#8942;</span><h3>Lab 3 &mdash; Class Weight Menyelamatkan Split Minoritas</h3><span class="hint">geser bobot kelas</span></div>
+      <div class="lab-body" id="lab-imb"></div>
+    </div>
+    <div class="formula">Reduction = Gini(parent) &minus; [ (W<sub>left</sub>/W) &middot; Gini(left) + (W<sub>right</sub>/W) &middot; Gini(right) ]<span class="why"><strong>Solusinya: class weights.</strong> Beri bobot lebih besar pada tiap baris kelas minoritas, lalu ganti jumlah baris n dengan <strong>W</strong> = jumlah bobot baris pada kelompok itu.</span></div>
+
+    <h2 id="forest"><span class="num">8</span>Kenapa Harus Forest, Bukan Satu Tree</h2>
+    <div class="note"><span class="tag">Analogi jellybean</span>Seratus orang menebak jumlah jellybean dalam toples. Tiap tebakan meleset sejumlah acak &mdash; ada yang terlalu tinggi, ada yang terlalu rendah &mdash; sehingga <strong>rata-ratanya mendekati benar</strong>. Tapi ini hanya bekerja bila error-nya <strong>acak</strong> dan tebakannya <strong>independen</strong>. Kalau semua orang menyalin tetangganya, <strong>semua salah dengan cara yang sama</strong>.</div>
+    <p>Satu tree adalah satu tebakan. Maka: latih banyak tree, <strong>masing-masing pada sampel data acak yang berbeda</strong> agar error saling meniadakan, dan beri tiap tree <strong>subset fitur acak</strong> agar tebakannya sedapat mungkin independen. Itulah Random Forest &mdash; lihat <a href="ensemble.html#rf">pembahasannya di Pertemuan 9B</a>.</p>
+
+    <h2 id="iforest"><span class="num">9</span>Isolation Forest: Deteksi Tanpa Label</h2>
+    <div class="grid g2">
+      <div class="card"><h4>Membangun satu isolation tree</h4>
+        <ol style="margin-bottom:0"><li>Ambil <strong>sampel acak 256 baris</strong>.</li>
+        <li>Pilih <strong>fitur acak</strong> dan <strong>threshold acak</strong> antara min dan max-nya.</li>
+        <li>Pecah data pada threshold itu.</li>
+        <li>Di setiap cabang, pilih fitur acak lain dan ulangi.</li>
+        <li>Berhenti ketika <strong>setiap transaksi duduk sendiri</strong> di satu leaf, atau pohon mencapai kedalaman maksimum.</li></ol>
+        <p class="small" style="margin:8px 0 0"><strong>Satu forest:</strong> bangun <strong>100&ndash;300 pohon</strong> seperti itu, masing-masing pada sampel acak 256 baris yang berbeda.</p></div>
+      <div class="card"><h4>Dari path length ke anomaly score</h4>
+        <div class="formula" style="margin-top:0">s(x) = 2<sup>&minus;E[h(x)] / c(n)</sup></div>
+        <ul class="small" style="margin-bottom:0">
+          <li><strong>h(x)</strong>: path length baris x pada satu pohon; <strong>E[h(x)]</strong> rata-ratanya atas semua pohon.</li>
+          <li><strong>c(n)</strong>: path length rata-rata baris tipikal pada sampel n baris, dipakai untuk <strong>menskalakan</strong>.</li>
+          <li><strong>Path pendek</strong> &rarr; skor mendekati <strong>1</strong> = anomali.</li>
+          <li><strong>Path rata-rata</strong> (E[h] &asymp; c(n)) &rarr; skor &plusmn;<strong>0,5</strong> = normal.</li></ul></div>
+    </div>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9635;</span><h3>Lab 4 &mdash; Mengisolasi Anomali dengan Potongan Acak</h3><span class="hint">klik titik, lalu isolasi</span></div>
+      <div class="lab-body" id="lab-iso"></div>
+    </div>
+    <div class="note ok"><span class="tag">Kenapa anomali menonjol</span>Karena splitnya <strong>acak</strong>, sebuah anomali &mdash; misalnya transaksi $0,01 atau $10.000 ketika yang lain berkisar $20 sampai $2.000 &mdash; <strong>terpisah dengan jauh lebih sedikit split</strong> daripada transaksi normal. Tidak diperlukan satu pun label untuk menemukannya. Tekan <strong>Uji 200 pohon</strong> di lab untuk melihat selisih path length-nya secara numerik.</div>
+
+    <h2 id="pipeline"><span class="num">10</span>Pipeline: dari Tanpa Label ke Deteksi Otomatis</h2>
+    <div class="card" style="padding:14px">
+      <svg viewBox="0 0 900 150" style="width:100%;height:auto">
+        <style>.t1{font:700 13px system-ui;fill:#fff}.t2{font:11px system-ui;fill:#e8eef5}.t3{font:11px system-ui;fill:#5b6572}</style>
+        <rect x="4" y="18" width="200" height="66" rx="9" fill="#132033"/>
+        <text class="t1" x="20" y="42">1. Isolation Forest</text><text class="t2" x="20" y="60">tanpa label; meranking tiap</text><text class="t2" x="20" y="76">transaksi dari termudah diisolasi</text>
+        <rect x="228" y="18" width="190" height="66" rx="9" fill="#2f5f8f"/>
+        <text class="t1" x="244" y="42">2. Alerts</text><text class="t2" x="244" y="60">tandai 0,5% teratas</text><text class="t2" x="244" y="76">nobody can review everything</text>
+        <rect x="442" y="18" width="190" height="66" rx="9" fill="#3f7d4a"/>
+        <text class="t1" x="458" y="42">3. Analis</text><text class="t2" x="458" y="60">review alert, konfirmasi fraud</text><text class="t2" x="458" y="76">atau false alarm &#8594; label asli</text>
+        <rect x="656" y="18" width="240" height="66" rx="9" fill="#a4502b"/>
+        <text class="t1" x="672" y="42">4. Model Supervised</text><text class="t2" x="672" y="60">belajar dari jawaban analis dan</text><text class="t2" x="672" y="76">me-ranking ulang alert baru</text>
+        <path d="M204,51 h24 M418,51 h24 M632,51 h24" stroke="#b9c1ca" stroke-width="2" fill="none"/>
+        <text class="t3" x="450" y="115" text-anchor="middle">473 fraud dari 275.663 transaksi &#183; 689 alert di separuh data baru</text>
+        <text class="t3" x="450" y="134" text-anchor="middle">dalam 100 alert pertama: 22 fraud (urutan isolation forest) vs 57 (urutan model supervised)</text>
+      </svg>
+    </div>
+    <div class="note warn"><span class="tag">Batas yang jujur</span>Analis hanya bisa me-review 100 dari 689 alert &mdash; model menaruh yang paling mungkin fraud di depan. Label analislah yang mengerjakan bagian sulitnya; model <strong>menyebarkan upaya itu ke data baru</strong>. Tetapi 689 alert hanya memuat <strong>57 dari 211 kasus fraud</strong> di separuh data baru, yaitu sekitar <strong>27% tercapai</strong>. Menyebut angka ini apa adanya jauh lebih kuat daripada memamerkan akurasi.</div>
+
+    <h2 id="produksi"><span class="num">11</span>Menjalankannya di Produksi</h2>
+    <div class="grid g2">
+      <div class="card"><h4>Apache Spark</h4>
+        <p>Engine yang <strong>memecah data menjadi partisi</strong> dan memprosesnya <strong>paralel</strong>, di satu laptop maupun ratusan mesin.</p>
+        <table class="tbl"><tr><th style="width:32%">Komponen</th><th>Peran</th></tr>
+          <tr><td><strong>Driver</strong></td><td>program Anda &mdash; membangun rencana dan mengirim task</td></tr>
+          <tr><td><strong>Cluster manager</strong></td><td>membagikan mesin dan memori</td></tr>
+          <tr><td><strong>Executor</strong></td><td>mengerjakan partisi (executor 1 &rarr; partisi A, B; dst.)</td></tr></table>
+        <p><strong>Lazy evaluation:</strong> Spark membangun rencana lebih dulu dan baru menjalankannya saat hasil dibutuhkan, misalnya <code>count()</code> atau <code>fit()</code>.</p>
+        <p class="small" style="margin-bottom:0"><strong>Demo:</strong> random forest pada <strong>13,8 juta baris</strong> (data kartu kredit disalin 50&times;, 20 tree, depth 10, di laptop) &rarr; <strong>PySpark 48 detik</strong> vs <strong>scikit-learn 101 detik</strong>. Keduanya memakai core yang sama, split <em>binned</em> Spark tidak identik, dan ini satu kali run. <strong>Selisihnya melebar</strong> seiring ukuran data dan cluster.</p></div>
+      <div class="card"><h4>Apache Airflow</h4>
+        <p><strong>Orchestrator, bukan compute engine.</strong> Airflow menentukan <strong>kapan</strong> dan <strong>dalam urutan apa</strong>; Spark dan Python yang mengerjakan beban beratnya.</p>
+        <table class="tbl"><tr><th style="width:28%">Blok</th><th>Penjelasan</th></tr>
+          <tr><td><strong>DAG</strong></td><td><em>Directed acyclic graph</em> &mdash; seluruh workflow tanpa loop, ditulis dengan Python.</td></tr>
+          <tr><td><strong>Task &amp; operator</strong></td><td>Satu langkah kerja; operator menyatakan jenisnya: Python, submit job Spark, atau SQL.</td></tr>
+          <tr><td><strong>Dependencies</strong></td><td><code>A &gt;&gt; B</code> = B mulai setelah A. <code>A &gt;&gt; [B, C]</code> = B dan C <strong>paralel</strong>.</td></tr>
+          <tr><td><strong>Scheduler</strong></td><td>Memulai run sesuai jadwal (<code>@daily</code>, <code>@weekly</code>) setelah task hulunya sukses.</td></tr>
+          <tr><td><strong>Sensor</strong></td><td>Task yang <strong>menunggu sesuatu</strong>, misalnya label dari analis tiba.</td></tr>
+          <tr><td><strong>Retries &amp; alerts</strong></td><td>Task gagal dijalankan ulang otomatis; bila terus gagal, seseorang diberi notifikasi.</td></tr></table></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h4>Daily scoring pipeline</h4>
+        <p class="small" style="margin-bottom:0"><code>ingest</code> &rarr; <strong>tiga checks paralel</strong> &rarr; <code>build_features</code> &rarr; <code>isolation_forest_score</code> + <code>feature_drift_stats</code> &rarr; tiga output. Yang berjalan <strong>di Spark</strong>: <code>build_features</code>, <code>isolation_forest_score</code>, <code>feature_drift_stats</code>; sisanya Python atau SQL biasa.</p></div>
+      <div class="card"><h4>Weekly retraining pipeline</h4>
+        <p class="small" style="margin-bottom:0">Sebuah <strong>sensor</strong> menunggu sampai analis selesai melabeli alert minggu itu. Model supervised dan isolation forest <strong>dilatih ulang paralel</strong>. Model baru dievaluasi pada data terbaru dan <strong>hanya dipromosikan bila mengalahkan model yang sedang berjalan</strong>.</p></div>
+    </div>
+
+    <h2 id="proyek"><span class="num">12</span>Ide Proyek: Sistem AML End-to-End</h2>
+    <div class="card"><ul style="margin-bottom:0">
+      <li><strong>Dataset:</strong> SAML-D, IBM anti money laundering. <strong>Split by time</strong>, seperti pada demo.</li>
+      <li><strong>Unsupervised dulu:</strong> isolation forest dengan label disembunyikan; label dipakai hanya di akhir untuk mengukur apa yang ditemukannya.</li>
+      <li><strong>Baseline supervised:</strong> gradient boosting pada data berlabel, dengan <strong>class weights</strong>. Coba juga model ensemble.</li>
+      <li><strong>Fitur graph:</strong> in/out degree, aliran antar akun, perilaku tetangga, siklus. <strong>Fitur sequence:</strong> waktu sejak transaksi terakhir, rolling count dan amount, velocity.</li>
+      <li><strong>Model neural:</strong> autoencoder dengan <em>reconstruction error</em> sebagai skor anomali; MLP atas fitur rekayasa; opsional model sekuens atas riwayat tiap akun.</li>
+      <li><strong>Explainability:</strong> SHAP untuk model tree dan neural, dengan alasan teratas per alert.</li>
+      <li><strong>GNN &amp; relational deep learning</strong> atas graph akun&ndash;transaksi, lalu bandingkan dengan model sebelumnya.</li>
+      <li><strong>Drift monitoring:</strong> concept dan data drift (PSI, KS test) atas distribusi fitur dan skor; <strong>label drift</strong> (fraud rate dan jeda datangnya label).</li>
+      <li><strong>Produksi:</strong> Spark untuk feature building dan scoring skala besar, Airflow DAG untuk daily scoring dan weekly retraining.</li>
+    </ul></div>
+
+    <h2 id="kuis"><span class="num">13</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah paham kenapa fraud detection bukan sekadar soal akurasi?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="hackathon.html"><span>Sebelumnya</span>&larr; Hands-On &amp; Hackathon</a><a class="next" href="async.html"><span>Berikutnya</span>Video Asynchronous &rarr;</a></div>
+    <footer class="ft">Sumber: PPT11 &mdash; kuliah tamu Reetabrata (Reeto), Ph.D., <em>From Machine Learning to Federated Learning</em>, Lecture 5.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/fraud.js"></script>
+<script>
+PMA.init('fraud');
+document.addEventListener('DOMContentLoaded',()=>{
+  function labs(){FRAUD.threshold('lab-thr');FRAUD.galton('lab-galton');FRAUD.imbalance('lab-imb');FRAUD.isolation('lab-iso');}
+  labs(); PMA.onTheme(labs);
+  PMA.quiz('kuis',[
+    {q:'Sebuah payment processor memproses $200 juta dengan kerugian fraud $60.000. Berapa fraud loss dalam basis point?',type:'num',ans:3,tol:0.05,
+     exp:'(60.000 / 200.000.000) &times; 10.000 = 0,0003 &times; 10.000 = <strong>3 bps</strong>. Basis point dipakai karena angka persentasenya terlalu kecil untuk dibandingkan secara nyaman antar periode.'},
+    {q:'Recall yang rendah pada sistem fraud paling langsung menyebabkan...',
+     opts:['Biaya investigasi membengkak','Fraud lolos dan reputasi rusak','Pelanggan baik diblokir','Model menjadi lambat'],a:1,
+     exp:'Recall mengukur berapa persen fraud aktual yang berhasil ditangkap. Recall rendah berarti banyak fraud <strong>lolos</strong>. Biaya investigasi yang membengkak dan pelanggan baik yang diblokir adalah akibat dari <strong>precision</strong> yang rendah.'},
+    {q:'Pada fraud rate 1%, berapa kira-kira Gini node induk?',type:'num',ans:0.02,tol:0.004,
+     exp:'Gini = 1 &minus; 0,99&sup2; &minus; 0,01&sup2; = 1 &minus; 0,9801 &minus; 0,0001 &asymp; <strong>0,0198</strong>, atau kira-kira <strong>2p</strong>. Karena reduction tidak mungkin melebihi Gini induk, seluruh perbaikan yang bisa diraih pohon terbatas di angka sekecil ini.'},
+    {q:'Sebuah transaksi punya path length rata-rata jauh lebih pendek dari c(n) di isolation forest. Artinya...',
+     opts:['Transaksi itu normal','Transaksi itu anomali, skornya mendekati 1','Pohonnya terlalu dangkal','Datanya kurang'],a:1,
+     exp:'s(x) = 2<sup>&minus;E[h(x)]/c(n)</sup>. Bila E[h(x)] kecil, eksponennya mendekati nol dan skornya mendekati <strong>1</strong> &mdash; anomali. Titik normal butuh banyak split untuk diisolasi, sehingga skornya sekitar 0,5.'},
+    {q:'Mengapa fraud detection tetap memerlukan metode unsupervised walaupun model supervised sudah berjalan?',
+     opts:['Karena model supervised terlalu lambat','Karena jenis fraud baru belum punya label sama sekali','Karena unsupervised lebih akurat','Karena regulasi mewajibkannya'],a:1,
+     exp:'Hanya fraud yang <strong>tertangkap</strong> yang mendapat label, dan label itu pun datang berbulan-bulan kemudian. Pola fraud baru sering tidak mirip pola lama, sehingga model supervised buta terhadapnya. Anomaly detection menangkap yang belum pernah dikenal.'},
+    {q:'Apa peran Apache Airflow dalam pipeline fraud?',
+     opts:['Melatih model secara paralel di banyak mesin','Menentukan kapan dan dalam urutan apa tiap task dijalankan','Menyimpan fitur dalam memori','Menghitung skor anomali'],a:1,
+     exp:'Airflow adalah <strong>orchestrator</strong>, bukan compute engine. Ia mengatur jadwal, dependensi, retry dan alert. Spark dan Python yang mengerjakan beban beratnya &mdash; termasuk <code>build_features</code> dan <code>isolation_forest_score</code>.'},
+    {q:'Dalam analogi jellybean, apa syarat agar rata-rata tebakan mendekati benar?',
+     opts:['Semua orang harus ahli','Error-nya acak dan tebakannya independen','Jumlah orang harus genap','Tebakannya harus saling mendekati'],a:1,
+     exp:'Kalau semua orang menyalin tetangganya, semua salah dengan cara yang sama dan rata-rata tidak menolong. Inilah alasan Random Forest memberi tiap pohon <strong>sampel data acak</strong> <em>dan</em> <strong>subset fitur acak</strong> &mdash; keduanya untuk menjaga agar error antar pohon tidak berkorelasi.'},
+  ]);
+});
+</script>
+</body>
+</html>

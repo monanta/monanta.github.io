@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>k-Nearest Neighbor — PMA Interaktif</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>">
+</head>
+<body data-topic="knn">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Pertemuan 8A &middot; Supervised Learning</div>
+      <h1>Nearest-Neighbor Model (k-NN)</h1>
+      <p>Algoritma yang tidak pernah benar-benar &ldquo;belajar&rdquo;. Ia hanya mengingat, lalu saat ditanya ia melihat siapa tetangga terdekatnya. Sederhana, tapi justru itu yang membuatnya sering jadi soal hitung manual di ujian.</p>
+      <div class="meta"><span>Instance-Based Learning</span><span>Lazy learner</span><span>Euclidean</span><span>Memilih k</span></div>
+    </div>
+
+    <h2 id="intuisi"><span class="num">1</span>Intuisi: Prinsip Bebek</h2>
+    <div class="note"><span class="tag">Kalimat kunci</span><em>&ldquo;If it walks like a duck, quacks like a duck, then it's probably a duck.&rdquo;</em> Seluruh k-NN hanya penerjemahan kalimat ini ke dalam angka: kalau sebuah data <strong>mirip</strong> dengan sekumpulan data berlabel A, kemungkinan besar ia juga A. &ldquo;Mirip&rdquo; diterjemahkan menjadi <strong>jarak yang kecil</strong>.</div>
+
+    <h3>Instance-Based Learning (IBL)</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h4>Apa yang membuatnya berbeda</h4>
+        <ul>
+          <li>IBL adalah teknik yang <strong>baru belajar ketika sebuah input diberikan</strong> untuk diklasifikasi.</li>
+          <li>Disebut <strong>lazy learner</strong>: tidak ada proses pelatihan dari data latih. Keputusan langsung diambil dari sejumlah tetangga terdekat.</li>
+          <li>Bekerja secara <strong>lokal</strong> &mdash; hanya lingkungan sekitar titik uji yang menentukan.</li>
+          <li>Bisa dipakai untuk data numerik maupun non-numerik, diskrit maupun kontinu.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Keluarga IBL</h4>
+        <p class="small">k-NN hanyalah satu anggota. Yang lain: <strong>case-based learning</strong>, <strong>learning vector quantization</strong>, dan <strong>locally weighted learning</strong>.</p>
+        <h4>Lazy vs Eager</h4>
+        <table class="tbl"><tr><th>Lazy (k-NN)</th><th>Eager (Decision Tree, rule-based)</th></tr>
+          <tr><td>Training hampir gratis: cukup simpan data</td><td>Training mahal: pohon/aturan dibangun</td></tr>
+          <tr><td>Prediksi <strong>mahal</strong>: hitung jarak ke semua data</td><td>Prediksi <strong>murah</strong>: telusuri beberapa cabang</td></tr>
+          <tr><td>Tidak ada model eksplisit</td><td>Model eksplisit, bisa dibaca manusia</td></tr></table>
+      </div>
+    </div>
+    <div class="note warn"><span class="tag">Hitung biayanya</span>Contoh dari slide: 240 data latih, 60 data uji, 10.000 atribut. Satu prediksi memerlukan 240 perhitungan jarak, masing-masing menjumlahkan 10.000 selisih. Totalnya <strong>60 &times; 240 &times; 10.000 = 144 juta operasi</strong> hanya untuk menebak 60 label. Inilah arti kalimat &ldquo;tidak cocok untuk data besar&rdquo;.</div>
+
+    <h2 id="jarak"><span class="num">2</span>Ukuran Jarak</h2>
+    <p>Supaya k-NN bekerja optimal pada sebuah dataset, kita harus memilih metrik jarak yang paling sesuai. Geser kedua titik di bawah dan perhatikan: <strong>Manhattan hampir selalu lebih besar dari Euclidean</strong>, kecuali ketika kedua titik sejajar pada satu sumbu.</p>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9783;</span><h3>Lab 1 &mdash; Membandingkan Metrik Jarak</h3><span class="hint">seret titik A dan B</span></div>
+      <div class="lab-body" id="lab-metric"></div>
+    </div>
+
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:15%">Metrik</th><th style="width:25%">Rumus</th><th>Kapan dipakai &amp; catatan</th></tr>
+      <tr><td><strong>Euclidean</strong></td><td>D = &radic;(&Sigma;(X<sub>i</sub>&minus;Y<sub>i</sub>)&sup2;)</td><td>Paling umum dan <strong>default sklearn</strong> untuk k-NN. Untuk vektor bernilai real. <strong>Wajib normalisasi</strong>: tanpa itu fitur berskala besar akan mendominasi jarak.</td></tr>
+      <tr><td><strong>Manhattan</strong></td><td>D = &Sigma;|X<sub>i</sub>&minus;Y<sub>i</sub>|</td><td>Disebut juga <em>taxicab</em> atau <em>city block distance</em>. Mengikuti jalur asli tanpa memotong diagonal. Lebih tahan outlier karena selisih tidak dikuadratkan.</td></tr>
+      <tr><td><strong>Hamming</strong></td><td>jumlah posisi berbeda</td><td>Untuk <em>text processing</em> dan vektor boolean. Dipakai setelah <strong>one-hot encoding</strong>, mengukur jarak antar <em>binary string</em>.</td></tr>
+      <tr><td><strong>Minkowski</strong></td><td>D = (&Sigma;|X<sub>i</sub>&minus;Y<sub>i</sub>|<sup>p</sup>)<sup>1/p</sup></td><td><strong>Generalisasi</strong> keduanya; hanya berlaku di <em>normed vector space</em>. <strong>p = 1 &rarr; Manhattan</strong>, <strong>p = 2 &rarr; Euclidean</strong>.</td></tr>
+    </table></div>
+    <div class="note ok"><span class="tag">Hafalan cepat</span>Satu rumus saja yang perlu diingat: <strong>Minkowski</strong>. Dua yang lain tinggal mengganti nilai p. Di lab di atas, geser slider p dari 1 ke 8 dan perhatikan nilainya turun dari Manhattan menuju Chebyshev.</div>
+
+    <h2 id="cara"><span class="num">3</span>Tiga Syarat dan Tiga Langkah</h2>
+    <div class="grid g2">
+      <div class="card"><h4>Classifier k-NN memerlukan tiga hal</h4>
+        <ol><li>Himpunan <strong>record tersimpan</strong> (data latih).</li>
+        <li><strong>Distance metric</strong> untuk menghitung jarak antar record.</li>
+        <li>Nilai <strong>k</strong>, yaitu jumlah tetangga terdekat yang diambil.</li></ol></div>
+      <div class="card"><h4>Mengklasifikasi satu record baru</h4>
+        <ol><li>Hitung jarak ke <strong>semua</strong> record latih.</li>
+        <li>Identifikasi <strong>k</strong> tetangga terdekat.</li>
+        <li>Tentukan kelas dari label tetangga, umumnya lewat <strong>majority vote</strong>.</li></ol></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9678;</span><h3>Lab 2 &mdash; Playground k-NN</h3><span class="hint">seret tanda &times;, klik untuk menambah titik</span></div>
+      <div class="lab-body" id="lab-play"></div>
+    </div>
+    <div class="note"><span class="tag">Tiga percobaan yang harus kamu lakukan</span>
+      <ol style="margin-bottom:0">
+        <li>Pakai <strong>Dataset soal ujian</strong>, set k = 1 lalu k = 5. Perhatikan jawabannya tetap &minus;1 &mdash; itulah mengapa jawaban &minus;1 bisa disebut &ldquo;stabil&rdquo;.</li>
+        <li>Nyalakan <strong>Batas keputusan</strong>, lalu geser k dari 1 ke 9. Lihat bagaimana batas yang semula bergerigi dan penuh kantong kecil berubah menjadi halus. Itulah wujud visual dari <em>bias-variance tradeoff</em>.</li>
+        <li>Pakai <strong>Dataset dengan outlier</strong>, letakkan titik uji tepat di sebelah outlier, lalu bandingkan k = 1 dan k = 7. Pada k = 1 prediksi ikut tertarik ke outlier; pada k = 7 pengaruhnya hilang.</li>
+      </ol></div>
+
+    <h2 id="contoh"><span class="num">4</span>Contoh Hitung Lengkap</h2>
+    <p>Contoh klasik dari slide. Kita punya empat data latih dan satu data uji P5 = (3, 7), dengan <strong>k = 3</strong> dan jarak Euclidean.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>Titik</th><th class="num">X1 (Acid Durability)</th><th class="num">X2 (Strength)</th><th>Kelas</th><th>Jarak ke P5</th></tr>
+      <tr><td>P1</td><td class="num">7</td><td class="num">7</td><td>BAD</td><td>&radic;((7&minus;3)&sup2;+(7&minus;7)&sup2;) = &radic;16 = <strong>4</strong></td></tr>
+      <tr><td>P2</td><td class="num">7</td><td class="num">4</td><td>BAD</td><td>&radic;((7&minus;3)&sup2;+(4&minus;7)&sup2;) = &radic;25 = <strong>5</strong></td></tr>
+      <tr class="hi"><td>P3</td><td class="num">3</td><td class="num">4</td><td>GOOD</td><td>&radic;(0+9) = <strong>3</strong></td></tr>
+      <tr class="hi"><td>P4</td><td class="num">1</td><td class="num">4</td><td>GOOD</td><td>&radic;(4+9) = <strong>3,60</strong></td></tr>
+      <tr><td><strong>P5</strong></td><td class="num">3</td><td class="num">7</td><td><strong>GOOD</strong></td><td>&mdash; data uji</td></tr>
+    </table></div>
+    <p>Tiga tetangga terdekat: <strong>P3 (3; GOOD)</strong>, <strong>P4 (3,60; GOOD)</strong>, <strong>P1 (4; BAD)</strong>. Majority vote 2 lawan 1 &rarr; <strong>P5 = GOOD</strong>.</p>
+
+    <details class="acc"><summary>Soal ujian: dua data uji sekaligus, dan satu jebakan</summary><div class="acc-body">
+      <p>Data latih: (2,2,&minus;1), (1,2,+1), (2,3,&minus;1), (3,3,+1), (1,0,+1), (3,2,&minus;1). Data uji: <strong>A(2,1)</strong> dan <strong>B(1,1)</strong>.</p>
+      <h4>Titik A = (2, 1)</h4>
+      <table class="tbl"><tr><th>Titik latih</th><th>Y</th><th>d</th><th>Urutan</th></tr>
+        <tr class="hi"><td>(2, 2)</td><td>&minus;1</td><td>1,000</td><td>1</td></tr>
+        <tr><td>(1, 2)</td><td>+1</td><td>1,414</td><td rowspan="3">2&ndash;4 <strong>SERI</strong></td></tr>
+        <tr><td>(1, 0)</td><td>+1</td><td>1,414</td></tr>
+        <tr><td>(3, 2)</td><td>&minus;1</td><td>1,414</td></tr>
+        <tr><td>(2, 3)</td><td>&minus;1</td><td>2,000</td><td>5</td></tr>
+        <tr><td>(3, 3)</td><td>+1</td><td>2,236</td><td>6</td></tr></table>
+      <p><strong>Jebakannya:</strong> tiga titik berjarak sama persis &radic;2. Pada k = 3, &ldquo;dua dari tiga yang mana&rdquo; bersifat sembarang &mdash; <strong>tulis fakta ini di lembar jawab</strong>, itu menunjukkan kamu teliti. Ambil keempatnya: &minus;1, +1, +1, &minus;1 &rarr; 2 : 2, masih seri &rarr; pecahkan dengan tetangga paling dekat (d = 1, kelas &minus;1).</p>
+      <p>k = 1 &rarr; &minus;1. k = 5 &rarr; 3 : 2 &rarr; &minus;1. <strong>Jawaban A = &minus;1</strong>, konsisten.</p>
+      <h4>Titik B = (1, 1)</h4>
+      <p>Dua terdekat (1,0) dan (1,2) keduanya +1 pada d = 1,000; lalu (2,2) dengan &minus;1 pada 1,414. k = 1 &rarr; +1, k = 3 &rarr; 2 : 1 &rarr; <strong>+1</strong>. Pada k = 5 berubah jadi &minus;1 karena tetangga sudah melebar ke kelas lain &mdash; bukti nyata bahaya k terlalu besar.</p>
+      <p class="small">Buka Lab 2 di atas, pilih <strong>Dataset soal ujian</strong>, dan geser titik uji ke (2,1) lalu (1,1) untuk memverifikasi angka-angka ini sendiri.</p>
+    </div></details>
+
+    <h2 id="memilih-k"><span class="num">5</span>Memilih Nilai k</h2>
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid #c9643c"><h4>k terlalu kecil</h4><p>Prediksi <strong>sensitif terhadap noise</strong>. Pada k = 1, satu titik salah label di tempat yang salah sudah cukup membalik jawaban.</p></div>
+      <div class="card" style="border-left:4px solid #0d7a74"><h4>k terlalu besar</h4><p>Lingkungan tetangga <strong>memuat titik dari kelas lain</strong>. Pada ekstremnya, prediksi hanya mengembalikan kelas mayoritas global dan sifat lokalnya hilang.</p></div>
+    </div>
+    <div class="note ok"><span class="tag">Tiga argumen siap pakai di ujian</span>
+      <ol style="margin-bottom:0"><li>k kecil &rarr; sensitif noise. k besar &rarr; tetangga lintas kelas.</li>
+      <li>Pilih <strong>k ganjil</strong> pada masalah dua kelas agar tidak terjadi seri suara.</li>
+      <li>Aturan praktis <strong>k &asymp; &radic;N</strong>; pembuktian formalnya lewat <strong>cross-validation</strong> atau <strong>leave-one-out</strong>.</li></ol></div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9650;</span><h3>Lab 3 &mdash; Mencari k Terbaik dengan Leave-One-Out</h3><span class="hint">geser tumpang tindih kelas</span></div>
+      <div class="lab-body" id="lab-k"></div>
+    </div>
+
+    <h2 id="kelemahan"><span class="num">6</span>Kelemahan dan Cara Memperbaikinya</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:38%">Kelemahan</th><th>Perbaikan yang disebut di slide</th></tr>
+      <tr><td>Sensitif terhadap <strong>fitur yang kurang relevan</strong></td><td>Perbaikan pada <strong>distance measure</strong> &mdash; misalnya memberi bobot per fitur, atau seleksi fitur lebih dulu</td></tr>
+      <tr><td>Sensitif terhadap <strong>ukuran tetangga k</strong></td><td>Perbaikan pada <strong>neighboring size</strong> &mdash; k adaptif, atau jarak sebagai bobot suara</td></tr>
+      <tr><td>Sensitif terhadap <strong>noise dan outlier</strong></td><td>Perbaikan dengan <strong>class probability estimation</strong></td></tr>
+      <tr><td><strong>Kompleksitas waktu</strong> tinggi: jarak dihitung ke seluruh data latih setiap kali</td><td rowspan="2">Perbaikan <strong>struktur data</strong> &mdash; KD-tree, ball tree, atau indeks pendekatan</td></tr>
+      <tr><td><strong>Kompleksitas memori</strong> besar: seluruh data latih disimpan</td></tr>
+    </table></div>
+
+    <h2 id="ingat"><span class="num">7</span>Kartu Ingatan</h2>
+    <p class="small">Klik kartu untuk membaliknya. Ulangi sampai kamu bisa menjawab sebelum membalik.</p>
+    <div id="fc"></div>
+
+    <h2 id="kuis"><span class="num">8</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah paham k-NN dan sudah mencoba ketiga lab?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="index.html"><span>Sebelumnya</span>Beranda</a><a class="next" href="decision-tree.html"><span>Berikutnya</span>Decision Tree &rarr;</a></div>
+    <footer class="ft">Sumber: PPT8(1) Nearest-Neighbor Model &mdash; Diyah Utami Kusumaning Putri &amp; Afiahayati, DCSE UGM.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/knn.js"></script>
+<script>
+PMA.init('knn');
+document.addEventListener('DOMContentLoaded',()=>{
+  function labs(){KNN.metrics('lab-metric'); KNN.playground('lab-play'); KNN.choosek('lab-k');}
+  labs(); PMA.onTheme(labs);
+  PMA.cards('fc',[
+    {q:'Mengapa k-NN disebut <em>lazy learner</em>?',a:'Karena tidak ada proses pelatihan dari data latih. Model tidak dibangun; data hanya disimpan, dan seluruh perhitungan baru terjadi saat ada data uji yang masuk.'},
+    {q:'Tiga hal yang dibutuhkan classifier k-NN?',a:'1) Himpunan record tersimpan, 2) distance metric, 3) nilai k.'},
+    {q:'Minkowski dengan p = 1 dan p = 2 menghasilkan apa?',a:'p = 1 menghasilkan Manhattan distance, p = 2 menghasilkan Euclidean distance. Minkowski adalah generalisasi keduanya.'},
+    {q:'Kenapa Euclidean menuntut normalisasi?',a:'Karena selisih tiap fitur dikuadratkan dan dijumlahkan. Fitur dengan skala besar (misalnya gaji dalam jutaan) akan mendominasi jarak dan membuat fitur lain tidak berpengaruh.'},
+    {q:'Metrik apa yang dipakai untuk data hasil one-hot encoding?',a:'Hamming distance — menghitung berapa posisi yang berbeda antara dua binary string.'},
+    {q:'Apa akibat k terlalu kecil dan k terlalu besar?',a:'Terlalu kecil: sensitif terhadap noise. Terlalu besar: lingkungan tetangga memuat titik dari kelas lain sehingga sifat lokalnya hilang.'},
+    {q:'Empat cara memperbaiki performa k-NN?',a:'Perbaikan distance measure (fitur tak relevan), neighboring size (sensitivitas k), class probability estimation (noise & outlier), dan struktur data (waktu & memori).'},
+    {q:'Mengapa k ganjil disarankan untuk dua kelas?',a:'Agar tidak terjadi seri suara pada majority vote.'},
+  ]);
+  PMA.quiz('kuis',[
+    {q:'Data latih (1,1) kelas A, (2,2) kelas A, (5,5) kelas B. Berapa jarak Euclidean dari titik uji (4,4) ke (2,2)?',
+     type:'num',ans:2.828,tol:0.02,
+     exp:'&radic;((4&minus;2)&sup2; + (4&minus;2)&sup2;) = &radic;8 = 2,828. Perhatikan bahwa jarak ke (5,5) hanya &radic;2 = 1,414, jadi pada k = 1 titik uji diklasifikasi sebagai B.'},
+    {q:'Dengan titik-titik pada soal sebelumnya dan k = 3, kelas apa yang diprediksi untuk (4,4)?',
+     opts:['A, karena mayoritas data latih berkelas A','B, karena (5,5) paling dekat','A, karena dua dari tiga tetangga berkelas A','Seri, tidak bisa diputuskan'],a:2,
+     exp:'Dengan k = 3 seluruh data latih ikut memilih: dua titik A dan satu titik B. Majority vote memenangkan <strong>A</strong>, meskipun tetangga terdekatnya justru B. Inilah contoh nyata bagaimana nilai k mengubah jawaban.'},
+    {q:'Pernyataan mana yang <strong>salah</strong> tentang k-NN?',
+     opts:['k-NN membangun model eksplisit saat training','k-NN bekerja secara lokal','k-NN bisa menangani data diskrit dan kontinu','k-NN mahal saat prediksi'],a:0,
+     exp:'Justru kebalikannya: k-NN <strong>tidak</strong> membangun model eksplisit, berbeda dengan eager learner seperti decision tree induction dan sistem berbasis aturan. Tiga pernyataan lainnya benar.'},
+    {q:'Dua titik berjarak &Delta;X1 = 3 dan &Delta;X2 = 4. Berapa jarak Manhattan-nya?',
+     type:'num',ans:7,tol:0.001,
+     exp:'Manhattan = |3| + |4| = 7. Bandingkan dengan Euclidean = &radic;(9+16) = 5. Manhattan lebih besar karena tidak boleh memotong diagonal &mdash; harus lewat jalur tegak dan samping, seperti berjalan di blok kota.'},
+    {q:'Sebuah dataset punya 100 data latih. Menurut aturan praktis, k awal yang masuk akal adalah...',
+     opts:['k = 1','k = 9 atau 11','k = 50','k = 100'],a:1,
+     exp:'Aturan praktis k &asymp; &radic;N memberi &radic;100 = 10; karena untuk dua kelas sebaiknya ganjil, pilih 9 atau 11. Ini hanya titik awal &mdash; nilai final tetap ditentukan lewat cross-validation.'},
+    {q:'Kenapa k-NN disebut punya kompleksitas memori yang besar?',
+     opts:['Karena menyimpan pohon keputusan yang dalam','Karena seluruh data latih harus disimpan untuk dipakai saat prediksi','Karena menyimpan matriks kernel','Karena menyimpan bobot tiap fitur'],a:1,
+     exp:'Tidak ada model yang diringkas: seluruh data latih <strong>adalah</strong> modelnya, sehingga semuanya harus tetap tersimpan. Perbaikannya lewat struktur data seperti KD-tree, atau dengan memilih subset data yang representatif.'},
+  ]);
+});
+</script>
+</body>
+</html>

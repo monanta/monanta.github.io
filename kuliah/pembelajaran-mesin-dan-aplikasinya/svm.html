@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support Vector Machine — PMA Interaktif</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>➗</text></svg>">
+</head>
+<body data-topic="svm">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Pertemuan 9A &middot; Supervised Learning</div>
+      <h1>Support Vector Machine</h1>
+      <p>Alih-alih menarik sembarang garis pemisah, SVM mencari garis yang <strong>jaraknya paling jauh</strong> dari kedua kelas. Satu ide sederhana itu melahirkan teori generalisasi yang kuat, dan kernel trick membuatnya bekerja pada data yang sama sekali tidak linear.</p>
+      <div class="meta"><span>Margin maksimum</span><span>Support vector</span><span>Soft margin &amp; C</span><span>Kernel trick</span><span>SRM</span></div>
+    </div>
+
+    <h2 id="latar"><span class="num">1</span>Dari Mana Asalnya</h2>
+    <div class="grid g2">
+      <div class="card"><ul style="margin-bottom:0">
+        <li>Dikembangkan <strong>Boser, Guyon dan Vapnik</strong>, dipresentasikan pertama kali tahun <strong>1992</strong> pada <em>Annual Workshop on Computational Learning Theory</em>.</li>
+        <li>Merupakan perpaduan teori yang sudah ada puluhan tahun sebelumnya: <em>hyperplane margin</em> (Duda &amp; Hart 1973, Cover 1965, Vapnik 1964) dan <em>kernel</em> yang diperkenalkan <strong>Aronszajn, 1950</strong>.</li>
+        <li>Sebagai metode <em>pattern recognition</em>, SVM relatif muda, tetapi evaluasinya menempatkannya sebagai <strong>state of the art</strong>.</li>
+      </ul></div>
+      <div class="card" style="border-left:4px solid #4a4bb5"><h4>Prinsip yang membedakannya</h4>
+        <p>Neural network berusaha <strong>meminimalkan error pada data latih</strong> &mdash; strategi ini disebut <strong>Empirical Risk Minimization (ERM)</strong>.</p>
+        <p style="margin-bottom:0">SVM bekerja dengan <strong>Structural Risk Minimization (SRM)</strong>: selain menekan error di data latih, ia juga menekan faktor kedua yang dipengaruhi <strong>dimensi Vapnik-Chervonenkis</strong>. Di SVM, SRM diwujudkan dengan <strong>memilih hyperplane bermargin terbesar</strong>.</p></div>
+    </div>
+
+    <h2 id="margin"><span class="num">2</span>Margin dan Support Vector</h2>
+    <div class="grid g2">
+      <div class="card"><ul style="margin-bottom:0">
+        <li><strong>Margin (d)</strong> = jarak minimum antara hyperplane dan sampel data latih.</li>
+        <li>Hyperplane terbaik diperoleh dengan <strong>memaksimalkan margin</strong>, dan posisinya tepat di tengah dua kelas.</li>
+        <li>Sampel yang paling dekat dengan hyperplane disebut <strong>support vector</strong>.</li>
+        <li>Proses belajar SVM = <strong>mencari support vector</strong> untuk memperoleh hyperplane optimal.</li>
+      </ul></div>
+      <div class="card"><div class="formula" style="margin-top:0">maksimalkan d &nbsp;&hArr;&nbsp; d = 2 / &#8214;w&#8214; &nbsp;&hArr;&nbsp; minimalkan &#189;&#8214;w&#8214;&sup2;<span class="why">Inilah trik aljabar inti SVM: memaksimalkan sesuatu yang sulit (jarak) diubah menjadi meminimalkan sesuatu yang mudah (norma kuadrat), yang bentuknya menjadi masalah <strong>Quadratic Programming</strong>.</span></div></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#8942;</span><h3>Lab 1 &mdash; Melatih SVM Linear Sungguhan</h3><span class="hint">geser C, klik untuk menambah titik</span></div>
+      <div class="lab-body" id="lab-margin"></div>
+    </div>
+    <div class="note"><span class="tag">Empat percobaan wajib</span>
+      <ol style="margin-bottom:0">
+        <li>Pada <strong>Data terpisah rapi</strong>, hitung berapa titik yang bercincin hitam. Biasanya hanya 2&ndash;4 dari 16. <strong>Hanya titik itulah yang menentukan garis</strong> &mdash; sisanya boleh dihapus tanpa mengubah apa pun. Itu arti kalimat &ldquo;support vector adalah bagian paling informatif dari data latih&rdquo;.</li>
+        <li>Tambahkan titik baru <strong>jauh dari garis</strong>. Garisnya tidak bergerak. Bandingkan dengan k-NN, yang ikut berubah setiap ada titik baru.</li>
+        <li>Pilih <strong>Data bertumpang tindih</strong>, lalu geser C dari kecil ke besar. C kecil memberi margin lebar dengan beberapa pelanggaran; C besar menyempitkan margin demi mengurangi kesalahan.</li>
+        <li>Pilih <strong>Satu outlier nakal</strong>. Pada C besar, seluruh garis tertarik hanya demi satu titik itu &mdash; wujud nyata <em>overfitting</em>.</li>
+      </ol></div>
+
+    <h2 id="dual"><span class="num">3</span>Dari Primal ke Dual</h2>
+    <ol class="steps">
+      <li><b>Pakai Lagrange Multiplier</b>Fungsi objektif dan kendalanya digabung menjadi satu fungsi L.</li>
+      <li><b>Minimalkan L terhadap w dan b, maksimalkan terhadap &alpha;</b>w dan b disebut <em>primal variables</em>, &alpha;<sub>i</sub> disebut <em>dual variables</em>.</li>
+      <li><b>Di titik optimal, gradien L = 0</b>Substitusi hasilnya menghasilkan fungsi yang hanya memaksimalkan <strong>satu</strong> variabel: &alpha;.</li>
+      <li><b>Selesaikan sebagai Quadratic Programming</b>Sebagian besar solusi <strong>&alpha;<sub>i</sub> = 0</strong>. Data dengan <strong>&alpha;<sub>i</sub> &ne; 0</strong> itulah <strong>support vector</strong>.</li>
+      <li><b>Hitung w dan b, lalu klasifikasikan</b>Setelah &alpha; diperoleh, w dan b menyusul, dan pola baru bisa diklasifikasi.</li>
+    </ol>
+    <div class="note ok"><span class="tag">Dua hal yang wajib diingat</span>
+      <ol style="margin-bottom:0"><li>Fungsi dualnya hanya punya <strong>satu global maximum</strong> dan dapat dihitung secara efisien &mdash; tidak ada masalah local optimum seperti pada neural network.</li>
+      <li>Data <strong>tidak dilihat secara individual</strong>, melainkan dalam bentuk <strong>dot product dua data</strong>. Inilah pintu masuk kernel trick.</li></ol></div>
+
+    <details class="acc"><summary>Sequential method (Vijayakumar) &mdash; alternatif tanpa library QP</summary><div class="acc-body">
+      <ol><li>Inisialisasi &alpha;<sub>i</sub> = 0; hitung matriks D<sub>ij</sub> = y<sub>i</sub> y<sub>j</sub> K(x<sub>i</sub>, x<sub>j</sub>) + &lambda;&sup2;.</li>
+      <li>Untuk i = 1, 2, &hellip;, l lakukan: (a) E<sub>i</sub> = &Sigma;<sub>j</sub> &alpha;<sub>j</sub> D<sub>ij</sub>; (b) &delta;&alpha;<sub>i</sub> = min{max[&gamma;(1 &minus; E<sub>i</sub>), &minus;&alpha;<sub>i</sub>], C &minus; &alpha;<sub>i</sub>}; (c) &alpha;<sub>i</sub> &larr; &alpha;<sub>i</sub> + &delta;&alpha;<sub>i</sub>.</li>
+      <li>Kembali ke langkah 2 sampai nilai &alpha; <strong>konvergen</strong> (tidak ada perubahan berarti).</li></ol>
+      <p style="margin-bottom:0">&gamma; adalah parameter yang mengontrol kecepatan proses belajar. Konvergensi didefinisikan dari tingkat perubahan nilai &alpha;.</p>
+    </div></details>
+
+    <h2 id="soft"><span class="num">4</span>Hard Margin vs Soft Margin</h2>
+    <p>Perhitungan di bagian sebelumnya mengandaikan data <strong>100% terklasifikasi benar</strong> &mdash; itulah <em>hard margin</em>. Pada kenyataannya hal itu jarang berlaku, sehingga solusinya tidak ditemukan. SVM lalu dirumuskan ulang dengan teknik <strong>soft margin</strong>.</p>
+    <div class="grid g2">
+      <div class="card"><h4>Slack variable &xi;</h4>
+        <p>Soft margin melunakkan kendala dengan memberi <strong>toleransi</strong> bagi data yang tak terklasifikasi, lewat variabel <strong>&xi;<sub>i</sub> &ge; 0</strong>.</p>
+        <ul style="margin-bottom:0"><li><strong>&xi; = 0</strong> &rarr; data berada di sisi benar dan di luar margin.</li>
+        <li><strong>0 &lt; &xi; &le; 1</strong> &rarr; data masuk ke dalam margin tetapi masih di sisi yang benar.</li>
+        <li><strong>&xi; &gt; 1</strong> &rarr; data berada di <strong>sisi yang salah</strong> dari hyperplane.</li></ul></div>
+      <div class="card"><h4>Parameter C</h4>
+        <p>C mengontrol <em>tradeoff</em> antara lebar margin dan error klasifikasi &xi;.</p>
+        <p><strong>C makin besar &rarr; penalti error makin besar &rarr; proses training makin ketat.</strong> Margin menyempit demi menghindari kesalahan.</p>
+        <p style="margin-bottom:0">Solusinya memenuhi <strong>kondisi komplementer Karush-Kuhn-Tucker (KKT)</strong>. Nilai C ditentukan dengan mencoba beberapa nilai dan mengevaluasi akurasinya, misalnya lewat <strong>Cross-Validation</strong> atau <strong>Design of Experiments (DOE)</strong>.</p></div>
+    </div>
+
+    <h2 id="kernel"><span class="num">5</span>Kernel Trick</h2>
+    <p>Masalah di dunia nyata jarang <em>linearly separable</em>. Solusinya: petakan data dengan fungsi <strong>&Phi;(x)</strong> ke ruang vektor <strong>berdimensi lebih tinggi</strong>, lalu bangun hyperplane di ruang baru itu.</p>
+    <div class="note"><span class="tag">Teori Cover</span>Jika sebuah transformasi bersifat non-linear dan dimensi feature space cukup tinggi, maka data di input space dapat dipetakan ke feature space baru, tempat pola-polanya <strong>berpeluang besar terpisah secara linear</strong>. Pemetaan ini <strong>menjaga topologi</strong>: data yang berdekatan di input space tetap berdekatan di feature space.</div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#8593;</span><h3>Lab 2 &mdash; Melihat Kernel Trick Bekerja</h3><span class="hint">jalankan animasinya</span></div>
+      <div class="lab-body" id="lab-kernel"></div>
+    </div>
+    <div class="note ok"><span class="tag">Kenapa disebut &ldquo;trick&rdquo;</span>Karena &Phi; yang sebenarnya <strong>tidak pernah dihitung</strong>. Menurut teori Mercer, dot product &Phi;(x<sub>i</sub>)&middot;&Phi;(x<sub>j</sub>) bisa digantikan langsung oleh sebuah fungsi kernel K(x<sub>i</sub>, x<sub>j</sub>) yang secara implisit mendefinisikan transformasinya. Untuk menentukan support vector, kita <strong>hanya perlu tahu fungsi kernelnya</strong> &mdash; bentuk &Phi; boleh tetap misterius, bahkan ketika ruang barunya berdimensi tak hingga.</div>
+    <p>Klasifikasi non-linear karenanya berjalan dalam <strong>dua tahap</strong>: (1) data dipetakan dari &real;<sup>d</sup> ke &real;<sup>q</sup> dengan fungsi non-linear &Phi; sehingga tersebar secara linearly separable; (2) klasifikasi dilakukan secara linear di ruang baru.</p>
+
+    <h2 id="multi"><span class="num">6</span>Masalah Multiclass</h2>
+    <p>Pada prinsipnya SVM adalah <strong>binary classifier</strong>. Perluasannya ada dua jalur: <strong>One vs Others</strong>, dan <strong>One vs One</strong> dengan struktur pohon (<em>bottom-up tree</em> / pairwise, dan <em>top-down tree</em> / Decision Directed Acyclic Graph).</p>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9783;</span><h3>Lab 3 &mdash; Berapa Model yang Harus Dilatih?</h3><span class="hint">geser jumlah kelas</span></div>
+      <div class="lab-body" id="lab-multi"></div>
+    </div>
+
+    <h2 id="plusminus"><span class="num">7</span>Kelebihan dan Keterbatasan</h2>
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid #3c7a34"><h4>Kelebihan</h4>
+        <p><strong>Generalisasi.</strong> Kemampuan mengklasifikasi pola di luar data latih. Menurut Vapnik, <em>generalization error</em> dipengaruhi error di data latih <em>dan</em> faktor dimensi VC. ERM hanya menekan yang pertama; SRM menekan keduanya. Studi empiris menunjukkan error generalisasi SVM lebih kecil dibanding neural network.</p>
+        <p><strong>Tahan curse of dimensionality.</strong> Vapnik membuktikan tingkat generalisasi SVM <strong>tidak dipengaruhi dimensi</strong> vektor input. Itu sebabnya SVM cocok untuk masalah berdimensi tinggi dengan sampel terbatas, seperti <strong>data biomedis</strong> yang mahal dan sedikit.</p>
+        <p><strong>Dasar teori jelas.</strong> Berbasis statistik, dapat dianalisis, <strong>bukan black box</strong>.</p>
+        <p style="margin-bottom:0"><strong>Feasibility.</strong> Penentuan support vector dirumuskan sebagai QP; cukup punya library QP, atau pakai sequential method.</p></div>
+      <div class="card" style="border-left:4px solid #b24a3a"><h4>Keterbatasan</h4>
+        <p><strong>Sulit untuk skala besar</strong> &mdash; dalam arti jumlah <em>sampel</em> yang diproses, bukan jumlah fitur. Penyelesaian QP menjadi sangat mahal.</p>
+        <p style="margin-bottom:0"><strong>Multiclass</strong> &mdash; secara teori dikembangkan untuk dua kelas. Strategi One-versus-rest dan Tree Structure masing-masing punya kelemahan, sehingga SVM multiclass <strong>masih menjadi tema riset terbuka</strong>.</p>
+        <h4>Karakteristik ringkas</h4>
+        <ul style="margin-bottom:0"><li>Pada dasarnya linear classifier.</li>
+        <li>Optimasi dilakukan di ruang berdimensi <strong>lebih tinggi</strong> &mdash; berbeda dari metode lain yang justru mengoptimasi di ruang hasil transformasi berdimensi lebih rendah.</li>
+        <li>Menerapkan strategi SRM.</li></ul></div>
+    </div>
+    <div class="note warn"><span class="tag">Pertanyaan ujian: &ldquo;untuk data seperti apa SVM cocok?&rdquo;</span>
+      Jawab berurutan: <strong>(1)</strong> klasifikasi dua kelas; <strong>(2)</strong> dimensi tinggi dengan sampel terbatas, misalnya data biomedis, karena generalisasinya tidak dipengaruhi dimensi; <strong>(3)</strong> data dengan margin pemisah yang jelas; <strong>(4)</strong> data linear maupun non-linear lewat kernel; <strong>(5)</strong> data numerik yang sudah dinormalisasi, karena perhitungannya berbasis dot product; <strong>(6)</strong> data yang tidak sepenuhnya terpisah pun bisa, lewat soft margin. Tutup dengan keterbatasannya: jumlah sampel besar dan multiclass. <strong>Sebutkan alasannya, bukan hanya sifatnya</strong> &mdash; di situlah nilainya.</div>
+
+    <h2 id="ingat"><span class="num">8</span>Kartu Ingatan</h2>
+    <div id="fc"></div>
+    <h2 id="kuis"><span class="num">9</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah paham kenapa hanya support vector yang menentukan garis?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="decision-tree.html"><span>Sebelumnya</span>&larr; Decision Tree</a><a class="next" href="ensemble.html"><span>Berikutnya</span>Ensemble Learning &rarr;</a></div>
+    <footer class="ft">Sumber: PPT9(1) Support Vector Machine &mdash; Diyah Utami Kusumaning Putri &amp; Afiahayati, DCSE UGM.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/svm.js"></script>
+<script>
+PMA.init('svm');
+document.addEventListener('DOMContentLoaded',()=>{
+  function labs(){SVM.margin('lab-margin');SVM.kernel('lab-kernel');SVM.multiclass('lab-multi');}
+  labs(); PMA.onTheme(labs);
+  PMA.cards('fc',[
+    {q:'Apa itu margin dalam SVM?',a:'Jarak minimum antara hyperplane dan sampel data latih. Hyperplane terbaik adalah yang memaksimalkan margin, dan posisinya tepat di tengah dua kelas.'},
+    {q:'Apa itu support vector?',a:'Sampel yang paling dekat dengan hyperplane — data dengan &alpha;<sub>i</sub> &ne; 0. Hanya titik-titik inilah yang menentukan posisi hyperplane; menghapus data lain tidak mengubah apa pun.'},
+    {q:'Apa beda ERM dan SRM?',a:'ERM (neural network) hanya meminimalkan error pada data latih. SRM (SVM) juga menekan faktor kedua yang dipengaruhi dimensi VC, diwujudkan dengan memilih hyperplane bermargin terbesar.'},
+    {q:'Apa fungsi slack variable &xi;?',a:'Memberi toleransi bagi data yang tidak terklasifikasi benar, sehingga SVM tetap punya solusi walau data tidak terpisah sempurna. &xi; &gt; 1 berarti data berada di sisi yang salah.'},
+    {q:'Apa efek memperbesar C?',a:'Penalti terhadap error makin besar, sehingga proses training makin ketat dan margin menyempit. C kecil memberi margin lebar tetapi lebih toleran terhadap kesalahan.'},
+    {q:'Apa inti kernel trick?',a:'Proses belajar SVM hanya bergantung pada dot product antar data. Menurut teori Mercer, dot product di ruang hasil transformasi bisa digantikan fungsi kernel K(x<sub>i</sub>,x<sub>j</sub>), sehingga &Phi; tidak perlu dihitung sama sekali.'},
+    {q:'Kenapa SVM tahan terhadap curse of dimensionality?',a:'Vapnik membuktikan tingkat generalisasi SVM tidak dipengaruhi dimensi vektor input, melainkan oleh margin. Karena itu SVM kuat pada data berdimensi tinggi dengan sampel sedikit, seperti data biomedis.'},
+    {q:'Apa dua keterbatasan utama SVM?',a:'1) Sulit untuk jumlah sampel yang sangat besar, karena QP jadi mahal. 2) Secara teori hanya untuk dua kelas; perluasan multiclass masih tema riset terbuka.'},
+  ]);
+  PMA.quiz('kuis',[
+    {q:'Jika &#8214;w&#8214; = 0,5, berapa lebar margin 2/&#8214;w&#8214;?',type:'num',ans:4,tol:0.01,
+     exp:'2 / 0,5 = <strong>4</strong>. Karena margin berbanding terbalik dengan &#8214;w&#8214;, memaksimalkan margin setara dengan meminimalkan &#8214;w&#8214; &mdash; itulah bentuk fungsi objektif SVM yang membuatnya menjadi masalah Quadratic Programming.'},
+    {q:'Sebuah data latih punya &xi; = 1,4. Artinya data itu...',
+     opts:['Berada tepat di garis margin','Berada di dalam margin tetapi di sisi yang benar','Berada di sisi yang salah dari hyperplane','Adalah support vector dengan &alpha; = 0'],a:2,
+     exp:'&xi; &gt; 1 berarti data sudah melewati hyperplane dan berada di <strong>sisi yang salah</strong>. Nilai 0 &lt; &xi; &le; 1 berarti masih di sisi benar tetapi masuk ke dalam margin.'},
+    {q:'Pada masalah 5 kelas, berapa model biner yang dibutuhkan pendekatan One-vs-One?',type:'num',ans:10,tol:0.1,
+     exp:'q(q&minus;1)/2 = 5&times;4/2 = <strong>10</strong> model, satu untuk tiap pasangan kelas. One-vs-Others hanya butuh 5. Karena itu dari sisi usaha pelatihan, One-vs-Others lebih ringan.'},
+    {q:'Mengapa sebagian besar &alpha;<sub>i</sub> bernilai nol setelah QP diselesaikan?',
+     opts:['Karena datanya selalu linearly separable','Karena hanya titik di sekitar margin yang membatasi solusi','Karena C membatasi jumlah support vector','Karena kernel membuat sebagian data hilang'],a:1,
+     exp:'Hyperplane optimal hanya ditentukan oleh titik-titik yang menyentuh atau melanggar margin. Titik yang jauh tidak memberi kendala aktif, sehingga &alpha;-nya nol. Inilah yang membuat SVM disebut <em>sparse</em> &mdash; dan mengapa support vector disebut bagian paling informatif dari data latih.'},
+    {q:'Apa yang terjadi bila C diset sangat besar pada data yang punya outlier?',
+     opts:['Margin melebar dan outlier diabaikan','Model menjadi lebih sederhana','Garis tertarik mengikuti outlier sehingga berisiko overfitting','Kernel otomatis berubah menjadi non-linear'],a:2,
+     exp:'C besar berarti penalti kesalahan sangat mahal, sehingga optimasi rela menyempitkan margin dan memutar hyperplane hanya demi mengakomodasi satu outlier. Coba sendiri di Lab 1 dengan preset <em>Satu outlier nakal</em>.'},
+    {q:'Pernyataan mana yang benar tentang kernel trick?',
+     opts:['Kernel menghitung &Phi;(x) secara eksplisit lalu melakukan dot product','Kernel menggantikan dot product di feature space tanpa perlu mengetahui bentuk &Phi;','Kernel hanya bisa dipakai untuk data dua dimensi','Kernel mengurangi dimensi data agar lebih mudah dipisahkan'],a:1,
+     exp:'Justru sebaliknya dari pilihan terakhir: kernel <strong>menaikkan</strong> dimensi secara implisit. Dan kita tidak pernah menghitung &Phi; &mdash; cukup fungsi kernelnya, karena proses belajar SVM hanya membutuhkan dot product antar data.'},
+  ]);
+});
+</script>
+</body>
+</html>

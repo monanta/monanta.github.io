@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi Kuliah — Monanta Alfiareza</title>
+<meta name="description" content="Kumpulan materi kuliah interaktif: rangkuman, visualisasi, dan latihan soal per mata kuliah.">
+<meta property="og:title" content="Materi Kuliah — Monanta Alfiareza">
+<meta property="og:description" content="Kumpulan materi kuliah interaktif: rangkuman, visualisasi, dan latihan soal.">
+<meta name="theme-color" content="#2f5fd0">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  /* ---- gaya khusus halaman daftar ---- */
+  body{background:var(--bg)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px 90px}
+  .top{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:22px 0 0;flex-wrap:wrap;
+  }
+  .top .who{font-size:13px;color:var(--muted);letter-spacing:.01em}
+  .masthead{padding:34px 0 10px}
+  .masthead h1{
+    font-family:var(--serif);font-size:46px;line-height:1.05;margin:0 0 12px;letter-spacing:-.03em;
+  }
+  .masthead p{font-size:18px;color:var(--muted);max-width:60ch;margin:0;line-height:1.6}
+  .toolbar{
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    margin:28px 0 8px;padding:14px 16px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  }
+  .toolbar input[type=text]{flex:1 1 230px;max-width:none}
+  .counter{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .semgroup{margin-top:34px}
+  .semgroup > h2{
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+    font-weight:700;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);
+  }
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+  .mk{
+    position:relative;display:flex;flex-direction:column;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px 18px;text-decoration:none;color:var(--ink);
+    transition:transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .16s, border-color .16s;
+    overflow:hidden;
+  }
+  .mk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--mkc,var(--accent))}
+  .mk.live:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-strong);text-decoration:none}
+  .mk.soon{opacity:.62;cursor:default}
+  .mk .kode{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.04em}
+  .mk h3{font-family:var(--serif);font-size:21px;line-height:1.2;margin:3px 0 8px;letter-spacing:-.015em}
+  .mk.soon h3,.mk.soon .kode{padding-right:66px}
+  .mk .dosen{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  .mk .ring{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 14px;flex:1}
+  .mk .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+  .mk .tag{
+    font-size:11px;padding:2px 8px;border-radius:99px;background:var(--surface-2);
+    border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+  }
+  .mk .stats{display:flex;gap:16px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+  .mk .stats div{line-height:1.2}
+  .mk .stats b{display:block;font-family:var(--serif);font-size:19px;letter-spacing:-.02em}
+  .mk .stats span{font-size:11px;color:var(--faint)}
+  .mk .go{
+    display:flex;align-items:center;gap:6px;margin-top:12px;
+    font-size:13.5px;font-weight:650;color:var(--mkc,var(--accent));
+  }
+  .mk.soon .go{color:var(--faint);font-weight:500}
+  .mk .badge{
+    position:absolute;top:16px;right:18px;font-size:10px;letter-spacing:.08em;
+    text-transform:uppercase;font-weight:800;padding:2px 8px;border-radius:99px;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--faint);
+  }
+  .empty{
+    padding:40px 20px;text-align:center;color:var(--muted);
+    border:1px dashed var(--line-strong);border-radius:var(--radius);margin-top:20px;
+  }
+  .howto{margin-top:52px}
+  .howto summary{
+    cursor:pointer;font-weight:650;font-size:15px;padding:14px 18px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    list-style:none;
+  }
+  .howto summary::-webkit-details-marker{display:none}
+  .howto summary::before{content:"＋ ";color:var(--accent);font-weight:800}
+  .howto[open] summary::before{content:"－ ";}
+  .howto[open] summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0}
+  .howto .inner{
+    background:var(--surface);border:1px solid var(--line);border-top:0;
+    border-radius:0 0 var(--radius) var(--radius);padding:4px 22px 20px;
+  }
+  .howto pre{
+    font-family:var(--mono);font-size:12.5px;background:var(--surface-2);
+    border:1px solid var(--line);border-radius:var(--radius-s);padding:13px 15px;overflow-x:auto;line-height:1.55;
+  }
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+  @media (max-width:720px){
+    .wrap{padding:0 18px 70px}
+    .masthead h1{font-size:33px}
+    .masthead p{font-size:16px}
+    .cards{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <span class="who" id="who"></span>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="themeBtn" title="Ganti tema terang/gelap">◐</button>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <h1>Materi Kuliah</h1>
+    <p id="tagline">Rangkuman, visualisasi interaktif, dan latihan soal — disusun ulang dari slide kuliah supaya lebih mudah dipahami dan diingat.</p>
+  </header>
+
+  <div class="toolbar">
+    <input type="text" id="q" placeholder="Cari mata kuliah, dosen, atau topik — misalnya: SVM, fusi, NLP">
+    <span class="counter" id="counter"></span>
+  </div>
+
+  <main id="list"></main>
+
+  <details class="howto">
+    <summary>Cara menambah mata kuliah baru</summary>
+    <div class="inner">
+      <p>Dua langkah saja, tidak perlu menyentuh berkas lain.</p>
+      <ol>
+        <li>Taruh folder materinya di dalam <code>kuliah/</code>, misalnya <code>kuliah/sains-dan-analisis-data/</code> dengan <code>index.html</code> di dalamnya.</li>
+        <li>Buka <code>daftar-matakuliah.js</code>, salin satu blok, lalu ubah isinya:</li>
+      </ol>
+<pre>{
+  folder: 'sains-dan-analisis-data',   // null bila materinya belum ada
+  kode: 'MIK226405',
+  nama: 'Sains dan Analisis Data',
+  sks: 3,
+  semester: 'Semester 1',
+  dosen: 'Nama pengampu',
+  ringkas: 'Satu kalimat tentang isinya.',
+  topik: ['Regresi', 'Visualisasi'],
+  statistik: { modul: 10, demo: 6, soal: 60 },
+  warna: 'hijau'                       // biru · jingga · ungu · hijau · merah
+}</pre>
+      <p style="margin-bottom:0">Kartunya langsung muncul, ikut tersaring oleh kotak pencarian, dan dikelompokkan menurut semester. Nilai <code>statistik</code> bebas: kuncinya ditampilkan apa adanya, jadi <code>{ bab: 12, latihan: 40 }</code> juga boleh.</p>
+    </div>
+  </details>
+
+  <footer>
+    <span id="foot"></span>
+  </footer>
+
+</div>
+
+<script src="daftar-matakuliah.js"></script>
+<script src="assets/js/hub.js"></script>
+</body>
+</html>

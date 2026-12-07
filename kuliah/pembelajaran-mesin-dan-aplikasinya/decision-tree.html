@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision Tree — PMA Interaktif</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
+</head>
+<body data-topic="tree">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Pertemuan 8B &middot; Supervised Learning</div>
+      <h1>Decision Tree</h1>
+      <p>Satu-satunya algoritma di mata kuliah ini yang hasilnya bisa dibaca manusia tanpa penerjemah. Ia juga fondasi dari Random Forest, AdaBoost, XGBoost dan CatBoost &mdash; kuasai pohonnya, dan separuh Pertemuan 9B sampai 12 ikut terbuka.</p>
+      <div class="meta"><span>Gini Index</span><span>Entropy</span><span>Pruning</span><span>Klasifikasi &amp; regresi</span></div>
+    </div>
+
+    <h2 id="konsep"><span class="num">1</span>Anatomi Sebuah Pohon</h2>
+    <div class="grid g2">
+      <div class="card">
+        <p>Decision Tree memakai struktur menyerupai pohon: setiap <strong>internal node</strong> adalah uji terhadap sebuah atribut, setiap <strong>branch</strong> adalah hasil uji itu, dan setiap <strong>leaf node</strong> adalah label kelas sebagai keputusan akhir.</p>
+        <table class="tbl">
+          <tr><th style="width:34%">Istilah</th><th>Arti</th></tr>
+          <tr><td><strong>Root node</strong></td><td>Node paling awal; dari sinilah populasi mulai dibagi.</td></tr>
+          <tr><td><strong>Decision node</strong></td><td>Node hasil pemecahan root.</td></tr>
+          <tr><td><strong>Leaf / terminal node</strong></td><td>Tidak bisa dipecah lagi; memuat keputusan.</td></tr>
+          <tr><td><strong>Sub-tree / branch</strong></td><td>Bagian kecil dari pohon.</td></tr>
+          <tr><td><strong>Pruning</strong></td><td>Memangkas node untuk mencegah overfitting.</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h4>Dua jenis</h4>
+        <p><strong>Classification tree</strong> untuk target kategorik, <strong>regression tree</strong> untuk target numerik. Pada regression tree, dataset dipecah menjadi subset yang makin kecil, dan leaf node memuat keputusan atas nilai numerik (misalnya <em>Hours Played</em>).</p>
+        <h4>Cara pohon dibangun</h4>
+        <p>Secara <strong>rekursif</strong>: data dibagi ke subgrup lebih kecil, dan setiap split memakai atribut yang memberi <strong>information gain terbesar</strong> &mdash; setara dengan impurity terkecil.</p>
+        <div class="note ok" style="margin-bottom:0"><span class="tag">Satu kalimat</span>Pohon keputusan adalah mesin yang berulang kali bertanya: <em>&ldquo;pertanyaan mana yang paling banyak memisahkan YES dari NO?&rdquo;</em></div>
+      </div>
+    </div>
+
+    <h2 id="impurity"><span class="num">2</span>Impurity: Gini dan Entropy</h2>
+    <p>Impurity mengukur <strong>homogenitas</strong> sebuah node. Dua ukuran paling umum:</p>
+    <div class="formula">Gini = 1 &minus; &Sigma; p<sub>k</sub>&sup2;<span class="why">Bernilai 0 sampai 1. Nilai <strong>0</strong> berarti sampel sempurna homogen dan semua elemen sama; nilai mendekati 1 berarti ketidaksetaraan maksimal antar elemen.</span></div>
+    <div class="formula">Entropy = &minus; &Sigma; p<sub>k</sub> log<sub>2</sub> p<sub>k</sub><span class="why">Jumlah informasi yang dibutuhkan untuk mendeskripsikan sampel. Jika sampel homogen, Entropy = 0; jika terbagi rata, Entropy maksimum = 1.</span></div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9651;</span><h3>Lab 1 &mdash; Rasakan Bentuk Impurity</h3><span class="hint">geser komposisi node</span></div>
+      <div class="lab-body" id="lab-imp"></div>
+    </div>
+    <div class="note"><span class="tag">Yang harus kamu lihat</span>Geser slider ke <strong>0 YES</strong> dan ke <strong>10 YES</strong>: kedua ujung memberi impurity <strong>nol</strong>, karena node sudah murni &mdash; tidak peduli murni YES atau murni NO. Lalu geser ke <strong>5 YES</strong>: di situlah puncaknya. Kurvanya simetris, dan itulah sebabnya split yang menghasilkan dua anak sangat timpang biasanya lebih baik daripada split yang membelah rata.</div>
+
+    <h2 id="gini"><span class="num">3</span>Menghitung Gini di Data Nyata</h2>
+    <p>Dataset Play Tennis versi soal ujian: 10 hari, empat atribut, dua kelas. Total <strong>7 YES : 3 NO</strong>, sehingga Gini induk = 1 &minus; (7/10)&sup2; &minus; (3/10)&sup2; = <strong>0,42</strong>.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>Day</th><th>Outlook</th><th>Temperature</th><th>Humidity</th><th>Wind</th><th>PlayTennis</th></tr>
+      <tr><td>D1</td><td>Sunny</td><td>Hot</td><td>High</td><td>Weak</td><td>NO</td></tr>
+      <tr><td>D2</td><td>Overcast</td><td>Hot</td><td>High</td><td>Weak</td><td>YES</td></tr>
+      <tr><td>D3</td><td>Rain</td><td>Cool</td><td>Normal</td><td>Weak</td><td>YES</td></tr>
+      <tr><td>D4</td><td>Overcast</td><td>Cool</td><td>Normal</td><td>Strong</td><td>YES</td></tr>
+      <tr><td>D5</td><td>Sunny</td><td>Cool</td><td>Normal</td><td>Weak</td><td>YES</td></tr>
+      <tr><td>D6</td><td>Sunny</td><td>Mild</td><td>Normal</td><td>Strong</td><td>YES</td></tr>
+      <tr><td>D7</td><td>Overcast</td><td>Hot</td><td>Normal</td><td>Weak</td><td>YES</td></tr>
+      <tr><td>D8</td><td>Sunny</td><td>Hot</td><td>High</td><td>Strong</td><td>NO</td></tr>
+      <tr><td>D9</td><td>Rain</td><td>Mild</td><td>High</td><td>Weak</td><td>YES</td></tr>
+      <tr><td>D10</td><td>Rain</td><td>Cool</td><td>Normal</td><td>Strong</td><td>NO</td></tr>
+    </table></div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#931;</span><h3>Lab 2 &mdash; Kalkulator Gini Interaktif</h3><span class="hint">pilih node dan atribut</span></div>
+      <div class="lab-body" id="lab-gini"></div>
+    </div>
+    <div class="note warn"><span class="tag">Tiga jebakan yang paling sering memakan korban</span>
+      <ol style="margin-bottom:0">
+        <li><strong>Lupa membobot.</strong> GI atribut bukan rata-rata biasa dari Gini anak, melainkan <strong>rata-rata berbobot</strong> jumlah data tiap anak. Lihat baris perhitungan di panel hitam pada lab di atas.</li>
+        <li><strong>Salah arah.</strong> Gini <strong>terendah</strong> yang dipilih. Kalau soal menyebut <em>information gain</em>, yang dipilih justru yang <strong>tertinggi</strong> &mdash; keduanya menghasilkan atribut yang sama, hanya cara membacanya terbalik.</li>
+        <li><strong>Berhenti terlalu cepat.</strong> Node dengan Gini = 0 sudah murni dan boleh berhenti; node yang belum murni <strong>harus</strong> dipecah lagi.</li>
+      </ol></div>
+
+    <h2 id="bangun"><span class="num">4</span>Bangun Pohonnya Sendiri</h2>
+    <p>Sekarang giliranmu. Pilih atribut di tiap level; pohon akan terbentuk seiring pilihanmu, dan jawabannya langsung dikoreksi.</p>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#127795;</span><h3>Lab 3 &mdash; Pembangun Pohon + Penelusuran D11</h3><span class="hint">tiga keputusan</span></div>
+      <div class="lab-body" id="lab-build"></div>
+    </div>
+
+    <h2 id="numerik"><span class="num">5</span>Kalau Atributnya Numerik</h2>
+    <p>Atribut numerik tidak punya kategori, jadi kita <strong>membuat</strong> kategorinya: urutkan nilainya, ambil titik tengah tiap pasangan berurutan sebagai kandidat threshold, hitung Gini untuk masing-masing, lalu pilih yang terkecil.</p>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#8942;</span><h3>Lab 4 &mdash; Mencari Threshold pada Atribut Numerik</h3><span class="hint">geser threshold</span></div>
+      <div class="lab-body" id="lab-num"></div>
+    </div>
+    <div class="note ok"><span class="tag">Hasil</span>Dua threshold seri di nilai terendah <strong>0,34</strong>: <strong>Price &lt; 15000</strong> dan <strong>Price &lt; 44000</strong>. Keduanya sah dipilih &mdash; sebutkan keduanya di lembar jawab dan pilih salah satu dengan alasan.</div>
+
+    <h2 id="hyper"><span class="num">6</span>Hyperparameter dan Pruning</h2>
+    <p>Dataset nyata punya banyak fitur, yang berarti banyak split, yang berarti pohon raksasa. Pohon seperti itu lama dibangun dan <strong>mudah overfit</strong>. Dua obatnya: batasi pertumbuhan lewat hyperparameter, atau pangkas setelah tumbuh.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:26%">Parameter sklearn</th><th>Arti dan efeknya</th></tr>
+      <tr><td><code>criterion</code></td><td>Default <code>gini</code>; pilihan lain <code>entropy</code> untuk information gain.</td></tr>
+      <tr><td><code>max_depth</code></td><td>Kedalaman maksimal. Makin besar, pohon makin kompleks: <strong>training error turun, tetapi akurasi data uji bisa jelek</strong>. Cari nilainya lewat <strong>GridSearchCV</strong>.</td></tr>
+      <tr><td><code>min_samples_split</code></td><td>Minimum sampel agar sebuah internal node boleh dipecah (default 2; bisa integer atau fraksi).</td></tr>
+      <tr><td><code>min_samples_leaf</code></td><td>Minimum sampel di leaf. Makin besar nilainya, makin besar kemungkinan overfitting menurut slide &mdash; dalam praktik, nilai kecil-lah yang justru membuat leaf menghafal.</td></tr>
+      <tr><td><code>max_features</code></td><td>Jumlah fitur yang dipertimbangkan saat mencari split terbaik; <code>auto</code> berarti &radic;n_features.</td></tr>
+      <tr><td><code>min_weight_fraction_leaf</code></td><td>Fraksi bobot minimum yang harus ada di leaf.</td></tr>
+    </table></div>
+    <div class="grid g2">
+      <div class="card"><h4>Pre-pruning</h4><p>Berhenti menumbuhkan pohon lebih awal: pangkas sebuah node <strong>saat pohon sedang tumbuh</strong> bila kepentingannya rendah. Murah, tetapi berisiko berhenti sebelum menemukan split bagus di bawahnya.</p></div>
+      <div class="card"><h4>Post-pruning</h4><p>Pohon dibangun penuh sampai kedalamannya, <strong>baru</strong> node-node dipangkas berdasarkan signifikansinya. Lebih mahal, tetapi keputusannya berdasar informasi lengkap.</p></div>
+    </div>
+
+    <h2 id="plusminus"><span class="num">7</span>Kelebihan dan Keterbatasan</h2>
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid #3c7a34"><h4>Kelebihan</h4>
+        <ul style="margin-bottom:0"><li>Mudah dipahami dan diinterpretasi.</li>
+        <li>Memberi penjelasan prosesnya dalam bentuk <strong>rules</strong>.</li>
+        <li>Menangani data kategorik maupun numerik.</li>
+        <li>Menangani <strong>missing value</strong> dan <strong>outlier</strong>.</li>
+        <li>Menangani hubungan <strong>non-linear</strong> antara fitur dan target.</li></ul></div>
+      <div class="card" style="border-left:4px solid #b24a3a"><h4>Keterbatasan</h4>
+        <ul style="margin-bottom:0"><li>Mudah <strong>overfit</strong> bila tidak dipangkas dengan benar.</li>
+        <li>Pembangunan pada data numerik lebih rumit dan bisa memuat informasi yang hilang.</li>
+        <li>Bisa tumbuh <strong>sangat kompleks</strong>.</li>
+        <li>Kurang baik bila data <strong>imbalanced</strong>.</li>
+        <li><strong>Sensitif terhadap perubahan kecil</strong> pada data &rarr; struktur pohon bisa berubah total.</li></ul></div>
+    </div>
+    <div class="note"><span class="tag">Jembatan ke Pertemuan 9B</span>Dua keterbatasan terakhir itulah alasan <strong>ensemble ada</strong>. Satu pohon tidak stabil; rata-ratakan ratusan pohon di atas data yang sedikit berbeda, maka ketidakstabilannya saling meniadakan. Itu persis definisi <strong>bagging</strong> dan <strong>random forest</strong>.</div>
+
+    <h2 id="ingat"><span class="num">8</span>Kartu Ingatan</h2>
+    <div id="fc"></div>
+
+    <h2 id="kuis"><span class="num">9</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah bisa menghitung Gini dan membangun pohonnya sendiri?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="knn.html"><span>Sebelumnya</span>&larr; k-NN</a><a class="next" href="svm.html"><span>Berikutnya</span>Support Vector Machine &rarr;</a></div>
+    <footer class="ft">Sumber: PPT8(2) Decision Tree &mdash; Diyah Utami Kusumaning Putri &amp; Afiahayati, DCSE UGM.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/tree.js"></script>
+<script>
+PMA.init('tree');
+document.addEventListener('DOMContentLoaded',()=>{
+  function labs(){TREE.impurity('lab-imp');TREE.giniLab('lab-gini');TREE.numeric('lab-num');}
+  labs(); PMA.onTheme(labs);
+  TREE.builder('lab-build');
+  PMA.cards('fc',[
+    {q:'Rumus Gini Index?',a:'Gini = 1 &minus; &Sigma; p<sub>k</sub>&sup2;. Nilai 0 = node murni; untuk dua kelas, maksimumnya 0,5 saat terbagi rata.'},
+    {q:'Gini berbobot sebuah atribut dihitung bagaimana?',a:'Jumlahkan Gini tiap anak, masing-masing dikalikan proporsi jumlah datanya terhadap node induk. Bukan rata-rata biasa.'},
+    {q:'Gini rendah atau tinggi yang dipilih sebagai node?',a:'Yang <strong>terendah</strong>. Kalau memakai information gain, yang dipilih yang <strong>tertinggi</strong> — keduanya memilih atribut yang sama.'},
+    {q:'Apa arti Gini = 0 pada sebuah cabang?',a:'Cabang itu sudah murni: semua datanya satu kelas. Pemecahan berhenti dan node menjadi leaf.'},
+    {q:'Bagaimana menangani atribut numerik?',a:'Urutkan nilainya, ambil titik tengah tiap pasangan berurutan sebagai kandidat threshold, hitung Gini berbobot untuk tiap threshold, pilih yang terkecil.'},
+    {q:'Beda pre-pruning dan post-pruning?',a:'Pre-pruning menghentikan pertumbuhan pohon lebih awal saat pohon sedang dibangun. Post-pruning membangun pohon penuh dulu, baru memangkas node berdasarkan signifikansinya.'},
+    {q:'Hyperparameter apa yang paling langsung mengendalikan overfitting?',a:'max_depth. Makin dalam, training error turun tetapi akurasi data uji memburuk. Dicari lewat GridSearchCV bersama min_samples_split dan min_samples_leaf.'},
+    {q:'Kenapa decision tree disebut sensitif terhadap perubahan kecil data?',a:'Karena pemilihan split bersifat serakah: selisih Gini yang sangat tipis bisa berbalik hanya karena beberapa baris berubah, dan seluruh sub-pohon di bawahnya ikut berubah. Inilah motivasi ensemble.'},
+  ]);
+  PMA.quiz('kuis',[
+    {q:'Sebuah node berisi 6 data: 3 YES dan 3 NO. Berapa Gini-nya?',type:'num',ans:0.5,tol:0.005,
+     exp:'Gini = 1 &minus; (3/6)&sup2; &minus; (3/6)&sup2; = 1 &minus; 0,25 &minus; 0,25 = <strong>0,5</strong>. Untuk dua kelas, 0,5 adalah nilai maksimum &mdash; node paling tercampur yang mungkin.'},
+    {q:'Sebuah node berisi 4 data, semuanya YES. Berapa Gini-nya?',type:'num',ans:0,tol:0.001,
+     exp:'Gini = 1 &minus; (4/4)&sup2; &minus; (0/4)&sup2; = 1 &minus; 1 &minus; 0 = <strong>0</strong>. Node murni, pemecahan berhenti. Inilah yang terjadi pada cabang Overcast di dataset Play Tennis.'},
+    {q:'Atribut A memecah 10 data menjadi dua anak: 6 data dengan Gini 0,5 dan 4 data dengan Gini 0. Berapa Gini berbobotnya?',type:'num',ans:0.3,tol:0.005,
+     exp:'(6/10)&times;0,5 + (4/10)&times;0 = 0,3 + 0 = <strong>0,3</strong>. Perhatikan bahwa rata-rata biasa akan memberi 0,25 &mdash; salah, karena mengabaikan bahwa anak pertama memuat lebih banyak data.'},
+    {q:'Pada dataset Play Tennis di halaman ini, atribut mana yang menjadi root?',
+     opts:['Temperature (GI 0,350)','Humidity (GI 0,367)','Outlook (GI 0,333)','Wind (GI 0,367)'],a:2,
+     exp:'Outlook memberi Gini berbobot terendah yaitu <strong>0,3333</strong>, sebagian besar karena cabang Overcast menghasilkan node yang benar-benar murni (3 YES : 0 NO, Gini = 0). Itu menurunkan rata-rata berbobotnya secara signifikan.'},
+    {q:'Pada cabang Outlook = Rain, atribut mana yang dipilih dan mengapa?',
+     opts:['Temperature, karena GI = 0,333','Wind, karena GI = 0','Humidity, karena GI = 0,333','Tidak perlu dipecah, sudah murni'],a:1,
+     exp:'Wind memberi GI = <strong>0</strong>: Weak menghasilkan 2 YES murni dan Strong menghasilkan 1 NO murni. Temperature dan Humidity sama-sama 0,3333. Karena Wind mencapai nol, pemecahan berhenti tepat di situ.'},
+    {q:'D11 = (Rain, Mild, Normal, Strong). Apa prediksinya?',
+     opts:['YES','NO','Tidak bisa ditentukan','Tergantung Humidity'],a:1,
+     exp:'Outlook = Rain &rarr; turun ke node Wind. Wind = Strong &rarr; daun <strong>NO</strong>. Temperature dan Humidity D11 tidak pernah diperiksa karena tidak berada di jalur itu &mdash; sebutkan fakta ini saat menjawab, itu menunjukkan kamu paham cara pohon bekerja.'},
+    {q:'Mengapa decision tree kurang baik pada data imbalanced?',
+     opts:['Karena tidak bisa menangani data numerik','Karena Gini node induk sudah sangat kecil sehingga reduction yang mungkin pun kecil','Karena selalu memerlukan pruning','Karena tidak bisa menangani missing value'],a:1,
+     exp:'Dengan fraud rate p, Gini induk &asymp; 2p. Pada p = 1%, Gini induk hanya &plusmn;0,02, sehingga reduction terbesar yang mungkin juga &plusmn;0,02. Split yang menguntungkan kelas minoritas punya bobot n<sub>left</sub>/n yang kecil, jadi suku berbobotnya hampir tidak bergerak. Solusinya: <strong>class weights</strong>. Ini dibahas tuntas di Pertemuan 11.'},
+  ]);
+});
+</script>
+</body>
+</html>

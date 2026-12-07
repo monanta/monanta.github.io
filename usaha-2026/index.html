@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isi Keranjang Mamuju · Data Story Pasar FMCG & Ritel dari Susenas Maret 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FE6D00;--or2:#F79039;--ye:#FEBD26;--tint:#FFF3E8;--tint2:#FFF9E6;--ink:#1F1F1F;--ink2:#4A4A4A;--muted:#767676;--line:#E7E2DC;--bg:#FCFAF7;--s1:#DD5A00;--s2:#3F72A8;--s3:#A88400;--gray:#CFC9C2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;overflow-x:hidden}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--or),var(--ye));z-index:50}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:8px 12px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:60;max-width:270px;line-height:1.45}
+#tip b{color:var(--ye)}
+nav.dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}
+nav.dots a{width:10px;height:10px;border-radius:50%;background:rgba(150,140,130,.45);display:block;position:relative;transition:.2s}
+nav.dots a.on{background:var(--or);transform:scale(1.35)}
+nav.dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:.2s}
+nav.dots a:hover span{opacity:1}
+@media(max-width:900px){nav.dots{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(160deg,#C2410C 0%,#FE6D00 45%,#F79039 100%);color:#fff;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:20px;padding:70px 5vw 40px}
+.hero:before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;right:-260px;top:-280px;border:90px solid rgba(255,255,255,.07)}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-160px;bottom:-200px;border:60px solid rgba(254,189,38,.18)}
+.hero .copy{position:relative;z-index:2;max-width:620px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#FFF1DE;font-weight:700;font-size:12px;padding:7px 14px;border-radius:30px;letter-spacing:1.4px}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ye);box-shadow:0 0 10px var(--ye)}
+.hero h1{font-size:clamp(36px,4.8vw,64px);line-height:1.04;font-weight:800;margin:20px 0 16px;letter-spacing:-1.2px}
+.hero h1 .l1,.hero h1 .l2{display:block;opacity:0;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l1{animation-delay:.15s}.hero h1 .l2{animation-delay:.5s;color:#FFE08A}
+.hero .lede{font-size:clamp(16px,1.6vw,18.5px);color:#FFF1E2;max-width:540px;opacity:0;animation:rise .9s .85s ease forwards}
+.hooks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;opacity:0;animation:rise .9s 1.15s ease forwards}
+.hooks div{background:rgba(60,20,0,.28);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 14px}
+.hooks b{display:block;font-size:26px;line-height:1.05;color:#FFE08A;font-weight:800;margin-bottom:6px;white-space:nowrap}
+.hooks span{font-size:12.5px;line-height:1.4;color:#FFF1E2;display:block}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:#fff;color:var(--s1);font-weight:800;font-size:15px;padding:13px 24px;border-radius:40px;text-decoration:none;box-shadow:0 10px 30px rgba(80,25,0,.3);opacity:0;animation:rise .9s 1.45s ease forwards}
+.cta i{display:inline-block;animation:nudge 1.4s ease-in-out infinite;font-style:normal}
+@keyframes nudge{50%{transform:translateY(4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .art{position:relative;z-index:2}
+.hero .art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(70,20,0,.35))}
+.swing{animation:swing 3.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top center}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.steam{animation:steam 3s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+.blink{animation:blink 2.4s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.55}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:50px}.hero .art{max-width:520px;margin:0 auto}.hooks b{font-size:20px}.hooks span{font-size:11.5px}}
+
+/* generic */
+section.ch{padding:105px 28px;position:relative}
+section.alt{background:#fff}
+.wrap{max-width:1120px;margin:0 auto}
+.kicker{color:var(--or);font-weight:700;font-size:13.5px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.15;font-weight:800;margin:10px 0 18px;max-width:880px}
+h2 em{font-style:normal;color:var(--or)}
+.prose{max-width:740px;color:var(--ink2);font-size:18px}
+.prose b{color:var(--ink)}
+.card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 6px 30px rgba(120,60,0,.07)}
+section.alt .card{background:var(--bg)}
+.ct{font-weight:700;font-size:16px;margin-bottom:2px}
+.cs{font-size:13px;color:var(--muted);margin-bottom:14px}
+.src{font-size:12.5px;color:var(--muted);margin-top:12px;font-style:italic}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+svg text{font-family:Montserrat,Arial,sans-serif}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{font-family:inherit;font-size:13.5px;font-weight:700;border:2px solid var(--or);background:#fff;color:var(--or);padding:8px 15px;border-radius:30px;cursor:pointer;transition:.15s}
+.btns button:hover{background:var(--tint)}
+.btns button.on{background:var(--or);color:#fff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:4px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+
+/* treemap */
+#tm{position:relative}
+#tm .tile{position:absolute;border-radius:10px;overflow:hidden;cursor:pointer;transition:filter .15s,transform .15s;border:2px solid var(--bg)}
+#tm .tile:hover{filter:brightness(1.08);transform:scale(1.01);z-index:3}
+#tm .tile .nm{position:absolute;left:10px;top:8px;right:8px;font-weight:700;line-height:1.2}
+#tm .tile .vl{position:absolute;left:10px;bottom:8px;font-weight:800}
+.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:22px;background:var(--tint);border-radius:20px;padding:22px 24px}
+.detail>div,.kv div{min-width:0}@media(max-width:800px){.detail{grid-template-columns:1fr;padding:18px}.kv{gap:6px;grid-template-columns:1fr!important}.kv div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.kv div{padding:9px}.kv b{font-size:16px}.kv span{font-size:11px}}
+.detail h3{font-size:22px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.kv div{background:#fff;border-radius:14px;padding:12px}
+.kv b{display:block;font-size:22px;color:var(--or);line-height:1.15}
+.kv span{font-size:12px;color:var(--ink2)}
+
+/* versus */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-top:36px}
+.vs .side{background:#fff;border-radius:24px;padding:24px;text-align:center;box-shadow:0 6px 30px rgba(120,60,0,.07)}
+.vs .side svg{width:180px;height:180px}
+.vs .side .n{font-size:42px;font-weight:800;color:var(--or);line-height:1}
+.vs .side .l{font-size:14px;color:var(--ink2);margin-top:6px}
+.vs .mid{font-size:28px;font-weight:800;color:var(--muted)}
+@media(max-width:800px){.vs{grid-template-columns:1fr}.vs .mid{text-align:center}}
+
+/* isotype */
+#isoPen{max-width:430px}.isowrap{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+@media(max-width:800px){.isowrap{grid-template-columns:1fr}}
+.bigpen{font-size:68px;font-weight:800;color:var(--or);line-height:1}
+
+/* price cards */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media(max-width:900px){.prices{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.prices{grid-template-columns:1fr}}
+.pc{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(120,60,0,.07)}
+.pc svg.ic{width:74px;height:74px;float:right;margin:-4px -4px 4px 8px}
+.pc h4{font-size:16px}
+.pc .u{font-size:12px;color:var(--muted)}
+.pc .row{display:flex;justify-content:space-between;font-size:14px;margin-top:10px;clear:both}
+.pc .row b{font-size:18px}
+.pc .bar{height:12px;border-radius:6px;background:#EEE6DD;margin-top:4px;overflow:hidden}
+.pc .bar i{display:block;height:100%;border-radius:6px;transition:width 1s cubic-bezier(.2,.8,.2,1);width:0}
+.pc .gap{margin-top:12px;font-weight:800;color:var(--s1);font-size:15px}
+
+/* opportunities */
+.opps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
+@media(max-width:800px){.opps{grid-template-columns:1fr}}
+.op{background:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;box-shadow:0 6px 24px rgba(120,60,0,.07)}
+.op svg{width:96px;height:96px}
+.op h4{font-size:17px;margin-bottom:4px}
+.op p{font-size:14.5px;color:var(--ink2)}
+.op .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;background:var(--tint);color:var(--s1);padding:3px 9px;border-radius:20px;margin-bottom:6px;text-transform:uppercase}
+footer{background:#2A1A0C;color:#e8ddd2;padding:70px 28px;font-size:15px}
+footer h3{color:#fff;font-size:24px;margin-bottom:16px}
+footer li{margin:6px 0 6px 20px}
+footer .fin{margin-top:28px;color:var(--ye);font-weight:700}
+.cta2{display:inline-block;margin-top:18px;background:var(--or);color:#fff;font-weight:700;padding:11px 20px;border-radius:30px;text-decoration:none}
+.mxinfo{margin-top:14px;background:var(--tint);border-radius:18px;padding:16px 20px;font-size:15px;color:var(--ink2);min-height:60px}
+.mxinfo b{color:var(--ink)}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.quad div{background:#fff;border-radius:18px;padding:16px;border-top:5px solid var(--or)}
+.quad div:nth-child(2){border-color:var(--s2)}.quad div:nth-child(3){border-color:var(--gray)}.quad div:nth-child(4){border-color:var(--s3)}
+.quad b{display:block;font-size:15px;margin-bottom:6px}.quad span{font-size:13.5px;color:var(--ink2);line-height:1.5;display:block}
+@media(max-width:900px){.quad{grid-template-columns:1fr 1fr}}@media(max-width:520px){.quad{grid-template-columns:1fr}}
+.bigstats,.agebox{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.agebox{grid-template-columns:repeat(3,1fr)}
+.bigstats div,.agebox div{background:var(--tint);border-radius:18px;padding:16px}
+.bigstats b,.agebox b{display:block;font-size:28px;color:var(--s1);line-height:1.1;margin-bottom:6px;font-weight:800}
+.bigstats span,.agebox span{font-size:13.5px;color:var(--ink2);display:block;line-height:1.45}
+@media(max-width:800px){.bigstats{grid-template-columns:1fr 1fr}.agebox{grid-template-columns:1fr}.bigstats b,.agebox b{font-size:22px}}
+.calc{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;margin-top:30px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.calc .ctrl,.calc .out{background:#fff;border-radius:24px;padding:24px;box-shadow:0 6px 30px rgba(120,60,0,.07)}
+.calc label{display:block;font-size:14px;color:var(--ink2);margin:16px 0 8px}
+.calc label:first-child{margin-top:0}
+.calc label b{color:var(--s1)}
+.calc input[type=range]{width:100%;accent-color:#DD5A00;height:28px}
+.calc .tog{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}.calc .tog label{display:flex;gap:6px;align-items:center;margin:0}
+.calc .tog input{accent-color:#DD5A00;width:18px;height:18px}
+.o1{background:linear-gradient(135deg,#DD5A00,#F79039);color:#fff;border-radius:18px;padding:18px 20px}
+.o1 span,.o1 small{display:block;font-size:13px;color:#FFE7C2}.o1 b{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.1}
+.o2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.o2 div{background:var(--tint);border-radius:14px;padding:12px}.o2 b{display:block;font-size:20px;color:var(--s1)}.o2 span{font-size:12.5px;color:var(--ink2)}
+.pb{margin-top:22px;background:#fff;border-radius:26px;padding:28px;display:grid;grid-template-columns:150px 1fr 1fr;gap:26px;box-shadow:0 6px 30px rgba(120,60,0,.07)}
+section.alt .pb{background:#fff}
+.pb svg{width:150px;height:150px}
+.pb h3{font-size:22px;margin-bottom:4px}.pb .who{font-size:13px;color:var(--muted);margin-bottom:14px}
+.pb h5{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--s1);margin:0 0 8px}
+.pb ul{list-style:none}.pb li{font-size:14.5px;color:var(--ink2);padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
+.pb li:last-child{border:none}
+.pb .sig li:before{content:"";position:absolute;left:4px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--s2)}
+.pb .act li:before{content:"→";position:absolute;left:2px;top:6px;color:var(--s1);font-weight:800}
+.pb .avoid{grid-column:2/4;background:#FFF9E6;border-radius:14px;padding:12px 16px;font-size:14px;color:var(--ink2)}
+.pb .avoid b{color:#8A6D00}
+@media(max-width:860px){.pb{grid-template-columns:1fr;padding:20px}.pb svg{width:96px;height:96px}.pb .avoid{grid-column:auto}}
+.gov{margin-top:34px;background:#2A1A0C;color:#F1E6DA;border-radius:26px;padding:30px}
+.gov h3{color:#fff;font-size:22px;margin:6px 0 14px}.gov ol{padding-left:22px}.gov li{margin:9px 0;font-size:15px;line-height:1.55}.gov li b{color:#FFE08A}
+</style>
+</head>
+<body>
+<div id="progress"></div><div id="tip"></div><nav class="dots" id="dots"></nav>
+
+<header class="hero" id="top" data-name="Pembuka">
+ <div class="copy">
+  <span class="badge">DATA STORY · SUSENAS MARET 2026 · MAMUJU</span>
+  <h1><span class="l1">Isi keranjang Mamuju:</span><span class="l2">Rp1,77 triliun setahun.</span></h1>
+  <p class="lede">Dari warung kelontong di kampung sampai minimarket di kota, inilah peta belanja barang sehari-hari 75,8 ribu rumah tangga Mamuju: apa yang paling laku, siapa yang membeli, berapa harga yang mereka bayar, dan peluang apa yang bisa digarap UMKM.</p>
+  <div class="hooks">
+   <div><b>Rp402 M</b><span>setahun untuk rokok, lebih besar dari belanja beras</span></div>
+   <div><b>98%</b><span>rumah tangga membeli pulsa atau paket data</span></div>
+   <div><b>+48%</b><span>harga mi instan per bungkus kelompok teratas vs terbawah</span></div>
+  </div>
+  <a class="cta" href="#s1">Buka keranjangnya <i>↓</i></a>
+ </div>
+ <div class="art"><svg viewBox="0 0 660 560" id="warung" aria-hidden="true"></svg></div>
+</header>
+
+<section class="ch" id="s1" data-name="Ukuran pasar">
+<div class="wrap">
+ <div class="kicker rv">Bab 1 · Seberapa besar pasarnya</div>
+ <h2 class="rv">24 jenis barang sehari-hari, <em>Rp1,77 triliun</em> setahun, 36% dari seluruh pengeluaran konsumsi rumah tangga</h2>
+ <p class="prose rv">Setiap kotak adalah satu jenis barang. Besarnya sebanding dengan uang yang dibelanjakan seluruh rumah tangga Mamuju dalam setahun. Klik kotak untuk melihat siapa pembelinya.</p>
+ <div class="card rv" style="margin-top:30px">
+  <div class="legend"><span><i style="background:#DD5A00"></i>Makanan, minuman, rokok</span><span><i style="background:#3F72A8"></i>Bukan makanan</span></div>
+  <div id="tm"></div>
+  <div class="detail" id="detail"></div>
+  <div class="src">Nilai pembelian (bukan produksi sendiri). Makanan: nilai seminggu × 365/7; bukan makanan: rata-rata sebulan × 12. Rp miliar per tahun, penimbang rumah tangga.</div>
+ </div>
+</div>
+</section>
+
+<section class="ch alt" id="s2" data-name="Rokok vs beras">
+<div class="wrap">
+ <div class="kicker rv">Bab 2 · Raja di rak warung</div>
+ <h2 class="rv">Uang yang dibelanjakan untuk rokok <em>lebih besar</em> daripada untuk beras</h2>
+ <p class="prose rv">Rokok adalah barang dengan nilai belanja terbesar di Mamuju. Bahkan bila beras hasil panen sendiri ikut dihitung (Rp371 miliar), belanja rokok masih lebih besar. Rumah tangga yang merokok rata-rata membeli sekitar 18,5 batang sehari, sebagian besar kretek filter.</p>
+ <div class="vs">
+  <div class="side rv"><svg viewBox="0 0 180 180" id="icRokokBig"></svg><div class="n">Rp<span data-count="402">0</span> M</div><div class="l">rokok & tembakau per tahun · dibeli 72% rumah tangga</div></div>
+  <div class="mid rv">vs</div>
+  <div class="side rv"><svg viewBox="0 0 180 180" id="icBerasBig"></svg><div class="n">Rp<span data-count="335">0</span> M</div><div class="l">beras yang dibeli per tahun · dibeli 91% rumah tangga</div></div>
+ </div>
+ <p class="src rv" style="text-align:center">Fakta pasar, bukan anjuran. Bahkan di 20% rumah tangga dengan pengeluaran terendah (Q1), 67 dari 100 rumah tangga tetap membeli rokok setiap minggu.</p>
+</div>
+</section>
+
+<section class="ch" id="s3" data-name="Siapa membeli">
+<div class="wrap">
+ <div class="kicker rv">Bab 3 · Siapa yang membeli</div>
+ <h2 class="rv">Dari 100 rumah tangga, berapa yang <em>membelinya</em> dalam seminggu atau sebulan terakhir?</h2>
+ <p class="prose rv">Pilih barang dan kelompok pengeluaran. Barang kebutuhan dasar dibeli hampir semua rumah, sedangkan susu, air kemasan, dan minuman kemasan masih jadi barang kelompok atas.</p>
+ <div class="card rv" style="margin-top:30px">
+  <div class="btns" id="penItems" style="margin-bottom:12px"></div>
+  <div class="btns" id="penQ" style="margin-bottom:18px"></div>
+  <div class="isowrap"><div id="isoPen"></div><div><div class="bigpen" id="penN">0</div><div id="penL" style="font-size:16px;color:var(--ink2);margin-top:6px"></div></div></div>
+  <div class="src">Makanan: pembelian seminggu terakhir; bukan makanan: sebulan terakhir. Q1 = 20% penduduk dengan pengeluaran per kapita terendah.</div>
+ </div>
+</div>
+</section>
+
+<section class="ch alt" id="s4" data-name="Harga per unit">
+<div class="wrap">
+ <div class="kicker rv">Bab 4 · Barang sama, harga beda</div>
+ <h2 class="rv">Kelompok bawah membayar <em>lebih murah per unit</em>: kemasan kecil, merek hemat</h2>
+ <p class="prose rv">Harga rata-rata per unit yang dibayar rumah tangga berbeda jauh antar kelompok. Kelompok bawah memilih produk yang lebih murah, sementara kelompok atas membeli merek atau varian yang lebih mahal. Bagi produsen dan peritel, Mamuju punya dua pasar sekaligus: pasar hemat dan pasar premium.</p>
+ <div class="prices" id="prices"></div>
+ <div class="src rv">Harga per unit = nilai pembelian ÷ banyaknya yang dibeli. Mencerminkan merek, kualitas, dan ukuran kemasan sekaligus, bukan harga pasar resmi.</div>
+</div>
+</section>
+
+<section class="ch" id="s5" data-name="Pasar massal vs premium">
+<div class="wrap">
+ <div class="kicker rv">Bab 5 · Pasar massal vs pasar premium</div>
+ <h2 class="rv">Separuh uang untuk air kemasan, bensin, dan kosmetik datang dari <em>20% rumah tangga teratas</em></h2>
+ <p class="prose rv">Bilah menunjukkan dari kelompok mana uang belanja berasal. Beras dan gula adalah pasar massal: uangnya datang merata dari semua kelompok. Air kemasan, bensin, kosmetik, dan susu adalah pasar premium.</p>
+ <div class="card rv" style="margin-top:30px">
+  <div class="legend" id="qLegend"></div>
+  <div id="c_share"></div>
+  <div class="src">Garis putus-putus: porsi rumah tangga Q5 (24,8%). Bilah oranye tua yang melewati garis = barang yang condong ke kelompok atas.</div>
+ </div>
+ <div class="card rv" style="margin-top:28px">
+  <div class="ct">Porsi pasar dari rumah tangga perkotaan</div><div class="cs">Rumah tangga kota hanya 22,7% dari seluruh rumah tangga (garis putus-putus)</div>
+  <div id="c_kota"></div>
+ </div>
+</div>
+</section>
+
+<section class="ch alt" id="s6" data-name="Peta peluang">
+<div class="wrap">
+ <div class="kicker rv">Bab 6 · Peta peluang</div>
+ <h2 class="rv">Mana pasar yang <em>ikut tumbuh</em> ketika pendapatan warga naik?</h2>
+ <p class="prose rv">Sumbu datar menunjukkan berapa persen rumah tangga yang sudah membeli. Sumbu tegak menunjukkan seberapa cepat belanjanya naik ketika pengeluaran rumah tangga naik. Angka 2 artinya bila pengeluaran naik 10%, belanja barang itu naik sekitar 20%. Ukuran lingkaran sebanding dengan nilai pasarnya. Klik lingkaran untuk melihat strateginya.</p>
+ <div class="card rv" style="margin-top:30px">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center">
+   <div class="btns" id="mxF"></div>
+   <div class="legend" style="margin:0"><span><i style="background:#DD5A00"></i>Barang harian, makanan</span><span><i style="background:#3F72A8"></i>Barang harian, bukan makanan</span><span><i style="background:#A88400"></i>Kuliner & jasa UMKM</span></div>
+  </div>
+  <div id="c_mx" style="margin-top:10px"></div>
+  <div class="mxinfo" id="mxInfo"></div>
+  <div class="src">Elastisitas belanja dihitung dari perbandingan antar rumah tangga (model Working-Leser, dikontrol jumlah anggota rumah tangga). Ini gambaran arah, bukan ramalan. Tanda * = RSE nilai pasar 25–50%, perlu hati-hati.</div>
+ </div>
+ <div class="quad rv">
+  <div><b>Pasar yang sedang tumbuh</b><span>Pembeli masih sedikit, tetapi belanjanya cepat naik seiring pendapatan. Tempat terbaik untuk usaha baru: nasi & lauk jadi, air galon, susu, HP.</span></div>
+  <div><b>Pasar naik kelas</b><span>Hampir semua rumah tangga sudah membeli dan mau membayar lebih ketika pendapatan naik. Bersaing lewat varian, kualitas, layanan: pulsa, kosmetik, pakaian, servis kendaraan.</span></div>
+  <div><b>Pasar ceruk</b><span>Pembeli belum banyak dan belanjanya tidak banyak bergantung pada pendapatan. Cocok untuk produk khas dengan harga terjangkau: teh, tepung, roti, kerupuk.</span></div>
+  <div><b>Pasar volume</b><span>Dibeli hampir semua rumah tangga, belanjanya stabil. Untung datang dari perputaran cepat dan harga modal yang rendah: beras, gula, minyak, kopi, bumbu.</span></div>
+ </div>
+</div>
+</section>
+
+<section class="ch" id="s7" data-name="Pasar UMKM">
+<div class="wrap">
+ <div class="kicker rv">Bab 7 · Di luar rak warung</div>
+ <h2 class="rv">Kuliner rumahan bernilai <em>Rp269 miliar</em> setahun, setara empat perlima belanja beras</h2>
+ <p class="prose rv">Gorengan, nasi bungkus, bakso, kopi seduh, dan es dibeli <b>85 dari 100 rumah tangga</b> setiap minggu, rata-rata Rp80 ribu per rumah tangga pembeli. Ditambah jasa sehari-hari seperti bengkel, salon, dan penjahit, inilah pasar yang paling dekat dengan UMKM lokal.</p>
+ <div class="bigstats rv">
+  <div><b>Rp269 M</b><span>kuliner rumahan per tahun (RSE 11%)</span></div>
+  <div><b>85%</b><span>rumah tangga membeli makanan atau minuman jadi dalam seminggu</span></div>
+  <div><b>96% vs 82%</b><span>rumah tangga pembeli di kota vs desa</span></div>
+  <div><b>Rp80 rb</b><span>belanja per rumah tangga pembeli per minggu</span></div>
+ </div>
+ <div class="card rv" style="margin-top:28px">
+  <div class="ct">Pasar kuliner dan jasa UMKM di Mamuju</div><div class="cs">Nilai belanja setahun (Rp miliar), persentase rumah tangga pembeli, dan kecepatan tumbuh terhadap pendapatan</div>
+  <div id="c_umkm"></div>
+  <div class="src">* RSE 25–50%: angka indikatif. Pakaian, alas kaki, perabot, dan pesta memakai rata-rata belanja sebulan dari pengeluaran setahun.</div>
+ </div>
+</div>
+</section>
+
+<section class="ch alt" id="s8" data-name="Kalkulator warung">
+<div class="wrap">
+ <div class="kicker rv">Bab 8 · Hitung pasar warung Anda</div>
+ <h2 class="rv">Seratus rumah tangga di sekitar warung membelanjakan <em>Rp41–59 juta</em> setiap minggu</h2>
+ <p class="prose rv">Rata-rata satu rumah tangga Mamuju membelanjakan <b>Rp408 ribu per minggu</b> untuk 24 barang sehari-hari di desa dan <b>Rp592 ribu</b> di kota. Geser untuk memperkirakan berapa omzet yang bisa direbut sebuah warung.</p>
+ <div class="calc rv">
+  <div class="ctrl">
+   <label>Lokasi</label><div class="btns" id="cLoc"></div>
+   <label>Jumlah rumah tangga di sekitar warung: <b id="cNv"></b></label><input type="range" id="cN" min="20" max="400" step="10" value="100">
+   <label>Porsi belanja yang dibeli di warung Anda: <b id="cSv"></b></label><input type="range" id="cS" min="5" max="60" step="5" value="25">
+   <label>Margin kotor rata-rata (asumsi): <b id="cMv"></b></label><input type="range" id="cM" min="5" max="25" step="1" value="10">
+   <div class="tog"><label><input type="checkbox" id="cR" checked> Termasuk rokok</label><label><input type="checkbox" id="cB" checked> Termasuk bensin eceran</label></div>
+  </div>
+  <div class="out">
+   <div class="o1"><span>Perkiraan omzet</span><b id="oW"></b><small>per minggu</small></div>
+   <div class="o2"><div><b id="oM"></b><span>per bulan</span></div><div><b id="oP"></b><span>laba kotor per bulan</span></div></div>
+   <div class="ct" style="margin-top:14px;font-size:14px">Dari mana omzetnya?</div>
+   <div id="oBars"></div>
+  </div>
+ </div>
+ <p class="src rv">Simulasi kasar dari rata-rata belanja rumah tangga, bukan proyeksi usaha. Porsi belanja dan margin adalah asumsi Anda sendiri; persaingan dan lokasi sangat menentukan.</p>
+</div>
+</section>
+
+<section class="ch" id="s9" data-name="Digital">
+<div class="wrap">
+ <div class="kicker rv">Bab 9 · Pembeli sudah online, penjual belum</div>
+ <h2 class="rv">6 dari 10 warga dewasa memakai media sosial, tapi <em>hanya 3 dari 100</em> yang berjualan online*</h2>
+ <p class="prose rv">Pembelinya sudah siap: hampir 9 dari 10 penduduk berusia 15 tahun ke atas sudah mengakses internet, dan 1 dari 5 pernah membeli barang atau jasa secara online. Di sisi penjual, hampir belum ada yang hadir. Ini celah paling murah untuk dimasuki UMKM.</p>
+ <div class="card rv" style="margin-top:30px">
+  <div class="ct">Dari punya HP sampai berjualan online</div><div class="cs">Persentase penduduk berusia 15 tahun ke atas · titik menunjukkan kota dan desa</div>
+  <div class="legend"><span><i style="background:#DD5A00"></i>Mamuju</span><span><i style="background:#3F72A8;border-radius:50%"></i>Kota</span><span><i style="background:#A88400;border-radius:50%"></i>Desa</span></div>
+  <div id="c_dig"></div>
+  <div class="src">Blok VIII Susenas Kor (TIK). * RSE 25–50%. Kota/desa untuk "menjual online" tidak ditampilkan karena sampelnya terlalu kecil.</div>
+ </div>
+ <div class="agebox rv">
+  <div><b>98%</b><span>usia 15–24 tahun mengakses internet</span></div>
+  <div><b>26%</b><span>usia 15–24 tahun pernah belanja online</span></div>
+  <div><b>18% vs 5%</b><span>memakai layanan perbankan online di kota vs desa</span></div>
+ </div>
+</div>
+</section>
+
+<section class="ch alt" id="s10" data-name="Strategi usaha">
+<div class="wrap">
+ <div class="kicker rv">Bab 10 · Strategi per jenis usaha</div>
+ <h2 class="rv">Apa yang bisa dilakukan <em>besok pagi</em>?</h2>
+ <p class="prose rv">Pilih jenis usaha. Setiap kartu memadukan sinyal dari data dengan langkah yang bisa dicoba. Ini bahan pertimbangan, bukan jaminan untung; kondisi tiap lokasi berbeda.</p>
+ <div class="btns rv" id="pbTabs" style="margin-top:26px"></div>
+ <div class="pb rv" id="pb"></div>
+</div>
+</section>
+
+<section class="ch" id="s11" data-name="Peluang">
+<div class="wrap">
+ <div class="kicker rv">Bab 11 · Delapan celah pasar</div>
+ <h2 class="rv">Ringkasan peluang yang terbaca dari data</h2>
+ <p class="prose rv">Untuk pelaku usaha lokal, UMKM, koperasi, dan pemerintah daerah yang membina mereka.</p>
+ <div class="opps" id="opps"></div>
+ <div class="gov rv">
+  <div class="kicker" style="color:#FFE08A">Untuk pemerintah daerah</div>
+  <h3>Lima dukungan yang paling sejalan dengan data</h3>
+  <ol>
+   <li><b>Kelas jualan online dan QRIS</b> untuk pemilik warung dan penjual kuliner. Penjual online baru 3% dari penduduk dewasa, perbankan online di desa baru 5%.</li>
+   <li><b>Sertifikasi PIRT dan halal massal</b> agar kerupuk, kue, dan bumbu lokal bisa masuk rak warung dan minimarket, yang selama ini dikuasai produk pabrikan.</li>
+   <li><b>Koperasi pembelian bersama untuk warung desa</b> untuk menekan harga modal beras, gula, minyak, dan bumbu: pasar volume dengan margin tipis.</li>
+   <li><b>Uji mutu air untuk depot isi ulang di kecamatan.</b> Air kemasan baru dibeli 35% rumah tangga desa.</li>
+   <li><b>Menghubungkan UMKM kuliner dengan program makan sekolah dan katering kantor.</b> Belanja nasi dan lauk jadi paling cepat tumbuh di antara kelompok makanan.</li>
+  </ol>
+ </div>
+</div>
+</section>
+
+<footer id="s12" data-name="Catatan">
+<div class="wrap">
+ <h3>Catatan metodologi</h3>
+ <ul>
+  <li>Sumber: data mikro Susenas Maret 2026 Modul Konsumsi dan Pengeluaran (KP) Kabupaten Mamuju, Blok 41 (makanan) dan Blok 42 (bukan makanan); olahan mandiri, bukan angka resmi BPS.</li>
+  <li>Ukuran pasar = Σ (nilai pembelian rumah tangga × penimbang rumah tangga). Makanan memakai nilai pembelian seminggu (tidak termasuk produksi sendiri/pemberian) × 365/7; bukan makanan memakai rata-rata pengeluaran sebulan × 12.</li>
+  <li>Total 24 jenis barang Rp1,77 triliun dibandingkan total konsumsi rumah tangga Rp4,92 triliun setahun.</li>
+  <li>RSE ukuran pasar 6–18% untuk sebagian besar barang; ikan kaleng & sosis RSE 28% (indikatif). Bubur bayi kemasan tidak ditampilkan karena RSE ≥ 50%.</li>
+  <li>Elastisitas belanja (kecepatan tumbuh terhadap pendapatan) diperkirakan dengan regresi pangsa belanja terhadap log pengeluaran per kapita, dikontrol log jumlah anggota rumah tangga (model Working-Leser), berbobot rumah tangga. Ini perbandingan antar rumah tangga pada satu waktu, bukan ramalan.</li><li>Kuliner rumahan = gorengan, kue basah, nasi & lauk jadi, bakso/mi/bubur/siomay, minuman jadi & es. Indikator digital dari Blok VIII Kor untuk penduduk 15 tahun ke atas.</li><li>Kelompok Q1–Q5 disusun dari pengeluaran per kapita (penimbang penduduk). Harga per unit adalah nilai satuan (unit value), dipengaruhi merek, kualitas, dan ukuran kemasan. Gula dicatat per ons dan disajikan per kg.</li>
+ </ul>
+ <p style="margin-top:16px">Data mikro Susenas dapat diperoleh melalui layanan BPS (SILASTIK atau Pelayanan Statistik Terpadu) dengan abstraksi penggunaan data dan Surat Perjanjian Penggunaan Data.</p>
+ <a class="cta2" href="https://silastik.bps.go.id" target="_blank" rel="noopener">Layanan data mikro BPS ↗</a>
+ <div class="fin">BPS Kabupaten Mamuju · Sensus Ekonomi 2026</div>
+</div>
+</footer>
+<script>
+const C={s1:'#DD5A00',s2:'#3F72A8',s3:'#A88400',gray:'#CFC9C2',ink:'#1F1F1F',ink2:'#4A4A4A',muted:'#767676',line:'#E7E2DC',or:'#FE6D00',ye:'#FEBD26',skin:'#C98B5E',skin2:'#A86E45',hair:'#2B1B10'};
+const NS='http://www.w3.org/2000/svg',id=x=>document.getElementById(x);
+const fmt=(v,d=1)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const tip=id('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+function hover(n,h){n.addEventListener('mousemove',e=>showTip(e,typeof h==='function'?h():h));n.addEventListener('mouseleave',hideTip)}
+function el(t,a,p){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n}
+function txt(p,x,y,t,o={}){const n=el('text',Object.assign({x,y,'font-size':13,fill:C.ink2},o),p);n.textContent=t;return n}
+function svg(host,w,h){const s=el('svg',{viewBox:`0 0 ${w} ${h}`,class:'chart'});id(host).appendChild(s);return s}
+function vbar(x,y,w,h,r=4){r=Math.min(r,h,w/2);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
+function hbar(x,y,w,h,r=4){r=Math.min(r,w,h/2);return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`}
+const animQ=[];
+function countUp(n,to,dec=0,suf=''){const st=performance.now(),dur=1300;(function f(t){const k=Math.min(1,(t-st)/dur),e=1-Math.pow(1-k,3);n.textContent=fmt(to*e,dec)+suf;if(k<1)requestAnimationFrame(f)})(st)}
+
+/* ---------- illustration primitives ---------- */
+function person(g,x,y,s,o={}){ // standing person, feet at (x,y), height ~ 100*s
+  const p=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);
+  const body=o.body||C.s1, skin=o.skin||C.skin;
+  if(o.kid){el('rect',{x:-13,y:-58,width:26,height:34,rx:11,fill:body},p);el('rect',{x:-10,y:-26,width:8,height:26,rx:4,fill:'#3B2A20'},p);el('rect',{x:2,y:-26,width:8,height:26,rx:4,fill:'#3B2A20'},p);el('circle',{cx:0,cy:-72,r:14,fill:skin},p);el('path',{d:'M-14 -74 q14 -22 28 0 q-6 -8 -14 -8 q-8 0 -14 8z',fill:C.hair},p);if(o.bag)el('rect',{x:-20,y:-56,width:9,height:24,rx:3,fill:o.bag},p);return p}
+  el('rect',{x:-11,y:-44,width:9,height:44,rx:4,fill:o.pants||'#3B2A20'},p);el('rect',{x:2,y:-44,width:9,height:44,rx:4,fill:o.pants||'#3B2A20'},p);
+  el('rect',{x:-18,y:-92,width:36,height:52,rx:13,fill:body},p);
+  el('rect',{x:-26,y:-88,width:9,height:40,rx:4.5,fill:body},p);el('rect',{x:17,y:-88,width:9,height:40,rx:4.5,fill:body},p);
+  el('circle',{cx:0,cy:-108,r:16,fill:skin},p);
+  if(o.hijab){el('path',{d:'M-19 -104 q0 -26 19 -26 q19 0 19 26 l4 22 q-23 10 -46 0z',fill:o.hijab},p);el('circle',{cx:0,cy:-106,r:12,fill:skin},p)}
+  else el('path',{d:'M-16 -110 q16 -26 32 0 q-4 -10 -16 -10 q-12 0 -16 10z',fill:C.hair},p);
+  return p}
+function house(g,x,y,s,o={}){const h=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);
+  if(o.stilt){[10,60,110].forEach(px=>el('rect',{x:px-3,y:0,width:6,height:40,fill:'#6B4423'},h));y=-0}
+  const by=o.stilt?-70:-80;
+  el('rect',{x:0,y:by,width:120,height:o.stilt?72:80,fill:o.wall||'#E8B57A'},h);
+  el('path',{d:`M-12 ${by+4} L60 ${by-56} L132 ${by+4}Z`,fill:o.roof||'#B34A12'},h);
+  el('rect',{x:16,y:by+20,width:24,height:24,fill:o.win||'#6B4423'},h);el('rect',{x:80,y:by+20,width:24,height:24,fill:o.win||'#6B4423'},h);
+  el('rect',{x:48,y:by+28,width:24,height:(o.stilt?72:80)-28,fill:o.door||'#8E5A2E'},h);return h}
+function palm(g,x,y,s){const t=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);el('path',{d:'M0 0 C 3 -60 -4 -110 2 -160',stroke:'#6B4423','stroke-width':9,fill:'none','stroke-linecap':'round'},t);
+  ['M2 -160 C -40 -175 -75 -160 -95 -130 C -60 -150 -30 -152 2 -160Z','M2 -160 C 40 -178 78 -165 98 -135 C 62 -152 32 -155 2 -160Z','M2 -160 C -20 -200 -55 -210 -80 -200 C -45 -195 -20 -185 2 -160Z','M2 -160 C 25 -200 60 -210 85 -198 C 50 -194 25 -184 2 -160Z','M2 -160 C -50 -150 -70 -120 -78 -95 C -55 -125 -30 -142 2 -160Z','M2 -160 C 50 -150 72 -122 80 -96 C 58 -126 32 -143 2 -160Z'].forEach((d,i)=>el('path',{d,fill:i>3?'#3E7A2D':'#4E8B3A'},t));return t}
+function tree(g,x,y,s){const t=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);el('rect',{x:-5,y:-40,width:10,height:40,fill:'#6B4423'},t);el('circle',{cx:0,cy:-60,r:30,fill:'#5E9A47'},t);el('circle',{cx:-18,cy:-48,r:20,fill:'#4E8B3A'},t);el('circle',{cx:18,cy:-50,r:22,fill:'#4E8B3A'},t);return t}
+
+
+/* columns generic */
+function columns(host,cats,series,o={}){const W=o.w||640,H=o.h||330,m={t:28,r:10,b:40,l:10},pw=W-m.l-m.r,ph=H-m.t-m.b;const s=svg(host,W,H),max=o.max||Math.max(...series.flatMap(x=>x.v))*1.12;
+ const gw=pw/cats.length,inner=gw*(o.gap??.62),bw=inner/series.length-2;el('line',{x1:m.l,x2:W-m.r,y1:m.t+ph,y2:m.t+ph,stroke:C.line},s);
+ cats.forEach((c,i)=>{txt(s,m.l+gw*i+gw/2,m.t+ph+22,c,{'text-anchor':'middle',fill:C.ink,'font-size':14});
+  series.forEach((se,j)=>{const v=se.v[i],h=v/max*ph,x=m.l+gw*i+(gw-inner)/2+j*(bw+2),y=m.t+ph-h,col=se.colors?se.colors[i]:se.c;
+   const p=el('path',{d:vbar(x,m.t+ph,bw,0),fill:col},s);const lab=txt(s,x+bw/2,y-7,fmt(v,o.dec??0),{'text-anchor':'middle','font-weight':700,fill:C.ink,'font-size':13,opacity:0});
+   hover(p,`<b>${c}</b><br>${se.n}: ${fmt(v,o.dec??0)}${o.unit||''}`);
+   animQ.push({host,fn:()=>{p.animate([{d:`path("${vbar(x,m.t+ph,bw,0)}")`},{d:`path("${vbar(x,y,bw,h)}")`}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards',delay:i*80});p.setAttribute('d',vbar(x,y,bw,h));lab.animate([{opacity:0},{opacity:1}],{duration:400,delay:700+i*80,fill:'forwards'})}})})})}
+function hbars(host,cats,vals,o={}){const W=o.w||600,rh=o.rh||40,lw=o.lw||170,H=cats.length*rh+10,max=o.max||Math.max(...vals)*1.15,pw=W-lw-56;const s=svg(host,W,H);
+ cats.forEach((c,i)=>{const y=i*rh+6,bh=rh-14,w=vals[i]/max*pw,col=o.colors?o.colors[i]:C.s1;txt(s,lw-10,y+bh/2+5,c,{'text-anchor':'end',fill:C.ink,'font-size':14});
+  const p=el('path',{d:hbar(lw,y,.1,bh),fill:col},s);const lab=txt(s,lw+w+7,y+bh/2+5,fmt(vals[i],1),{'font-weight':700,fill:C.ink,opacity:0,'font-size':14});hover(p,`<b>${c}</b><br>${fmt(vals[i],1)}${o.unit||''}`);
+  animQ.push({host,fn:()=>{p.animate([{d:`path("${hbar(lw,y,.1,bh)}")`},{d:`path("${hbar(lw,y,w,bh)}")`}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards',delay:i*70});p.setAttribute('d',hbar(lw,y,w,bh));lab.animate([{opacity:0},{opacity:1}],{duration:400,delay:700+i*70,fill:'forwards'})}})});
+ el('line',{x1:lw,x2:lw,y1:0,y2:H,stroke:C.line},s)}
+function dumbbell(host,cats,a,b,o={}){const W=o.w||640,rh=50,lw=o.lw||200,H=cats.length*rh+30,pw=W-lw-40,max=100;const s=svg(host,W,H),X=v=>lw+v/max*pw;
+ [0,25,50,75,100].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:0,y2:H-24,stroke:C.line},s);txt(s,X(v),H-6,v+'%',{'text-anchor':'middle','font-size':11.5,fill:C.muted})});
+ cats.forEach((c,i)=>{const y=i*rh+24;txt(s,lw-14,y+5,c,{'text-anchor':'end',fill:C.ink,'font-size':14});const left=a[i]<b[i];
+  const ln=el('line',{x1:X(a[i]),x2:X(a[i]),y1:y,y2:y,stroke:C.gray,'stroke-width':4,'stroke-linecap':'round'},s);
+  const da=el('circle',{cx:X(a[i]),cy:y,r:9,fill:C.s2,stroke:'#fff','stroke-width':2},s),db=el('circle',{cx:X(a[i]),cy:y,r:9,fill:C.s1,stroke:'#fff','stroke-width':2},s);
+  const la=txt(s,X(a[i])+(left?-14:14),y-13,fmt(a[i],1),{'text-anchor':left?'end':'start','font-size':13,'font-weight':700,fill:C.ink,opacity:0}),lb=txt(s,X(b[i])+(left?14:-14),y-13,fmt(b[i],1),{'text-anchor':left?'start':'end','font-size':13,'font-weight':700,fill:C.ink,opacity:0});
+  [da,db,ln].forEach(n=>hover(n,`<b>${c}</b><br>${o.na}: ${fmt(a[i],1)}%<br>${o.nb}: ${fmt(b[i],1)}%`));
+  animQ.push({host,fn:()=>{db.animate([{cx:X(a[i])},{cx:X(b[i])}],{duration:1000,delay:i*90,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});db.setAttribute('cx',X(b[i]));ln.animate([{x2:X(a[i])},{x2:X(b[i])}],{duration:1000,delay:i*90,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});ln.setAttribute('x2',X(b[i]));[la,lb].forEach(l=>l.animate([{opacity:0},{opacity:1}],{duration:400,delay:900+i*90,fill:'forwards'}))}})})}
+function ring(host,v,col){const s=svg(host,220,220),r=86,c=2*Math.PI*r;el('circle',{cx:110,cy:110,r,fill:'none',stroke:'#EFEAE4','stroke-width':26},s);
+ const a=el('circle',{cx:110,cy:110,r,fill:'none',stroke:col,'stroke-width':26,'stroke-dasharray':c,'stroke-dashoffset':c,transform:'rotate(-90 110 110)'},s);const t=txt(s,110,122,'0%',{'text-anchor':'middle','font-size':34,'font-weight':800,fill:C.ink});
+ animQ.push({host,fn:()=>{a.animate([{strokeDashoffset:c},{strokeDashoffset:c*(1-v/100)}],{duration:1300,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});a.setAttribute('stroke-dashoffset',c*(1-v/100));countUp(t,v,1,'%')}})}
+
+
+const ROWS=[{"n": "Rokok & tembakau", "full": "Rokok & tembakau", "food": true, "m": 402.4, "rse": 9, "pen": 72.0, "pk": 102330, "q": [9.7, 11.5, 22.1, 25.6, 31.2], "pq": [67.0, 63.8, 82.7, 75.3, 69.6], "kota": 24.2, "pu": [59.9, 75.6]}, {"n": "Beras", "full": "Beras", "food": true, "m": 334.9, "rse": 7, "pen": 91.3, "pk": 85149, "q": [18.1, 19.6, 20.9, 19.1, 22.3], "pq": [93.9, 89.8, 93.6, 85.7, 93.9], "kota": 23.5, "pu": [94.5, 90.4]}, {"n": "Bensin", "full": "Bensin", "food": false, "m": 226.9, "rse": 14, "pen": 87.8, "pk": 57695, "q": [3.9, 7.2, 11.8, 23.9, 53.2], "pq": [67.9, 84.0, 88.4, 93.6, 97.2], "kota": 32.4, "pu": [94.1, 85.9]}, {"n": "Pulsa HP & internet", "full": "Pulsa HP & internet", "food": false, "m": 142.1, "rse": 9, "pen": 97.8, "pk": 36146, "q": [6.1, 11.1, 13.4, 23.0, 46.5], "pq": [99.8, 98.7, 97.5, 94.5, 99.1], "kota": 42.1, "pu": [98.4, 97.6]}, {"n": "Minyak goreng", "full": "Minyak goreng", "food": true, "m": 61.2, "rse": 6, "pen": 96.9, "pk": 15553, "q": [13.0, 14.5, 20.4, 24.7, 27.5], "pq": [96.4, 95.3, 98.1, 99.7, 95.1], "kota": 25.2, "pu": [95.5, 97.3]}, {"n": "LPG", "full": "LPG", "food": false, "m": 53.8, "rse": 7, "pen": 96.4, "pk": 13689, "q": [8.0, 13.0, 16.8, 24.9, 37.3], "pq": [93.0, 96.3, 94.5, 97.3, 99.1], "kota": 30.2, "pu": [100.0, 95.3]}, {"n": "Sabun mandi & sampo", "full": "Sabun mandi, pasta gigi, sampo", "food": false, "m": 50.4, "rse": 10, "pen": 100.0, "pk": 12805, "q": [8.7, 10.0, 15.6, 22.1, 43.6], "pq": [100.0, 100.0, 100.0, 100.0, 100.0], "kota": 42.7, "pu": [100.0, 100.0]}, {"n": "Kerupuk & camilan", "full": "Kerupuk & camilan", "food": true, "m": 48.9, "rse": 12, "pen": 64.6, "pk": 12441, "q": [11.0, 22.5, 19.4, 19.7, 27.4], "pq": [73.7, 80.3, 62.2, 60.8, 53.1], "kota": 29.3, "pu": [61.4, 65.6]}, {"n": "Sabun cuci & pewangi", "full": "Sabun cuci & pewangi", "food": false, "m": 46.6, "rse": 9, "pen": 99.4, "pk": 11850, "q": [8.2, 12.9, 18.9, 21.5, 38.6], "pq": [100.0, 100.0, 100.0, 97.4, 99.9], "kota": 41.9, "pu": [99.6, 99.4]}, {"n": "Telur ayam ras", "full": "Telur ayam ras", "food": true, "m": 44.7, "rse": 8, "pen": 79.1, "pk": 11361, "q": [7.4, 13.6, 21.6, 24.2, 33.2], "pq": [58.1, 82.4, 87.0, 83.2, 79.5], "kota": 34.2, "pu": [93.3, 74.9]}, {"n": "Mi instan", "full": "Mi instan", "food": true, "m": 40.3, "rse": 9, "pen": 78.7, "pk": 10254, "q": [9.6, 12.9, 21.8, 23.9, 31.8], "pq": [67.3, 81.3, 85.9, 75.5, 80.9], "kota": 32.3, "pu": [87.8, 76.0]}, {"n": "Susu", "full": "Susu (cair, kental manis, bubuk)", "food": true, "m": 40.2, "rse": 17, "pen": 28.3, "pk": 10234, "q": [6.2, 9.0, 14.3, 22.3, 48.2], "pq": [22.2, 24.9, 21.0, 30.7, 38.5], "kota": 37.6, "pu": [31.3, 27.4]}, {"n": "Roti & biskuit", "full": "Roti & biskuit", "food": true, "m": 40.0, "rse": 12, "pen": 66.7, "pk": 10179, "q": [15.7, 18.0, 21.7, 21.1, 23.4], "pq": [74.1, 68.9, 61.4, 68.6, 63.2], "kota": 26.4, "pu": [71.7, 65.3]}, {"n": "Tisu & popok", "full": "Tisu, popok, kantong plastik", "food": false, "m": 39.8, "rse": 14, "pen": 77.3, "pk": 10127, "q": [9.3, 10.4, 15.8, 25.4, 39.2], "pq": [70.5, 72.3, 67.4, 84.7, 86.4], "kota": 34.6, "pu": [89.7, 73.6]}, {"n": "Gula pasir", "full": "Gula pasir", "food": true, "m": 34.8, "rse": 8, "pen": 96.0, "pk": 8852, "q": [12.5, 14.5, 23.0, 26.4, 23.6], "pq": [95.1, 95.9, 97.2, 99.0, 93.1], "kota": 22.0, "pu": [96.1, 96.0]}, {"n": "Kopi", "full": "Kopi", "food": true, "m": 32.8, "rse": 9, "pen": 86.2, "pk": 8353, "q": [11.7, 14.0, 22.9, 26.4, 25.0], "pq": [90.3, 92.8, 87.6, 86.7, 77.3], "kota": 24.5, "pu": [80.0, 88.0]}, {"n": "Air kemasan & galon", "full": "Air minum kemasan & galon", "food": true, "m": 32.1, "rse": 15, "pen": 43.7, "pk": 8164, "q": [4.4, 8.8, 12.0, 16.0, 58.9], "pq": [24.3, 31.4, 33.4, 43.9, 72.8], "kota": 56.1, "pu": [71.9, 35.4]}, {"n": "Bumbu kemasan", "full": "Bumbu & penyedap kemasan", "food": true, "m": 30.4, "rse": 10, "pen": 97.2, "pk": 7717, "q": [7.7, 11.0, 20.0, 28.1, 33.2], "pq": [98.7, 96.6, 98.6, 99.4, 93.6], "kota": 26.9, "pu": [98.2, 96.9]}, {"n": "Kosmetik", "full": "Kosmetik", "food": false, "m": 28.7, "rse": 10, "pen": 94.4, "pk": 7301, "q": [4.8, 9.2, 14.5, 19.4, 52.1], "pq": [86.5, 91.8, 96.0, 99.0, 95.8], "kota": 37.6, "pu": [92.6, 94.9]}, {"n": "Tepung terigu", "full": "Tepung terigu", "food": true, "m": 16.9, "rse": 10, "pen": 60.4, "pk": 4288, "q": [11.3, 14.9, 21.3, 24.6, 27.9], "pq": [51.8, 56.8, 59.4, 64.4, 65.4], "kota": 24.6, "pu": [59.7, 60.5]}, {"n": "Minuman kemasan", "full": "Minuman kemasan (teh, sari buah)", "food": true, "m": 9.7, "rse": 18, "pen": 20.3, "pk": 2476, "q": [5.0, 6.1, 23.0, 32.6, 33.3], "pq": [6.5, 13.6, 28.0, 26.8, 21.9], "kota": 38.0, "pu": [27.9, 18.1]}, {"n": "Obat bebas & jamu", "full": "Obat bebas & jamu", "food": false, "m": 6.4, "rse": 12, "pen": 80.7, "pk": 1627, "q": [7.7, 9.8, 19.4, 27.5, 35.5], "pq": [82.7, 81.2, 76.2, 80.6, 83.0], "kota": 37.7, "pu": [85.9, 79.2]}, {"n": "Teh", "full": "Teh", "food": true, "m": 5.7, "rse": 14, "pen": 41.7, "pk": 1457, "q": [11.4, 11.9, 18.4, 25.9, 32.5], "pq": [36.3, 34.7, 36.6, 47.7, 48.8], "kota": 29.0, "pu": [50.2, 39.2]}, {"n": "Ikan kaleng & sosis", "full": "Ikan kaleng & daging olahan", "food": true, "m": 3.4, "rse": 28, "pen": 6.8, "pk": 867, "q": [6.4, 7.1, 5.0, 21.5, 59.9], "pq": [6.9, 2.8, 1.9, 7.1, 13.2], "kota": 41.7, "pu": [11.0, 5.5]}];
+const QHH=[15.4,18.0,20.0,21.9,24.8];const KOTA_HH=22.7;
+const PRICES=[
+ {n:'Beras',u:'per kg',ic:'beras',all:12987,q1:12666,q5:14339},
+ {n:'Mi instan',u:'per bungkus',ic:'mi',all:3035,q1:2390,q5:3549},
+ {n:'Telur ayam ras',u:'per butir',ic:'telur',all:1876,q1:1474,q5:2092},
+ {n:'Minyak goreng',u:'per liter',ic:'minyak',all:19403,q1:17736,q5:21921},
+ {n:'Gula pasir',u:'per kg (dicatat per ons)',ic:'gula',all:19070,q1:13780,q5:24340},
+ {n:'Rokok kretek filter',u:'per batang',ic:'rokok',all:1098,q1:925,q5:1369}];
+const MX=[{"n": "Beras", "g": "fmcg", "food": true, "m": 334.9, "rse": 7, "pen": 91.3, "el": 0.23, "q5": 22.3, "kota": 23.5, "pu": [94.5, 90.4], "pq": [93.9, 89.8, 93.6, 85.7, 93.9], "pk": 85149}, {"n": "Mi instan", "g": "fmcg", "food": true, "m": 40.3, "rse": 9, "pen": 78.7, "el": 0.7, "q5": 31.8, "kota": 32.3, "pu": [87.8, 76.0], "pq": [67.3, 81.3, 85.9, 75.5, 80.9], "pk": 10254}, {"n": "Minyak goreng", "g": "fmcg", "food": true, "m": 61.2, "rse": 6, "pen": 96.9, "el": 0.45, "q5": 27.5, "kota": 25.2, "pu": [95.5, 97.3], "pq": [96.4, 95.3, 98.1, 99.7, 95.1], "pk": 15553}, {"n": "Gula pasir", "g": "fmcg", "food": true, "m": 34.8, "rse": 8, "pen": 96.0, "el": 0.43, "q5": 23.6, "kota": 22.0, "pu": [96.1, 96.0], "pq": [95.1, 95.9, 97.2, 99.0, 93.1], "pk": 8852}, {"n": "Kopi", "g": "fmcg", "food": true, "m": 32.8, "rse": 9, "pen": 86.2, "el": 0.46, "q5": 25.0, "kota": 24.5, "pu": [80.0, 88.0], "pq": [90.3, 92.8, 87.6, 86.7, 77.3], "pk": 8353}, {"n": "Teh", "g": "fmcg", "food": true, "m": 5.7, "rse": 14, "pen": 41.7, "el": 0.69, "q5": 32.5, "kota": 29.0, "pu": [50.2, 39.2], "pq": [36.3, 34.7, 36.6, 47.7, 48.8], "pk": 1457}, {"n": "Susu", "g": "fmcg", "food": true, "m": 40.2, "rse": 17, "pen": 28.3, "el": 1.28, "q5": 48.2, "kota": 37.6, "pu": [31.3, 27.4], "pq": [22.2, 24.9, 21.0, 30.7, 38.5], "pk": 10234}, {"n": "Telur ayam ras", "g": "fmcg", "food": true, "m": 44.7, "rse": 8, "pen": 79.1, "el": 0.83, "q5": 33.2, "kota": 34.2, "pu": [93.3, 74.9], "pq": [58.1, 82.4, 87.0, 83.2, 79.5], "pk": 11361}, {"n": "Tepung terigu", "g": "fmcg", "food": true, "m": 16.9, "rse": 10, "pen": 60.4, "el": 0.65, "q5": 27.9, "kota": 24.6, "pu": [59.7, 60.5], "pq": [51.8, 56.8, 59.4, 64.4, 65.4], "pk": 4288}, {"n": "Bumbu kemasan", "g": "fmcg", "food": true, "m": 30.4, "rse": 10, "pen": 97.2, "el": 0.76, "q5": 33.2, "kota": 26.9, "pu": [98.2, 96.9], "pq": [98.7, 96.6, 98.6, 99.4, 93.6], "pk": 7717}, {"n": "Roti & biskuit", "g": "fmcg", "food": true, "m": 40.0, "rse": 12, "pen": 66.7, "el": 0.44, "q5": 23.4, "kota": 26.4, "pu": [71.7, 65.3], "pq": [74.1, 68.9, 61.4, 68.6, 63.2], "pk": 10179}, {"n": "Kerupuk & camilan", "g": "fmcg", "food": true, "m": 48.9, "rse": 12, "pen": 64.6, "el": 0.65, "q5": 27.4, "kota": 29.3, "pu": [61.4, 65.6], "pq": [73.7, 80.3, 62.2, 60.8, 53.1], "pk": 12441}, {"n": "Air kemasan & galon", "g": "fmcg", "food": true, "m": 32.1, "rse": 15, "pen": 43.7, "el": 1.71, "q5": 58.9, "kota": 56.1, "pu": [71.9, 35.4], "pq": [24.3, 31.4, 33.4, 43.9, 72.8], "pk": 8164}, {"n": "Minuman kemasan", "g": "fmcg", "food": true, "m": 9.7, "rse": 18, "pen": 20.3, "el": 1.34, "q5": 33.3, "kota": 38.0, "pu": [27.9, 18.1], "pq": [6.5, 13.6, 28.0, 26.8, 21.9], "pk": 2476}, {"n": "Rokok & tembakau", "g": "fmcg", "food": true, "m": 402.4, "rse": 9, "pen": 72.0, "el": 0.81, "q5": 31.2, "kota": 24.2, "pu": [59.9, 75.6], "pq": [67.0, 63.8, 82.7, 75.3, 69.6], "pk": 102330}, {"n": "Ikan kaleng & sosis", "g": "fmcg", "food": true, "m": 3.4, "rse": 28, "pen": 6.8, "el": 1.36, "q5": 59.9, "kota": 41.7, "pu": [11.0, 5.5], "pq": [6.9, 2.8, 1.9, 7.1, 13.2], "pk": 867}, {"n": "Pulsa HP & internet", "g": "fmcg", "food": false, "m": 142.1, "rse": 9, "pen": 97.8, "el": 1.29, "q5": 46.5, "kota": 42.1, "pu": [98.4, 97.6], "pq": [99.8, 98.7, 97.5, 94.5, 99.1], "pk": 36146}, {"n": "Sabun mandi & sampo", "g": "fmcg", "food": false, "m": 50.4, "rse": 10, "pen": 100.0, "el": 1.14, "q5": 43.6, "kota": 42.7, "pu": [100.0, 100.0], "pq": [100.0, 100.0, 100.0, 100.0, 100.0], "pk": 12805}, {"n": "Kosmetik", "g": "fmcg", "food": false, "m": 28.7, "rse": 10, "pen": 94.4, "el": 1.29, "q5": 52.1, "kota": 37.6, "pu": [92.6, 94.9], "pq": [86.5, 91.8, 96.0, 99.0, 95.8], "pk": 7301}, {"n": "Sabun cuci & pewangi", "g": "fmcg", "food": false, "m": 46.6, "rse": 9, "pen": 99.4, "el": 0.97, "q5": 38.6, "kota": 41.9, "pu": [99.6, 99.4], "pq": [100.0, 100.0, 100.0, 97.4, 99.9], "pk": 11850}, {"n": "Tisu & popok", "g": "fmcg", "food": false, "m": 39.8, "rse": 14, "pen": 77.3, "el": 1.03, "q5": 39.2, "kota": 34.6, "pu": [89.7, 73.6], "pq": [70.5, 72.3, 67.4, 84.7, 86.4], "pk": 10127}, {"n": "LPG", "g": "fmcg", "food": false, "m": 53.8, "rse": 7, "pen": 96.4, "el": 0.86, "q5": 37.3, "kota": 30.2, "pu": [100.0, 95.3], "pq": [93.0, 96.3, 94.5, 97.3, 99.1], "pk": 13689}, {"n": "Bensin", "g": "fmcg", "food": false, "m": 226.9, "rse": 14, "pen": 87.8, "el": 1.61, "q5": 53.2, "kota": 32.4, "pu": [94.1, 85.9], "pq": [67.9, 84.0, 88.4, 93.6, 97.2], "pk": 57695}, {"n": "Obat bebas & jamu", "g": "fmcg", "food": false, "m": 6.4, "rse": 12, "pen": 80.7, "el": 0.68, "q5": 35.5, "kota": 37.7, "pu": [85.9, 79.2], "pq": [82.7, 81.2, 76.2, 80.6, 83.0], "pk": 1627}, {"n": "Gorengan & kue basah", "g": "umkm", "food": true, "m": 55.4, "rse": 11, "pen": 72.9, "el": 0.93, "q5": 34.1, "kota": 34.9, "pu": [82.7, 70.0], "pq": [61.6, 81.1, 68.1, 73.4, 77.5], "pk": 14099}, {"n": "Nasi & lauk jadi", "g": "umkm", "food": true, "m": 122.4, "rse": 16, "pen": 48.1, "el": 2.28, "q5": 64.0, "kota": 48.3, "pu": [76.7, 39.7], "pq": [19.2, 25.9, 42.0, 61.9, 74.9], "pk": 31119}, {"n": "Bakso, mi, bubur & siomay", "g": "umkm", "food": true, "m": 63.0, "rse": 13, "pen": 53.4, "el": 1.39, "q5": 39.7, "kota": 39.4, "pu": [71.9, 48.0], "pq": [30.0, 48.5, 48.3, 58.9, 70.8], "pk": 16009}, {"n": "Minuman jadi & es", "g": "umkm", "food": true, "m": 28.2, "rse": 17, "pen": 38.3, "el": 1.38, "q5": 40.2, "kota": 46.7, "pu": [57.4, 32.7], "pq": [26.0, 41.2, 38.3, 45.0, 38.0], "pk": 7158}, {"n": "Pakaian jadi", "g": "umkm", "food": false, "m": 84.7, "rse": 11, "pen": 99.3, "el": 1.31, "q5": 49.1, "kota": 43.3, "pu": [99.6, 99.2], "pq": [99.0, 99.8, 100.0, 97.6, 100.0], "pk": 21540}, {"n": "Bahan pakaian & jahit", "g": "umkm", "food": false, "m": 3.4, "rse": 16, "pen": 28.3, "el": 1.4, "q5": 49.7, "kota": 44.7, "pu": [45.1, 23.4], "pq": [18.7, 27.3, 27.1, 26.4, 37.7], "pk": 865}, {"n": "Alas kaki", "g": "umkm", "food": false, "m": 21.4, "rse": 16, "pen": 95.5, "el": 1.4, "q5": 52.0, "kota": 47.5, "pu": [93.9, 95.9], "pq": [93.0, 95.2, 97.8, 94.3, 96.2], "pk": 5429}, {"n": "Salon & pangkas rambut", "g": "umkm", "food": false, "m": 49.4, "rse": 19, "pen": 79.6, "el": 1.4, "q5": 51.5, "kota": 26.7, "pu": [90.2, 76.5], "pq": [59.2, 78.9, 74.3, 83.9, 93.3], "pk": 12551}, {"n": "Servis & oli kendaraan", "g": "umkm", "food": false, "m": 68.4, "rse": 13, "pen": 87.1, "el": 1.47, "q5": 51.8, "kota": 40.8, "pu": [92.4, 85.5], "pq": [67.9, 81.4, 88.3, 93.2, 96.8], "pk": 17399}, {"n": "Ojek & angkutan darat", "g": "umkm", "food": false, "m": 19.1, "rse": 18, "pen": 40.3, "el": 1.02, "q5": 48.5, "kota": 38.6, "pu": [34.7, 42.0], "pq": [32.8, 32.2, 34.3, 48.9, 48.1], "pk": 4858}, {"n": "HP & aksesoris", "g": "umkm", "food": false, "m": 21.2, "rse": 26, "pen": 17.8, "el": 2.6, "q5": 72.5, "kota": 58.0, "pu": [30.5, 14.0], "pq": [9.1, 5.6, 14.5, 23.7, 29.3], "pk": 5383}, {"n": "Perabot & alat dapur", "g": "umkm", "food": false, "m": 44.6, "rse": 15, "pen": 76.9, "el": 1.55, "q5": 54.2, "kota": 40.0, "pu": [75.2, 77.4], "pq": [85.5, 78.1, 73.3, 78.1, 72.5], "pk": 11352}, {"n": "Perbaikan rumah", "g": "umkm", "food": false, "m": 21.2, "rse": 24, "pen": 50.3, "el": 1.88, "q5": 59.8, "kota": 46.8, "pu": [51.3, 50.0], "pq": [31.3, 46.6, 39.1, 62.1, 63.3], "pk": 5379}, {"n": "Buku & alat tulis", "g": "umkm", "food": false, "m": 13.0, "rse": 14, "pen": 60.2, "el": 1.32, "q5": 46.8, "kota": 43.0, "pu": [62.2, 59.6], "pq": [69.6, 66.0, 60.3, 55.3, 54.3], "pk": 3298}, {"n": "Pesta & hajatan", "g": "umkm", "food": false, "m": 92.7, "rse": 28, "pen": 33.6, "el": 3.76, "q5": 81.0, "kota": 69.9, "pu": [23.9, 36.5], "pq": [29.7, 32.8, 29.9, 36.8, 37.0], "pk": 23569}];
+const DIG={"hp": {"est": 78.0, "rse": 2.4, "kota": 84.6, "desa": 76.0, "age": [95.8, 88.3, 51.8], "among_net": 87.1}, "net": {"est": 86.5, "rse": 2.1, "kota": 87.0, "desa": 86.4, "age": [97.9, 94.4, 68.2], "among_net": 100.0}, "sosmed": {"est": 62.5, "rse": 6.1, "kota": 74.5, "desa": 58.8, "age": [73.0, 73.2, 41.2], "among_net": 72.2}, "beli": {"est": 19.8, "rse": 13.6, "kota": 23.9, "desa": 18.5, "age": [26.2, 25.3, 7.9], "among_net": 22.8}, "jual": {"est": 2.9, "rse": 25.4, "kota": 3.7, "desa": 2.6, "age": [2.1, 5.1, 0.7], "among_net": 3.3}, "ebank": {"est": 7.9, "rse": 20.7, "kota": 17.9, "desa": 4.7, "age": [7.0, 11.2, 4.3], "among_net": 9.1}, "daily": {"est": 61.9, "rse": 6.3, "kota": 76.0, "desa": 57.5, "age": [83.1, 68.1, 38.5], "among_net": 71.6}};
+const HHK=17222,HHD=58612;
+
+const QC=['#FBD3B0','#F5A866','#EC7F2E','#C24F00','#7E3300'];
+const R=Object.fromEntries(ROWS.map(r=>[r.n,r]));
+const rp=v=>'Rp'+Math.round(v).toLocaleString('id-ID');
+const star=r=>r.rse>=50?'**':r.rse>=25?'*':'';
+
+/* ---------- HERO: warung illustration ---------- */
+(function(){const s=id('warung');
+ const g=el('g',{},s);
+ el('ellipse',{cx:310,cy:528,rx:290,ry:22,fill:'rgba(80,25,0,.25)'},g);
+ // building
+ el('rect',{x:70,y:150,width:480,height:370,rx:8,fill:'#FFF6EC'},g);
+ el('rect',{x:70,y:150,width:480,height:30,fill:'#F3DCC4'},g);
+ // sign
+ el('rect',{x:190,y:40,width:240,height:62,rx:14,fill:'#2A1A0C'},g);
+ txt(g,310,80,'WARUNG MAMUJU',{'text-anchor':'middle',fill:'#FEBD26','font-size':22,'font-weight':800,'letter-spacing':1.5});
+ el('rect',{x:225,y:102,width:6,height:30,fill:'#2A1A0C'},g);el('rect',{x:389,y:102,width:6,height:30,fill:'#2A1A0C'},g);
+ // awning
+ const aw=el('g',{},g);
+ for(let i=0;i<10;i++){const x=50+i*52;el('path',{d:`M${x} 130 h52 v44 q-13 16 -26 0 q-13 16 -26 0z`,fill:i%2?'#FFFFFF':'#DD5A00'},aw)}
+ el('rect',{x:46,y:122,width:528,height:12,rx:6,fill:'#9A3D00'},aw);
+ // shelves
+ const sh=[230,310,390];
+ sh.forEach(y=>el('rect',{x:96,y,width:428,height:8,rx:3,fill:'#B9875A'},g));
+ // shelf 1: bottles (minyak, air, minuman)
+ const bc=['#FEBD26','#7FB2E5','#FEBD26','#3F72A8','#E34B4B','#7FB2E5','#FEBD26','#3F72A8','#4FA36B','#7FB2E5','#FEBD26','#E34B4B'];
+ bc.forEach((c,i)=>{const x=108+i*34;el('rect',{x,y:186,width:22,height:44,rx:6,fill:c},g);el('rect',{x:x+7,y:178,width:8,height:10,rx:2,fill:'#444'},g);el('rect',{x,y:200,width:22,height:12,fill:'#fff',opacity:.55},g)});
+ // shelf 2: boxes (mi, sabun, biskuit)
+ const xc=['#DD5A00','#FEBD26','#3F72A8','#DD5A00','#4FA36B','#FEBD26','#E34B4B','#3F72A8','#DD5A00','#FEBD26'];
+ xc.forEach((c,i)=>{const x=104+i*42,h=40+(i%3)*8;el('rect',{x,y:310-h,width:36,height:h,rx:4,fill:c},g);el('circle',{cx:x+18,cy:310-h/2,r:8,fill:'#fff',opacity:.6},g)});
+ // shelf 3: sacks of rice + eggs tray
+ [[110,'#EFE3CF'],[170,'#F5EBDD'],[230,'#EFE3CF']].forEach(([x,c])=>{el('path',{d:`M${x} 390 q-4 -50 8 -66 h40 q12 16 8 66z`,fill:c,stroke:'#D2BFA0','stroke-width':2},g);txt(g,x+26,372,'BERAS',{'text-anchor':'middle','font-size':9,'font-weight':800,fill:'#A88400'})});
+ el('rect',{x:298,y:362,width:80,height:28,rx:4,fill:'#C9A27A'},g);
+ for(let r=0;r<2;r++)for(let c=0;c<4;c++)el('ellipse',{cx:310+c*18,cy:368+r*12,rx:7,ry:6,fill:'#F3E2C7'},g);
+ // galon
+ el('rect',{x:424,y:330,width:56,height:60,rx:14,fill:'#9CC8F0',opacity:.9},g);el('rect',{x:442,y:318,width:20,height:14,rx:3,fill:'#3F72A8'},g);
+ // hanging sachets (swing)
+ const hs=el('g',{class:'swing'},g);
+ el('line',{x1:96,y1:146,x2:524,y2:146,stroke:'#6B4423','stroke-width':3},hs);
+ const sc=['#DD5A00','#FEBD26','#3F72A8','#E34B4B','#4FA36B'];
+ for(let i=0;i<14;i++){const x=104+i*30;el('rect',{x,y:146,width:20,height:22,rx:2,fill:sc[i%5]},hs);el('rect',{x:x+20,y:146,width:4,height:24,fill:'rgba(0,0,0,.08)'},hs);}
+ // counter
+ el('rect',{x:60,y:410,width:500,height:110,rx:10,fill:'#9A3D00'},g);
+ el('rect',{x:60,y:410,width:500,height:16,rx:8,fill:'#C24F00'},g);
+ // cashier: phone/QR stand + coffee
+ el('rect',{x:496,y:360,width:44,height:50,rx:6,fill:'#2A1A0C'},g);
+ const qr=el('g',{},g);for(let i=0;i<5;i++)for(let j=0;j<5;j++)if((i*7+j*3)%4)el('rect',{x:502+i*6.5,y:366+j*6.5,width:5.5,height:5.5,fill:'#fff'},qr);
+ txt(g,518,404,'QRIS',{'text-anchor':'middle','font-size':8,'font-weight':800,fill:'#FEBD26'});
+ el('path',{d:'M386 386 h30 l-4 24 h-22z',fill:'#fff'},g);el('path',{d:'M416 392 q10 0 8 10 q-2 6 -10 4',fill:'none',stroke:'#fff','stroke-width':3},g);
+ [392,401].forEach((x,i)=>el('path',{d:`M${x} 380 q-5 -10 0 -18 q5 -8 0 -16`,fill:'none',stroke:'#fff','stroke-width':2.5,class:'steam',style:`animation-delay:${i*.8}s`,opacity:.8},g));
+ // counter text price tags
+ [['Rp3.000','mi instan/bks'],['Rp1.100','rokok/batang'],['Rp13.000','beras/kg']].forEach(([p,l],i)=>{const x=110+i*120;el('rect',{x,y:450,width:100,height:44,rx:8,fill:'#FFF6EC'},g);txt(g,x+50,470,p,{'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#9A3D00'});txt(g,x+50,486,l,{'text-anchor':'middle','font-size':10,fill:'#4A4A4A'})});
+ // shopper with basket
+ const pp=person(g,590,528,1.35,{body:'#3F72A8',hijab:'#FEBD26'});
+ const bk=el('g',{},g);el('path',{d:'M540 452 h44 l-6 34 h-32z',fill:'#B9875A'},bk);el('path',{d:'M546 452 q16 -26 32 0',fill:'none',stroke:'#6B4423','stroke-width':4},bk);
+ el('rect',{x:548,y:440,width:10,height:16,rx:2,fill:'#DD5A00'},bk);el('rect',{x:562,y:436,width:12,height:20,rx:3,fill:'#7FB2E5'},bk);
+ // lamp
+ el('line',{x1:310,y1:150,x2:310,y2:170,stroke:'#444','stroke-width':2},g);el('circle',{cx:310,cy:174,r:7,fill:'#FEBD26',class:'blink'},g);
+})();
+
+/* ---------- treemap ---------- */
+function squarify(items,x,y,w,h){const out=[];let rest=items.slice();const total=rest.reduce((a,b)=>a+b.v,0);const scale=w*h/total;rest=rest.map(r=>Object.assign({},r,{a:r.v*scale}));
+ function worst(row,len){const s=row.reduce((a,b)=>a+b.a,0);let mx=0;row.forEach(r=>{const q=Math.max(len*len*r.a/(s*s),s*s/(len*len*r.a));mx=Math.max(mx,q)});return mx}
+ while(rest.length){const len=Math.min(w,h);let row=[rest[0]],i=1;while(i<rest.length&&worst(row.concat(rest[i]),len)<=worst(row,len)){row.push(rest[i]);i++}
+  const s=row.reduce((a,b)=>a+b.a,0);
+  if(w>=h){const cw=s/h;let cy=y;row.forEach(r=>{const ch=r.a/cw;out.push(Object.assign(r,{x,y:cy,w:cw,h:ch}));cy+=ch});x+=cw;w-=cw}
+  else{const ch=s/w;let cx=x;row.forEach(r=>{const cw2=r.a/ch;out.push(Object.assign(r,{x:cx,y,w:cw2,h:ch}));cx+=cw2});y+=ch;h-=ch}
+  rest=rest.slice(i)}return out}
+let tmSel='Rokok & tembakau';
+function drawTM(){const host=id('tm');host.innerHTML='';const W=host.clientWidth,H=Math.round(W<600?W*1.25:W*0.56);host.style.height=H+'px';
+ const tiles=squarify(ROWS.map(r=>({v:r.m,r})),0,0,W,H);
+ tiles.forEach(t=>{const d=document.createElement('div');d.className='tile';Object.assign(d.style,{left:t.x+'px',top:t.y+'px',width:t.w+'px',height:t.h+'px',background:t.r.food?'#DD5A00':'#3F72A8'});
+  if(t.r.n===tmSel)d.style.boxShadow='inset 0 0 0 4px #FEBD26';
+  const big=t.w*t.h>9000&&t.w>80,mid=t.w*t.h>3600&&t.w>74;
+  if(mid){const fs=big?Math.min(18,Math.max(12,t.w/10)):11;d.innerHTML=`<div class="nm" style="font-size:${fs}px;color:#fff">${t.r.n}${star(t.r)}</div>`+(t.h>(big?60:72)?`<div class="vl" style="font-size:${big?Math.min(30,fs*1.6):13}px;color:#FFE7C2">${fmt(t.r.m,t.r.m<10?1:0)}</div>`:'')}
+  hover(d,`<b>${t.r.n}</b><br>Rp${fmt(t.r.m)} miliar/tahun · ${fmt(t.r.m/17.731,1)}% keranjang<br>dibeli ${fmt(t.r.pen,0)}% rumah tangga`);
+  d.onclick=()=>{tmSel=t.r.n;drawTM();detail(t.r)};host.appendChild(d)});}
+function detail(r){const h=id('detail');
+ h.innerHTML=`<div><div class="kicker" style="letter-spacing:1px">${r.food?'Makanan / minuman':'Bukan makanan'}</div><h3>${r.n}${star(r)}</h3>
+ <div class="kv"><div><b>Rp${fmt(r.m)} M</b><span>nilai belanja setahun (RSE ${r.rse}%)</span></div><div><b>${fmt(r.pen,0)}%</b><span>rumah tangga membeli</span></div><div><b>${rp(r.pk)}</b><span>per orang per bulan</span></div></div>
+ <p style="font-size:14px;margin-top:12px;color:var(--ink2)">${fmt(r.kota,0)}% uangnya dari rumah tangga perkotaan (porsi rumah tangga kota 22,7%). Di Q1 dibeli ${fmt(r.pq[0],0)}% rumah tangga, di Q5 ${fmt(r.pq[4],0)}%.</p></div>
+ <div><div class="ct" style="font-size:14px">Dari kelompok mana uangnya datang?</div><div class="cs">Porsi nilai belanja per kelompok pengeluaran</div><div id="dq"></div></div>`;
+ const s=svg('dq',400,150),bw=60;r.q.forEach((v,i)=>{const x=20+i*76,hh=v/60*100;const p=el('path',{d:vbar(x,120-hh,bw,hh),fill:QC[i]},s);hover(p,`<b>Q${i+1}</b>: ${fmt(v)}% nilai belanja`);txt(s,x+bw/2,114-hh,fmt(v,0)+'%',{'text-anchor':'middle','font-weight':700,fill:C.ink});txt(s,x+bw/2,140,'Q'+(i+1),{'text-anchor':'middle','font-size':12,fill:C.muted})});
+ el('line',{x1:10,x2:390,y1:120,y2:120,stroke:C.line},s)}
+
+/* ---------- versus icons ---------- */
+(function(){const a=id('icRokokBig');el('circle',{cx:90,cy:90,r:84,fill:'#FFF3E8'},a);
+ el('rect',{x:52,y:44,width:76,height:100,rx:8,fill:'#DD5A00'},a);el('rect',{x:52,y:44,width:76,height:30,rx:8,fill:'#9A3D00'},a);
+ [64,80,96,112].forEach((x,i)=>{el('rect',{x:x-5,y:24+i%2*6,width:10,height:30,rx:2,fill:'#fff'},a);el('rect',{x:x-5,y:24+i%2*6,width:10,height:10,rx:2,fill:'#F0B060'},a)});
+ el('rect',{x:62,y:92,width:56,height:30,rx:4,fill:'#fff',opacity:.85},a);txt(a,90,112,'KRETEK',{'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#9A3D00'});
+ const b=id('icBerasBig');el('circle',{cx:90,cy:90,r:84,fill:'#FFF9E6'},b);
+ el('path',{d:'M46 150 q-10 -70 14 -96 h60 q24 26 14 96z',fill:'#F5EBDD',stroke:'#D2BFA0','stroke-width':3},b);el('path',{d:'M58 54 q32 -16 64 0',fill:'none',stroke:'#A88400','stroke-width':4},b);
+ txt(b,90,112,'BERAS',{'text-anchor':'middle','font-size':16,'font-weight':800,fill:'#A88400'});for(let i=0;i<9;i++)el('ellipse',{cx:62+i*7,cy:44+(i%3)*3,rx:3,ry:5,fill:'#FFFDF6',stroke:'#D2BFA0'},b)})();
+
+/* ---------- penetration isotype ---------- */
+const PEN_ITEMS=['Pulsa HP & internet','Minyak goreng','Kopi','Telur ayam ras','Mi instan','Rokok & tembakau','Air kemasan & galon','Susu','Minuman kemasan'];
+const PEN_G=[['Semua',r=>r.pen],['Q1',r=>r.pq[0]],['Q2',r=>r.pq[1]],['Q3',r=>r.pq[2]],['Q4',r=>r.pq[3]],['Q5',r=>r.pq[4]],['Kota',r=>r.pu[0]],['Desa',r=>r.pu[1]]];
+let penI='Air kemasan & galon',penG=0;
+function btns(host,labels,cur,on){const h=id(host);h.innerHTML='';labels.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l;if(i===cur)b.classList.add('on');b.onclick=()=>on(i);h.appendChild(b)})}
+function drawPen(){btns('penItems',PEN_ITEMS.map(n=>n.replace(' & internet','').replace(' & tembakau','').replace(' & galon','')),PEN_ITEMS.indexOf(penI),i=>{penI=PEN_ITEMS[i];drawPen()});
+ btns('penQ',PEN_G.map(x=>x[0]),penG,i=>{penG=i;drawPen()});
+ const r=R[penI],v=PEN_G[penG][1](r),n=Math.round(v);
+ const host=id('isoPen');if(!host.firstChild){const s=svg('isoPen',340,340);for(let i=0;i<100;i++)houseIcon(s,(i%10)*34,Math.floor(i/10)*34,1.1,'#E6DED5').classList.add('ih')}
+ host.querySelectorAll('.ih').forEach((h,i)=>{const p=h.firstChild;p.style.transition=`fill .35s ${i*6}ms`;p.setAttribute('fill',i<n?'#DD5A00':'#E6DED5')});
+ id('penN').textContent=n;id('penL').innerHTML=`dari 100 rumah tangga ${penG===0?'di Mamuju':penG<6?'di kelompok '+PEN_G[penG][0]:'di '+PEN_G[penG][0].toLowerCase()} membeli <b>${r.n.toLowerCase()}</b>`+(r.food?' dalam seminggu terakhir':' dalam sebulan terakhir')}
+function houseIcon(g,x,y,s,c){const h=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);el('path',{d:'M2 12 L14 2 L26 12 V26 H2Z',fill:c},h);el('rect',{x:11,y:16,width:6,height:10,fill:'#fff',opacity:.6},h);return h}
+
+/* ---------- price cards ---------- */
+function icon(s,k){const g=el('g',{},s);el('circle',{cx:37,cy:37,r:36,fill:'#FFF3E8'},g);
+ if(k==='beras'){el('path',{d:'M20 62 q-5 -30 6 -40 h22 q11 10 6 40z',fill:'#F5EBDD',stroke:'#D2BFA0','stroke-width':2},g);txt(g,37,48,'BERAS',{'text-anchor':'middle','font-size':8,'font-weight':800,fill:'#A88400'})}
+ if(k==='mi'){el('rect',{x:14,y:22,width:46,height:32,rx:5,fill:'#DD5A00'},g);el('path',{d:'M20 40 q4 -6 8 0 t8 0 t8 0 t8 0',stroke:'#FEBD26','stroke-width':3,fill:'none'},g)}
+ if(k==='telur'){[[28,40],[46,40],[37,30]].forEach(([x,y])=>el('ellipse',{cx:x,cy:y,rx:10,ry:13,fill:'#F3E2C7',stroke:'#D2BFA0'},g))}
+ if(k==='minyak'){el('rect',{x:24,y:22,width:26,height:40,rx:7,fill:'#FEBD26'},g);el('rect',{x:31,y:14,width:12,height:10,rx:2,fill:'#9A3D00'},g);el('rect',{x:24,y:36,width:26,height:12,fill:'#fff',opacity:.6},g)}
+ if(k==='gula'){el('rect',{x:20,y:22,width:34,height:40,rx:5,fill:'#fff',stroke:'#D2BFA0','stroke-width':2},g);for(let i=0;i<4;i++)el('rect',{x:24+i*7,y:42-(i%2)*4,width:5,height:5,fill:'#E6DED5'},g);txt(g,37,34,'GULA',{'text-anchor':'middle','font-size':8,'font-weight':800,fill:'#3F72A8'})}
+ if(k==='rokok'){el('rect',{x:24,y:26,width:26,height:36,rx:4,fill:'#DD5A00'},g);[30,37,44].forEach(x=>el('rect',{x:x-3,y:16,width:6,height:16,fill:'#fff'},g))}
+ return g}
+function drawPrices(){const h=id('prices');PRICES.forEach(p=>{const c=document.createElement('div');c.className='pc rv';const gap=Math.round((p.q5/p.q1-1)*100),mx=p.q5*1.05;
+ c.innerHTML=`<svg class="ic" viewBox="0 0 74 74"></svg><h4>${p.n}</h4><div class="u">rata-rata ${rp(p.all)} ${p.u}</div>
+ <div class="row"><span>Q1 (terbawah)</span><b>${rp(p.q1)}</b></div><div class="bar"><i data-w="${p.q1/mx*100}" style="background:${QC[1]}"></i></div>
+ <div class="row"><span>Q5 (teratas)</span><b>${rp(p.q5)}</b></div><div class="bar"><i data-w="${p.q5/mx*100}" style="background:${QC[3]}"></i></div>
+ <div class="gap">Q5 membayar ${gap}% lebih mahal per unit</div>`;icon(c.querySelector('svg'),p.ic);h.appendChild(c);
+ animQ.push([c,()=>c.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')])})}
+
+/* ---------- quintile share stacked ---------- */
+function drawShare(){id('qLegend').innerHTML=QC.map((c,i)=>`<span><i style="background:${c}"></i>Q${i+1}${i===0?' (terbawah)':i===4?' (teratas)':''}</span>`).join('');
+ const rows=ROWS.filter(r=>r.rse<25).slice().sort((a,b)=>b.q[4]-a.q[4]);
+ const W=Math.max(280,id('c_share').clientWidth),lw=W<600?118:170,rh=30,H=rows.length*rh+30,pw=W-lw-44,s=svg('c_share',W,H),X=v=>lw+v/100*pw;
+ rows.forEach((r,j)=>{let acc=0;const y=10+j*rh;txt(s,lw-10,y+17,r.n,{'text-anchor':'end','font-size':W<600?11:13,fill:C.ink2});
+  r.q.forEach((v,i)=>{const p=el('rect',{x:X(acc)+(i?1:0),y,width:Math.max(0,v/100*pw-(i?1:0)),height:rh-8,fill:QC[i],rx:i===0||i===4?3:0},s);hover(p,`<b>${r.n}</b><br>Q${i+1}: ${fmt(v)}% nilai belanja`);acc+=v});
+  txt(s,X(100)+8,y+17,fmt(r.q[4],0)+'%',{'font-size':13,'font-weight':700,fill:r.q[4]>40?C.s1:C.ink2})});
+ const lx=X(100-24.8);el('line',{x1:lx,x2:lx,y1:2,y2:H-14,stroke:C.ink,'stroke-dasharray':'4 4','stroke-width':1.5},s);
+ txt(s,lx,H-2,'porsi rumah tangga Q5',{'text-anchor':'middle','font-size':11,fill:C.muted});txt(s,X(100)+8,0,'Q5',{'font-size':11,'font-weight':700,fill:C.muted})}
+function drawKota(){const rows=ROWS.filter(r=>r.rse<25).slice().sort((a,b)=>b.kota-a.kota).slice(0,12);
+ const W=Math.max(280,id('c_kota').clientWidth),lw=W<600?118:170,rh=32,H=rows.length*rh+26,pw=W-lw-70,s=svg('c_kota',W,H),X=v=>lw+v/70*pw;
+ rows.forEach((r,j)=>{const y=6+j*rh;txt(s,lw-10,y+17,r.n,{'text-anchor':'end','font-size':W<600?11:13,fill:C.ink2});const p=el('path',{d:hbar(lw,y,X(r.kota)-lw,rh-10),fill:r.food?C.s1:C.s2},s);hover(p,`<b>${r.n}</b><br>${fmt(r.kota)}% nilai belanja dari rumah tangga kota`);txt(s,X(r.kota)+6,y+17,fmt(r.kota,0)+'%',{'font-size':13,'font-weight':700,fill:C.ink})});
+ const lx=X(22.7);el('line',{x1:lx,x2:lx,y1:0,y2:H-14,stroke:C.ink,'stroke-dasharray':'4 4','stroke-width':1.5},s);txt(s,lx,H-2,'22,7% rumah tangga tinggal di kota',{'text-anchor':'middle','font-size':11,fill:C.muted})}
+
+/* ---------- opportunities ---------- */
+function drawOpps(){const a=R['Air kemasan & galon'],su=R['Susu'],pu=R['Pulsa HP & internet'],mi=PRICES[1];
+ const O=[
+ {t:'Air minum',h:'Air galon belum masuk desa',p:`Hanya ${fmt(a.pu[1],0)}% rumah tangga desa membeli air kemasan/galon, dibanding ${fmt(a.pu[0],0)}% di kota. Di Q1 baru ${fmt(a.pq[0],0)}%, di Q5 ${fmt(a.pq[4],0)}%. Depot isi ulang dan distribusi galon ke kecamatan pinggiran masih punya ruang tumbuh.`,ic:'galon'},
+ {t:'Gizi',h:'Susu masih barang kelompok atas',p:`Hanya ${fmt(su.pen,0)}% rumah tangga membeli susu dalam seminggu; ${fmt(su.q[4],0)}% nilai belanjanya dari Q5. Kemasan kecil yang terjangkau dan program gizi sekolah bisa memperluas pasarnya.`,ic:'susu'},
+ {t:'Kemasan hemat',h:'Dua pasar dalam satu kabupaten',p:`Q1 membayar ${rp(mi.q1)} per bungkus mi instan, Q5 ${rp(mi.q5)}. Pola serupa terlihat pada gula, minyak, telur, dan rokok. Warung desa butuh varian ekonomis dan sachet, minimarket kota butuh varian premium.`,ic:'sachet'},
+ {t:'Digital',h:'Pulsa sebagai pintu transaksi digital',p:`${fmt(pu.pen,0)}% rumah tangga membeli pulsa atau paket data, rata-rata ${rp(pu.pk)} per orang per bulan. Tingkat pembelinya hampir sama di semua kelompok, dari ${fmt(pu.pq[0],0)}% di Q1 sampai ${fmt(pu.pq[4],0)}% di Q5. Warung penjual pulsa adalah titik awal yang wajar untuk pembayaran QRIS dan layanan keuangan.`,ic:'hp'}];
+ const h=id('opps');O.forEach(o=>{const c=document.createElement('div');c.className='op rv';c.innerHTML=`<svg viewBox="0 0 96 96"></svg><div><span class="tag">${o.t}</span><h4>${o.h}</h4><p>${o.p}</p></div>`;opIcon(c.querySelector('svg'),o.ic);h.appendChild(c)})}
+function opIcon(s,k){el('circle',{cx:48,cy:48,r:46,fill:'#FFF3E8'},s);
+ if(k==='galon'){el('rect',{x:28,y:30,width:40,height:48,rx:12,fill:'#9CC8F0'},s);el('rect',{x:40,y:20,width:16,height:12,rx:3,fill:'#3F72A8'},s);el('path',{d:'M34 50 q14 8 28 0',stroke:'#fff','stroke-width':3,fill:'none'},s)}
+ if(k==='susu'){el('path',{d:'M34 30 h28 v8 l6 10 v32 h-40 v-32 l6 -10z',fill:'#fff',stroke:'#3F72A8','stroke-width':3},s);el('rect',{x:28,y:56,width:40,height:14,fill:'#3F72A8'},s);el('rect',{x:34,y:22,width:28,height:8,fill:'#3F72A8'},s)}
+ if(k==='sachet'){[['#DD5A00',22,30],['#FEBD26',40,24],['#3F72A8',58,32]].forEach(([c,x,y])=>{el('rect',{x,y,width:18,height:42,rx:2,fill:c},s);el('path',{d:`M${x} ${y+4} h18`,stroke:'#fff','stroke-dasharray':'2 2'},s)})}
+ if(k==='hp'){el('rect',{x:30,y:16,width:36,height:64,rx:7,fill:'#2A1A0C'},s);el('rect',{x:34,y:24,width:28,height:44,rx:3,fill:'#FEBD26'},s);for(let i=0;i<3;i++)for(let j=0;j<3;j++)if((i+j)%2===0)el('rect',{x:38+i*8,y:34+j*8,width:6,height:6,fill:'#2A1A0C'},s)}}
+
+/* ---------- scroll machinery ---------- */
+function setup(){
+ const secs=[...document.querySelectorAll('[data-name]')];id('dots').innerHTML=secs.map(s=>`<a href="#${s.id}"><span>${s.dataset.name}</span></a>`).join('');
+ const dots=[...id('dots').children];
+ addEventListener('scroll',()=>{const h=document.documentElement;id('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});dots.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
+ document.querySelectorAll('[data-count]').forEach(n=>animQ.push([n,()=>countUp(n,+n.dataset.count,0)]));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');animQ.filter(a=>a[0]===e.target).forEach(a=>{a[1]();a[1]=()=>{}})}}),{threshold:.15});
+ document.querySelectorAll('.rv').forEach(n=>io.observe(n));animQ.forEach(a=>io.observe(a[0]));
+}
+
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawTM,150)});
+
+/* ===== shared lookups ===== */
+const MXR=Object.fromEntries(MX.map(r=>[r.n,r]));
+const st2=r=>r.rse>=50?'**':r.rse>=25?'*':'';
+const colOf=r=>r.g==='umkm'?C.s3:(r.food?C.s1:C.s2);
+const quadOf=r=>r.el>=1?(r.pen<70?'Pasar yang sedang tumbuh':'Pasar naik kelas'):(r.pen<70?'Pasar ceruk':'Pasar volume');
+const QTIP={'Pasar yang sedang tumbuh':'Masuk lebih awal: perluas jangkauan ke rumah tangga yang belum membeli, terutama di desa dan kelompok menengah.',
+ 'Pasar naik kelas':'Semua sudah membeli; bersaing lewat varian lebih baik, layanan, dan kemasan untuk kelompok atas.',
+ 'Pasar ceruk':'Pasar kecil yang stabil; cocok untuk produk lokal khas berharga terjangkau, dijual titip di warung.',
+ 'Pasar volume':'Margin tipis, perputaran cepat; kuncinya harga modal rendah (beli bersama) dan stok tidak pernah kosong.'};
+
+/* ===== Bab 6: opportunity matrix ===== */
+let mxF=0,mxSel='Nasi & lauk jadi';
+function drawMX(){btns('mxF',['Semua','Barang harian','Kuliner & jasa'],mxF,i=>{mxF=i;drawMX()});
+ const host=id('c_mx');host.innerHTML='';const W=Math.max(280,host.clientWidth),mob=W<600,H=mob?Math.round(W*1.15):540;
+ const m={l:mob?34:52,r:16,t:14,b:44},pw=W-m.l-m.r,ph=H-m.t-m.b,ymax=4;
+ const s=svg('c_mx',W,H),X=v=>m.l+v/100*pw,Y=v=>m.t+ph-Math.min(v,ymax)/ymax*ph;
+ // quadrant tint
+ el('rect',{x:m.l,y:m.t,width:X(70)-m.l,height:Y(1)-m.t,fill:'#FFF3E8'},s);
+ el('rect',{x:X(70),y:m.t,width:X(100)-X(70),height:Y(1)-m.t,fill:'#EEF3F9'},s);
+ el('rect',{x:X(70),y:Y(1),width:X(100)-X(70),height:Y(0)-Y(1),fill:'#FBF6E6'},s);
+ [0,1,2,3,4].forEach(v=>{el('line',{x1:m.l,x2:X(100),y1:Y(v),y2:Y(v),stroke:v===1?C.ink:C.line,'stroke-dasharray':v===1?'5 4':'', 'stroke-width':v===1?1.3:1},s);txt(s,m.l-8,Y(v)+4,v,{'text-anchor':'end','font-size':11,fill:C.muted})});
+ [0,25,50,70,100].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:m.t,y2:Y(0),stroke:v===70?C.ink:C.line,'stroke-dasharray':v===70?'5 4':'','stroke-width':v===70?1.3:1},s);txt(s,X(v),Y(0)+16,v+'%',{'text-anchor':'middle','font-size':11,fill:C.muted})});
+ txt(s,X(50),H-6,'% rumah tangga yang membeli →',{'text-anchor':'middle','font-size':12,'font-weight':600,fill:C.ink2});
+ const yl=txt(s,12,m.t+ph/2,'kecepatan tumbuh terhadap pendapatan →',{'text-anchor':'middle','font-size':12,'font-weight':600,fill:C.ink2,transform:`rotate(-90 12 ${m.t+ph/2})`});
+ const fs=mob?10:12;
+ [[mob?'TUMBUH':'SEDANG TUMBUH',X(2),Y(4)+16,'start',C.s1],['NAIK KELAS',X(98),Y(4)+16,'end',C.s2],['CERUK',X(2),Y(0)-8,'start',C.muted],['VOLUME',X(72),Y(0)-8,'start',C.s3]].forEach(([t,x,y,a,c])=>txt(s,x,y,t,{'text-anchor':a,'font-size':fs,'font-weight':800,fill:c,'letter-spacing':1}));
+ const rows=MX.filter(r=>mxF===0||(mxF===1?r.g==='fmcg':r.g==='umkm')).slice().sort((a,b)=>b.m-a.m);
+ const rs=v=>Math.sqrt(v)*(mob?1.4:1.9);
+ const LBL=mob?{'Beras':'c','Rokok & tembakau':'c','Bensin':'a','Pulsa HP & internet':'b','Nasi & lauk jadi':'r','Pesta & hajatan':'r','HP & aksesoris':'r','Air kemasan & galon':'r','Susu':'b'}:{'Beras':'c','Rokok & tembakau':'c','Bensin':'a','Pulsa HP & internet':'a','Kopi':'l','Minuman kemasan':'a','Susu':'b','Bakso, mi, bubur & siomay':'a','Buku & alat tulis':'b','Tepung terigu':'l','Kerupuk & camilan':'a','Roti & biskuit':'r','Pesta & hajatan':'r','HP & aksesoris':'r','Nasi & lauk jadi':'r','Perbaikan rumah':'r','Air kemasan & galon':'r','Minuman jadi & es':'r','Ojek & angkutan darat':'r'};
+ const SHORT={'Rokok & tembakau':'Rokok','Bakso, mi, bubur & siomay':'Bakso & mi','Pulsa HP & internet':'Pulsa & data'};
+ rows.forEach(r=>{const cx=X(r.pen),cy=Y(r.el);const c=el('circle',{cx,cy,r:rs(r.m),fill:colOf(r),'fill-opacity':.78,stroke:r.n===mxSel?'#1F1F1F':'#fff','stroke-width':r.n===mxSel?3:2,style:'cursor:pointer'},s);
+  hover(c,`<b>${r.n}${st2(r)}</b><br>Rp${fmt(r.m)} M/th · dibeli ${fmt(r.pen,0)}% RT<br>elastisitas ${fmt(r.el,2)}`);c.onclick=()=>{mxSel=r.n;drawMX()};
+});
+ rows.forEach(r=>{const cx=X(r.pen),cy=Y(r.el);
+  const pos=LBL[r.n]||(r.n===mxSel?'r':null);if(pos){const R=rs(r.m),nm=(SHORT[r.n]||r.n)+st2(r);let x=cx,y=cy+4,an='middle',f=C.ink,o={};
+   if(pos==='r'){x=cx+R+4;an='start'}else if(pos==='l'){x=cx-R-4;an='end'}else if(pos==='a'){y=cy-R-5}else if(pos==='b'){y=cy+R+13}else{f='#fff';o={'font-weight':800}}
+   txt(s,x,y,nm,Object.assign({'text-anchor':an,'font-size':mob?9.5:11.5,'font-weight':600,fill:f,'pointer-events':'none'},pos==='c'?o:{'paint-order':'stroke',stroke:'#fff','stroke-width':3}))}});
+ const r=MXR[mxSel],q=quadOf(r);
+ id('mxInfo').innerHTML=`<b>${r.n}${st2(r)}</b> · ${q}<br>Rp${fmt(r.m)} miliar setahun, dibeli ${fmt(r.pen,0)}% rumah tangga (kota ${fmt(r.pu[0],0)}%, desa ${fmt(r.pu[1],0)}%). Bila pengeluaran rumah tangga naik 10%, belanjanya naik sekitar ${fmt(r.el*10,0)}%. ${fmt(r.q5,0)}% uangnya dari kelompok teratas (Q5).<br><span style="color:var(--s1);font-weight:700">Strategi: </span>${QTIP[q]}`}
+
+/* ===== Bab 7: UMKM markets ===== */
+function drawUMKM(){const rows=MX.filter(r=>r.g==='umkm').sort((a,b)=>b.m-a.m);
+ const host=id('c_umkm'),W=Math.max(280,host.clientWidth),mob=W<600,lw=mob?120:200,rh=mob?52:44,H=rows.length*rh+30,pw=W-lw-(mob?50:250),s=svg('c_umkm',W,H),max=130,X=v=>lw+v/max*pw;
+ if(!mob){txt(s,W-200,14,'dibeli',{'font-size':11,'font-weight':700,fill:C.muted,'text-anchor':'middle'});txt(s,W-80,14,'tumbuh bila pendapatan +10%',{'font-size':11,'font-weight':700,fill:C.muted,'text-anchor':'middle'})}
+ rows.forEach((r,j)=>{const y=24+j*rh;txt(s,lw-10,y+15,r.n+st2(r),{'text-anchor':'end','font-size':mob?11:13,fill:C.ink2});
+  const p=el('path',{d:hbar(lw,y,Math.max(2,X(r.m)-lw),rh-(mob?30:18)),fill:r.food?C.s1:C.s3},s);hover(p,`<b>${r.n}${st2(r)}</b><br>Rp${fmt(r.m)} M/th (RSE ${r.rse}%)<br>dibeli ${fmt(r.pen,0)}% RT · kota ${fmt(r.pu[0],0)}% / desa ${fmt(r.pu[1],0)}%`);
+  txt(s,X(r.m)+6,y+15,fmt(r.m,0),{'font-size':12.5,'font-weight':700,fill:C.ink});
+  if(mob){txt(s,lw,y+38,`dibeli ${fmt(r.pen,0)}% RT · +10% pendapatan → +${fmt(r.el*10,0)}% belanja`,{'font-size':10,fill:C.muted})}
+  else{const cx=W-200;el('rect',{x:cx-40,y:y+4,width:80,height:12,rx:6,fill:'#EEE6DD'},s);el('rect',{x:cx-40,y:y+4,width:80*r.pen/100,height:12,rx:6,fill:C.s2},s);txt(s,cx+46,y+15,fmt(r.pen,0)+'%',{'font-size':12,fill:C.ink2});
+   const e=r.el*10;txt(s,W-80,y+15,'+'+fmt(e,0)+'%',{'text-anchor':'middle','font-size':13,'font-weight':800,fill:e>=15?C.s1:C.ink2})}});
+ }
+
+/* ===== Bab 8: calculator ===== */
+let cLoc=1;
+function calc(){btns('cLoc',['Kota','Desa'],cLoc,i=>{cLoc=i;calc()});
+ const N=+id('cN').value,S=+id('cS').value/100,Mg=+id('cM').value/100;id('cNv').textContent=N;id('cSv').textContent=Math.round(S*100)+'%';id('cMv').textContent=Math.round(Mg*100)+'%';
+ const hh=cLoc===0?HHK:HHD;
+ const items=MX.filter(r=>r.g==='fmcg'&&(id('cR').checked||r.n!=='Rokok & tembakau')&&(id('cB').checked||r.n!=='Bensin')).map(r=>({n:r.n,v:r.m*1e9*(cLoc===0?r.kota:100-r.kota)/100/hh/52*N*S})).sort((a,b)=>b.v-a.v);
+ const wk=items.reduce((a,b)=>a+b.v,0),mo=wk*52/12;
+ const jt=v=>v>=1e6?'Rp'+fmt(v/1e6,1)+' jt':rp(v);
+ id('oW').textContent=jt(wk);id('oM').textContent=jt(mo);id('oP').textContent=jt(mo*Mg);
+ const top=items.slice(0,6),rest=items.slice(6).reduce((a,b)=>a+b.v,0);top.push({n:'Lainnya ('+(items.length-6)+' barang)',v:rest});
+ id('oBars').innerHTML=top.map((t,i)=>`<div style="display:grid;grid-template-columns:140px 1fr 70px;gap:8px;align-items:center;font-size:13px;margin:5px 0"><span style="color:var(--ink2)">${t.n}</span><span style="background:#EEE6DD;border-radius:6px;height:12px;overflow:hidden"><i style="display:block;height:100%;width:${t.v/top[0].v*100}%;background:${i===6?'#CFC9C2':'#DD5A00'};border-radius:6px;transition:width .4s"></i></span><b style="text-align:right">${fmt(t.v/wk*100,0)}%</b></div>`).join('')}
+['cN','cS','cM'].forEach(k=>id(k).addEventListener('input',calc));['cR','cB'].forEach(k=>id(k).addEventListener('change',calc));
+
+/* ===== Bab 9: digital ===== */
+function drawDig(){const L=[['hp','Punya/menguasai HP'],['net','Pernah mengakses internet'],['sosmed','Memakai media sosial'],['daily','Internet setiap hari'],['beli','Membeli barang/jasa online'],['ebank','Perbankan online'],['jual','Menjual barang/jasa online*']];
+ const host=id('c_dig'),W=Math.max(280,host.clientWidth),mob=W<600,lw=mob?130:220,rh=mob?40:44,H=L.length*rh+24,pw=W-lw-60,s=svg('c_dig',W,H),X=v=>lw+v/100*pw;
+ [0,25,50,75,100].forEach(v=>{el('line',{x1:X(v),x2:X(v),y1:0,y2:H-20,stroke:C.line},s);txt(s,X(v),H-4,v+'%',{'text-anchor':'middle','font-size':11,fill:C.muted})});
+ L.forEach(([k,l],j)=>{const d=DIG[k],y=4+j*rh;txt(s,lw-10,y+17,l,{'text-anchor':'end','font-size':mob?10.5:13,fill:C.ink2});
+  const p=el('path',{d:hbar(lw,y+4,Math.max(2,X(d.est)-lw),rh-20),fill:k==='jual'?C.s1:'#F5A866'},s);
+  hover(p,`<b>${l}</b><br>Mamuju ${fmt(d.est)}%`+(k!=='jual'?`<br>kota ${fmt(d.kota)}% · desa ${fmt(d.desa)}%`:''));
+  if(k!=='jual'){[['kota',C.s2],['desa',C.s3]].forEach(([u,c])=>{const dc=el('circle',{cx:X(d[u]),cy:y+4+(rh-20)/2,r:6,fill:c,stroke:'#fff','stroke-width':2},s);hover(dc,`${u}: ${fmt(d[u])}%`)})}
+  txt(s,W-4,y+17,fmt(d.est,0)+'%',{'text-anchor':'end','font-size':13,'font-weight':800,fill:k==='jual'?C.s1:C.ink})})}
+
+/* ===== Bab 10: playbook ===== */
+function pbIcon(s,k){el('circle',{cx:75,cy:75,r:72,fill:'#FFF3E8'},s);const g=el('g',{transform:'translate(75 80)'},s);
+ const R=(x,y,w,h,f,o={})=>el('rect',Object.assign({x,y,width:w,height:h,fill:f,rx:o.rx||3},o),g);
+ if(k==='warung'){el('path',{d:'M-48 -30 h96 v-12 h-96z',fill:'#DD5A00'},g);for(let i=0;i<6;i++)el('path',{d:`M${-48+i*16} -30 h16 v8 q-8 8 -16 0z`,fill:i%2?'#fff':'#DD5A00'},g);R(-42,-22,84,60,'#FFF6EC');R(-36,-10,16,22,'#FEBD26');R(-16,-6,16,18,'#3F72A8');R(4,-12,16,24,'#E34B4B');R(24,-8,12,20,'#4FA36B');R(-46,18,92,22,'#9A3D00')}
+ if(k==='mini'){R(-50,-38,100,76,'#fff',{stroke:'#3F72A8','stroke-width':3});R(-50,-38,100,16,'#3F72A8');R(-40,-14,36,44,'#CFE0F2');R(6,-14,36,20,'#FEBD26');R(6,10,36,20,'#DD5A00')}
+ if(k==='kuliner'){el('ellipse',{cx:0,cy:18,rx:50,ry:12,fill:'#fff',stroke:'#D2BFA0','stroke-width':2},g);el('path',{d:'M-34 14 q0 -38 34 -38 q34 0 34 38z',fill:'#F5EBDD'},g);el('circle',{cx:-10,cy:-2,r:9,fill:'#C24F00'},g);el('path',{d:'M8 4 l18 -6 l2 10z',fill:'#FEBD26'},g);el('path',{d:'M-30 -34 q-4 -10 2 -18 M-14 -40 q-4 -10 2 -18',stroke:'#CFC9C2','stroke-width':3,fill:'none'},g)}
+ if(k==='produsen'){R(-44,-30,26,56,'#DD5A00');R(-14,-38,28,64,'#FEBD26');R(18,-26,26,52,'#3F72A8');[-31,0,31].forEach(x=>el('circle',{cx:x,cy:0,r:8,fill:'#fff',opacity:.7},g));txt(g,0,44,'PIRT · HALAL',{'text-anchor':'middle','font-size':10,'font-weight':800,fill:'#9A3D00'})}
+ if(k==='jasa'){el('circle',{cx:-14,cy:0,r:26,fill:'none',stroke:'#3F72A8','stroke-width':10},g);R(-4,-6,56,12,'#3F72A8',{transform:'rotate(-35)'});el('path',{d:'M16 20 l20 -40 M30 20 l-8 -40',stroke:'#DD5A00','stroke-width':6,'stroke-linecap':'round'},g)}
+ if(k==='air'){R(-40,-30,36,60,'#9CC8F0',{rx:10});R(-30,-40,16,12,'#3F72A8');el('path',{d:'M14 30 v-34 q0 -16 18 -16 q18 0 18 16 v34z',fill:'#4FA36B'},g);R(24,-28,16,10,'#2A1A0C')}
+ if(k==='online'){R(-24,-46,48,84,'#2A1A0C',{rx:8});R(-19,-38,38,62,'#fff');R(-15,-32,30,10,'#DD5A00');R(-15,-18,14,14,'#FEBD26');R(1,-18,14,14,'#3F72A8');R(-15,0,30,8,'#4FA36B');el('circle',{cx:34,cy:-30,r:14,fill:'#E34B4B'},g);txt(g,34,-25,'3%',{'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#fff'})}}
+function PB(){const x=MXR,w=v=>fmt(v,0);
+ return [
+ {k:'warung',t:'Warung & toko kelontong desa',who:'Pemilik warung, kios, toko sembako',
+  sig:[`Rumah tangga desa membelanjakan Rp408 ribu per minggu untuk 24 barang harian`,`Beras, minyak, gula, bumbu dibeli ${w(x['Beras'].pen)}–${w(x['Bumbu kemasan'].pen)}% rumah tangga, tetapi belanjanya hampir tidak naik saat pendapatan naik`,`Kelompok bawah membayar Rp2.390 per bungkus mi instan, kelompok atas Rp3.549: pembeli berpendapatan rendah memilih yang murah`],
+  act:['Jaga 10 barang inti (beras, minyak, gula, bumbu, sabun, mi, telur, kopi, LPG, rokok) tidak pernah kosong','Sediakan ukuran eceran dan sachet; jual beras dan gula per liter atau per ons','Beli bersama lewat koperasi atau kelompok warung untuk menekan harga modal','Jadikan pulsa, token listrik, dan QRIS penarik kunjungan harian'],
+  avoid:'Menimbun stok susu, minuman kemasan, dan barang premium: di desa pembelinya baru 18–27% rumah tangga.'},
+ {k:'mini',t:'Minimarket & ritel modern kota',who:'Minimarket lokal, toko swalayan, grosir',
+  sig:[`Rumah tangga kota (22,7%) membelanjakan Rp592 ribu per minggu, 45% lebih tinggi dari desa`,`${w(x['Air kemasan & galon'].kota)}% belanja air kemasan dan ${w(x['Sabun mandi & sampo'].kota)}% belanja sabun & sampo datang dari kota`,`${w(x['Kosmetik'].q5)}% belanja kosmetik dan ${w(x['Susu'].q5)}% belanja susu berasal dari kelompok teratas`],
+  act:['Perluas rak perawatan diri, kosmetik, susu, dan air galon: kategori yang tumbuh seiring pendapatan','Sediakan ukuran keluarga dan varian premium untuk pembeli Q4–Q5','Program member dan antar ke rumah lewat WhatsApp','Kerja sama dengan pemasok produk lokal untuk rak oleh-oleh khas Mamuju'],
+  avoid:'Bersaing harga dengan warung untuk beras dan gula: marginnya tipis dan pembeli desa jarang datang ke kota.'},
+ {k:'kuliner',t:'Usaha kuliner',who:'Warung makan, penjual gorengan, bakso, kopi, katering',
+  sig:[`Kuliner rumahan Rp269 miliar setahun; 85% rumah tangga membeli tiap minggu, rata-rata Rp80 ribu per rumah tangga pembeli`,`Nasi & lauk jadi tumbuh paling cepat di antara makanan: pendapatan naik 10%, belanjanya naik ±${w(x['Nasi & lauk jadi'].el*10)}%`,`Nasi & lauk jadi dibeli ${w(x['Nasi & lauk jadi'].pu[0])}% rumah tangga kota tetapi baru ${w(x['Nasi & lauk jadi'].pu[1])}% rumah tangga desa`],
+  act:['Buka di ibu kota kecamatan dan dekat sekolah, kantor desa, pasar: pasar desa belum digarap','Paket nasi hemat Rp10–15 ribu untuk pekerja dan pelajar','Terima pesanan lewat WhatsApp dan antar dalam radius desa','Daftarkan diri sebagai pemasok katering sekolah, kantor, dan program makan bergizi'],
+  avoid:'Hanya menjual di pusat kota: ' + w(x['Nasi & lauk jadi'].kota) + '% belanjanya memang dari kota, tetapi persaingan di sana paling padat.'},
+ {k:'produsen',t:'Produsen pangan olahan lokal',who:'UMKM kerupuk, kue kering, bumbu, minuman',
+  sig:[`Kerupuk & camilan Rp${w(x['Kerupuk & camilan'].m)} M, roti & biskuit Rp${w(x['Roti & biskuit'].m)} M, bumbu kemasan Rp${w(x['Bumbu kemasan'].m)} M per tahun`,`Kerupuk & camilan dibeli ${w(x['Kerupuk & camilan'].pq[0])}% rumah tangga Q1 tetapi hanya ${w(x['Kerupuk & camilan'].pq[4])}% Q5: ini pasar rakyat`,`Bumbu kemasan sudah dibeli ${w(x['Bumbu kemasan'].pen)}% rumah tangga, didominasi merek pabrikan`],
+  act:['Kemasan kecil Rp1.000–2.000 agar cocok dengan daya beli pelanggan warung','Urus PIRT dan halal supaya bisa titip jual di warung dan minimarket','Bumbu racik khas lokal untuk masakan sehari-hari sebagai pembeda dari merek nasional','Titip jual di 20–30 warung desa sekaligus, ditagih mingguan'],
+  avoid:'Harga di atas merek pabrikan untuk produk sehari-hari: pembeli utamanya justru kelompok bawah.'},
+ {k:'jasa',t:'Jasa: bengkel, salon, penjahit',who:'Bengkel motor, pangkas rambut, salon, penjahit',
+  sig:[`Servis & oli kendaraan Rp${w(x['Servis & oli kendaraan'].m)} M, dibutuhkan ${w(x['Servis & oli kendaraan'].pen)}% rumah tangga; bensin dibeli ${w(x['Bensin'].pen)}%`,`Salon & pangkas Rp${w(x['Salon & pangkas rambut'].m)} M; ${w(100-x['Salon & pangkas rambut'].kota)}% uangnya dari rumah tangga desa`,`Pakaian jadi Rp${w(x['Pakaian jadi'].m)} M dibeli hampir semua rumah tangga, ikut naik saat pendapatan naik`],
+  act:['Bengkel di jalur jalan desa dengan paket servis berkala dan ganti oli','Pangkas rambut dan salon keliling atau jadwal tetap di pasar mingguan','Penjahit fokus permak dan seragam sekolah menjelang tahun ajaran','Catat pelanggan dan kirim pengingat servis lewat WhatsApp'],
+  avoid:'Bersaing dengan pakaian jadi murah: penjahit baru dipakai '+w(x['Bahan pakaian & jahit'].pen)+'% rumah tangga, jadi garap ceruk permak dan seragam.'},
+ {k:'air',t:'Depot air & pangkalan LPG',who:'Depot isi ulang, agen galon, pangkalan gas',
+  sig:[`Air kemasan & galon dibeli ${w(x['Air kemasan & galon'].pu[0])}% rumah tangga kota tetapi baru ${w(x['Air kemasan & galon'].pu[1])}% rumah tangga desa`,`Belanja air tumbuh cepat: pendapatan naik 10%, belanja air naik ±${w(x['Air kemasan & galon'].el*10)}%`,`LPG sudah dipakai ${w(x['LPG'].pen)}% rumah tangga, Rp${w(x['LPG'].m)} M setahun`],
+  act:['Depot isi ulang di ibu kota kecamatan dengan layanan antar ke desa sekitar','Gabungkan usaha galon dan LPG dalam satu armada antar','Pajang hasil uji kualitas air untuk membangun kepercayaan','Paket langganan mingguan dengan pembayaran QRIS'],
+  avoid:'Membuka depot di kota yang sudah jenuh tanpa layanan antar.'},
+ {k:'online',t:'Jualan online',who:'Semua UMKM yang mau menjangkau pembeli lebih luas',
+  sig:[`${w(DIG.sosmed.est)}% penduduk 15+ memakai media sosial, ${w(DIG.daily.est)}% online setiap hari`,`${w(DIG.beli.est)}% pernah membeli online (usia 15–24 tahun: ${w(DIG.beli.age[0])}%)`,`Baru ${fmt(DIG.jual.est,1)}%* yang berjualan online; perbankan online di desa ${w(DIG.ebank.desa)}%`],
+  act:['Mulai dari katalog WhatsApp dan grup Facebook desa, bukan langsung marketplace','Foto produk yang jelas, cantumkan harga, terima QRIS dan COD','Garap pembeli muda 15–44 tahun yang sudah terbiasa belanja online','Gabung pelatihan digital UMKM pemerintah dan bank'],
+  avoid:'Mengandalkan transfer bank saja: baru 5% warga desa memakai perbankan online, jadi sediakan COD dan QRIS.'}]}
+let pbI=0;
+function drawPB(){const P=PB();btns('pbTabs',P.map(p=>p.t.split(':')[0].replace(' & toko kelontong desa','').replace(' & ritel modern kota','').replace('Produsen pangan olahan lokal','Produsen lokal').replace('Depot air & pangkalan LPG','Air & LPG').replace(': bengkel, salon, penjahit','')),pbI,i=>{pbI=i;drawPB()});
+ const p=P[pbI];id('pb').innerHTML=`<svg viewBox="0 0 150 150"></svg><div><h3>${p.t}</h3><div class="who">${p.who}</div><h5>Sinyal dari data</h5><ul class="sig">${p.sig.map(s=>`<li>${s}</li>`).join('')}</ul></div><div><h5>Langkah yang bisa dicoba</h5><ul class="act">${p.act.map(s=>`<li>${s}</li>`).join('')}</ul></div><div class="avoid"><b>Hindari:</b> ${p.avoid}</div>`;
+ pbIcon(id('pb').querySelector('svg'),p.k)}
+
+/* ===== Bab 11: eight opportunities (overrides drawOpps) ===== */
+function drawOpps(){const a=x=>MXR[x],aw=a('Air kemasan & galon'),su=a('Susu'),pu=a('Pulsa HP & internet'),mi=PRICES[1],nj=a('Nasi & lauk jadi'),sv=a('Servis & oli kendaraan'),sl=a('Salon & pangkas rambut'),ps=a('Pesta & hajatan');
+ const O=[
+ {t:'Kuliner',h:'Nasi bungkus untuk desa',p:`Nasi & lauk jadi dibeli ${fmt(nj.pu[0],0)}% rumah tangga kota tetapi baru ${fmt(nj.pu[1],0)}% di desa. Pasarnya Rp${fmt(nj.m,0)} M dan tumbuh paling cepat di antara makanan.`,ic:'nasi'},
+ {t:'Air minum',h:'Air galon belum masuk desa',p:`Hanya ${fmt(aw.pu[1],0)}% rumah tangga desa membeli air kemasan/galon, dibanding ${fmt(aw.pu[0],0)}% di kota. Depot isi ulang dengan layanan antar di kecamatan pinggiran punya ruang tumbuh.`,ic:'galon'},
+ {t:'Digital',h:'Pembeli online sudah ada, penjual belum',p:`${fmt(DIG.sosmed.est,0)}% warga dewasa memakai media sosial dan ${fmt(DIG.beli.est,0)}% pernah membeli online, tetapi baru ${fmt(DIG.jual.est,1)}%* yang berjualan online.`,ic:'hp'},
+ {t:'Kemasan hemat',h:'Dua pasar dalam satu kabupaten',p:`Q1 membayar ${rp(mi.q1)} per bungkus mi instan, Q5 ${rp(mi.q5)}. Warung desa butuh varian ekonomis dan sachet; minimarket kota butuh varian premium.`,ic:'sachet'},
+ {t:'Jasa',h:'Bengkel dan salon di desa',p:`Servis kendaraan dibutuhkan ${fmt(sv.pen,0)}% rumah tangga (Rp${fmt(sv.m,0)} M). ${fmt(100-sl.kota,0)}% belanja salon & pangkas rambut datang dari rumah tangga desa.`,ic:'jasa'},
+ {t:'Gizi',h:'Susu masih barang kelompok atas',p:`Hanya ${fmt(su.pen,0)}% rumah tangga membeli susu dalam seminggu; ${fmt(su.q5,0)}% nilai belanjanya dari Q5. Kemasan kecil yang terjangkau bisa memperluas pasar.`,ic:'susu'},
+ {t:'Transaksi',h:'Pulsa sebagai pintu QRIS',p:`${fmt(pu.pen,0)}% rumah tangga membeli pulsa atau paket data, hampir sama di semua kelompok. Warung penjual pulsa adalah titik awal yang wajar untuk QRIS dan layanan keuangan.`,ic:'qr'},
+ {t:'Acara',h:'Hajatan: pasar kelompok atas',p:`Belanja pesta & hajatan sekitar Rp${fmt(ps.m,0)} M setahun*, ${fmt(ps.q5,0)}% dari kelompok teratas, dan paling peka terhadap pendapatan. Peluang untuk sewa tenda, katering, dan dekorasi.`,ic:'pesta'}];
+ const h=id('opps');h.innerHTML='';O.forEach(o=>{const c=document.createElement('div');c.className='op rv';c.innerHTML=`<svg viewBox="0 0 96 96"></svg><div><span class="tag">${o.t}</span><h4>${o.h}</h4><p>${o.p}</p></div>`;opIcon2(c.querySelector('svg'),o.ic);h.appendChild(c)})}
+function opIcon2(s,k){if(['galon','susu','sachet','hp'].includes(k))return opIcon(s,k);el('circle',{cx:48,cy:48,r:46,fill:'#FFF3E8'},s);
+ if(k==='nasi'){el('path',{d:'M22 52 q26 -40 52 0z',fill:'#5E9A47'},s);el('ellipse',{cx:48,cy:56,rx:28,ry:12,fill:'#fff',stroke:'#D2BFA0','stroke-width':2},s);el('circle',{cx:44,cy:50,r:8,fill:'#F5EBDD'},s);el('circle',{cx:56,cy:52,r:5,fill:'#C24F00'},s)}
+ if(k==='jasa'){el('circle',{cx:40,cy:48,r:16,fill:'none',stroke:'#3F72A8','stroke-width':7},s);el('rect',{x:48,y:42,width:30,height:9,rx:3,fill:'#3F72A8',transform:'rotate(-35 48 46)'},s)}
+ if(k==='qr'){el('rect',{x:26,y:26,width:44,height:44,rx:6,fill:'#2A1A0C'},s);for(let i=0;i<5;i++)for(let j=0;j<5;j++)if((i*7+j*3)%4)el('rect',{x:31+i*7,y:31+j*7,width:6,height:6,fill:'#fff'},s)}
+ if(k==='pesta'){el('path',{d:'M18 70 L48 24 L78 70z',fill:'#DD5A00'},s);el('path',{d:'M18 70 L48 24 L48 70z',fill:'#F79039'},s);[30,48,66].forEach((x,i)=>el('circle',{cx:x,cy:22+i%2*6,r:4,fill:['#FEBD26','#3F72A8','#E34B4B'][i]},s))}}
+
+function initV2(){drawMX();drawUMKM();calc();drawDig();drawPB();}
+
+drawTM();detail(R[tmSel]);drawPen();drawPrices();drawShare();drawKota();initV2();drawOpps();setup();
+let rz2;addEventListener('resize',()=>{clearTimeout(rz2);rz2=setTimeout(()=>{['c_mx','c_umkm','c_dig'].forEach(k=>id(k).innerHTML='');drawMX();drawUMKM();drawDig()},200)});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nampan yang Belum Merata · MBG dan Sarapan Siswa, Susenas Maret 2026 Mamuju</title>
+<meta name="description" content="Data story interaktif cakupan Makan Bergizi Gratis dan kebiasaan sarapan siswa SD-SMA Kabupaten Mamuju, berbasis data mikro Susenas Maret 2026 dengan penimbang, kuintil, dan galat baku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0E13; --ink2:#141A22; --ink3:#1F2832;
+  --paper:#FBF8F2; --paper2:#F3EEE4; --card:#FFFFFF;
+  --ember:#FF5A36; --ember2:#D8381A; --turm:#FFB020; --pandan:#12A572; --sea:#2E7FD4; --plum:#9B3B7C;
+  --txt:#121820; --txt2:#434E5B; --mute:#78838F; --line:#E4DDD0; --lineD:rgba(255,255,255,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--paper);color:var(--txt);font-size:17px;line-height:1.62;overflow-x:hidden}
+img,svg{max-width:100%}
+::selection{background:var(--turm);color:var(--ink)}
+
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ember),var(--turm));z-index:90}
+#tip{position:fixed;z-index:95;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:10px;max-width:280px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#tip b{color:var(--turm)}
+#tip i{font-style:normal;color:#9FB0C0}
+#rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:12px}
+#rail a{width:9px;height:9px;border-radius:50%;background:#CEC5B4;position:relative;transition:.22s}
+#rail a.on{background:var(--ember);transform:scale(1.5)}
+#rail a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:7px;opacity:0;pointer-events:none;transition:.2s}
+#rail a:hover span{opacity:1}
+@media(max-width:1000px){#rail{display:none}}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:104px 0;position:relative}
+section.dark{background:var(--ink);color:#EAF0F6}
+section.dark h2,section.dark h3{color:#fff}
+section.tone{background:var(--paper2)}
+.kick{font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--ember);display:flex;align-items:center;gap:10px}
+.kick:before{content:"";width:26px;height:2px;background:var(--ember)}
+section.dark .kick{color:var(--turm)}
+section.dark .kick:before{background:var(--turm)}
+h2{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(30px,4.3vw,50px);line-height:1.08;letter-spacing:-.6px;margin:16px 0 18px;max-width:17em}
+h2 em{font-style:normal;color:var(--ember);font-variation-settings:'SOFT' 60}
+section.dark h2 em{color:var(--turm)}
+h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:23px;line-height:1.2;margin-bottom:8px}
+.lede{font-size:19px;color:var(--txt2);max-width:62ch}
+section.dark .lede{color:#B9C6D3}
+p+p{margin-top:14px}
+.prose{max-width:66ch;color:var(--txt2)}
+.prose b,.lede b{color:var(--txt);font-weight:700}
+section.dark .prose{color:#B9C6D3}
+section.dark .prose b{color:#fff}
+.src{font-size:12px;color:var(--mute);margin-top:12px}
+section.dark .src{color:#78889A}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+
+/* HERO */
+.hero{min-height:100svh;background:
+   radial-gradient(1200px 700px at 78% 8%,rgba(255,90,54,.30),transparent 62%),
+   radial-gradient(900px 620px at 10% 92%,rgba(255,176,32,.17),transparent 60%),
+   linear-gradient(160deg,#07090D 0%,#101822 55%,#0B1016 100%);
+  color:#fff;display:flex;align-items:center;padding:96px 0 72px;overflow:hidden;position:relative}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+@media(max-width:940px){.hero .wrap{grid-template-columns:1fr;gap:40px}}
+.tagpill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFD9A4;font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:8px 15px;border-radius:40px}
+.tagpill b{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember)}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(38px,5.6vw,76px);line-height:1;letter-spacing:-2px;margin:24px 0 20px}
+.hero h1 span{display:block;opacity:0;transform:translateY(26px);animation:rise .95s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.16s;color:var(--turm)}
+.hero h1 span:nth-child(3){animation-delay:.32s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero p.sub{font-size:18px;color:rgba(232,240,248,.84);max-width:46ch;opacity:0;animation:rise .9s .5s ease forwards}
+.hstats{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;opacity:0;animation:rise .9s .68s ease forwards}
+.hstats div{flex:1 1 140px;border:1px solid rgba(255,255,255,.16);background:rgba(10,14,19,.5);border-radius:16px;padding:14px 15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hstats b{display:block;font-family:Fraunces,serif;font-size:29px;font-weight:800;line-height:1;color:var(--turm);margin-bottom:5px}
+.hstats i{font-style:normal;font-size:12px;color:rgba(220,230,240,.8);line-height:1.35;display:block}
+.scrollcue{display:inline-flex;align-items:center;gap:9px;margin-top:30px;font-size:13.5px;font-weight:700;color:#fff;text-decoration:none;background:var(--ember);padding:12px 22px;border-radius:40px;box-shadow:0 10px 34px rgba(255,90,54,.4);opacity:0;animation:rise .9s .86s ease forwards;transition:transform .2s}
+.scrollcue:hover{transform:translateY(-2px)}
+.scrollcue em{font-style:normal;animation:bob 1.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+
+/* tray */
+.tray{background:#FFFDF7;border-radius:18px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.5);max-width:420px;margin-left:auto;transform:rotate(-1deg)}
+@media(max-width:940px){.tray{margin:0 auto;transform:none}}
+.tray .th{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px dashed #CFC6B4;padding-bottom:10px;margin-bottom:14px}
+.tray .th b{font-size:14px;font-weight:800;color:#1A1A1A;letter-spacing:.4px}
+.tray .th i{font-style:normal;font-size:11px;color:#7A7465}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cell{border:1.5px solid #E3DACA;border-radius:12px;padding:12px 13px;background:#FFF9EC;opacity:0;transform:scale(.94);animation:pop .5s ease forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.cell.big{grid-column:1 / -1}
+.cell b{display:block;font-family:Fraunces,serif;font-size:25px;font-weight:800;color:#1A1A1A;line-height:1}
+.cell i{font-style:normal;font-size:11.5px;color:#6E6859;display:block;margin-top:5px;line-height:1.35}
+.cell.empty{background:repeating-linear-gradient(135deg,#FFF1EC 0 7px,#FFFDF7 7px 14px);border-color:var(--ember);border-style:dashed}
+.cell.empty b{color:var(--ember2)}
+.tray .stamp{margin-top:16px;border:2px solid var(--ember);color:var(--ember2);border-radius:10px;padding:9px 11px;font-size:11.5px;font-weight:800;text-align:center;line-height:1.4;transform:rotate(-1.8deg);opacity:0;animation:pop .5s 1.9s ease forwards}
+
+/* strip + cards */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:18px;overflow:hidden;margin-top:40px;border:1px solid var(--line)}
+@media(max-width:800px){.strip{grid-template-columns:1fr 1fr}}
+.strip div{background:var(--card);padding:22px 20px}
+.strip b{display:block;font-family:Fraunces,serif;font-size:31px;font-weight:800;line-height:1;color:var(--txt);letter-spacing:-.8px}
+.strip b small{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0}
+.strip i{font-style:normal;display:block;font-size:12.5px;color:var(--mute);margin-top:7px;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+section.dark .card{background:var(--ink2);border-color:var(--lineD)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:38px;align-items:start}
+.g2.wide{grid-template-columns:1.3fr .7fr}
+.g2.narrow{grid-template-columns:.72fr 1.28fr}
+@media(max-width:900px){.g2,.g2.wide,.g2.narrow{grid-template-columns:1fr}}
+.cap{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.45}
+section.dark .cap{color:#7A8A9C}
+.note{border-left:3px solid var(--turm);background:rgba(255,176,32,.09);padding:14px 16px;border-radius:0 12px 12px 0;font-size:14.5px;color:var(--txt2);margin-top:20px}
+section.dark .note{color:#C3D0DD;background:rgba(255,176,32,.08)}
+.note b{color:var(--txt)}
+section.dark .note b{color:#fff}
+
+/* chips + legend */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font-family:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--txt2);padding:8px 15px;border-radius:30px;cursor:pointer;transition:.18s}
+.tabs button:hover{border-color:var(--ember)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section.dark .tabs button{background:var(--ink3);border-color:var(--lineD);color:#C3D0DD}
+section.dark .tabs button.on{background:var(--turm);color:var(--ink);border-color:var(--turm)}
+
+/* simulator */
+.sim{background:var(--ink2);border:1px solid var(--lineD);border-radius:20px;padding:28px;margin-top:34px}
+.simhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.simhead h3{margin:0}
+.simpick{display:flex;gap:6px;flex-wrap:wrap}
+.simpick button{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--lineD);background:var(--ink3);color:#C3D0DD;padding:8px 14px;border-radius:30px;cursor:pointer;transition:.18s}
+.simpick button:hover{border-color:var(--turm)}
+.simpick button.on{background:var(--turm);color:var(--ink);border-color:var(--turm)}
+.simout{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+@media(max-width:860px){.simout{grid-template-columns:1fr 1fr}}
+.simout div{background:var(--ink3);border:1px solid var(--lineD);border-radius:14px;padding:16px 17px}
+.simout b{display:block;font-family:Fraunces,serif;font-size:27px;font-weight:800;line-height:1;color:#fff;letter-spacing:-.5px}
+.simout div.bad b{color:var(--ember)}
+.simout div.good b{color:var(--turm)}
+.simout i{font-style:normal;display:block;font-size:11.5px;color:#8E9DAD;margin-top:7px;line-height:1.4}
+
+table.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.tbl th,table.tbl td{text-align:right;padding:10px 10px;border-bottom:1px solid var(--line)}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left}
+table.tbl th{font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mute);border-bottom:1.5px solid var(--line)}
+table.tbl td{font-variant-numeric:tabular-nums;color:var(--txt2)}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl td b{color:var(--txt)}
+section.dark table.tbl th,section.dark table.tbl td{border-color:var(--lineD)}
+section.dark table.tbl td{color:#B9C6D3}
+section.dark table.tbl td b{color:#fff}
+
+ol.steps{counter-reset:s;list-style:none;max-width:68ch}
+ol.steps li{counter-increment:s;position:relative;padding-left:46px;margin-top:20px;color:var(--txt2)}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--ember);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.steps li b{color:var(--txt);font-weight:700}
+section.dark ol.steps li{color:#B9C6D3}
+section.dark ol.steps li b{color:#fff}
+section.dark ol.steps li:before{background:var(--turm);color:var(--ink)}
+
+footer{background:var(--ink);color:#8E9DAD;padding:54px 0;font-size:13.5px;line-height:1.7}
+footer b{color:#fff}
+footer a{color:var(--turm);text-decoration:none}
+.rse{font-size:.78em;vertical-align:super;color:var(--ember);font-weight:700}
+section.dark .rse{color:var(--turm)}
+</style>
+</head>
+<body>
+<div id="prog"></div><div id="tip"></div><nav id="rail"></nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="atas" data-name="Awal">
+<div class="wrap">
+  <div>
+    <div class="tagpill"><b></b>Susenas Maret 2026 · Kabupaten Mamuju</div>
+    <h1><span>Nampan yang</span><span>belum merata</span><span>&mdash; dan meja yang kosong</span></h1>
+    <p class="sub">Makan Bergizi Gratis sudah menjangkau empat dari lima siswa SD&ndash;SMA di Mamuju. Tetapi cakupannya paling rendah justru pada siswa termiskin, dan separuh siswa masih tidak sarapan setiap hari.</p>
+    <div class="hstats">
+      <div><b>82,2%</b><i>siswa SD&ndash;SMA pernah atau sedang menerima MBG</i></div>
+      <div><b>49,4%</b><i>sarapan setiap hari</i></div>
+      <div><b>5.389</b><i>siswa tanpa MBG dan tanpa sarapan harian</i></div>
+    </div>
+    <a class="scrollcue" href="#bab1">Telusuri datanya <em>&darr;</em></a>
+  </div>
+  <div>
+    <div class="tray">
+      <div class="th"><b>NAMPAN MBG · MAMUJU</b><i>67.106 siswa SD&ndash;SMA</i></div>
+      <div class="cells">
+        <div class="cell" style="animation-delay:.5s"><b>63,8%</b><i>cakupan MBG di kuintil <b style="display:inline">terbawah</b></i></div>
+        <div class="cell" style="animation-delay:.8s"><b>97,4%</b><i>cakupan MBG di kuintil <b style="display:inline">teratas</b></i></div>
+        <div class="cell big" style="animation-delay:1.1s"><b>33,6 poin persen</b><i>jarak cakupan antara siswa termiskin dan terkaya &mdash; dengan arah yang berlawanan dari kebutuhan</i></div>
+        <div class="cell empty big" style="animation-delay:1.5s"><b>8,0%</b><i>siswa tidak menerima MBG <b style="display:inline">dan</b> tidak sarapan setiap hari &mdash; tiga dari empat di antaranya dari 40% penduduk terbawah</i></div>
+      </div>
+      <div class="stamp">DIOLAH DARI DATA MIKRO &middot; PENIMBANG, KUINTIL, GALAT BAKU</div>
+    </div>
+  </div>
+</div>
+</header>
+
+<!-- ============ BAB 1 ============ -->
+<section id="bab1" data-name="Potret">
+<div class="wrap">
+  <div class="rv">
+    <div class="kick">Bab 1 &middot; Potret</div>
+    <h2>Dua angka yang <em>tidak bergerak bersama</em></h2>
+    <p class="lede">Di Kabupaten Mamuju ada <b>67.106 siswa</b> yang masih duduk di bangku SD, SMP, atau SMA dan sederajat. Sebanyak <b>82,2%</b> di antaranya pernah atau sedang menerima MBG. Namun hanya <b>49,4%</b> yang sarapan setiap hari.</p>
+  </div>
+  <div class="strip rv">
+    <div><b>67.106</b><i>siswa SD&ndash;SMA (540 sampel)</i></div>
+    <div><b>55.134</b><i>penerima MBG, 82,2%<span class="rse">&nbsp;RSE 6%</span></i></div>
+    <div><b>33.147</b><i>sarapan setiap hari, 49,4%<span class="rse">&nbsp;RSE 11%</span></i></div>
+    <div><b>64,1%</b><i>siswa penerima PIP</i></div>
+  </div>
+  <div class="g2 narrow">
+    <div class="rv">
+      <h3>Frekuensi sarapan</h3>
+      <p class="prose">Hampir separuh siswa menjawab sarapan hanya <b>kadang-kadang</b>, dan 1,7%<span class="rse">*</span> tidak pernah sarapan. Pertanyaan ini menyangkut kebiasaan makan pagi, bukan konsumsi MBG di sekolah.</p>
+      <div class="note">Program menjangkau hampir semua siswa, tetapi tidak menutup keduanya sekaligus: penerima MBG tidak tercatat lebih sering sarapan daripada bukan penerima (<b>48,2%</b> berbanding <b>55,0%</b>, selisih di dalam galat baku).</div>
+    </div>
+    <div class="card rv"><div id="c_freq"></div>
+      <div class="cap">Susenas Maret 2026, pertanyaan R615, siswa SD&ndash;SMA. Arahkan kursor untuk melihat estimasi dan galat bakunya.</div>
+    </div>
+  </div>
+  <p class="src">Sumber: diolah dari data mikro Susenas Maret 2026 Kabupaten Mamuju (626 rumah tangga, 2.345 individu, 63 blok sensus). Estimasi siswa memakai penimbang individu.</p>
+</div>
+</section>
+
+<!-- ============ BAB 2 ============ -->
+<section class="dark" id="bab2" data-name="Tangga terbalik">
+<div class="wrap">
+  <div class="rv">
+    <div class="kick">Bab 2 &middot; Temuan utama</div>
+    <h2>Tangga cakupan yang <em>menanjak ke atas</em></h2>
+    <p class="lede">Urutkan siswa menurut pengeluaran per kapita rumah tangganya, lalu bagi penduduk menjadi lima kelompok sama besar. Cakupan MBG naik berurutan dari kuintil terbawah ke teratas &mdash; arah yang berlawanan dengan arah kebutuhan.</p>
+  </div>
+  <div class="card rv" style="margin-top:38px"><div id="c_kuintil"></div>
+    <div class="cap">Titik = estimasi; garis = selang kepercayaan 95% (linearisasi Taylor, memperhitungkan strata dan blok sensus). Susenas Maret 2026, 540 sampel siswa SD&ndash;SMA.</div>
+  </div>
+  <div class="g2">
+    <div class="rv">
+      <h3>Jaraknya bertahan terhadap ketidakpastian</h3>
+      <p class="prose">Selang kepercayaan Q1 memang lebar, karena sampelnya kecil (83 siswa). Namun cakupan Q5 sudah hampir penuh dengan selang yang sempit, sehingga <b>selisih 33,6 poin persen</b> antara Q1 dan Q5 tetap terbaca, bukan hasil kebetulan sampel.</p>
+      <p class="prose">Pola yang sama muncul pada potongan lain: cakupan lebih tinggi di <b>perkotaan</b> (90,4%) daripada perdesaan (79,7%), dan lebih tinggi pada jenjang yang lebih atas.</p>
+    </div>
+    <div class="card rv"><div id="c_potong"></div>
+      <div class="cap">Cakupan MBG menurut klasifikasi wilayah dan jenjang yang sedang diduduki.</div>
+    </div>
+  </div>
+  <div class="card rv" style="margin-top:26px">
+    <h3>Siapa yang menikmati program</h3>
+    <p class="prose" style="max-width:70ch">Karena cakupannya menanjak, komposisi penerima bergeser ke atas: <b>39,3%</b> penerima MBG berasal dari 40% penduduk terbawah, padahal kelompok itu memuat <b>45,1%</b> siswa SD&ndash;SMA Mamuju.</p>
+    <div id="c_komposisi" style="margin-top:18px"></div>
+    <div class="cap">Pangsa setiap kuintil terhadap seluruh penerima MBG, dibandingkan pangsanya terhadap seluruh siswa SD&ndash;SMA.</div>
+  </div>
+</div>
+</section>
+
+<!-- ============ BAB 3 ============ -->
+<section class="tone" id="bab3" data-name="Dua angka">
+<div class="wrap">
+  <div class="rv">
+    <div class="kick">Bab 3 &middot; Rekonsiliasi</div>
+    <h2>Mengapa angkanya <em>berbeda</em> dari rilis sebelumnya</h2>
+    <p class="lede">Data story pengeluaran makanan melaporkan cakupan MBG <b>73,0%</b> dan cakupan per desil rumah tangga yang relatif rata. Angka di sini <b>82,2%</b> dan menanjak tajam. Keduanya benar; penyebutnya berbeda, dan perbedaan itu sendiri informatif.</p>
+  </div>
+  <div class="g2 wide">
+    <div class="card rv"><div id="c_recon"></div>
+      <div class="cap">Tiga cara menghitung cakupan yang sama, pada tiga penyebut berbeda. Arahkan kursor pada setiap titik.</div>
+    </div>
+    <div class="rv">
+      <h3>Penyebut pertama: jenjang</h3>
+      <p class="prose">Angka 73,0% memakai <b>semua</b> yang masih sekolah, termasuk 9.837 mahasiswa diploma dan sarjana. Cakupan MBG pada kelompok itu hanya <b>10,5%</b><span class="rse">*</span>, karena MBG berbasis sekolah. Dikeluarkan dari penyebut, cakupan siswa SD&ndash;SMA menjadi 82,2%.</p>
+      <h3 style="margin-top:22px">Penyebut kedua: rumah tangga</h3>
+      <p class="prose">Pada tingkat rumah tangga, cakupan tampak <b>menurun</b> menurut kuintil (52,9% di Q1 ke 42,7% di Q5) &mdash; seolah berpihak ke bawah.</p>
+    </div>
+  </div>
+  <div class="note rv" style="max-width:none">
+    <b>Pola rumah tangga itu efek demografi, bukan penargetan.</b> Rumah tangga miskin lebih besar dan lebih mungkin memiliki anak usia sekolah: <b>68,7%</b> rumah tangga Q1 memiliki siswa SD&ndash;SMA, berbanding <b>44,1%</b> di Q5 (rata-rata 5,59 berbanding 3,49 anggota). Begitu penyebutnya dibatasi pada rumah tangga <b>yang punya siswa</b>, polanya berbalik dan ikut menanjak: 77,0% di Q1 menjadi 96,4% di Q5 &mdash; sejalan dengan temuan Bab 2.
+  </div>
+  <p class="src">Ketiga angka berasal dari variabel yang sama (R617). Yang berubah hanya unit dan penyebutnya: individu semua jenjang, rumah tangga seluruhnya, dan rumah tangga yang memiliki siswa SD&ndash;SMA.</p>
+</div>
+</section>
+
+<!-- ============ BAB 4 ============ -->
+<section id="bab4" data-name="Meja pagi">
+<div class="wrap">
+  <div class="rv">
+    <div class="kick">Bab 4 &middot; Sarapan</div>
+    <h2>Separuh siswa <em>berangkat tanpa sarapan</em> setiap hari</h2>
+    <p class="lede">Sarapan harian lebih umum di kota daripada desa, dan menurun tajam begitu siswa masuk SMP. Antara siswa laki-laki dan perempuan tidak ada perbedaan yang dapat dibedakan dari galat baku.</p>
+  </div>
+  <div class="card rv" style="margin-top:38px">
+    <div class="tabs" id="tabs_sarapan">
+      <button class="on" data-k="wilayah">Kota &amp; desa</button>
+      <button data-k="jenjang">Jenjang</button>
+      <button data-k="seks">Jenis kelamin</button>
+      <button data-k="mbg">Status MBG</button>
+      <button data-k="kuintil">Kuintil</button>
+    </div>
+    <div id="c_sarapan"></div>
+    <div class="cap">Persentase siswa SD&ndash;SMA yang biasanya sarapan setiap hari dalam seminggu. Garis = selang kepercayaan 95%. Garis putus-putus = rata-rata kabupaten 49,4%.</div>
+  </div>
+  <div class="g2">
+    <div class="rv">
+      <h3>Angka Q2 yang perlu dibaca hati-hati</h3>
+      <p class="prose">Pada potongan kuintil, sarapan harian tidak membentuk pola searah: Q1 54,7%, lalu Q2 jatuh ke <b>20,8%</b><span class="rse">*</span>, lalu naik lagi ke 65,3% di Q5.</p>
+      <p class="prose">Angka Q2 itu bertumpu pada sedikit blok sensus. Dari <b>34 blok sensus</b> yang memuat siswa Q2, <b>14 di antaranya</b> tidak memiliki satu pun siswa dengan sarapan harian, dan blok-blok itu menanggung <b>65% bobot</b> Q2. Jadi angka tersebut tidak dibaca sebagai bukti bahwa Q1 lebih baik daripada Q2.</p>
+    </div>
+    <div class="rv">
+      <h3>Yang tidak diukur Susenas</h3>
+      <p class="prose">Pertanyaan R615 menanyakan kebiasaan sarapan, bukan apakah MBG dimakan, berapa porsinya, atau jam berapa diberikan. Karena itu perbandingan sarapan antara penerima dan bukan penerima <b>tidak dapat dibaca sebagai pengaruh program</b>.</p>
+      <p class="prose">Susenas juga tidak mencatat frekuensi dan mutu MBG yang diterima. Angka cakupan di seluruh rilis ini menyatakan <b>keterjangkauan</b> program, bukan kecukupan asupan yang diberikannya.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ BAB 5 ============ -->
+<section class="dark" id="bab5" data-name="Empat kuadran">
+<div class="wrap">
+  <div class="rv">
+    <div class="kick">Bab 5 &middot; Kelompok paling rentan</div>
+    <h2>Silangkan keduanya, dan muncul <em>5.389 siswa</em></h2>
+    <p class="lede">Tabulasi silang MBG dengan kebiasaan sarapan membelah 67.106 siswa menjadi empat kelompok. Yang paling rentan adalah mereka yang tidak tertangkap keduanya: tanpa MBG, dan tanpa sarapan harian.</p>
+  </div>
+  <div class="g2 wide">
+    <div class="card rv"><div id="c_kuadran"></div>
+      <div class="cap">Luas kotak sebanding dengan jumlah siswa. Susenas Maret 2026, 540 sampel siswa SD&ndash;SMA.</div>
+    </div>
+    <div class="rv">
+      <h3>Profil kelompok rentan</h3>
+      <table class="tbl">
+        <tr><th>Ciri</th><th>Pangsa</th></tr>
+        <tr><td>Kuintil 1 dan 2</td><td><b>74,6%</b></td></tr>
+        <tr><td>Perdesaan</td><td><b>82,2%</b></td></tr>
+        <tr><td>Jenjang SD</td><td><b>60,4%</b></td></tr>
+        <tr><td>Perempuan</td><td><b>59,1%</b></td></tr>
+        <tr><td>Berasal dari Q5</td><td><b>0%</b></td></tr>
+      </table>
+      <div class="note"><b>PIP tidak menjaring kelompok ini secara khusus.</b> Sebanyak 65,6% di antara mereka menerima PIP &mdash; hampir sama dengan 64,0% pada siswa lainnya.</div>
+    </div>
+  </div>
+  <div class="card rv" style="margin-top:26px">
+    <h3>Prevalensi menurun tajam menurut kuintil</h3>
+    <div id="c_rentan" style="margin-top:14px"></div>
+    <div class="cap">Persentase siswa dalam setiap kuintil yang tidak menerima MBG dan tidak sarapan harian. Sampel kelompok ini kecil (36 siswa), sehingga angka per kuintil menunjukkan arah, bukan tingkat yang presisi.</div>
+  </div>
+</div>
+</section>
+
+<!-- ============ BAB 6 ============ -->
+<section class="tone" id="bab6" data-name="Lab kebijakan">
+<div class="wrap">
+  <div class="rv">
+    <div class="kick">Bab 6 &middot; Lab kebijakan</div>
+    <h2>Jika MBG dibuat <em>selektif</em></h2>
+    <p class="lede">Program MBG sedang dievaluasi, dengan arahan agar makan bergizi dibagikan selektif bagi yang tidak mampu. Geser sasarannya dan lihat berapa siswa Mamuju yang keluar &mdash; dan berapa di antaranya yang hari ini sudah tidak sarapan.</p>
+  </div>
+  <div class="sim rv">
+    <div class="simhead">
+      <div><h3 style="color:#fff">Pilih batas sasaran</h3><p style="color:#8E9DAD;font-size:14px;margin-top:4px">Kuintil pengeluaran per kapita penduduk Kabupaten Mamuju</p></div>
+      <div class="simpick" id="simpick">
+        <button data-s="1">Q1 saja</button>
+        <button class="on" data-s="2">Q1&ndash;Q2</button>
+        <button data-s="3">Q1&ndash;Q3</button>
+        <button data-s="4">Q1&ndash;Q4</button>
+        <button data-s="pip">Penerima PIP</button>
+      </div>
+    </div>
+    <div id="c_sim"></div>
+    <div class="simout">
+      <div class="bad"><b id="s_keluar">33.463</b><i>siswa keluar dari program</i></div>
+      <div class="bad"><b id="s_keluarts">13.597</b><i>di antaranya hari ini tidak sarapan harian</i></div>
+      <div class="good"><b id="s_celah">8.625</b><i>masuk sasaran tetapi belum menerima</i></div>
+      <div><b id="s_ukuran">30.296</b><i>ukuran program jika cakupan penuh di sasaran</i></div>
+    </div>
+    <div class="cap" style="color:#7A8A9C;margin-top:18px">Simulasi adalah aritmetika atas keadaan Maret 2026, bukan proyeksi. Kuintil yang dipakai adalah kuintil pengeluaran lokal Kabupaten Mamuju dari Susenas, <b style="color:#B9C6D3">bukan desil DTSEN</b> yang menjadi dasar penetapan sasaran program.</div>
+  </div>
+  <div class="g2">
+    <div class="rv">
+      <h3>Pemangkasan memindahkan beban, bukan menghapusnya</h3>
+      <p class="prose">Pada skenario Q1&ndash;Q2, kelompok tanpa MBG dan tanpa sarapan harian membesar dari <b>5.389</b> menjadi sekitar <b>18.986 siswa</b> &mdash; 28,3% siswa SD&ndash;SMA. Jika seluruh celah di Q1 dan Q2 ditutup lebih dahulu, angkanya menjadi sekitar <b>14.965 siswa</b>.</p>
+      <p class="prose">Urutan dua langkah itu menentukan hasilnya: menutup celah di bawah dan memangkas di atas memberi angka yang sangat berbeda jika dikerjakan bersamaan daripada jika pemangkasan berjalan lebih dulu.</p>
+    </div>
+    <div class="card rv"><div id="c_rentansim"></div>
+      <div class="cap">Kelompok tanpa MBG dan tanpa sarapan harian pada tiga keadaan.</div>
+    </div>
+  </div>
+  <div class="card rv" style="margin-top:26px">
+    <h3>PIP bukan penyaring yang tajam</h3>
+    <p class="prose" style="max-width:72ch">Jika daftar PIP dipakai sebagai penyaring administratif, cakupannya tidak banyak menyempit: <b>64,1%</b> siswa SD&ndash;SMA menerima PIP, dengan <b>62,3%</b> di Q1 dan masih <b>45,9%</b> di Q5. Akibatnya 12,5% penerima PIP berada di kuintil teratas.</p>
+    <div id="c_pip" style="margin-top:18px"></div>
+    <div class="cap">Persentase siswa SD&ndash;SMA penerima PIP menurut kuintil, dibandingkan cakupan MBG pada kuintil yang sama.</div>
+  </div>
+</div>
+</section>
+
+<!-- ============ BAB 7 ============ -->
+<section id="bab7" data-name="Dapur rumah">
+<div class="wrap">
+  <div class="rv">
+    <div class="kick">Bab 7 &middot; Latar konsumsi</div>
+    <h2>Dapur yang <em>dimasuki</em> program ini</h2>
+    <p class="lede">Rumah tangga tempat siswa SD&ndash;SMA tinggal mengonsumsi rata-rata <b>1.896 kkal</b> dan <b>56,2 gram protein</b> per kapita per hari. Jaraknya lebar: kalori di Q5 sekitar 1,6 kali Q1, dan protein hampir dua kali.</p>
+  </div>
+  <div class="card rv" style="margin-top:38px"><div id="c_gizi"></div>
+    <div class="cap">Batang = kalori per kapita per hari (kkal, skala kiri); titik = protein per kapita per hari (gram, skala kanan). Rumah tangga yang memiliki siswa SD&ndash;SMA, penimbang konsumsi per kapita. Garis putus-putus = 2.100 kkal.</div>
+  </div>
+  <div class="g2">
+    <div class="rv">
+      <h3>Hampir tujuh dari sepuluh siswa di bawah 2.100 kkal</h3>
+      <p class="prose">Sebanyak <b>68,8%</b> siswa SD&ndash;SMA tinggal di rumah tangga dengan konsumsi di bawah 2.100 kkal per kapita, dan di Q1 angkanya <b>98,4%</b> &mdash; hampir seluruhnya.</p>
+      <p class="prose">Siswa dalam kelompok paling rentan tinggal di rumah tangga dengan rata-rata 1.872 kkal dan 52,1 gram protein, di bawah rata-rata siswa pada umumnya.</p>
+    </div>
+    <div class="card rv">
+      <h3>Menurut status siswa</h3>
+      <table class="tbl">
+        <tr><th>Kelompok siswa</th><th>Kkal</th><th>Protein</th></tr>
+        <tr><td>Penerima MBG</td><td>1.923</td><td>57,6 g</td></tr>
+        <tr><td>Bukan penerima</td><td>1.830</td><td>50,5 g</td></tr>
+        <tr><td>Sarapan harian</td><td>1.969</td><td>59,4 g</td></tr>
+        <tr><td>Tidak sarapan harian</td><td>1.845</td><td>53,4 g</td></tr>
+        <tr><td>Tanpa MBG dan tanpa sarapan</td><td><b>1.872</b></td><td><b>52,1 g</b></td></tr>
+      </table>
+      <div class="cap">Rata-rata rumah tangga tempat siswa tinggal, dibobot penimbang siswa.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ BAB 8 ============ -->
+<section class="tone" id="bab8" data-name="Catatan">
+<div class="wrap">
+  <div class="rv">
+    <div class="kick">Bab 8 &middot; Yang terbaca dari data</div>
+    <h2>Empat hal, dan <em>satu peringatan</em></h2>
+  </div>
+  <ol class="steps rv">
+    <li><b>Celah cakupan terletak di bawah, bukan di atas.</b> Sekitar 8.625 siswa di Q1 dan Q2 belum menerima MBG, sementara cakupan di Q5 sudah 97,4%.</li>
+    <li><b>Pemangkasan di kuintil atas memindahkan beban.</b> Dari siswa yang keluar pada skenario Q1&ndash;Q2, sekitar 13.597 hari ini sudah tidak sarapan setiap hari.</li>
+    <li><b>Penyaringan dengan daftar PIP tidak memisahkan sasaran secara tajam,</b> karena 45,9% siswa Q5 juga menerima PIP.</li>
+    <li><b>Kelompok rentan terkonsentrasi</b> di perdesaan (82,2%) dan di jenjang SD (60,4%) &mdash; dua penanda yang dapat dipakai menyasar tanpa menunggu data individual.</li>
+  </ol>
+  <div class="note rv" style="max-width:none;margin-top:34px">
+    <b>Peringatan presisi.</b> Angka bertanda <span class="rse">*</span> memiliki relative standard error 25&ndash;50% dan bertanda <span class="rse">**</span> memiliki 50% atau lebih; keduanya dipakai sebagai indikasi arah, bukan tingkat. Sel per kuintil &times; jenjang tidak dilaporkan karena sampelnya terlalu kecil. Kuintil yang dipakai adalah kuintil lokal Kabupaten Mamuju dari Susenas, bukan desil DTSEN yang menjadi dasar penetapan sasaran program, sehingga seluruh simulasi menunjukkan besaran dampak, bukan daftar penerima.
+  </div>
+  <div class="card rv" style="margin-top:30px">
+    <h3>Sumber dan metode</h3>
+    <p class="prose" style="max-width:72ch">Survei Sosial Ekonomi Nasional (Susenas) Maret 2026 Kabupaten Mamuju: <b>626 rumah tangga</b> dan <b>2.345 individu</b> pada 63 blok sensus dan 2 strata, mewakili 327.723 penduduk dan 75.834 rumah tangga.</p>
+    <p class="prose" style="max-width:72ch">Siswa SD&ndash;SMA didefinisikan sebagai penduduk yang masih bersekolah (R610 = 2) pada jenjang SD, SMP, atau SMA dan sederajat (R612 &le; 17): 540 sampel yang mewakili 67.106 siswa. Penerima MBG adalah yang menyatakan pernah atau sedang menerima (R617 = 1 atau 2); sarapan harian adalah R615 = 1. Empat sampel siswa tanpa jawaban pada kedua pertanyaan itu (0,4% bobot) dihitung sebagai bukan penerima dan bukan sarapan harian; jika dikeluarkan dari penyebut, angkanya menjadi 82,5% dan 49,6%.</p>
+    <p class="prose" style="max-width:72ch">Estimasi siswa memakai penimbang individu (FWT); kuintil, kalori, dan protein memakai penimbang konsumsi per kapita (WEIND). Kuintil dibentuk dari pengeluaran per kapita rumah tangga, diurutkan dan dibobot sehingga setiap kuintil memuat 20% penduduk kabupaten. Galat baku dihitung sebagai rasio berbobot dengan <b>linearisasi Taylor</b> (strata dan blok sensus), dan telah diuji silang dengan <b>bootstrap klaster</b> dengan selisih tidak lebih dari 0,5 poin persen.</p>
+  </div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+  <p><b>Nampan yang Belum Merata</b> &mdash; data story MBG dan sarapan siswa, Susenas Maret 2026 Kabupaten Mamuju.</p>
+  <p style="margin-top:10px">Diolah dari data mikro Susenas Maret 2026 oleh BPS Kabupaten Mamuju. Seluruh estimasi memakai penimbang resmi; galat baku memperhitungkan desain sampel bertingkat dan berklaster.</p>
+  <p style="margin-top:10px">Seri terkait: <i>Nota Belanja Mamuju</i> (pengeluaran makanan) dan <i>Data Story Susenas Maret 2026 Mamuju</i>.</p>
+</div>
+</footer>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const C={ember:'#FF5A36',ember2:'#D8381A',turm:'#FFB020',pandan:'#12A572',sea:'#2E7FD4',plum:'#9B3B7C',
+  txt:'#121820',txt2:'#434E5B',mute:'#78838F',line:'#E4DDD0',
+  dtxt:'#EAF0F6',dtxt2:'#B9C6D3',dmute:'#7A8A9C',dline:'rgba(255,255,255,.16)'};
+const fmt=n=>n.toLocaleString('id-ID');
+const pc=n=>n.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+/* ---------- DATA (diolah dari data mikro; lihat Bab 8) ---------- */
+const D={
+  freq:[{k:'Setiap hari',v:49.4,se:5.47},{k:'Kadang-kadang',v:48.5,se:5.70},{k:'Tidak pernah',v:1.7,se:0.80}],
+  kuintil:[{k:'Q1',nama:'Q1 (terbawah)',v:63.8,se:9.32,n:83},{k:'Q2',nama:'Q2',v:78.9,se:7.68,n:101},
+           {k:'Q3',nama:'Q3',v:84.7,se:7.73,n:104},{k:'Q4',nama:'Q4',v:91.5,se:4.68,n:111},
+           {k:'Q5',nama:'Q5 (teratas)',v:97.4,se:1.36,n:141}],
+  mbgTotal:{v:82.2,se:4.60},
+  potong:[{k:'Perkotaan',v:90.4,se:6.0,n:245},{k:'Perdesaan',v:79.7,se:5.8,n:295},
+          {k:'SD',v:79.7,se:5.2,n:322},{k:'SMP',v:82.3,se:8.3,n:112},{k:'SMA',v:88.5,se:4.5,n:106}],
+  komposisi:[{k:'Q1',pen:17.1,sis:22.0},{k:'Q2',pen:22.2,sis:23.1},{k:'Q3',pen:20.8,sis:20.2},
+             {k:'Q4',pen:19.2,sis:17.2},{k:'Q5',pen:20.7,sis:17.4}],
+  recon:{
+    ruta:[{k:'Q1',v:52.9,se:8.4},{k:'Q2',v:48.1,se:6.9},{k:'Q3',v:52.9,se:7.6},{k:'Q4',v:47.2,se:6.3},{k:'Q5',v:42.7,se:4.4}],
+    rutaPunya:[{k:'Q1',v:77.0,se:10.6},{k:'Q2',v:79.5,se:7.3},{k:'Q3',v:90.2,se:4.3},{k:'Q4',v:95.5,se:3.0},{k:'Q5',v:96.4,se:1.9}],
+    siswa:[{k:'Q1',v:63.8,se:9.32},{k:'Q2',v:78.9,se:7.68},{k:'Q3',v:84.7,se:7.73},{k:'Q4',v:91.5,se:4.68},{k:'Q5',v:97.4,se:1.36}],
+    adaSiswa:[{k:'Q1',v:68.7},{k:'Q2',v:60.4},{k:'Q3',v:58.7},{k:'Q4',v:47.6},{k:'Q5',v:44.1}]
+  },
+  sarapan:{
+    wilayah:[{k:'Perkotaan',v:59.6,se:9.0,n:245},{k:'Perdesaan',v:46.4,se:6.5,n:295}],
+    jenjang:[{k:'SD',v:56.0,se:5.7,n:322},{k:'SMP',v:39.2,se:6.0,n:112},{k:'SMA',v:41.3,se:7.9,n:106}],
+    seks:[{k:'Laki-laki',v:50.0,se:6.1,n:282},{k:'Perempuan',v:48.7,se:6.1,n:258}],
+    mbg:[{k:'Penerima MBG',v:48.2,se:6.0,n:461},{k:'Bukan penerima',v:55.0,se:9.6,n:79}],
+    kuintil:[{k:'Q1',v:54.7,se:9.5,n:83},{k:'Q2',v:20.8,se:7.1,n:101,flag:'*'},{k:'Q3',v:53.8,se:7.4,n:104},
+             {k:'Q4',v:59.8,se:8.9,n:111},{k:'Q5',v:65.3,se:8.7,n:141}]
+  },
+  kuadran:[
+    {k:'Menerima MBG dan sarapan harian',v:39.6,se:5.4,N:26559,c:C.pandan},
+    {k:'Menerima MBG, tanpa sarapan harian',v:42.6,se:5.5,N:28575,c:C.turm},
+    {k:'Tanpa MBG, sarapan harian',v:9.8,se:2.6,N:6583,c:C.sea,flag:'*'},
+    {k:'Tanpa MBG dan tanpa sarapan harian',v:8.0,se:3.0,N:5389,c:C.ember,flag:'*'}
+  ],
+  rentan:[{k:'Q1',v:13.1,se:6.1,N:1934,flag:'*'},{k:'Q2',v:13.4,se:6.8,N:2087,flag:'**'},
+          {k:'Q3',v:7.0,se:3.7,N:946,flag:'**'},{k:'Q4',v:3.6,se:2.3,N:422,flag:'**'},
+          {k:'Q5',v:0.0,se:0,N:0}],
+  sim:{
+    '1':{label:'Q1 saja (20% terbawah)',sasaran:14762,keluar:45720,keluarPct:82.9,keluarTS:23816,celah:5348,celahTS:1934},
+    '2':{label:'Q1–Q2 (40% terbawah)',sasaran:30296,keluar:33463,keluarPct:60.7,keluarTS:13597,celah:8625,celahTS:4021},
+    '3':{label:'Q1–Q3 (60% terbawah)',sasaran:43843,keluar:21985,keluarPct:39.9,keluarTS:8287,celah:10694,celahTS:4967},
+    '4':{label:'Q1–Q4 (80% terbawah)',sasaran:55416,keluar:11392,keluarPct:20.7,keluarTS:4055,celah:11674,celahTS:5389},
+    'pip':{label:'Penerima PIP',sasaran:43009,keluar:17267,keluarPct:31.3,keluarTS:4932,celah:5142,celahTS:3535}
+  },
+  penerimaKini:55134, siswaTotal:67106,
+  rentanSim:[{k:'Hari ini',v:5389},{k:'Skenario Q1–Q2',v:18986},{k:'Q1–Q2, celah ditutup',v:14965}],
+  pip:[{k:'Q1',pip:62.3,mbg:63.8},{k:'Q2',pip:74.3,mbg:78.9},{k:'Q3',pip:67.7,mbg:84.7},
+       {k:'Q4',pip:66.9,mbg:91.5},{k:'Q5',pip:45.9,mbg:97.4}],
+  gizi:[{k:'Q1',kal:1472,pro:39.2,bawah:98.4},{k:'Q2',kal:1799,pro:50.4,bawah:73.8},
+        {k:'Q3',kal:1924,pro:55.1,bawah:74.4},{k:'Q4',kal:2126,pro:67.2,bawah:46.0},
+        {k:'Q5',kal:2343,pro:77.3,bawah:40.6}]
+};
+
+/* ---------- helpers ---------- */
+function el(t,a,p){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n}
+function tx(p,x,y,t,o={}){const n=el('text',Object.assign({x,y,'font-size':12.5,fill:C.txt2},o),p);n.textContent=t;return n}
+function mk(host,w,h){const s=el('svg',{viewBox:`0 0 ${w} ${h}`,class:'chart'});const n=typeof host==='string'?$(host):host;n.innerHTML='';n.appendChild(s);return s}
+function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,h/2,w));return `M${x},${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x+r}Q${x},${y+h} ${x},${y+h-r}Z`}
+const tipEl=$('#tip');
+function tipShow(e,html){tipEl.innerHTML=html;tipEl.style.opacity=1;
+  const r=tipEl.getBoundingClientRect();let x=e.clientX+15,y=e.clientY-r.height-12;
+  if(x+r.width>innerWidth-10)x=e.clientX-r.width-15; if(y<8)y=e.clientY+18;
+  tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
+function tipHide(){tipEl.style.opacity=0}
+function hov(node,html){
+  node.style.cursor='pointer';
+  node.addEventListener('mousemove',e=>tipShow(e,typeof html==='function'?html():html));
+  node.addEventListener('mouseleave',tipHide);
+  node.addEventListener('touchstart',e=>tipShow(e.touches[0],typeof html==='function'?html():html),{passive:true});
+}
+const ci=d=>[Math.max(0,d.v-1.96*d.se),Math.min(100,d.v+1.96*d.se)];
+const ciTip=d=>`<b>${pc(d.v)}%</b><br><i>selang 95%: ${pc(ci(d)[0])}–${pc(ci(d)[1])}%`+
+  (d.n?` &middot; n=${d.n}`:'')+(d.flag?` &middot; RSE tinggi (${d.flag})`:'')+'</i>';
+
+/* ---------- chrome ---------- */
+const secs=[...document.querySelectorAll('section[data-name],header[data-name]')];
+const rail=$('#rail');
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;
+  a.innerHTML=`<span>${s.dataset.name}</span>`;rail.appendChild(a)});
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  $('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*0.42)cur=i});
+  [...rail.children].forEach((a,i)=>a.classList.toggle('on',i===cur));
+},{passive:true});
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(n=>revIO.observe(n));
+function onceVisible(sel,fn){const n=typeof sel==='string'?$(sel):sel;if(!n)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn();io.disconnect()}}),{rootMargin:'0px 0px -12% 0px'});io.observe(n)}
+
+/* ---------- BAB 1: frekuensi sarapan ---------- */
+function cFreq(){
+  const W=420,H=250,s=mk('#c_freq',W,H),left=108,right=W-58,top=36;
+  tx(s,0,18,'Frekuensi sarapan siswa SD–SMA, persen',{'font-size':13,'font-weight':700,fill:C.txt});
+  const x=v=>left+v/70*(right-left);
+  [0,20,40,60].forEach(v=>{
+    el('line',{x1:x(v),y1:top-10,x2:x(v),y2:top+3*52-18,stroke:C.line},s);
+    tx(s,x(v),top+3*52-4,v,{'text-anchor':'middle','font-size':11.5,fill:C.mute});
+  });
+  D.freq.forEach((d,i)=>{
+    const y=top+i*52,col=i===0?C.pandan:(i===1?C.turm:C.ember);
+    tx(s,left-12,y+5,d.k,{'text-anchor':'end','font-size':12.5,fill:C.txt});
+    const g=el('g',{},s);
+    el('path',{d:rr(x(0),y-11,Math.max(1,x(d.v)-x(0)),22,5),fill:col,'fill-opacity':.85},g);
+    const lo=ci(d);
+    el('line',{x1:x(lo[0]),y1:y,x2:x(lo[1]),y2:y,stroke:C.txt,'stroke-opacity':.42,'stroke-width':1.6},g);
+    [lo[0],lo[1]].forEach(v=>el('line',{x1:x(v),y1:y-5,x2:x(v),y2:y+5,stroke:C.txt,'stroke-opacity':.42,'stroke-width':1.6},g));
+    tx(s,x(d.v)+Math.max(10,x(lo[1])-x(d.v)+8),y+5,pc(d.v)+'%',{'font-size':12.5,'font-weight':700,fill:C.txt});
+    hov(g,ciTip(Object.assign({n:540},d)));
+  });
+}
+
+/* ---------- BAB 2: dot + CI per kuintil ---------- */
+function cKuintil(){
+  const W=760,H=368,s=mk('#c_kuintil',W,H),left=142,right=W-54,top=92,step=46;
+  tx(s,0,24,'Cakupan MBG justru paling rendah di kuintil terbawah',{'font-size':17,'font-weight':800,fill:'#fff','font-family':'Fraunces,serif'});
+  tx(s,0,48,'Siswa SD–SMA yang pernah atau sedang menerima MBG, persen',{'font-size':13,fill:C.dtxt2});
+  const xmin=30,x=v=>left+(v-xmin)/(100-xmin)*(right-left),base=top+5*step;
+  [40,60,80,100].forEach(v=>{
+    el('line',{x1:x(v),y1:top-22,x2:x(v),y2:base-20,stroke:'rgba(255,255,255,.1)'},s);
+    tx(s,x(v),base-4,v,{'text-anchor':'middle','font-size':11.5,fill:C.dmute});
+  });
+  const avg=D.mbgTotal;
+  el('line',{x1:x(avg.v),y1:top-32,x2:x(avg.v),y2:base-16,stroke:C.turm,'stroke-dasharray':'4 3','stroke-opacity':.75},s);
+  tx(s,x(avg.v),top-40,'Rata-rata kabupaten '+pc(avg.v),{'text-anchor':'middle','font-size':11.5,fill:C.turm,'font-weight':700});
+  D.kuintil.forEach((d,i)=>{
+    const y=top+i*step,col=i===0?C.ember:'rgba(255,255,255,.55)';
+    tx(s,left-16,y+5,d.nama,{'text-anchor':'end','font-size':12.5,fill:i===0?'#fff':C.dtxt2,'font-weight':i===0?700:400});
+    const g=el('g',{},s),lo=ci(d);
+    el('line',{x1:x(lo[0]),y1:y,x2:x(lo[1]),y2:y,stroke:col,'stroke-opacity':.45,'stroke-width':3},g);
+    [lo[0],lo[1]].forEach(v=>el('line',{x1:x(v),y1:y-6,x2:x(v),y2:y+6,stroke:col,'stroke-opacity':.45,'stroke-width':2},g));
+    el('circle',{cx:x(d.v),cy:y,r:6.5,fill:col},g);
+    tx(s,x(d.v),y-14,pc(d.v),{'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:'#fff'});
+    hov(g,ciTip(d));
+  });
+  tx(s,0,H-6,'Titik = estimasi; garis = selang kepercayaan 95%',{'font-size':11.5,fill:C.dmute});
+}
+
+/* ---------- BAB 2: potongan wilayah & jenjang ---------- */
+function cPotong(){
+  const W=420,H=300,s=mk('#c_potong',W,H),left=92,right=W-54,top=44;
+  tx(s,0,18,'Cakupan MBG, persen',{'font-size':13,'font-weight':700,fill:'#fff'});
+  const x=v=>left+(v-60)/40*(right-left);
+  [60,70,80,90,100].forEach(v=>{
+    el('line',{x1:x(v),y1:top-12,x2:x(v),y2:top+5*44-20,stroke:'rgba(255,255,255,.1)'},s);
+    tx(s,x(v),top+5*44-6,v,{'text-anchor':'middle','font-size':11,fill:C.dmute});
+  });
+  D.potong.forEach((d,i)=>{
+    const y=top+i*44,sep=i===2;
+    if(sep)el('line',{x1:0,y1:y-21,x2:right,y2:y-21,stroke:'rgba(255,255,255,.14)'},s);
+    tx(s,left-12,y+5,d.k,{'text-anchor':'end','font-size':12.5,fill:C.dtxt2});
+    const g=el('g',{},s);
+    el('path',{d:rr(x(60),y-10,Math.max(1,x(d.v)-x(60)),20,4),fill:i<2?C.sea:C.plum,'fill-opacity':.8},g);
+    const lo=ci(d);
+    el('line',{x1:x(lo[0]),y1:y,x2:x(Math.min(100,lo[1])),y2:y,stroke:'#fff','stroke-opacity':.4,'stroke-width':1.6},g);
+    tx(s,x(d.v)+8,y+5,pc(d.v),{'font-size':12,'font-weight':700,fill:'#fff'});
+    hov(g,ciTip(d));
+  });
+}
+
+/* ---------- BAB 2: komposisi ---------- */
+function cKomposisi(){
+  const W=760,H=240,s=mk('#c_komposisi',W,H),left=46,top=52,bw=(W-left-30)/5;
+  tx(s,0,18,'Pangsa setiap kuintil: penerima MBG berbanding seluruh siswa, persen',{'font-size':13,'font-weight':700,fill:'#fff'});
+  const h=v=>v/26*110,base=top+120;
+  D.komposisi.forEach((d,i)=>{
+    const cx=left+i*bw;
+    const g1=el('g',{},s);
+    el('path',{d:rr(cx+8,base-h(d.pen),bw*0.32,h(d.pen),4),fill:C.turm,'fill-opacity':.9},g1);
+    hov(g1,`<b>${d.k} &middot; penerima MBG</b><br><i>${pc(d.pen)}% dari seluruh penerima</i>`);
+    const g2=el('g',{},s);
+    el('path',{d:rr(cx+8+bw*0.36,base-h(d.sis),bw*0.32,h(d.sis),4),fill:'rgba(255,255,255,.3)'},g2);
+    hov(g2,`<b>${d.k} &middot; seluruh siswa</b><br><i>${pc(d.sis)}% dari seluruh siswa SD–SMA</i>`);
+    tx(s,cx+8+bw*0.16,base-h(d.pen)-7,pc(d.pen),{'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:C.turm});
+    tx(s,cx+8+bw*0.52,base-h(d.sis)-7,pc(d.sis),{'text-anchor':'middle','font-size':11.5,fill:C.dtxt2});
+    tx(s,cx+8+bw*0.34,base+18,d.k,{'text-anchor':'middle','font-size':12.5,fill:C.dtxt2,'font-weight':700});
+  });
+  el('line',{x1:left,y1:base,x2:W-30,y2:base,stroke:'rgba(255,255,255,.22)'},s);
+  const lg=el('g',{},s);
+  el('rect',{x:left,y:H-22,width:11,height:11,rx:2,fill:C.turm},lg);
+  tx(s,left+17,H-13,'Pangsa penerima MBG',{'font-size':11.5,fill:C.dmute});
+  el('rect',{x:left+170,y:H-22,width:11,height:11,rx:2,fill:'rgba(255,255,255,.3)'},lg);
+  tx(s,left+187,H-13,'Pangsa seluruh siswa',{'font-size':11.5,fill:C.dmute});
+}
+
+/* ---------- BAB 3: rekonsiliasi ---------- */
+function cRecon(){
+  const W=600,H=400,s=mk('#c_recon',W,H),left=56,right=W-28,top=56,base=H-96;
+  tx(s,0,18,'Cakupan MBG menurut kuintil, tiga penyebut berbeda',{'font-size':13,'font-weight':700,fill:C.txt});
+  tx(s,0,36,'Persen',{'font-size':11.5,fill:C.mute});
+  const x=i=>left+i*((right-left)/4),y=v=>base-(v-30)/70*(base-top);
+  [40,60,80,100].forEach(v=>{
+    el('line',{x1:left-8,y1:y(v),x2:right+8,y2:y(v),stroke:C.line},s);
+    tx(s,left-14,y(v)+4,v,{'text-anchor':'end','font-size':11,fill:C.mute});
+  });
+  D.kuintil.forEach((d,i)=>tx(s,x(i),base+20,d.k,{'text-anchor':'middle','font-size':12.5,fill:C.txt2,'font-weight':700}));
+  const series=[
+    {key:'siswa',c:C.ember,lab:'Siswa SD–SMA',w:3,desc:'Per siswa SD–SMA — temuan Bab 2'},
+    {key:'rutaPunya',c:C.plum,lab:'Ruta yang punya siswa',w:2.4,desc:'Per rumah tangga yang punya siswa SD–SMA'},
+    {key:'ruta',c:C.sea,lab:'Semua rumah tangga',w:2.4,desc:'Per rumah tangga, seluruhnya — tampak pro-poor'}
+  ];
+  series.forEach((sr,si)=>{
+    const rows=D.recon[sr.key];
+    el('path',{d:rows.map((d,i)=>`${i?'L':'M'}${x(i)},${y(d.v)}`).join(''),fill:'none',stroke:sr.c,'stroke-width':sr.w,'stroke-linecap':'round'},s);
+    rows.forEach((d,i)=>{
+      const g=el('g',{},s);
+      el('circle',{cx:x(i),cy:y(d.v),r:5,fill:'#fff',stroke:sr.c,'stroke-width':2.4},g);
+      hov(g,`<b>${sr.lab} &middot; ${d.k}</b><br>${pc(d.v)}%<br><i>${sr.desc}</i>`);
+    });
+    const ly=base+48+si*21;
+    el('rect',{x:0,y:ly-9,width:11,height:11,rx:2,fill:sr.c},s);
+    tx(s,17,ly,sr.desc,{'font-size':11.5,fill:C.txt2});
+  });
+}
+
+/* ---------- BAB 4: sarapan dengan tab ---------- */
+let sarKey='wilayah';
+function cSarapan(){
+  const rows=D.sarapan[sarKey];
+  const W=760,H=110+rows.length*52,s=mk('#c_sarapan',W,H),left=150,right=W-60,top=66;
+  const titles={wilayah:'Sarapan setiap hari menurut klasifikasi wilayah',jenjang:'Sarapan setiap hari menurut jenjang',
+    seks:'Sarapan setiap hari menurut jenis kelamin',mbg:'Sarapan setiap hari menurut status penerimaan MBG',
+    kuintil:'Sarapan setiap hari menurut kuintil pengeluaran'};
+  tx(s,0,20,titles[sarKey],{'font-size':14,'font-weight':700,fill:C.txt});
+  tx(s,0,40,'Persen siswa SD–SMA',{'font-size':11.5,fill:C.mute});
+  const x=v=>left+v/80*(right-left),base=top+rows.length*52-24;
+  [0,20,40,60,80].forEach(v=>{
+    el('line',{x1:x(v),y1:top-18,x2:x(v),y2:base,stroke:C.line},s);
+    tx(s,x(v),base+16,v,{'text-anchor':'middle','font-size':11,fill:C.mute});
+  });
+  el('line',{x1:x(49.4),y1:top-26,x2:x(49.4),y2:base+2,stroke:C.ember,'stroke-dasharray':'4 3','stroke-opacity':.7},s);
+  tx(s,x(49.4),top-32,'Kabupaten 49,4',{'text-anchor':'middle','font-size':11,fill:C.ember2,'font-weight':700});
+  rows.forEach((d,i)=>{
+    const y=top+i*52,low=d.v<49.4;
+    tx(s,left-14,y+5,d.k,{'text-anchor':'end','font-size':12.5,fill:C.txt,'font-weight':d.flag?700:400});
+    const g=el('g',{},s);
+    el('path',{d:rr(x(0),y-13,Math.max(1,x(d.v)-x(0)),26,5),fill:low?C.ember:C.pandan,'fill-opacity':.8},g);
+    const lo=ci(d);
+    el('line',{x1:x(lo[0]),y1:y,x2:x(lo[1]),y2:y,stroke:C.txt,'stroke-opacity':.4,'stroke-width':1.8},g);
+    [lo[0],lo[1]].forEach(v=>el('line',{x1:x(v),y1:y-6,x2:x(v),y2:y+6,stroke:C.txt,'stroke-opacity':.4,'stroke-width':1.8},g));
+    tx(s,x(lo[1])+10,y+5,pc(d.v)+'%'+(d.flag||''),{'font-size':12.5,'font-weight':700,fill:C.txt});
+    hov(g,ciTip(d));
+  });
+}
+document.querySelectorAll('#tabs_sarapan button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs_sarapan button').forEach(o=>o.classList.remove('on'));
+  b.classList.add('on');sarKey=b.dataset.k;cSarapan();
+}));
+
+/* ---------- BAB 5: kuadran ---------- */
+function cKuadran(){
+  const W=600,H=430,s=mk('#c_kuadran',W,H),pad=118,size=300,top=58;
+  tx(s,4,20,'Siswa SD–SMA menurut MBG dan sarapan',{'font-size':14,'font-weight':700,fill:'#fff'});
+  tx(s,4,38,'Luas sebanding dengan jumlah siswa; total 67.106',{'font-size':11.5,fill:C.dmute});
+  const tot=D.kuadran.reduce((a,b)=>a+b.N,0);
+  const rowMBG=(D.kuadran[0].N+D.kuadran[1].N)/tot, colS=D.kuadran[0].N/(D.kuadran[0].N+D.kuadran[1].N),
+        colS2=D.kuadran[2].N/(D.kuadran[2].N+D.kuadran[3].N);
+  const hTop=size*rowMBG,hBot=size-hTop;
+  const cells=[
+    {d:D.kuadran[0],x:pad,y:top,w:size*colS,h:hTop},
+    {d:D.kuadran[1],x:pad+size*colS,y:top,w:size*(1-colS),h:hTop},
+    {d:D.kuadran[2],x:pad,y:top+hTop,w:size*colS2,h:hBot},
+    {d:D.kuadran[3],x:pad+size*colS2,y:top+hTop,w:size*(1-colS2),h:hBot}
+  ];
+  cells.forEach(c=>{
+    const g=el('g',{},s);
+    el('rect',{x:c.x+1.5,y:c.y+1.5,width:Math.max(2,c.w-3),height:Math.max(2,c.h-3),rx:6,fill:c.d.c,'fill-opacity':c.d===D.kuadran[3]?.95:.62,stroke:c.d.c,'stroke-opacity':.9},g);
+    if(c.w>64&&c.h>46){
+      tx(s,c.x+12,c.y+26,pc(c.d.v)+'%',{'font-size':17,'font-weight':800,fill:'#0A0E13','font-family':'Fraunces,serif'});
+      tx(s,c.x+12,c.y+43,fmt(c.d.N),{'font-size':11.5,fill:'rgba(10,14,19,.75)','font-weight':600});
+    }
+    hov(g,`<b>${c.d.k}</b><br>${pc(c.d.v)}% &middot; ${fmt(c.d.N)} siswa<br><i>selang 95%: ${pc(ci(c.d)[0])}–${pc(ci(c.d)[1])}%${c.d.flag?' &middot; RSE tinggi ('+c.d.flag+')':''}</i>`);
+  });
+  tx(s,pad-14,top+hTop/2-2,'Menerima',{'text-anchor':'end','font-size':11.5,fill:C.dtxt2,'font-weight':700});
+  tx(s,pad-14,top+hTop/2+14,'MBG',{'text-anchor':'end','font-size':11.5,fill:C.dtxt2,'font-weight':700});
+  tx(s,pad-14,top+hTop+hBot/2-2,'Tanpa',{'text-anchor':'end','font-size':11.5,fill:C.dtxt2,'font-weight':700});
+  tx(s,pad-14,top+hTop+hBot/2+14,'MBG',{'text-anchor':'end','font-size':11.5,fill:C.dtxt2,'font-weight':700});
+  tx(s,pad,top+size+22,'← sarapan harian',{'font-size':11.5,fill:C.dmute});
+  tx(s,pad+size,top+size+22,'tanpa sarapan harian →',{'text-anchor':'end','font-size':11.5,fill:C.dmute});
+  const yy=top+size+52;
+  el('rect',{x:4,y:yy-11,width:14,height:14,rx:3,fill:C.ember},s);
+  tx(s,25,yy,'Kelompok paling rentan: 5.389 siswa (8,0%*)',{'font-size':12.5,fill:'#fff','font-weight':700});
+}
+
+/* ---------- BAB 5: prevalensi rentan ---------- */
+function cRentan(){
+  const W=760,H=210,s=mk('#c_rentan',W,H),left=46,top=46,bw=(W-left-40)/5,base=top+110;
+  tx(s,0,18,'Siswa tanpa MBG dan tanpa sarapan harian, persen siswa dalam kuintil',{'font-size':13,'font-weight':700,fill:'#fff'});
+  const h=v=>v/16*98;
+  D.rentan.forEach((d,i)=>{
+    const cx=left+i*bw+bw*0.2,w=bw*0.6,g=el('g',{},s);
+    if(d.v>0){
+      el('path',{d:rr(cx,base-h(d.v),w,h(d.v),5),fill:C.ember,'fill-opacity':.85},g);
+      const lo=ci(d);
+      el('line',{x1:cx+w/2,y1:base-h(Math.min(16,lo[1])),x2:cx+w/2,y2:base-h(Math.max(0,lo[0])),stroke:'#fff','stroke-opacity':.45,'stroke-width':1.8},g);
+      tx(s,cx+w/2,base-h(d.v)-26,pc(d.v)+'%'+(d.flag||''),{'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:'#fff'});
+    }else{
+      el('line',{x1:cx,y1:base,x2:cx+w,y2:base,stroke:'rgba(255,255,255,.35)','stroke-width':2.5},g);
+      tx(s,cx+w/2,base-14,'0',{'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:C.dmute});
+    }
+    tx(s,cx+w/2,base+20,d.k,{'text-anchor':'middle','font-size':12.5,fill:C.dtxt2,'font-weight':700});
+    hov(g,`<b>${d.k}</b><br>${pc(d.v)}% &middot; ${fmt(d.N)} siswa`+(d.flag?`<br><i>RSE tinggi (${d.flag})</i>`:''));
+  });
+  el('line',{x1:left,y1:base,x2:W-40,y2:base,stroke:'rgba(255,255,255,.22)'},s);
+  tx(s,left,H-8,'Garis vertikal = selang kepercayaan 95%',{'font-size':11,fill:C.dmute});
+}
+
+/* ---------- BAB 6: simulator ---------- */
+let simKey='2';
+function cSim(){
+  const d=D.sim[simKey];
+  const W=760,H=200,s=mk('#c_sim',W,H),left=20,right=W-20,top=60;
+  tx(s,0,20,'Penerima MBG hari ini: 55.134 siswa',{'font-size':13.5,'font-weight':700,fill:'#fff'});
+  tx(s,0,38,'Batas sasaran: '+d.label,{'font-size':12,fill:C.turm,'font-weight':700});
+  const total=D.penerimaKini,x=v=>left+v/total*(right-left);
+  const tetap=total-d.keluar;
+  el('path',{d:rr(x(0),top,x(tetap)-x(0),44,6),fill:C.turm,'fill-opacity':.85},s);
+  const gk=el('g',{},s);
+  el('path',{d:rr(x(tetap),top,Math.max(2,x(total)-x(tetap)),44,6),fill:C.ember,'fill-opacity':.9},gk);
+  hov(gk,`<b>Keluar dari program</b><br>${fmt(d.keluar)} siswa &middot; ${pc(d.keluarPct)}% penerima kini<br><i>${fmt(d.keluarTS)} di antaranya tidak sarapan harian</i>`);
+  const gt=el('g',{},s);
+  el('rect',{x:x(tetap),y:top,width:Math.max(2,(x(total)-x(tetap))*(d.keluarTS/d.keluar)),height:44,fill:'url(#hatch)'},gt);
+  hov(gt,`<b>Keluar dan tidak sarapan harian</b><br>${fmt(d.keluarTS)} siswa`);
+  const defs=el('defs',{},s);
+  const pat=el('pattern',{id:'hatch',width:7,height:7,patternTransform:'rotate(45)',patternUnits:'userSpaceOnUse'},defs);
+  el('line',{x1:0,y1:0,x2:0,y2:7,stroke:'#0A0E13','stroke-width':3,'stroke-opacity':.4},pat);
+  if(x(tetap)-x(0)>110)tx(s,x(0)+14,top+28,'Tetap menerima '+fmt(tetap),{'font-size':12.5,'font-weight':700,fill:'#0A0E13'});
+  if(x(total)-x(tetap)>110)tx(s,x(total)-14,top+28,'Keluar '+fmt(d.keluar),{'text-anchor':'end','font-size':12.5,'font-weight':700,fill:'#fff'});
+  tx(s,left,top+70,'▨ Bagian bergaris = yang keluar DAN hari ini tidak sarapan setiap hari: '+fmt(d.keluarTS)+' siswa',{'font-size':12,fill:C.dtxt2});
+  const gc=el('g',{},s),cy=top+108;
+  tx(s,left,cy-6,'Celah inklusi: masuk sasaran tetapi belum menerima',{'font-size':12,fill:C.dmute});
+  el('path',{d:rr(x(0),cy+4,Math.max(2,x(d.celah)-x(0)),22,5),fill:C.pandan,'fill-opacity':.85},gc);
+  tx(s,x(d.celah)+10,cy+20,fmt(d.celah)+' siswa',{'font-size':12.5,'font-weight':700,fill:C.pandan});
+  hov(gc,`<b>Celah inklusi</b><br>${fmt(d.celah)} siswa di sasaran belum menerima MBG<br><i>${fmt(d.celahTS)} di antaranya tidak sarapan harian</i>`);
+  $('#s_keluar').textContent=fmt(d.keluar);
+  $('#s_keluarts').textContent=fmt(d.keluarTS);
+  $('#s_celah').textContent=fmt(d.celah);
+  $('#s_ukuran').textContent=fmt(d.sasaran);
+}
+document.querySelectorAll('#simpick button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#simpick button').forEach(o=>o.classList.remove('on'));
+  b.classList.add('on');simKey=b.dataset.s;cSim();
+}));
+
+/* ---------- BAB 6: rentan tiga keadaan ---------- */
+function cRentanSim(){
+  const W=420,H=240,s=mk('#c_rentansim',W,H),left=150,right=W-70,top=52;
+  tx(s,0,18,'Siswa tanpa MBG dan tanpa sarapan harian',{'font-size':13,'font-weight':700,fill:C.txt});
+  const mx=20000,x=v=>left+v/mx*(right-left);
+  D.rentanSim.forEach((d,i)=>{
+    const y=top+i*52,g=el('g',{},s);
+    tx(s,left-12,y+5,d.k,{'text-anchor':'end','font-size':12.5,fill:C.txt});
+    el('path',{d:rr(x(0),y-12,Math.max(2,x(d.v)-x(0)),24,5),fill:i===0?C.mute:C.ember,'fill-opacity':i===0?.5:.85},g);
+    tx(s,x(d.v)+9,y+5,fmt(d.v),{'font-size':12.5,'font-weight':700,fill:C.txt});
+    hov(g,`<b>${d.k}</b><br>${fmt(d.v)} siswa &middot; ${pc(d.v/D.siswaTotal*100)}% siswa SD–SMA`);
+  });
+  tx(s,left,H-12,'Skenario Q1–Q2 tanpa dan dengan penutupan celah',{'font-size':11,fill:C.mute});
+}
+
+/* ---------- BAB 6: PIP vs MBG ---------- */
+function cPip(){
+  const W=760,H=250,s=mk('#c_pip',W,H),left=56,right=W-130,top=48,base=H-56;
+  tx(s,0,18,'Cakupan PIP dan MBG menurut kuintil, persen siswa SD–SMA',{'font-size':13,'font-weight':700,fill:C.txt});
+  const x=i=>left+i*((right-left)/4),y=v=>base-(v-40)/60*(base-top);
+  [40,60,80,100].forEach(v=>{
+    el('line',{x1:left-8,y1:y(v),x2:right+8,y2:y(v),stroke:C.line},s);
+    tx(s,left-14,y(v)+4,v,{'text-anchor':'end','font-size':11,fill:C.mute});
+  });
+  D.pip.forEach((d,i)=>tx(s,x(i),base+20,d.k,{'text-anchor':'middle','font-size':12.5,fill:C.txt2,'font-weight':700}));
+  [['mbg',C.ember,'Cakupan MBG'],['pip',C.sea,'Cakupan PIP']].forEach(([k,col,lab])=>{
+    el('path',{d:D.pip.map((d,i)=>`${i?'L':'M'}${x(i)},${y(d[k])}`).join(''),fill:'none',stroke:col,'stroke-width':2.8,'stroke-linecap':'round'},s);
+    D.pip.forEach((d,i)=>{
+      const g=el('g',{},s);
+      el('circle',{cx:x(i),cy:y(d[k]),r:5,fill:'#fff',stroke:col,'stroke-width':2.4},g);
+      hov(g,`<b>${lab} &middot; ${d.k}</b><br>${pc(d[k])}%`);
+    });
+    tx(s,right+14,y(D.pip[4][k])+4,lab,{'font-size':11.5,fill:col,'font-weight':700});
+  });
+  tx(s,left,H-12,'MBG menanjak tajam; PIP relatif rata dan masih 45,9% di kuintil teratas',{'font-size':11,fill:C.mute});
+}
+
+/* ---------- BAB 7: gizi ---------- */
+function cGizi(){
+  const W=760,H=330,s=mk('#c_gizi',W,H),left=62,right=W-72,top=52,base=H-62,bw=(right-left)/5;
+  tx(s,0,18,'Kalori dan protein per kapita rumah tangga siswa, menurut kuintil',{'font-size':13.5,'font-weight':700,fill:C.txt});
+  const yk=v=>base-v/2500*(base-top),yp=v=>base-v/85*(base-top);
+  [500,1000,1500,2000,2500].forEach(v=>{
+    el('line',{x1:left-10,y1:yk(v),x2:right+10,y2:yk(v),stroke:C.line},s);
+    tx(s,left-16,yk(v)+4,fmt(v),{'text-anchor':'end','font-size':11,fill:C.mute});
+  });
+  [20,40,60,80].forEach(v=>tx(s,right+16,yp(v)+4,v,{'font-size':11,fill:C.plum}));
+  tx(s,left-16,top-16,'kkal',{'text-anchor':'end','font-size':11,fill:C.mute,'font-weight':700});
+  tx(s,right+16,top-16,'gram',{'font-size':11,fill:C.plum,'font-weight':700});
+  el('line',{x1:left-10,y1:yk(2100),x2:right+10,y2:yk(2100),stroke:C.ember,'stroke-dasharray':'5 4','stroke-opacity':.8},s);
+  tx(s,left-10,yk(2100)-8,'2.100 kkal',{'font-size':11.5,fill:C.ember2,'font-weight':700});
+  D.gizi.forEach((d,i)=>{
+    const cx=left+i*bw+bw*0.22,w=bw*0.56,g=el('g',{},s);
+    el('path',{d:rr(cx,yk(d.kal),w,base-yk(d.kal),5),fill:d.kal<2100?C.turm:C.pandan,'fill-opacity':.8},g);
+    tx(s,cx+w/2,yk(d.kal)-9,fmt(d.kal),{'text-anchor':'middle','font-size':12,'font-weight':700,fill:C.txt});
+    tx(s,cx+w/2,base+20,d.k,{'text-anchor':'middle','font-size':12.5,fill:C.txt2,'font-weight':700});
+    tx(s,cx+w/2,base+37,pc(d.bawah)+'% di bawah',{'text-anchor':'middle','font-size':10.5,fill:C.mute});
+    hov(g,`<b>${d.k}</b><br>${fmt(d.kal)} kkal &middot; ${pc(d.pro)} g protein<br><i>${pc(d.bawah)}% siswa di rumah tangga di bawah 2.100 kkal</i>`);
+  });
+  el('path',{d:D.gizi.map((d,i)=>`${i?'L':'M'}${left+i*bw+bw*0.5},${yp(d.pro)}`).join(''),fill:'none',stroke:C.plum,'stroke-width':2.6,'stroke-linecap':'round'},s);
+  D.gizi.forEach((d,i)=>{
+    const g=el('g',{},s);
+    el('circle',{cx:left+i*bw+bw*0.5,cy:yp(d.pro),r:5,fill:'#fff',stroke:C.plum,'stroke-width':2.4},g);
+    hov(g,`<b>Protein ${d.k}</b><br>${pc(d.pro)} gram per kapita per hari`);
+  });
+  const lg=el('g',{},s);
+  el('rect',{x:left,y:H-20,width:11,height:11,rx:2,fill:C.turm},lg);
+  tx(s,left+17,H-11,'Kalori per kapita',{'font-size':11.5,fill:C.mute});
+  el('circle',{cx:left+180,cy:H-15,r:5,fill:'#fff',stroke:C.plum,'stroke-width':2.4},lg);
+  tx(s,left+192,H-11,'Protein per kapita',{'font-size':11.5,fill:C.mute});
+}
+
+/* ---------- init ---------- */
+onceVisible('#c_freq',cFreq);
+onceVisible('#c_kuintil',cKuintil);
+onceVisible('#c_potong',cPotong);
+onceVisible('#c_komposisi',cKomposisi);
+onceVisible('#c_recon',cRecon);
+onceVisible('#c_sarapan',cSarapan);
+onceVisible('#c_kuadran',cKuadran);
+onceVisible('#c_rentan',cRentan);
+onceVisible('#c_sim',cSim);
+onceVisible('#c_rentansim',cRentanSim);
+onceVisible('#c_pip',cPip);
+onceVisible('#c_gizi',cGizi);
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensemble Learning — PMA Interaktif</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
+</head>
+<body data-topic="ensemble">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Pertemuan 9B &middot; Supervised Learning</div>
+      <h1>Ensemble Learning</h1>
+      <p>Gagasannya hampir terlalu sederhana: alih-alih mencari satu model hebat, kumpulkan banyak model biasa dan biarkan mereka memilih bersama. Hampir semua pemenang kompetisi machine learning &mdash; termasuk notebook hackathon kelas ini &mdash; berdiri di atas ide ini.</p>
+      <div class="meta"><span>Bagging</span><span>Boosting</span><span>Random Forest</span><span>Stacking</span><span>Cascading</span></div>
+    </div>
+
+    <h2 id="kenapa"><span class="num">1</span>Kenapa Menggabungkan Model Bisa Menolong</h2>
+    <div class="grid g2">
+      <div class="card"><ul style="margin-bottom:0">
+        <li>Sejauh ini kita selalu memilih <strong>satu hipotesis</strong> dari ruang hipotesis. Ensemble memilih <strong>sekumpulan hipotesis</strong> lalu menggabungkan prediksinya.</li>
+        <li>Motivasi kuncinya: <strong>menurunkan error rate</strong> &mdash; harapannya ensemble jauh lebih kecil kemungkinannya salah.</li>
+        <li><strong>Teorema &ldquo;No Free Lunch&rdquo;</strong>: tidak ada satu algoritma yang selalu menang di semua kasus.</li>
+        <li>Syaratnya: keputusan harus <strong>independen dan beragam</strong>, dan masing-masing lebih baik dari menebak acak. Bila demikian, <strong>error acak saling meniadakan</strong> sementara keputusan benar saling menguatkan.</li>
+      </ul></div>
+      <div class="card"><h4>Cara lain memandangnya</h4>
+        <p>Ensemble <strong>memperluas ruang hipotesis</strong>. Contoh dari slide: tiga hipotesis <em>linear threshold</em> yang digabung (positif hanya bila ketiganya positif) menghasilkan daerah <strong>segitiga</strong> &mdash; bentuk yang <strong>tidak bisa dinyatakan</strong> oleh satu pun hipotesis asalnya.</p>
+        <div class="note" style="margin-bottom:0"><span class="tag">Analogi ramalan cuaca</span>Satu peramal sering meleset. Gabungan banyak peramal yang kelirunya ke arah berbeda-beda justru mendekati kebenaran.</div></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#8721;</span><h3>Lab 1 &mdash; Matematika di Balik Majority Vote</h3><span class="hint">geser akurasi dan jumlah model</span></div>
+      <div class="lab-body" id="lab-vote"></div>
+    </div>
+    <div class="note warn"><span class="tag">Percobaan paling penting di halaman ini</span>Geser akurasi tiap model ke <strong>bawah 50%</strong>. Kurvanya berbalik: makin banyak model, makin <em>buruk</em> hasilnya. Inilah alasan definisi <strong>weak learner</strong> mensyaratkan akurasi <strong>&gt; 0,5</strong> &mdash; bukan syarat sembarangan, melainkan garis hidup-mati bagi boosting.</div>
+    <div class="formula">5 classifier independen @ 70% &rarr; 83,7% &nbsp;&middot;&nbsp; 101 classifier @ 70% &rarr; 99,9%<span class="why">Dihitung dari distribusi binomial: peluang mengamati x kepala dalam n lemparan koin independen berpeluang p. Ensemble benar bila lebih dari separuh anggotanya benar.</span></div>
+
+    <h2 id="tipe"><span class="num">2</span>Tiga Tipe Ensemble</h2>
+    <div class="grid g3">
+      <div class="card"><h4>1. Algoritma berbeda</h4><p class="small">Data latih sama, tetapi tiap model memakai algoritma yang berlainan. Dasar dari <strong>voting</strong> dan <strong>stacking</strong>.</p></div>
+      <div class="card"><h4>2. Parameter berbeda</h4><p class="small">Algoritma sama, setelan parameternya yang divariasikan.</p></div>
+      <div class="card"><h4>3. Versi data berbeda</h4><p class="small">Algoritma sama, datanya yang diubah-ubah: <strong>Bagging</strong> (resample), <strong>Boosting</strong> (reweight), <strong>RandomSubSpace / Random Forest</strong> (subset fitur acak), <strong>DECORATE</strong> (tambah data artifisial).</p></div>
+    </div>
+    <p class="small">Di <strong>WEKA</strong> ketiganya disebut <em>meta-learners</em>: mereka menerima sebuah algoritma belajar sebagai argumen (<em>base learner</em>) dan menghasilkan algoritma belajar baru.</p>
+
+    <h2 id="bagging"><span class="num">3</span>Bagging</h2>
+    <p><strong>Bootstrap aggregation</strong> (Leo Breiman, 1996): bangun r model dari r dataset yang dihasilkan secara acak dengan metode <strong>bootstrap</strong>, sehingga tiap model independen satu sama lain.</p>
+    <div class="grid g2">
+      <div class="card"><h4>Mekanisme bootstrap</h4>
+        <p><em>Random sampling with replacement</em> dengan <strong>distribusi uniform</strong>: data yang sudah terpilih dikembalikan ke sumber sehingga bisa terpilih lagi. Jika sumber punya N objek, tiap objek berpeluang P = 1/N terpilih.</p>
+        <div class="formula" style="font-size:16px">Q = (1 &minus; 1/N)<sup>N</sup> &nbsp;&rarr;&nbsp; 1/e &asymp; 0,368<span class="why">Peluang sebuah objek <strong>tidak</strong> terpilih. Jadi untuk N besar, peluang terpilih = <strong>63,21%</strong>. Tiap bootstrap rata-rata memuat 63,21% data unik; sisanya duplikat.</span></div>
+      </div>
+      <div class="card"><h4>Sifat penting</h4>
+        <div class="formula" style="font-size:16px;margin-top:0">&forall;x, F(x) = sign( &Sigma;<sub>i=1..M</sub> f<sub>i</sub>(x) )</div>
+        <ul style="margin-bottom:0">
+          <li>Kombinasi lewat <strong>majority vote tanpa bobot</strong> &mdash; <em>one man one vote</em>.</li>
+          <li>Menurunkan error dengan <strong>menekan variance</strong> pada <em>unstable learner</em> seperti decision tree dan neural network, yang hasilnya bisa berubah drastis bila data sedikit berubah.</li>
+          <li>Umumnya <strong>50 model independen sudah cukup</strong>; menambah hingga 100 tidak lagi menurunkan error (Breiman, 1996).</li>
+          <li><strong>Mudah diparalelkan</strong>, karena tiap model berdiri sendiri.</li>
+        </ul></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9850;</span><h3>Lab 2 &mdash; Simulator Bagging (data soal ujian)</h3><span class="hint">jalankan berulang kali</span></div>
+      <div class="lab-body" id="lab-bag"></div>
+    </div>
+    <div class="note ok"><span class="tag">Cara mengerjakan soal bagging di ujian</span>
+      <ol style="margin-bottom:0">
+        <li>Tulis <strong>isi tiap bootstrap</strong> secara eksplisit &mdash; harus terlihat ada nilai yang berulang dan ada yang hilang.</li>
+        <li>Tulis <strong>model tiap bootstrap</strong> sebagai aturan <code>if x &lt; t then ... else ...</code>, bukan sekadar &ldquo;decision tree&rdquo;.</li>
+        <li>Buat tabel prediksi tiap model untuk <strong>seluruh data asli</strong>, bukan hanya data di bootstrap-nya.</li>
+        <li>Tambahkan baris <strong>Sum</strong> dan <strong>Sign</strong> &mdash; itulah wujud majority voting tanpa bobot.</li>
+        <li>Hitung akurasi ensemble <strong>dan</strong> akurasi tiap model tunggal, lalu bandingkan. Perbandingan itulah jawaban atas &ldquo;mengapa bagging berguna&rdquo;.</li>
+      </ol></div>
+
+    <h2 id="boosting"><span class="num">4</span>Boosting</h2>
+    <p>Diusulkan <strong>Robert E. Schapire (1990)</strong>, lalu direvisi menjadi algoritma praktis <strong>AdaBoost</strong> (Freund &amp; Schapire, 1996). Model awal yang lemah diperkuat secara <strong>sekuensial</strong> lewat bootstrap berbasis <strong>pembobotan dinamis</strong>, diulang T kali sampai modelnya dianggap cukup kuat.</p>
+    <div class="note"><span class="tag">Ide kuncinya</span>Alih-alih <em>sampling</em> seperti bagging, boosting <strong>memberi bobot</strong> pada contoh. Tiap iterasi melatih hipotesis baru, lalu contoh dibobot ulang agar sistem <strong>fokus pada contoh yang paling sering salah</strong>. Model-model itu harus menjadi ahli yang <strong>saling melengkapi</strong>.</div>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:32%">Langkah</th><th>Rumus</th></tr>
+      <tr><td>Inisialisasi bobot</td><td>D<sup>(1)</sup>(i) = 1/m untuk semua i</td></tr>
+      <tr><td>Error iterasi t</td><td>&epsilon;<sub>t</sub> = &Sigma;<sub>i : f<sub>t</sub>(x<sub>i</sub>) &ne; y<sub>i</sub></sub> D<sup>(t)</sup>(i)</td></tr>
+      <tr><td>Bobot model</td><td>&alpha;<sub>t</sub> = &frac12; ln( (1 &minus; &epsilon;<sub>t</sub>) / &epsilon;<sub>t</sub> )</td></tr>
+      <tr><td>Update bobot data</td><td>D<sup>(t+1)</sup>(i) = D<sup>(t)</sup>(i) &middot; e<sup>&minus;&alpha;<sub>t</sub> y<sub>i</sub> f<sub>t</sub>(x<sub>i</sub>)</sup> / Z<sup>(t)</sup></td></tr>
+      <tr><td>Keluaran akhir</td><td>F(x) = sign( &Sigma;<sub>t=1..T</sub> &alpha;<sub>t</sub> f<sub>t</sub>(x) )</td></tr>
+    </table></div>
+    <p class="small">Z<sup>(t)</sup> adalah faktor normalisasi agar D<sup>(t+1)</sup> tetap berupa distribusi. Kombinasinya memakai <strong>majority vote berbobot akurasi</strong>: model paling akurat mendapat bobot terbesar &mdash; <em>bukan</em> one man one vote seperti bagging.</p>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9679;</span><h3>Lab 3 &mdash; AdaBoost Langkah demi Langkah</h3><span class="hint">klik iterasi berikutnya</span></div>
+      <div class="lab-body" id="lab-ada"></div>
+    </div>
+    <div class="note warn"><span class="tag">Yang harus kamu perhatikan</span>
+      Data ini <strong>tidak bisa dipisahkan oleh satu stump pun</strong> &mdash; kelas +1 ada di kedua ujung. Jalankan iterasi satu per satu dan amati tiga hal: <strong>(1)</strong> lingkaran data yang salah membesar di iterasi berikutnya; <strong>(2)</strong> threshold berpindah tempat untuk mengejar data berbobot besar itu; <strong>(3)</strong> akurasi ensemble kumulatif naik melewati akurasi tiap model tunggal. Perhatikan juga hubungan &epsilon; dan &alpha;: makin kecil errornya, makin besar hak suaranya.</div>
+
+    <h2 id="banding"><span class="num">5</span>Bagging vs Boosting</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:14%">Aspek</th><th style="width:43%">Bagging</th><th>Boosting</th></tr>
+      <tr><td><strong>Sampling</strong></td><td>Bootstrap berdistribusi <strong>uniform</strong>, dilakukan <strong>paralel</strong>; tiap subset <strong>independen</strong> dan dipakai membangun model independen.</td><td>Bootstrap <strong>sekuensial</strong>. Yang pertama uniform, melatih model lemah; hasil prediksinya dipakai <strong>memperbarui bobot</strong> objek (yang salah dinaikkan, yang benar diturunkan); bootstrap berikutnya memakai bobot baru, dan seterusnya.</td></tr>
+      <tr><td><strong>Keputusan akhir</strong></td><td><strong>Majority voting tanpa bobot</strong> &mdash; one man one vote.</td><td><strong>Skema pembobotan</strong>: akurasi tinggi diberi bobot besar, akurasi rendah bobot kecil.</td></tr>
+      <tr><td><strong>Yang ditekan</strong></td><td><strong>Variance</strong></td><td><strong>Bias</strong></td></tr>
+      <tr><td><strong>Sifat</strong></td><td>Peningkatan moderat tetapi <strong>lebih konsisten</strong>; <strong>mudah diparalelkan</strong>.</td><td>Rata-rata <strong>peningkatan lebih besar</strong>, tetapi <strong>kadang justru menurunkan akurasi</strong> dan <strong>rawan overfit bila data berisik</strong>; <strong>tidak mudah diparalelkan</strong>.</td></tr>
+    </table></div>
+    <p class="small">Hasil eksperimen (Freund &amp; Schapire 1996; Quinlan 1996): rata-rata boosting memberi kenaikan akurasi lebih besar daripada bagging, tetapi bagging lebih konsisten.</p>
+
+    <h2 id="rf"><span class="num">6</span>Random Forest dan DECORATE</h2>
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid #3c7a34"><h4>Random Forest (Breiman, 2001)</h4>
+        <p>Varian <strong>bagging</strong>: kombinasi decision tree di mana tiap pohon bergantung pada <em>random vector</em> yang disampel independen dan berdistribusi sama untuk semua pohon.</p>
+        <p><strong>Kekuatannya</strong> ada pada <strong>pemilihan fitur secara acak</strong> untuk memilah setiap node. Motivasinya: <strong>menurunkan korelasi error</strong> antar classifier.</p>
+        <h4>Beda dengan bagging</h4>
+        <p>Bagging memakai <strong>semua atribut</strong> untuk membangun tiap model; RF hanya memakai <strong>sebagian fitur</strong>, biasanya sekitar <strong>20%</strong> dari total. Akibatnya RF lebih efisien secara komputasi, dan kumpulan modelnya <strong>lebih bervariasi</strong>.</p>
+        <h4>Cara kerja</h4>
+        <ol style="margin-bottom:0"><li>Tiap pohon ditumbuhkan pada bootstrap sample dari N kasus.</li>
+        <li>Tentukan m yang jauh lebih kecil dari total variabel M, misalnya <strong>m = &radic;M</strong>.</li>
+        <li>Di <strong>setiap node</strong>, pilih m variabel acak dari M.</li>
+        <li>Pakai <strong>split terbaik di antara m variabel itu saja</strong>.</li>
+        <li>Klasifikasi akhir lewat <strong>majority vote</strong> antar pohon. Pohon dibiarkan <strong>tanpa pruning</strong>.</li></ol></div>
+      <div class="card"><h4>Kelebihan Random Forest</h4>
+        <ul><li>Error rate bersaing dengan AdaBoost.</li>
+        <li>Lebih <strong>robust terhadap noise</strong>.</li>
+        <li>Lebih efisien pada data besar.</li>
+        <li>Memberi <strong>estimasi feature importance</strong>.</li></ul>
+        <h4>DECORATE (Melville &amp; Mooney, 2003)</h4>
+        <p>Mengubah data latih dengan <strong>menambahkan contoh artifisial</strong> yang mendorong <strong>diversitas</strong> ensemble. Berguna saat data latih <strong>kecil</strong>, karena di situ resampling dan reweighting terbatas kemampuannya menghasilkan hipotesis alternatif yang beragam.</p>
+        <h4>Ensemble + Active Learning</h4>
+        <p style="margin-bottom:0">Ensemble bisa dipakai untuk <strong>memilih contoh latih baru</strong>: ambil contoh tak berlabel yang <strong>paling diperdebatkan</strong> antar anggota ensemble. Berlaku untuk metode apa pun &mdash; <strong>QueryByBagging</strong>, <strong>QueryByBoosting</strong>, <strong>ActiveDECORATE</strong>.</p></div>
+    </div>
+
+    <h2 id="gabung"><span class="num">7</span>Tiga Cara Menggabungkan</h2>
+    <div class="grid g3">
+      <div class="card"><h4>Voting &mdash; statis</h4>
+        <p class="small">Classifier digabung dengan cara yang <strong>tetap</strong>. Tiap base classifier memberi suara (berbobot) untuk prediksinya.</p>
+        <ul class="small" style="margin-bottom:0"><li><strong>Plurality vote</strong>: tiap base classifier memprediksi satu kelas (<em>hard voting</em>).</li>
+        <li><strong>Class distribution vote</strong>: tiap base classifier memprediksi distribusi peluang, lalu dirata-rata (<em>soft voting</em>).</li>
+        <li>Di sklearn: <code>VotingClassifier</code>.</li></ul></div>
+      <div class="card"><h4>Stacking &mdash; dinamis</h4>
+        <p class="small">Diusulkan <strong>David H. Wolpert (1992)</strong>, <em>Stacked Generalization</em>: skema untuk <strong>meminimalkan generalization error</strong> dengan menduga bias model generalizer terhadap data latih, lalu mengoreksinya di tahap kedua.</p>
+        <p class="small" style="margin-bottom:0">Semua model dilatih terpisah pada seluruh data dan di-<em>tuning</em>; lalu <strong>model baru dilatih atas prediksi model sebelumnya</strong>, bisa berlapis. Lapisan terakhir satu model kuat: <strong>meta-classifier</strong>. Sering menaikkan akurasi, <strong>tetapi tidak dijamin selalu</strong>.</p></div>
+      <div class="card"><h4>Cascading &mdash; iteratif</h4>
+        <p class="small">Classifier digabung secara <strong>berurutan</strong>; pada tiap iterasi data latih diperluas dengan prediksi iterasi sebelumnya.</p>
+        <p class="small" style="margin-bottom:0">Dipakai ketika <strong>kesalahan tidak boleh terjadi</strong> &mdash; deteksi transaksi kartu kredit fraud, atau memastikan seseorang tidak mengidap kanker. Dibangun deret model untuk benar-benar yakin.</p></div>
+    </div>
+    <div class="note"><span class="tag">Ringkasan pemilihan ensemble</span>Tiga hal yang harus dipertimbangkan: <strong>jumlah objek data</strong> (ratusan, ribuan, jutaan), <strong>jumlah fitur</strong> (puluhan, ratusan, ribuan), dan <strong>jumlah kelas</strong> (biner atau multiclass).</div>
+    <div class="note warn"><span class="tag">Temuan nyata dari notebook hackathon kelas ini</span>Di Spaceship Titanic, <strong>ensemble soft voting LightGBM + XGBoost + CatBoost hanya mencapai CV 0,8101, sedangkan CatBoost sendirian 0,8140</strong>. Merata-ratakan tiga model justru menarik turun anggota terbaiknya. Ensemble <strong>bukan jaminan</strong> &mdash; lihat pembahasan lengkapnya di <a href="hackathon.html">halaman Hackathon</a>.</div>
+
+    <h2 id="ingat"><span class="num">8</span>Kartu Ingatan</h2>
+    <div id="fc"></div>
+    <h2 id="kuis"><span class="num">9</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah bisa membedakan bagging, boosting, stacking dan cascading?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="svm.html"><span>Sebelumnya</span>&larr; SVM</a><a class="next" href="hackathon.html"><span>Berikutnya</span>Hands-On &amp; Hackathon &rarr;</a></div>
+    <footer class="ft">Sumber: PPT9(2) Ensemble Learning &mdash; Diyah Utami Kusumaning Putri &amp; Afiahayati, DCSE UGM.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/ensemble.js"></script>
+<script>
+PMA.init('ensemble');
+document.addEventListener('DOMContentLoaded',()=>{
+  function labs(){ENS.vote('lab-vote');ENS.adaboost('lab-ada');}
+  labs(); PMA.onTheme(labs);
+  ENS.bagging('lab-bag');
+  PMA.cards('fc',[
+    {q:'Berapa persen data unik dalam satu bootstrap, dan dari mana angkanya?',a:'63,21%. Peluang tidak terpilih Q = (1&minus;1/N)<sup>N</sup> menuju 1/e &asymp; 0,368 untuk N besar, jadi yang terpilih &asymp; 0,632. Sisanya duplikat.'},
+    {q:'Bagging menekan apa, boosting menekan apa?',a:'Bagging menekan <strong>variance</strong> pada unstable learner. Boosting menekan <strong>bias</strong> dengan memfokuskan model berikutnya pada contoh yang masih salah.'},
+    {q:'Rumus bobot model pada AdaBoost?',a:'&alpha;<sub>t</sub> = &frac12; ln((1 &minus; &epsilon;<sub>t</sub>) / &epsilon;<sub>t</sub>). Makin kecil error, makin besar bobot suaranya.'},
+    {q:'Syarat minimal sebuah weak learner?',a:'Akurasinya harus lebih baik dari tebakan acak, yaitu &gt; 0,5. Di bawah itu, menggabungkan model justru memperburuk hasil.'},
+    {q:'Apa beda Random Forest dengan bagging biasa?',a:'Bagging memakai semua atribut untuk tiap model; RF hanya memakai subset fitur acak di setiap node (biasanya &plusmn;20% fitur, atau m = &radic;M). Tujuannya menurunkan korelasi error antar pohon.'},
+    {q:'Apa itu meta-classifier dalam stacking?',a:'Model di lapisan terakhir yang dilatih untuk menggabungkan prediksi model-model sebelumnya. Kombinasinya dipelajari, bukan ditentukan rumus tetap.'},
+    {q:'Kapan cascading dipakai?',a:'Ketika kesalahan sangat mahal: deteksi fraud kartu kredit, atau memastikan diagnosis kanker. Dibangun deret model berurutan agar benar-benar yakin.'},
+    {q:'Soft voting vs hard voting?',a:'Hard voting (plurality) memilih label mayoritas. Soft voting merata-rata probabilitas tiap kelas lalu mengambil yang terbesar — biasanya lebih baik karena memakai derajat keyakinan, bukan hanya keputusan akhir.'},
+  ]);
+  PMA.quiz('kuis',[
+    {q:'Tiga classifier independen masing-masing berakurasi 60%. Dengan majority vote, akurasi ensemble menjadi sekitar...',
+     opts:['54%','60%','64,8%','72%'],a:2,
+     exp:'P(benar) = P(3 benar) + P(tepat 2 benar) = 0,6&sup3; + 3&times;0,6&sup2;&times;0,4 = 0,216 + 0,432 = <strong>0,648</strong>. Coba sendiri di Lab 1 dengan akurasi 60% dan 3 model.'},
+    {q:'Pada AdaBoost, sebuah model lemah punya &epsilon;<sub>t</sub> = 0,25. Berapa &alpha;<sub>t</sub>?',type:'num',ans:0.549,tol:0.02,
+     exp:'&alpha; = &frac12; ln(0,75/0,25) = &frac12; ln(3) = &frac12; &times; 1,0986 = <strong>0,549</strong>. Bandingkan: bila &epsilon; = 0,5 maka &alpha; = 0 &mdash; model yang setara tebakan acak tidak mendapat hak suara sama sekali.'},
+    {q:'Manakah yang <strong>tidak</strong> benar tentang bagging?',
+     opts:['Tiap model dilatih pada bootstrap yang berbeda','Model-modelnya bisa dilatih secara paralel','Model dengan akurasi lebih tinggi mendapat bobot suara lebih besar','Umumnya 50 model sudah cukup'],a:2,
+     exp:'Itu ciri <strong>boosting</strong>, bukan bagging. Bagging memakai majority vote <strong>tanpa bobot</strong> &mdash; one man one vote. Pembobotan menurut akurasi adalah yang membedakan boosting.'},
+    {q:'Sebuah dataset punya 100 fitur. Menurut aturan m = &radic;M, berapa fitur yang dipertimbangkan Random Forest di tiap node?',type:'num',ans:10,tol:0.5,
+     exp:'&radic;100 = <strong>10</strong> fitur acak di setiap node, dan split terbaik dicari hanya di antara 10 itu. Inilah yang membuat pohon-pohonnya beragam dan error-nya tidak saling berkorelasi.'},
+    {q:'Mengapa boosting lebih rawan overfitting daripada bagging ketika data berisik?',
+     opts:['Karena boosting memakai lebih banyak model','Karena boosting menaikkan bobot data yang salah, dan data berisik memang selalu salah','Karena boosting tidak memakai bootstrap','Karena boosting hanya bisa dipakai untuk data numerik'],a:1,
+     exp:'Data berlabel salah tidak akan pernah bisa diklasifikasi benar, sehingga bobotnya terus naik tiap iterasi. Akhirnya model-model berikutnya menghabiskan seluruh kapasitasnya mengejar noise. Bagging tidak punya mekanisme ini karena bobotnya selalu seragam.'},
+    {q:'Dalam stacking, apa yang menjadi input bagi meta-classifier?',
+     opts:['Data latih asli','Prediksi dari model-model base level','Bobot tiap model','Hasil bootstrap'],a:1,
+     exp:'Meta-classifier dilatih di atas <strong>prediksi</strong> model-model base level, sehingga ia belajar kapan harus mempercayai model yang mana. Itulah bedanya dengan voting, yang aturan penggabungannya ditetapkan di muka.'},
+  ]);
+});
+</script>
+</body>
+</html>
