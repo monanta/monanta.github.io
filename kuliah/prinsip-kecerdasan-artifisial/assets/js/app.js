@@ -79,7 +79,8 @@
     html += '<div class="nav-group"><span>Latihan</span>' +
       '<a href="#/latihan" data-r="/latihan"><span class="num" style="background:var(--violet-soft);border-color:var(--violet);color:var(--violet)">?</span><span>Latihan soal</span></a>' +
       '<a href="#/kartu" data-r="/kartu"><span class="num" style="background:var(--accent-2-soft);border-color:var(--accent-2);color:var(--accent-2)">⬚</span><span>Kartu hafalan</span></a>' +
-      '<a href="#/rumus" data-r="/rumus"><span class="num" style="background:var(--ok-soft);border-color:var(--ok);color:var(--ok)">Σ</span><span>Rumus &amp; angka kunci</span></a></div>';
+      '<a href="#/rumus" data-r="/rumus"><span class="num" style="background:var(--ok-soft);border-color:var(--ok);color:var(--ok)">Σ</span><span>Rumus &amp; angka kunci</span></a>' +
+      '<a href="#/uas" data-r="/uas"><span class="num" style="background:var(--warn-soft);border-color:var(--warn);color:var(--warn)">✎</span><span>Latihan soal UAS</span></a></div>';
     nav.innerHTML = html;
   }
 
@@ -213,7 +214,7 @@
       PKA.quiz.length + ' latihan soal berpenjelasan, dan ' + PKA.cards.length + ' kartu hafalan.</p>' +
       '<div class="cta"><a class="btn primary" href="#/m/' + M[0].id + '">Mulai dari modul 1 →</a>' +
       '<a class="btn" href="#/latihan">Langsung latihan soal</a>' +
-      '<a class="btn" href="#/rumus">Rumus &amp; angka kunci</a></div></div>' +
+      '<a class="btn" href="#/uas">Latihan soal UAS (esai)</a></div></div>' +
 
       '<div class="grid c4"><div class="stat card flat"><span class="n">' + M.length + '</span><span class="l">modul materi</span></div>' +
       '<div class="stat card flat"><span class="n">20</span><span class="l">demo interaktif</span></div>' +
@@ -229,7 +230,15 @@
       '<div class="mini"><h6>3 · Ulang dengan kartu dan latihan</h6><p>Kartu hafalan untuk definisi dan angka; latihan soal acak untuk menguji silang antar modul sebelum ujian.</p></div>' +
       '</div>' +
 
-      '<div class="callout"><div class="ct">Sumber</div><p>Seluruh isi diambil dari berkas di folder <code>setelah Mid</code>: slide Prof. Agus Harjoko &amp; Dr. Dyah Aruming Tyas (Introduction to Pattern Recognition, 1D Signal Properties, Feature Fusion, Multimodal Fusion, Intro to AML, studi kasus CochleaSpecNet) dan enam deck presentasi kelompok (Regresi, DBSCAN, Random Forest, SVM, Dual-IDS, Pipeline NLP).</p></div>';
+      '<div class="callout"><div class="ct">Sumber</div>' +
+      '<p>Seluruh isi diambil dari berkas di folder <code>setelah Mid</code>, dengan penulis sesuai halaman judul masing-masing slide:</p>' +
+      '<ul style="margin-bottom:0">' +
+      '<li><strong>Dr. Dyah Aruming Tyas</strong> (Dept. Computer Science and Electronics UGM), pengampu mata kuliah — <em>Introduction to Pattern Recognition</em> dan <em>1D Signal Properties</em>.</li>' +
+      '<li><strong>Dr. Alex Vakanski</strong> — <em>Introduction to Adversarial Machine Learning</em>, CS 502 Fall 2020, Lecture 1.</li>' +
+      '<li><strong>Presentasi paper, tanpa nama penyaji di halaman judul</strong> — Feature Fusion (Zhang &amp; Zhang, 2021), Multimodal Fusion (Jiao dkk., 2024), dan CochleaSpecNet (Namey dkk., 2024).</li>' +
+      '<li><strong>Presentasi kelompok</strong> — Regresi, DBSCAN, Random Forest, SVM, Dual-IDS, dan Pipeline NLP.</li>' +
+      '<li><strong>Tambahan di luar slide</strong> — modul 9 (Gradient Boosting &amp; XGBoost) dan modul 14 (RAG) disusun sebagai pelengkap, dengan rujukan dicantumkan di dalam modulnya.</li>' +
+      '</ul></div>';
     markActive('/');
     document.getElementById('mobileTitle').textContent = 'PKA Interaktif';
   }
@@ -436,6 +445,114 @@ Core   : |Nε(p)| ≥ MinPts          ·      kompleksitas brute force O(n²)</d
     window.scrollTo(0, 0);
   }
 
+  /* ---------- halaman: latihan soal UAS (esai) ---------- */
+  function pageUAS() {
+    var F = PKA.uasFormat, R = PKA.uasRiwayat, P = PKA.uasPola, S = PKA.uasSoal;
+
+    var riwayat = R.map(function (y) {
+      return '<h4>' + y.thn + ' · ' + y.mk + '</h4>' +
+        '<p style="font-size:13.5px;color:var(--muted);margin-bottom:8px">' + y.durasi + ' · ' + y.n + ' nomor</p>' +
+        '<div class="tw" style="margin-top:0"><table><thead><tr><th style="width:116px">CO – PLO</th><th style="width:58px">Bobot</th><th style="width:190px">Topik</th><th>Yang diminta</th></tr></thead><tbody>' +
+        y.isi.map(function (i) {
+          return '<tr><td><code>' + i.co + '</code></td><td class="num">' + i.bobot + '</td><td><strong>' + i.topik + '</strong></td><td>' + i.minta + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }).join('');
+
+    var pola = P.map(function (x) {
+      return '<tr><td><strong>' + x.v + '</strong></td><td>' + x.k + '</td></tr>';
+    }).join('');
+
+    var opts = '<option value="all">Semua topik (' + S.length + ' soal)</option>';
+    M.forEach(function (m) {
+      var n = S.filter(function (q) { return (q.modul || []).indexOf(m.id) >= 0; }).length;
+      if (n) opts += '<option value="' + m.id + '">' + m.num + '. ' + m.title + ' (' + n + ')</option>';
+    });
+
+    view.innerHTML =
+      '<p class="kicker">Latihan</p><h2 class="page-title">Latihan soal UAS</h2>' +
+      '<p class="lede">Ujian mata kuliah ini berbentuk <strong>esai</strong>, bukan pilihan ganda. Halaman ini berisi ' + S.length +
+      ' soal latihan yang ditulis mengikuti pola dua lembar UAS sebelumnya, lengkap dengan kerangka jawabannya.</p>' +
+
+      '<div class="callout trap"><div class="ct">Baca ini lebih dulu</div>' +
+      '<p>Soal UAS mencakup <strong>seluruh materi satu semester</strong>, bukan hanya materi setelah Mid. Lembar Genap 2025/2026 memuat pencarian solusi (BFS pada peta Romania, path-cost) dan First-Order Logic — dua topik sebelum Mid yang <strong>belum ada di situs ini</strong>. Siapkan keduanya dari slide aslinya.</p>' +
+      '<p style="margin-bottom:0">Latihan pilihan ganda di halaman sebelumnya tetap berguna untuk mengecek hafalan dengan cepat, tetapi <strong>bentuknya tidak sama dengan ujian</strong>. Halaman inilah yang mengikuti bentuk ujian.</p></div>' +
+
+      '<h3>Anatomi soal</h3>' +
+      '<div class="grid c3">' +
+      '<div class="mini"><h6>Bentuk</h6><p>' + F.bentuk + '</p></div>' +
+      '<div class="mini"><h6>Struktur</h6><p>' + F.jumlah + '</p></div>' +
+      '<div class="mini"><h6>Bobot</h6><p>' + F.bobot + '</p></div>' +
+      '<div class="mini"><h6>Durasi</h6><p>' + F.durasi + '</p></div>' +
+      '<div class="mini"><h6>Sifat ujian</h6><p>' + F.sifat + '</p></div>' +
+      '<div class="mini"><h6>Pengampu</h6><p>' + F.dosen + '</p></div>' +
+      '</div>' +
+
+      '<div class="callout remember"><div class="ct">Konsekuensi untuk cara menjawab</div>' +
+      '<p>Karena ujian bersifat buku terbuka, nilai tidak datang dari mengingat definisi — buku Anda sudah memuatnya. Nilai datang dari <strong>menyusun jawaban terstruktur</strong>: menyebut tahap secara berurutan, memberi contoh konkret, dan menjelaskan <em>mengapa</em>, bukan sekadar <em>apa</em>.</p>' +
+      '<p style="margin-bottom:0">Setiap nomor berbobot 3–5% dan dipetakan ke satu CO. Perhatikan kata perintahnya — "jelaskan proses" menuntut urutan, "jelaskan perbedaan" menuntut sumbu pembeda, "berikan contoh" menuntut kasus konkret.</p></div>' +
+
+      '<h3>Kata perintah yang dipakai dan artinya</h3>' +
+      '<div class="tw"><table><thead><tr><th style="width:280px">Kata perintah</th><th>Yang sebenarnya diminta</th></tr></thead><tbody>' + pola + '</tbody></table></div>' +
+
+      '<h3>Dua lembar UAS sebelumnya</h3>' +
+      '<p>Berikut peta topiknya. Teks soal aslinya sengaja tidak disalin ke halaman ini karena situs ini terbit di web.</p>' +
+      riwayat +
+
+      '<h3>Soal latihan</h3>' +
+      '<div class="card"><div class="ctrl" style="margin-bottom:0">' +
+      '<div class="f"><label>Saring menurut modul</label><select id="us-f">' + opts + '</select></div>' +
+      '<div><label>&nbsp;</label><button class="btn ghost" id="us-all">Buka semua kerangka</button></div>' +
+      '</div></div>' +
+      '<div id="us-list"></div>' +
+
+      '<div class="pagenav"><a href="#/rumus"><small>← Referensi cepat</small><b>Rumus &amp; angka kunci</b></a>' +
+      '<a class="next" href="#/latihan"><small>Cek hafalan →</small><b>Latihan pilihan ganda</b></a></div>';
+
+    var sel = document.getElementById('us-f'), list = document.getElementById('us-list');
+
+    function kartu(q) {
+      var mods = (q.modul || []).map(function (id) {
+        var mm = M.filter(function (x) { return x.id === id; })[0];
+        return mm ? '<a class="pill a" href="#/m/' + mm.id + '" style="text-decoration:none">modul ' + mm.num + ' · ' + mm.title + '</a>' : '';
+      }).join(' ');
+      var soal = q.sub.map(function (x) {
+        return '<li style="margin-bottom:7px"><strong>' + x.t + '.</strong> ' + x.q + '</li>';
+      }).join('');
+      var ker = q.kerangka.map(function (x) {
+        return '<h5 style="margin:14px 0 6px">Kerangka jawaban ' + x.t + '</h5><ul style="margin-bottom:0">' +
+          x.poin.map(function (p2) { return '<li>' + p2 + '</li>'; }).join('') + '</ul>';
+      }).join('');
+      return '<div class="widget" data-mods="' + (q.modul || []).join(' ') + '">' +
+        '<div class="widget-head"><span class="wt">' + q.judul + '</span>' +
+        '<span class="wbadge">' + q.tipe + '</span>' +
+        '<span class="pill" style="margin-left:auto"><code>' + q.co + '</code> · ' + q.bobot + '</span></div>' +
+        '<div class="widget-body">' +
+        (q.intro ? '<p style="font-style:italic;color:var(--muted)">' + q.intro + '</p>' : '') +
+        '<ul style="list-style:none;padding-left:0;margin-bottom:14px">' + soal + '</ul>' +
+        '<div class="pills" style="margin:0 0 4px">' + mods + '</div>' +
+        '<details class="ker"><summary style="cursor:pointer;font-weight:650;font-size:14px;padding:10px 0 0;color:var(--accent)">Tampilkan kerangka jawaban</summary>' +
+        '<div style="padding-top:4px">' + ker + '</div></details>' +
+        '</div></div>';
+    }
+
+    function render() {
+      var f = sel.value;
+      var isi = S.filter(function (q) { return f === 'all' || (q.modul || []).indexOf(f) >= 0; });
+      list.innerHTML = isi.length ? isi.map(kartu).join('')
+        : '<div class="callout">Belum ada soal latihan untuk modul itu.</div>';
+    }
+    sel.onchange = render;
+    document.getElementById('us-all').onclick = function () {
+      var any = list.querySelector('details:not([open])');
+      list.querySelectorAll('details').forEach(function (d) { d.open = !!any; });
+    };
+    render();
+
+    markActive('/uas');
+    document.getElementById('mobileTitle').textContent = 'Latihan soal UAS';
+    window.scrollTo(0, 0);
+  }
+
   /* ---------- router ---------- */
   function route() {
     document.body.classList.remove('navopen');
@@ -444,6 +561,7 @@ Core   : |Nε(p)| ≥ MinPts          ·      kompleksitas brute force O(n²)</d
     else if (h === '/latihan') pageLatihan();
     else if (h === '/kartu') pageKartu();
     else if (h === '/rumus') pageRumus();
+    else if (h === '/uas') pageUAS();
     else pageHome();
     refreshProgress();
   }

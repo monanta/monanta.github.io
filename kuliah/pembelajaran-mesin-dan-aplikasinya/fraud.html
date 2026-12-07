@@ -55,7 +55,7 @@
       <div class="lab-head"><span class="ic">&#9878;</span><h3>Lab 1 &mdash; Recall vs Precision: Tidak Ada Ambang yang Menang</h3><span class="hint">geser ambang skor</span></div>
       <div class="lab-body" id="lab-thr"></div>
     </div>
-    <div class="note warn"><span class="tag">Yang harus kamu rasakan</span>Set fraud rate ke <strong>0,1%</strong> dan kualitas model ke <strong>sedang</strong>. Sekarang coba cari ambang yang memberi recall di atas 80% <em>sekaligus</em> precision di atas 50%. Kamu tidak akan menemukannya. Inilah kenyataan sehari-hari tim fraud &mdash; dan alasan mengapa pipeline-nya berakhir pada <strong>daftar alert terurut</strong> untuk analis, bukan pada keputusan otomatis.</div>
+    <div class="note warn"><span class="tag">Yang perlu diamati</span>Set fraud rate ke <strong>0,1%</strong> dan kualitas model ke <strong>sedang</strong>. Tidak ada ambang yang memberi recall di atas 80% <em>sekaligus</em> precision di atas 50%. Itulah sebabnya pipeline fraud berakhir pada <strong>daftar alert terurut</strong> untuk analis, bukan pada keputusan otomatis.</div>
 
     <h2 id="galton"><span class="num">4</span>Galton Board: Keteraturan dari Keacakan</h2>
     <p><strong>Sir Francis Galton</strong> (1822&ndash;1911) membangun papan ini pada tahun 1870-an untuk menunjukkan bahwa <strong>keacakan murni bisa menghasilkan keteraturan</strong>. Pantulan satu bola tak bisa diduga, tetapi tumpukan yang terbentuk <strong>bisa diduga</strong>.</p>
@@ -149,7 +149,7 @@
         <text class="t3" x="450" y="134" text-anchor="middle">dalam 100 alert pertama: 22 fraud (urutan isolation forest) vs 57 (urutan model supervised)</text>
       </svg>
     </div>
-    <div class="note warn"><span class="tag">Batas yang jujur</span>Analis hanya bisa me-review 100 dari 689 alert &mdash; model menaruh yang paling mungkin fraud di depan. Label analislah yang mengerjakan bagian sulitnya; model <strong>menyebarkan upaya itu ke data baru</strong>. Tetapi 689 alert hanya memuat <strong>57 dari 211 kasus fraud</strong> di separuh data baru, yaitu sekitar <strong>27% tercapai</strong>. Menyebut angka ini apa adanya jauh lebih kuat daripada memamerkan akurasi.</div>
+    <div class="note warn"><span class="tag">Batas metode ini</span>Analis hanya bisa me-review 100 dari 689 alert &mdash; model menaruh yang paling mungkin fraud di depan. Label analislah yang mengerjakan bagian sulitnya; model <strong>menyebarkan upaya itu ke data baru</strong>. Tetapi 689 alert hanya memuat <strong>57 dari 211 kasus fraud</strong> di separuh data baru, yaitu sekitar <strong>27% tercapai</strong>. Menyebut angka ini apa adanya jauh lebih kuat daripada memamerkan akurasi.</div>
 
     <h2 id="produksi"><span class="num">11</span>Menjalankannya di Produksi</h2>
     <div class="grid g2">

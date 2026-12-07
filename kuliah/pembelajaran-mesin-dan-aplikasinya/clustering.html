@@ -58,7 +58,7 @@
       <div class="card" style="border-left:4px solid #2f6fae"><h4>Inter-cluster separation</h4>
         <p>Kebalikannya: mengukur <strong>seberapa terpisah</strong> satu cluster dari yang lain, salah satunya lewat <strong>seberapa berbeda pusat cluster</strong> yang satu dengan yang lain.</p></div>
     </div>
-    <div class="note warn"><span class="tag">Kalimat yang layak dikutip saat ujian</span>Karena ini unsupervised, <strong>membandingkan hasil clustering itu sulit</strong> &mdash; <em>no one knows the correct cluster</em>. Karena itu langkah setelah clustering selalu <strong>interpretasi</strong>: menilik ke dalam tiap cluster, melihat siapa anggotanya, lalu memberi makna. Langkah ini butuh <strong>domain knowledge</strong>, dan tidak bisa dikeluarkan algoritma.</div>
+    <div class="note warn"><span class="tag">Kalimat untuk dikutip saat ujian</span>Karena ini unsupervised, <strong>membandingkan hasil clustering itu sulit</strong> &mdash; <em>no one knows the correct cluster</em>. Karena itu langkah setelah clustering selalu <strong>interpretasi</strong>: menilik ke dalam tiap cluster, melihat siapa anggotanya, lalu memberi makna. Langkah ini butuh <strong>domain knowledge</strong>, dan tidak bisa dikeluarkan algoritma.</div>
 
     <h2 id="taksonomi"><span class="num">4</span>Tiga Keluarga Algoritma</h2>
     <div class="tbl-wrap"><table class="tbl">
@@ -88,7 +88,7 @@
       <div class="lab-head"><span class="ic">&#9635;</span><h3>Lab 1 &mdash; K-Means Langkah demi Langkah</h3><span class="hint">klik langkah berikutnya</span></div>
       <div class="lab-body" id="lab-km"></div>
     </div>
-    <div class="note warn"><span class="tag">Tiga percobaan wajib</span>
+    <div class="note warn"><span class="tag">Tiga percobaan</span>
       <ol style="margin-bottom:0">
         <li>Jalankan sampai konvergen, lalu klik <strong>Ulangi dengan centroid acak lain</strong> beberapa kali. Hasilnya <strong>berbeda-beda</strong> &mdash; itulah <em>sensitivitas terhadap initial seed</em>, dan alasan k-means jatuh ke <strong>local optimum</strong>, bukan global.</li>
         <li>Ganti bentuk data menjadi <strong>Lingkaran bersarang</strong> lalu jalankan. K-Means memotongnya dengan garis lurus, karena ia hanya mengenal jarak ke centroid.</li>
@@ -152,7 +152,7 @@
       <div class="lab-head"><span class="ic">&#9679;</span><h3>Lab 4 &mdash; DBSCAN vs K-Means Berdampingan</h3><span class="hint">geser eps dan minPts</span></div>
       <div class="lab-body" id="lab-db"></div>
     </div>
-    <div class="note warn"><span class="tag">Inilah perbandingan yang ditanyakan di ujian</span>
+    <div class="note warn"><span class="tag">Perbandingan yang ditanyakan di ujian</span>
       <p style="margin:0 0 6px"><strong>K-Means</strong> memasukkan <strong>semua</strong> titik ke cluster yang jumlahnya sudah ditentukan, meski ada titik yang seharusnya tidak masuk mana pun &mdash; ia <strong>&ldquo;memaksa&rdquo;</strong> proses clusterisasi.</p>
       <p style="margin:0"><strong>DBSCAN</strong> hanya mengelompokkan titik yang <strong>layak</strong>, jumlah clusternya <strong>tidak ditentukan di muka</strong>, dan titik yang tidak terpilih dipisahkan sebagai <strong>outlier</strong>. Lihat sendiri pada preset <em>Lingkaran bersarang</em>: DBSCAN mengenali dua lingkaran, K-Means membelahnya dengan garis lurus.</p></div>
     <div class="tbl-wrap"><table class="tbl">
@@ -168,7 +168,7 @@
     <p class="small">Pada data non-bola, <strong>K-Means</strong> hanya mencapai Homogeneity <strong>0,0017</strong> dan Completeness <strong>0,0016</strong> &mdash; praktis nol. Kesimpulan slide: <strong>DBSCAN menghasilkan cluster yang tepat</strong>, K-Means tidak.</p>
     <div class="note"><span class="tag">Ringkasan DBSCAN</span>Mampu mengategorikan dataset <strong>berbentuk sembarang</strong>; mampu <strong>mendeteksi noise sekaligus</strong>; <strong>tidak bergantung pada bentuk awal</strong> data. Kelemahannya: pemilihan <strong>eps dan minPts masih debatable</strong> &mdash; praktik terbaiknya berbeda untuk tiap dataset (terkait ukuran dan dimensi data, trial-and-error, atau pendekatan KNN).</div>
 
-    <h2 id="plusminus"><span class="num">9</span>Kelemahan K-Means yang Harus Dihafal</h2>
+    <h2 id="plusminus"><span class="num">9</span>Kelemahan K-Means</h2>
     <div class="tbl-wrap"><table class="tbl">
       <tr><th style="width:30%">Kelemahan</th><th>Penjelasan dan penanganannya</th></tr>
       <tr><td><strong>Hanya data numerik</strong></td><td>Karena memakai <strong>mean</strong>, dan yang bisa dirata-rata hanya angka. Untuk data kategorikal pakai <strong>k-modes</strong>, yang pusatnya diwakili <strong>frekuensi terbesar</strong>.</td></tr>

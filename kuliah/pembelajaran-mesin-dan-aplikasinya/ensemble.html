@@ -35,7 +35,7 @@
       <div class="lab-head"><span class="ic">&#8721;</span><h3>Lab 1 &mdash; Matematika di Balik Majority Vote</h3><span class="hint">geser akurasi dan jumlah model</span></div>
       <div class="lab-body" id="lab-vote"></div>
     </div>
-    <div class="note warn"><span class="tag">Percobaan paling penting di halaman ini</span>Geser akurasi tiap model ke <strong>bawah 50%</strong>. Kurvanya berbalik: makin banyak model, makin <em>buruk</em> hasilnya. Inilah alasan definisi <strong>weak learner</strong> mensyaratkan akurasi <strong>&gt; 0,5</strong> &mdash; bukan syarat sembarangan, melainkan garis hidup-mati bagi boosting.</div>
+    <div class="note warn"><span class="tag">Percobaan di lab ini</span>Geser akurasi tiap model ke <strong>bawah 50%</strong>. Kurvanya berbalik: makin banyak model, makin <em>buruk</em> hasilnya. Inilah alasan definisi <strong>weak learner</strong> mensyaratkan akurasi <strong>&gt; 0,5</strong> &mdash; bukan syarat sembarangan, melainkan garis hidup-mati bagi boosting.</div>
     <div class="formula">5 classifier independen @ 70% &rarr; 83,7% &nbsp;&middot;&nbsp; 101 classifier @ 70% &rarr; 99,9%<span class="why">Dihitung dari distribusi binomial: peluang mengamati x kepala dalam n lemparan koin independen berpeluang p. Ensemble benar bila lebih dari separuh anggotanya benar.</span></div>
 
     <h2 id="tipe"><span class="num">2</span>Tiga Tipe Ensemble</h2>
@@ -78,7 +78,7 @@
 
     <h2 id="boosting"><span class="num">4</span>Boosting</h2>
     <p>Diusulkan <strong>Robert E. Schapire (1990)</strong>, lalu direvisi menjadi algoritma praktis <strong>AdaBoost</strong> (Freund &amp; Schapire, 1996). Model awal yang lemah diperkuat secara <strong>sekuensial</strong> lewat bootstrap berbasis <strong>pembobotan dinamis</strong>, diulang T kali sampai modelnya dianggap cukup kuat.</p>
-    <div class="note"><span class="tag">Ide kuncinya</span>Alih-alih <em>sampling</em> seperti bagging, boosting <strong>memberi bobot</strong> pada contoh. Tiap iterasi melatih hipotesis baru, lalu contoh dibobot ulang agar sistem <strong>fokus pada contoh yang paling sering salah</strong>. Model-model itu harus menjadi ahli yang <strong>saling melengkapi</strong>.</div>
+    <div class="note"><span class="tag">Ide dasarnya</span>Alih-alih <em>sampling</em> seperti bagging, boosting <strong>memberi bobot</strong> pada contoh. Tiap iterasi melatih hipotesis baru, lalu contoh dibobot ulang agar sistem <strong>fokus pada contoh yang paling sering salah</strong>. Model-model itu harus menjadi ahli yang <strong>saling melengkapi</strong>.</div>
     <div class="tbl-wrap"><table class="tbl">
       <tr><th style="width:32%">Langkah</th><th>Rumus</th></tr>
       <tr><td>Inisialisasi bobot</td><td>D<sup>(1)</sup>(i) = 1/m untuk semua i</td></tr>
@@ -93,7 +93,7 @@
       <div class="lab-head"><span class="ic">&#9679;</span><h3>Lab 3 &mdash; AdaBoost Langkah demi Langkah</h3><span class="hint">klik iterasi berikutnya</span></div>
       <div class="lab-body" id="lab-ada"></div>
     </div>
-    <div class="note warn"><span class="tag">Yang harus kamu perhatikan</span>
+    <div class="note warn"><span class="tag">Yang perlu diamati</span>
       Data ini <strong>tidak bisa dipisahkan oleh satu stump pun</strong> &mdash; kelas +1 ada di kedua ujung. Jalankan iterasi satu per satu dan amati tiga hal: <strong>(1)</strong> lingkaran data yang salah membesar di iterasi berikutnya; <strong>(2)</strong> threshold berpindah tempat untuk mengejar data berbobot besar itu; <strong>(3)</strong> akurasi ensemble kumulatif naik melewati akurasi tiap model tunggal. Perhatikan juga hubungan &epsilon; dan &alpha;: makin kecil errornya, makin besar hak suaranya.</div>
 
     <h2 id="banding"><span class="num">5</span>Bagging vs Boosting</h2>

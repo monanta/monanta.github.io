@@ -1,6 +1,6 @@
 /* ============================================================
    Modul 1–2 : Pattern Recognition & Sinyal 1D
-   Sumber: slide Prof. Agus Harjoko & Dr. Dyah Aruming Tyas (DCSE/DIKE UGM)
+   Sumber: slide Dr. Dyah Aruming Tyas (DCSE/DIKE UGM)
    ============================================================ */
 window.PKA = window.PKA || { modules: [], quiz: [], cards: [] };
 
@@ -10,7 +10,7 @@ PKA.modules.push({
   group: 'Fondasi',
   title: 'Pengantar Pattern Recognition',
   short: 'Pola, kelas masalah, pipeline generik, dan empat pendekatan pengenalan pola.',
-  kicker: 'Fondasi · Harjoko & Tyas',
+  kicker: 'Fondasi · Dr. Dyah Aruming Tyas',
   lede: 'Pattern recognition adalah teori, algoritma, dan sistem untuk memasukkan sebuah pola ke dalam satu kategori. Semua materi setelah Mid berdiri di atas satu kerangka yang sama: akuisisi → praproses → segmentasi → ekstraksi fitur → seleksi fitur → pencocokan.',
   html: `
 <h3>1. Pola, kelas pola, dan data</h3>
@@ -169,7 +169,7 @@ PKA.modules.push({
   group: 'Fondasi',
   title: 'Sinyal 1D & Ekstraksi Fitur Audio',
   short: 'Sampling, Nyquist, aliasing, fitur domain waktu dan frekuensi, spektrogram.',
-  kicker: 'Fondasi · Harjoko & Tyas',
+  kicker: 'Fondasi · Dr. Dyah Aruming Tyas',
   lede: 'Pipeline-nya sama persis dengan pengenalan pola umum; yang berubah hanya isi tiap kotak. Di sinilah muncul angka-angka yang wajib hafal: Nyquist, laju cuplik suara manusia, dan tiga fitur domain waktu.',
   html: `
 <h3>1. Aplikasi sinyal 1D</h3>

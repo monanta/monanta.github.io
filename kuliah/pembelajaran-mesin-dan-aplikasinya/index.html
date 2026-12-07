@@ -14,13 +14,13 @@
     <div class="hero">
       <div class="kicker">Magister Kecerdasan Artifisial &middot; UGM</div>
       <h1>Pembelajaran Mesin dan Aplikasinya</h1>
-      <p>Ruang belajar interaktif untuk seluruh materi <strong>setelah UTS</strong>, Pertemuan 8 sampai 14. Setiap konsep punya laboratorium yang bisa kamu mainkan sendiri: geser slider, klik data, jalankan algoritmanya langkah demi langkah, lalu uji diri dengan latihan soal bergaya ujian.</p>
-      <div class="meta"><span>7 pertemuan</span><span>26 lab interaktif</span><span>100+ soal latihan</span><span>Jalan tanpa internet</span></div>
+      <p>Materi setelah UTS, Pertemuan 8 sampai 14. Tiap topik berisi ringkasan teori, lab yang bisa dijalankan sendiri, dan kuis di akhir halaman.</p>
+      <div class="meta"><span>7 pertemuan</span><span>26 lab interaktif</span><span>100+ soal latihan</span><span>Berjalan tanpa internet</span></div>
     </div>
 
     <div class="progwrap">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <strong style="font-size:15px">Progres belajarmu</strong>
+        <strong style="font-size:15px">Progres</strong>
         <span class="small" id="progtxt" style="margin-left:auto">0 dari 9 materi</span>
       </div>
       <div class="progbar"><i id="progbar"></i></div>
@@ -28,18 +28,11 @@
     </div>
 
     <h2 id="materi"><span class="num">1</span>Peta Materi</h2>
-    <p class="lead">Urutannya mengikuti kuliah. Kalau waktumu sempit, tiga materi bertanda <strong>inti</strong> adalah yang paling sering keluar sebagai soal hitung.</p>
+    <p class="lead">Urutannya mengikuti kuliah. Tiga materi bertanda <strong>inti</strong> paling sering muncul sebagai soal hitung.</p>
     <div class="tiles" id="tiles"></div>
 
-    <h2 id="cara"><span class="num">2</span>Cara Memakai Situs Ini</h2>
-    <div class="grid g3">
-      <div class="card"><h3>1. Baca &rarr; mainkan</h3><p class="small">Tiap bagian teori diikuti sebuah <strong>lab</strong>. Jangan lewati labnya: menggeser slider dan melihat hasilnya berubah membuat konsep melekat jauh lebih lama daripada membaca rumus.</p></div>
-      <div class="card"><h3>2. Tebak dulu, baru klik</h3><p class="small">Sebelum menggeser kontrol, <strong>tebak</strong> apa yang akan terjadi. Rasa terkejut saat tebakan meleset itulah yang membentuk ingatan. Lab-lab di sini sengaja memancing tebakan.</p></div>
-      <div class="card"><h3>3. Uji tanpa melihat catatan</h3><p class="small">Akhiri tiap halaman dengan kuisnya, lalu kerjakan <a href="latihan.html">Latihan Soal</a>. Mengingat kembali jauh lebih efektif daripada membaca ulang.</p></div>
-    </div>
-
-    <h2 id="peta"><span class="num">3</span>Satu Gambar untuk Seluruh Materi</h2>
-    <p>Semua algoritma setelah UTS duduk di dua cabang besar machine learning. Mengetahui posisi tiap metode membuat soal uraian jauh lebih mudah dijawab.</p>
+    <h2 id="peta"><span class="num">2</span>Posisi Tiap Algoritma</h2>
+    <p>Seluruh algoritma setelah UTS berada di dua cabang besar machine learning: supervised dan unsupervised.</p>
     <div class="card" style="padding:10px">
       <svg viewBox="0 0 900 390" style="width:100%;height:auto">
         <defs><style>
@@ -79,13 +72,13 @@
         <text class="sm" x="700" y="292">fraud tanpa label &rarr; Pertemuan 11</text>
       </svg>
     </div>
-    <div class="note"><span class="tag">Cara membaca</span>Garis dari <strong>Decision Tree ke Ensemble</strong> itu bukan hiasan: Random Forest, Gradient Boosting, XGBoost, LightGBM dan CatBoost semuanya <strong>kumpulan decision tree</strong>. Kalau pohonnya belum kamu kuasai, seluruh Pertemuan 9B, 11 dan 12 akan terasa kabur.</div>
+    <div class="note"><span class="tag">Cara membaca</span>Random Forest, Gradient Boosting, XGBoost, LightGBM dan CatBoost semuanya <strong>kumpulan decision tree</strong>. Pertemuan 9B, 11 dan 12 bertumpu pada materi pohon di Pertemuan 8B.</div>
 
-    <h2 id="siap"><span class="num">4</span>Seberapa Siap Kamu? Tes 60 Detik</h2>
-    <p>Enam pertanyaan cepat lintas materi. Jawablah jujur tanpa membuka catatan &mdash; hasilnya menunjukkan bagian mana yang perlu dibaca lebih dulu.</p>
+    <h2 id="siap"><span class="num">3</span>Tes Awal</h2>
+    <p>Enam pertanyaan lintas materi. Hasilnya menunjukkan bagian mana yang perlu dibaca lebih dulu.</p>
     <div id="pretest"></div>
 
-    <footer class="ft">Disusun dari slide kuliah PPT8&ndash;PPT14, notebook hackathon kelompok, dan rekaman video asynchronous kanal AfiaKenkyu. Dibuat untuk belajar mandiri.</footer>
+    <footer class="ft">Disusun dari slide kuliah PPT8&ndash;PPT14, notebook hackathon kelompok, dan rekaman video asynchronous kanal AfiaKenkyu.</footer>
   </main>
 </div>
 <script src="assets/js/core.js"></script>
@@ -96,7 +89,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     knn:{d:'Lazy learner berbasis jarak. Hitung manual yang paling sering keluar di ujian.',tags:['Euclidean','Memilih k','Inti']},
     tree:{d:'Gini index, membangun pohon, dan menelusuri satu data uji sampai daun.',tags:['Gini','Pruning','Inti']},
     svm:{d:'Margin maksimum, soft margin dengan C, dan kernel trick untuk data non-linear.',tags:['Margin','Kernel','SRM']},
-    ensemble:{d:'Bagging, boosting, random forest, stacking. Jantung semua solusi kompetisi.',tags:['AdaBoost','Voting','Inti']},
+    ensemble:{d:'Bagging, boosting, random forest, dan stacking.',tags:['AdaBoost','Voting','Inti']},
     hackathon:{d:'Spaceship Titanic: dari EDA sampai submission, plus jebakan validasi.',tags:['Group CV','CatBoost']},
     fraud:{d:'Kuliah tamu: metrik fraud, isolation forest tanpa label, Spark & Airflow.',tags:['Recall','Anomali']},
     async:{d:'Bedah tiga video: Deep RL untuk navigasi robot, pengantar clustering, k-means.',tags:['Deep RL','Elbow']},

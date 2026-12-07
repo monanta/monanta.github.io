@@ -36,8 +36,7 @@
 
   var tersedia = MK.filter(function (m) { return m.folder; }).length;
   document.getElementById('foot').innerHTML =
-    tersedia + ' dari ' + MK.length + ' mata kuliah sudah punya materi. ' +
-    'Menambah yang baru cukup lewat <code>daftar-matakuliah.js</code>.';
+    tersedia + ' dari ' + MK.length + ' mata kuliah sudah punya materi.';
 
   /* ---------- kartu ---------- */
   function esc(s) {

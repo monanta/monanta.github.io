@@ -75,24 +75,6 @@
     padding:40px 20px;text-align:center;color:var(--muted);
     border:1px dashed var(--line-strong);border-radius:var(--radius);margin-top:20px;
   }
-  .howto{margin-top:52px}
-  .howto summary{
-    cursor:pointer;font-weight:650;font-size:15px;padding:14px 18px;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    list-style:none;
-  }
-  .howto summary::-webkit-details-marker{display:none}
-  .howto summary::before{content:"＋ ";color:var(--accent);font-weight:800}
-  .howto[open] summary::before{content:"－ ";}
-  .howto[open] summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0}
-  .howto .inner{
-    background:var(--surface);border:1px solid var(--line);border-top:0;
-    border-radius:0 0 var(--radius) var(--radius);padding:4px 22px 20px;
-  }
-  .howto pre{
-    font-family:var(--mono);font-size:12.5px;background:var(--surface-2);
-    border:1px solid var(--line);border-radius:var(--radius-s);padding:13px 15px;overflow-x:auto;line-height:1.55;
-  }
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
   @media (max-width:720px){
     .wrap{padding:0 18px 70px}
@@ -114,7 +96,7 @@
 
   <header class="masthead">
     <h1>Materi Kuliah</h1>
-    <p id="tagline">Rangkuman, visualisasi interaktif, dan latihan soal — disusun ulang dari slide kuliah supaya lebih mudah dipahami dan diingat.</p>
+    <p id="tagline">Rangkuman, visualisasi, dan latihan soal yang disusun ulang dari slide kuliah.</p>
   </header>
 
   <div class="toolbar">
@@ -124,29 +106,6 @@
 
   <main id="list"></main>
 
-  <details class="howto">
-    <summary>Cara menambah mata kuliah baru</summary>
-    <div class="inner">
-      <p>Dua langkah saja, tidak perlu menyentuh berkas lain.</p>
-      <ol>
-        <li>Taruh folder materinya di dalam <code>kuliah/</code>, misalnya <code>kuliah/sains-dan-analisis-data/</code> dengan <code>index.html</code> di dalamnya.</li>
-        <li>Buka <code>daftar-matakuliah.js</code>, salin satu blok, lalu ubah isinya:</li>
-      </ol>
-<pre>{
-  folder: 'sains-dan-analisis-data',   // null bila materinya belum ada
-  kode: 'MIK226405',
-  nama: 'Sains dan Analisis Data',
-  sks: 3,
-  semester: 'Semester 1',
-  dosen: 'Nama pengampu',
-  ringkas: 'Satu kalimat tentang isinya.',
-  topik: ['Regresi', 'Visualisasi'],
-  statistik: { modul: 10, demo: 6, soal: 60 },
-  warna: 'hijau'                       // biru · jingga · ungu · hijau · merah
-}</pre>
-      <p style="margin-bottom:0">Kartunya langsung muncul, ikut tersaring oleh kotak pencarian, dan dikelompokkan menurut semester. Nilai <code>statistik</code> bebas: kuncinya ditampilkan apa adanya, jadi <code>{ bab: 12, latihan: 40 }</code> juga boleh.</p>
-    </div>
-  </details>
 
   <footer>
     <span id="foot"></span>

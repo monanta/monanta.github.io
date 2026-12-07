@@ -49,7 +49,7 @@
       <div class="lab-head"><span class="ic">&#9651;</span><h3>Lab 1 &mdash; Rasakan Bentuk Impurity</h3><span class="hint">geser komposisi node</span></div>
       <div class="lab-body" id="lab-imp"></div>
     </div>
-    <div class="note"><span class="tag">Yang harus kamu lihat</span>Geser slider ke <strong>0 YES</strong> dan ke <strong>10 YES</strong>: kedua ujung memberi impurity <strong>nol</strong>, karena node sudah murni &mdash; tidak peduli murni YES atau murni NO. Lalu geser ke <strong>5 YES</strong>: di situlah puncaknya. Kurvanya simetris, dan itulah sebabnya split yang menghasilkan dua anak sangat timpang biasanya lebih baik daripada split yang membelah rata.</div>
+    <div class="note"><span class="tag">Yang perlu diamati</span>Geser slider ke <strong>0 YES</strong> dan ke <strong>10 YES</strong>: kedua ujung memberi impurity <strong>nol</strong>, karena node sudah murni &mdash; tidak peduli murni YES atau murni NO. Lalu geser ke <strong>5 YES</strong>: di situlah puncaknya. Kurvanya simetris, dan itulah sebabnya split yang menghasilkan dua anak sangat timpang biasanya lebih baik daripada split yang membelah rata.</div>
 
     <h2 id="gini"><span class="num">3</span>Menghitung Gini di Data Nyata</h2>
     <p>Dataset Play Tennis versi soal ujian: 10 hari, empat atribut, dua kelas. Total <strong>7 YES : 3 NO</strong>, sehingga Gini induk = 1 &minus; (7/10)&sup2; &minus; (3/10)&sup2; = <strong>0,42</strong>.</p>
@@ -71,7 +71,7 @@
       <div class="lab-head"><span class="ic">&#931;</span><h3>Lab 2 &mdash; Kalkulator Gini Interaktif</h3><span class="hint">pilih node dan atribut</span></div>
       <div class="lab-body" id="lab-gini"></div>
     </div>
-    <div class="note warn"><span class="tag">Tiga jebakan yang paling sering memakan korban</span>
+    <div class="note warn"><span class="tag">Tiga jebakan yang sering terjadi</span>
       <ol style="margin-bottom:0">
         <li><strong>Lupa membobot.</strong> GI atribut bukan rata-rata biasa dari Gini anak, melainkan <strong>rata-rata berbobot</strong> jumlah data tiap anak. Lihat baris perhitungan di panel hitam pada lab di atas.</li>
         <li><strong>Salah arah.</strong> Gini <strong>terendah</strong> yang dipilih. Kalau soal menyebut <em>information gain</em>, yang dipilih justru yang <strong>tertinggi</strong> &mdash; keduanya menghasilkan atribut yang sama, hanya cara membacanya terbalik.</li>

@@ -44,13 +44,13 @@
       <div class="lab-body" id="lab-pipe"></div>
     </div>
 
-    <h2 id="leak"><span class="num">3</span>Jebakan Validasi yang Paling Mahal</h2>
+    <h2 id="leak"><span class="num">3</span>Jebakan Validasi</h2>
     <p>Ini bagian terpenting dari seluruh notebook, dan pelajaran yang paling mudah dibawa ke proyek lain. Penumpang bepergian dalam <strong>kelompok</strong>, dan anggota satu kelompok berbagi kabin, keluarga, serta perilaku. Kalau satu kelompok terbelah antara data latih dan data validasi, model praktis <strong>melihat jawabannya</strong>.</p>
     <div class="lab">
       <div class="lab-head"><span class="ic">&#9888;</span><h3>Lab 2 &mdash; Simulator Kebocoran Kelompok</h3><span class="hint">geser ukuran kelompok</span></div>
       <div class="lab-body" id="lab-leak"></div>
     </div>
-    <div class="note warn"><span class="tag">Cara mengenalinya di proyekmu sendiri</span>Kapan pun data punya <strong>unit yang lebih besar dari satu baris</strong> &mdash; pasien dengan banyak kunjungan, pengguna dengan banyak transaksi, kalimat dari satu dokumen, foto dari satu pasien &mdash; pembagian fold acak <strong>hampir pasti bocor</strong>. Pakai <code>GroupKFold</code> atau <code>StratifiedGroupKFold</code>, dan verifikasi dengan satu baris: hitung irisan grup antara train dan test. Di notebook ini hasilnya <code>0</code>.</div>
+    <div class="note warn"><span class="tag">Cara mengenalinya di proyek lain</span>Kapan pun data punya <strong>unit yang lebih besar dari satu baris</strong> &mdash; pasien dengan banyak kunjungan, pengguna dengan banyak transaksi, kalimat dari satu dokumen, foto dari satu pasien &mdash; pembagian fold acak <strong>hampir pasti bocor</strong>. Pakai <code>GroupKFold</code> atau <code>StratifiedGroupKFold</code>, dan verifikasi dengan satu baris: hitung irisan grup antara train dan test. Di notebook ini hasilnya <code>0</code>.</div>
 
     <h2 id="model"><span class="num">4</span>Perbandingan Model</h2>
     <p>Setiap model dievaluasi dengan <strong>fold yang sama persis</strong> agar perbandingannya adil, dan tiga model boosting diulang untuk <strong>tiga seed</strong>.</p>
@@ -59,7 +59,7 @@
       <div class="lab-body" id="lab-models"></div>
     </div>
     <div class="note"><span class="tag">Pola yang terbaca</span>Linear (0,790) &lt; bagging (0,798) &lt; boosting (0,806&ndash;0,814). Urutan ini <strong>persis teori Pertemuan 9B</strong>: boosting umumnya mengungguli bagging, dan keduanya mengungguli model linear pada data tabular yang hubungannya non-linear.</div>
-    <div class="note bad"><span class="tag">Temuan jujur yang wajib disebut saat presentasi</span><strong>Ensemble justru lebih rendah dari CatBoost sendirian</strong> &mdash; 0,8101 vs 0,8140. Merata-ratakan tiga model menarik turun anggota terbaiknya, sehingga yang disubmit adalah CatBoost tunggal. Ini bukan kegagalan; ini hasil eksperimen yang sah, dan <strong>jauh lebih bernilai daripada mengklaim &ldquo;ensemble selalu lebih baik&rdquo;</strong> ketika angkamu sendiri membantahnya.</div>
+    <div class="note bad"><span class="tag">Temuan yang perlu disebut saat presentasi</span><strong>Ensemble justru lebih rendah dari CatBoost sendirian</strong> &mdash; 0,8101 vs 0,8140. Merata-ratakan tiga model menarik turun anggota terbaiknya, sehingga yang disubmit adalah CatBoost tunggal. Ini bukan kegagalan; ini hasil eksperimen yang sah, dan <strong>jauh lebih bernilai daripada mengklaim &ldquo;ensemble selalu lebih baik&rdquo;</strong> ketika angkamu sendiri membantahnya.</div>
 
     <h2 id="revisi"><span class="num">5</span>Dua Catatan Revisi Kelompok 4</h2>
     <div class="tbl-wrap"><table class="tbl">
@@ -67,7 +67,7 @@
       <tr><td><strong>&ldquo;Seed averaging &rarr; seharusnya multiseed&rdquo;</strong></td><td><code>SEEDS = [42, 7, 2024]</code>. LightGBM, XGBoost dan CatBoost <strong>dilatih ulang penuh</strong> untuk tiap seed &times; tiap fold, lalu probabilitasnya dirata-rata: <code>oof[valid_idx] += predict_proba(...)/len(seeds)</code>. Jadi 3 seed &times; 5 fold = <strong>15 pelatihan per model</strong>.</td></tr>
       <tr><td><strong>&ldquo;Ensemble perlu diperjelas varian apa&rdquo;</strong></td><td>Varian yang dipakai: <strong>soft voting</strong> &mdash; rata-rata <em>probabilitas</em> (bukan label) dari <strong>LightGBM + XGBoost + CatBoost</strong>, lalu ambang 0,5. Random Forest, Gradient Boosting dan Logistic Regression <strong>sengaja dikeluarkan</strong> karena cenderung menarik turun rata-rata.</td></tr>
     </table></div>
-    <div class="note ok"><span class="tag">Kalimat siap pakai saat ditanya</span>&ldquo;Ensemble yang kami pakai adalah <strong>soft voting tanpa bobot</strong> atas probabilitas dari tiga implementasi gradient boosting &mdash; LightGBM, XGBoost dan CatBoost. Model yang lebih lemah kami keluarkan karena menurunkan rata-rata. Hasilnya 0,8101, <strong>masih di bawah CatBoost tunggal 0,8140</strong>, sehingga yang kami submit adalah CatBoost.&rdquo;</div>
+    <div class="note ok"><span class="tag">Kalimat untuk menjawab pertanyaan</span>&ldquo;Ensemble yang kami pakai adalah <strong>soft voting tanpa bobot</strong> atas probabilitas dari tiga implementasi gradient boosting &mdash; LightGBM, XGBoost dan CatBoost. Model yang lebih lemah kami keluarkan karena menurunkan rata-rata. Hasilnya 0,8101, <strong>masih di bawah CatBoost tunggal 0,8140</strong>, sehingga yang kami submit adalah CatBoost.&rdquo;</div>
 
     <h2 id="pelajaran"><span class="num">6</span>Checklist dari Umpan Balik Enam Kelompok</h2>
     <div class="grid g2">

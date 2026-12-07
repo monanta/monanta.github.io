@@ -41,21 +41,6 @@ window.KULIAH = {
       warna: 'biru'
     },
 
-    {
-      folder: 'pembelajaran-mesin-dan-aplikasinya',
-      kode: '',
-      nama: 'Pembelajaran Mesin dan Aplikasinya',
-      sks: null,
-      semester: 'Semester 1',
-      dosen: '',
-      ringkas: 'Materi setelah UTS (Pertemuan 8\u201314): k-NN, pohon keputusan, SVM, ensemble, clustering, deteksi fraud, sampai mini hackathon.',
-      topik: ['k-NN', 'Decision Tree', 'Gini & Entropi', 'SVM', 'Kernel Trick',
-              'Bagging', 'Boosting', 'AdaBoost', 'Random Forest', 'K-Means',
-              'Hierarchical', 'DBSCAN', 'Isolation Forest', 'Fraud Detection', 'Mini Hackathon'],
-      statistik: { modul: 10, demo: 26, soal: 101, kartu: 51 },
-      warna: 'merah'
-    },
-
     /* ---- Contoh entri untuk mata kuliah yang materinya belum dibuat.
             Hapus saja blok yang tidak Anda perlukan. ---- */
 

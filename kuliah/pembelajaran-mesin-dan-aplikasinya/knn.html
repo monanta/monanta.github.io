@@ -77,7 +77,7 @@
       <div class="lab-head"><span class="ic">&#9678;</span><h3>Lab 2 &mdash; Playground k-NN</h3><span class="hint">seret tanda &times;, klik untuk menambah titik</span></div>
       <div class="lab-body" id="lab-play"></div>
     </div>
-    <div class="note"><span class="tag">Tiga percobaan yang harus kamu lakukan</span>
+    <div class="note"><span class="tag">Tiga percobaan</span>
       <ol style="margin-bottom:0">
         <li>Pakai <strong>Dataset soal ujian</strong>, set k = 1 lalu k = 5. Perhatikan jawabannya tetap &minus;1 &mdash; itulah mengapa jawaban &minus;1 bisa disebut &ldquo;stabil&rdquo;.</li>
         <li>Nyalakan <strong>Batas keputusan</strong>, lalu geser k dari 1 ke 9. Lihat bagaimana batas yang semula bergerigi dan penuh kantong kecil berubah menjadi halus. Itulah wujud visual dari <em>bias-variance tradeoff</em>.</li>
@@ -118,7 +118,7 @@
       <div class="card" style="border-left:4px solid #c9643c"><h4>k terlalu kecil</h4><p>Prediksi <strong>sensitif terhadap noise</strong>. Pada k = 1, satu titik salah label di tempat yang salah sudah cukup membalik jawaban.</p></div>
       <div class="card" style="border-left:4px solid #0d7a74"><h4>k terlalu besar</h4><p>Lingkungan tetangga <strong>memuat titik dari kelas lain</strong>. Pada ekstremnya, prediksi hanya mengembalikan kelas mayoritas global dan sifat lokalnya hilang.</p></div>
     </div>
-    <div class="note ok"><span class="tag">Tiga argumen siap pakai di ujian</span>
+    <div class="note ok"><span class="tag">Tiga argumen untuk ujian</span>
       <ol style="margin-bottom:0"><li>k kecil &rarr; sensitif noise. k besar &rarr; tetangga lintas kelas.</li>
       <li>Pilih <strong>k ganjil</strong> pada masalah dua kelas agar tidak terjadi seri suara.</li>
       <li>Aturan praktis <strong>k &asymp; &radic;N</strong>; pembuktian formalnya lewat <strong>cross-validation</strong> atau <strong>leave-one-out</strong>.</li></ol></div>
