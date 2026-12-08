@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menulis Paper Ilmiah — Metodologi Riset AI</title>
+<meta name="description" content="Tesis adalah buku manual; paper adalah iklan premium. Reviewer tidak peduli berapa bulan Anda begadang. Mereka hanya bertanya: apa kontribusi algoritma ini untuk ilmu pengetahuan? Halaman ini membedah setiap bagian paper dari sudut pandang itu.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+</head>
+<body data-topic="paper">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Publikasi</div>
+      <h1>Menulis Naskah Publikasi AI</h1>
+      <p>Tesis adalah buku manual; paper adalah iklan premium. Reviewer tidak peduli berapa bulan Anda begadang. Mereka hanya bertanya: apa kontribusi algoritma ini untuk ilmu pengetahuan? Halaman ini membedah setiap bagian paper dari sudut pandang itu.</p>
+      <div class="meta"><span>Tesis → paper</span><span>Slicing vs salami</span><span>Abstrak 5 kalimat</span><span>Baseline</span><span>Ablation study</span><span>Diskusi 4 langkah</span><span>Desk rejection</span></div>
+    </div>
+
+<h2 id="tesis"><span class="num">1</span>Tesis vs Paper</h2>
+    <div class="grid g2">
+      <div class="card"><h4 style="margin-top:0">Tesis &mdash; buku manual</h4><p style="margin:0">Laporan pertanggungjawaban. Sejarah lengkap A sampai Z, tebal, detail, mencatat semua proses termasuk <em>trial and error</em>.</p></div>
+      <div class="card" style="border-left:4px solid var(--t)"><h4 style="margin-top:0">Paper &mdash; iklan premium</h4><p style="margin:0">Argumen persuasif. Ramping, hanya menonjolkan <strong>satu garis lurus eksperimen terbaik</strong>, dan difokuskan untuk &ldquo;menjual&rdquo; novelty kepada reviewer.</p></div>
+    </div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Aspek</th><th>Prosiding (konferensi)</th><th>Jurnal</th></tr></thead>
+      <tbody>
+        <tr><td>Tujuan</td><td>Proof of concept, temuan awal</td><td>Validasi komprehensif</td></tr>
+        <tr><td>Eksperimen</td><td>Cukup mengalahkan 1&ndash;2 baseline</td><td>Banyak SOTA terbaru, wajib uji robustness/ablation</td></tr>
+        <tr><td>Diskusi</td><td>&ldquo;Akurasi naik&rdquo; bisa lolos</td><td>Wajib penjelasan matematis/teoretis <em>mengapa</em> naik</td></tr>
+        <tr><td>Panjang</td><td>Biasanya 4&ndash;6 halaman</td><td>Biasanya &ge; 8 halaman</td></tr>
+      </tbody></table></div>
+
+    <h2 id="slicing"><span class="num">2</span>Slicing Tesis Tanpa Melanggar Etika</h2>
+    <figure class="fig"><svg viewBox="0 0 860 260" role="img" aria-label="Slicing yang etis dibanding salami slicing"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+      <defs><marker id="ar8" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--muted)"/></marker></defs>
+      <text x="20" y="22" font-size="13" font-weight="800" fill="var(--ok)">✓ SLICING YANG TEPAT</text>
+      <rect x="20" y="40" width="130" height="190" rx="12" fill="var(--surface-2)" stroke="var(--line-strong)"/><text x="85" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">1 tesis</text><text x="85" y="148" text-anchor="middle" font-size="12" fill="var(--muted)">komprehensif</text>
+      <path d="M152,100 H200" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar8)"/><path d="M152,170 H200" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar8)"/>
+      <rect x="204" y="52" width="210" height="88" rx="10" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="218" y="76" font-size="13" font-weight="800" fill="var(--ok)">Methodological slice</text><text x="218" y="98" font-size="12" fill="var(--ink)">modifikasi arsitektur,</text><text x="218" y="116" font-size="12" fill="var(--ink)">optimasi, fungsi loss baru</text>
+      <rect x="204" y="150" width="210" height="88" rx="10" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="218" y="174" font-size="13" font-weight="800" fill="var(--ok)">Application slice</text><text x="218" y="196" font-size="12" fill="var(--ink)">dunia nyata, robustness,</text><text x="218" y="214" font-size="12" fill="var(--ink)">error analysis</text>
+      <line x1="440" y1="20" x2="440" y2="244" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="466" y="22" font-size="13" font-weight="800" fill="var(--bad)">✗ SALAMI SLICING</text>
+      <rect x="466" y="40" width="110" height="190" rx="12" fill="var(--surface-2)" stroke="var(--line-strong)"/><text x="521" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">1 model</text><text x="521" y="148" text-anchor="middle" font-size="12" fill="var(--muted)">5 penyakit paru</text>
+      <path d="M578,135 H614" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar8)"/>
+      <g font-size="12" fill="var(--ink)"><rect x="618" y="40" width="226" height="34" rx="7" fill="var(--bad-soft)" stroke="var(--bad)"/><text x="630" y="62">Paper 1: deteksi TBC</text><rect x="618" y="79" width="226" height="34" rx="7" fill="var(--bad-soft)" stroke="var(--bad)"/><text x="630" y="101">Paper 2: deteksi pneumonia</text><rect x="618" y="118" width="226" height="34" rx="7" fill="var(--bad-soft)" stroke="var(--bad)"/><text x="630" y="140">Paper 3: deteksi bronkitis</text><rect x="618" y="157" width="226" height="34" rx="7" fill="var(--bad-soft)" stroke="var(--bad)"/><text x="630" y="179">Paper 4 &hellip;</text><rect x="618" y="196" width="226" height="34" rx="7" fill="var(--bad-soft)" stroke="var(--bad)"/><text x="630" y="218">Paper 5 &hellip; arsitektur sama</text></g>
+    </g></svg><figcaption>Seperti sosis salami yang diiris setipis mungkin agar terlihat banyak di piring. Kalau metodenya identik, editor akan melihat duplikasinya. Yang tepat: satu paper utama untuk kelima penyakit, lalu paper kedua dengan pertanyaan baru, misalnya degradasi performa model pada citra X-ray berderau dari rumah sakit daerah.</figcaption></figure>
+    <div class="note bad"><span class="tag">Salami slicing</span>Memecah data riset setipis mungkin tanpa kontribusi saintifik baru di setiap naskah, murni demi jumlah publikasi. Melanggar etika (redundansi literatur) dan berisiko di-<em>blacklist</em> penerbit.</div>
+
+    <h2 id="abstrak"><span class="num">3</span>Abstrak: Formula 5 Kalimat</h2>
+    <p>Abstrak adalah trailer film: maksimal sekitar 200 kata, <strong>tanpa sitasi dan rumus rumit</strong>, dan <strong>wajib ada angka</strong>. Ia harus bisa dipahami tanpa membaca isi paper.</p>
+    <ol class="steps">
+      <li><b>Context</b>Masalah nyata di domain ini.</li>
+      <li><b>The gap</b>Limitasi metode AI saat ini, misal akurat tetapi memorinya terlalu besar.</li>
+      <li><b>Proposed method</b>Arsitektur atau modifikasi yang Anda tawarkan.</li>
+      <li><b>Experimental setup</b>Dataset apa, melawan algoritma apa.</li>
+      <li><b>Results &amp; impact</b>Berapa persen peningkatannya, misal akurasi naik 4,5% dan waktu komputasi turun 20%.</li>
+    </ol>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9998;</span><h3>Alat &mdash; Perakit dan Pemeriksa Abstrak</h3><span class="hint">tulis dalam bahasa Inggris akademik</span></div>
+      <div class="lab-body" id="lab-abstract"></div>
+    </div>
+
+    <h2 id="intro"><span class="num">4</span>Introduction dan Scientific Claim</h2>
+    <div class="grid g3">
+      <div class="card"><h4 style="margin-top:0">Langsung ke urgensi</h4><p style="margin:0">Jangan mulai dengan &ldquo;Kecerdasan Artifisial adalah&hellip;&rdquo;.</p></div>
+      <div class="card"><h4 style="margin-top:0">Sintesis, bukan kliping</h4><p style="margin:0">Kelompokkan literatur secara kritis sampai terlihat lubang yang belum diteliti.</p></div>
+      <div class="card"><h4 style="margin-top:0">Scientific claim</h4><p style="margin:0">Di akhir introduction, tegaskan kontribusi teknis dalam bullet points.</p></div>
+    </div>
+    <div class="card"><h4 style="margin-top:0">Contoh: Lightweight CNN-Transformer for Lung Disease Classification on X-Ray Images</h4>
+      <p class="small" style="margin-bottom:6px">The main contributions of this paper are as follows:</p>
+      <ul style="margin:0"><li>We propose a <strong>lightweight CNN-Transformer</strong> for lung disease classification on chest X-ray images.</li>
+      <li>We add an <strong>attention block</strong> that strengthens small lesion features in the lung region.</li>
+      <li>We evaluate the model against <strong>noise, contrast variation, and cross-hospital image quality</strong> differences.</li>
+      <li>We demonstrate a <strong>4.5% accuracy improvement</strong> and a <strong>20% reduction in inference time</strong> compared with SOTA baselines.</li></ul></div>
+
+    <h2 id="metode"><span class="num">5</span>Metodologi dan Reproducibility</h2>
+    <p>Naskah AI yang baik bisa diulang oleh lab lain. Wajib mencantumkan:</p>
+    <div class="grid g3">
+      <div class="card"><h4 style="margin-top:0">Diagram arsitektur</h4><p style="margin:0">Visual model, bukan screenshot kode.</p></div>
+      <div class="card"><h4 style="margin-top:0">Alur preprocessing</h4><p style="margin:0">Tahapan runtut agar eksperimen bisa diulang.</p></div>
+      <div class="card"><h4 style="margin-top:0">Hyperparameter</h4><p style="margin:0">Learning rate, epoch, optimizer, batch size.</p></div>
+    </div>
+
+    <h2 id="baseline"><span class="num">6</span>Memilih Baseline</h2>
+    <p><strong>Baseline</strong> adalah model standar yang diakui luas untuk masalah di domain itu. Ia menjadi batas bawah pengukuran performa.</p>
+    <div class="grid g2">
+      <div class="card"><h4 style="margin-top:0">Relevansi waktu</h4><ul style="margin:0"><li><strong>Domain dinamis</strong> (generative AI, computer vision, NLP): maksimal 3 tahun terakhir.</li><li><strong>Domain moderat</strong> (reinforcement learning, time-series klasik): maksimal 5 tahun terakhir.</li></ul></div>
+      <div class="note bad" style="margin:16px 0"><span class="tag">Strawman baseline</span>Merancang model sederhana sendiri lalu menyebutnya baseline agar model usulan terlihat unggul jauh. Reviewer akan mengenalinya. Setiap baseline <strong>wajib disitasi</strong> dari publikasi peer-reviewed atau benchmark resmi (misal Papers with Code).</div>
+    </div>
+
+    <h2 id="ablation"><span class="num">7</span>Ablation Study</h2>
+    <p>Anda menambahkan modul attention, mengganti fungsi loss, dan menambah augmentasi sekaligus. Akurasi naik. Tapi modifikasi mana yang berjasa? <strong>Ablation study</strong> mencabut komponen satu per satu: kalau akurasi anjlok saat komponen dicabut, komponen itu terbukti penting. Kalau tetap sama, komponen itu hanya menambah beban komputasi.</p>
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9881;</span><h3>Alat &mdash; Baca Tabel Ablation</h3><span class="hint">studi kasus: CNN + Attention (A) + Augmentation (B) untuk deteksi TBC; ubah angkanya</span></div>
+      <div class="lab-body" id="lab-ablation"></div>
+    </div>
+
+    <h2 id="diskusi"><span class="num">8</span>Hasil dan Diskusi</h2>
+    <p><strong>Hasil</strong> adalah fakta objektif (tabel, confusion matrix, grafik). <strong>Diskusi</strong> adalah interpretasinya. Dilarang hanya menyalin angka tabel ke dalam paragraf.</p>
+    <ol class="steps">
+      <li><b>Itu hasil apa?</b>&ldquo;Model kami paling unggul pada kelas minoritas.&rdquo;</li>
+      <li><b>Dari mana hasil itu terlihat?</b>&ldquo;Berdasarkan confusion matrix pada Gambar 4&hellip;&rdquo;</li>
+      <li><b>Kok bisa begitu?</b>Rasionalisasi teoretis: &ldquo;Hal ini terjadi karena fungsi loss yang dimodifikasi memberi penalti lebih besar pada kesalahan di kelas minoritas&hellip;&rdquo;</li>
+      <li><b>Sejauh mana ini menyelesaikan gap?</b>&ldquo;Peningkatan ini mendukung penyelesaian masalah class imbalance yang menjadi limitasi penelitian sebelumnya, khususnya pada&hellip;&rdquo;</li>
+    </ol>
+    <div class="note warn"><span class="tag">Error analysis</span>Wajib membahas <em>mengapa model masih gagal pada data tertentu</em>. Membahas kelemahan secara logis adalah tanda kedewasaan saintifik.</div>
+
+    <h2 id="gaya"><span class="num">9</span>Aturan Gaya Penulisan</h2>
+    <div class="grid g2">
+      <div class="note ok" style="margin:0"><span class="tag">Lakukan</span><ul style="margin:0"><li>Pakai LaTeX bila penerbit mendukung; bila Word, pakai template resmi tanpa mengubah margin, font, atau spasi.</li><li>Kalimat pasif atau kata ganti &ldquo;we&rdquo;.</li><li>Gambar vektor (.pdf, .eps, .svg) agar tidak pecah saat diperbesar.</li><li>Deklarasikan penggunaan LLM untuk tata bahasa atau terjemahan di Acknowledgment bila disyaratkan.</li></ul></div>
+      <div class="note bad" style="margin:0"><span class="tag">Jangan</span><ul style="margin:0"><li>Hiperbola: &ldquo;sempurna&rdquo;, &ldquo;revolusioner&rdquo;. Pakai &ldquo;kompetitif&rdquo; atau &ldquo;signifikan&rdquo;.</li><li>Metafora dan bahasa sehari-hari.</li><li>Menyembunyikan atau memanipulasi hasil negatif.</li><li>Typo, atau kata berbahasa Indonesia yang tertinggal di naskah internasional.</li></ul></div>
+    </div>
+
+    <h2 id="desk"><span class="num">10</span>Desk Rejection</h2>
+    <p>Penolakan langsung oleh editor sebelum naskah sampai ke reviewer. Ibarat diusir dari depan pagar sebelum sempat masuk rumah. Biasanya bukan karena modelnya jelek, tetapi karena kecerobohan.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>#</th><th>Penyebab</th><th>Contoh</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Out of scope</strong></td><td>Topik tidak sesuai <em>aims &amp; scope</em> jurnal.</td></tr>
+        <tr><td>2</td><td><strong>Melanggar format</strong></td><td>Mengabaikan template resmi atau batas halaman.</td></tr>
+        <tr><td>3</td><td><strong>Similarity tinggi</strong></td><td>Skor Turnitin/iThenticate di atas toleransi, umumnya &gt; 15&ndash;20%.</td></tr>
+        <tr><td>4</td><td><strong>Zero novelty</strong></td><td>Abstrak dan introduction gagal menonjolkan gap dan kebaruan.</td></tr>
+        <tr><td>5</td><td><strong>Bahasa berantakan &amp; halusinasi AI</strong></td><td>Typo, kalimat bahasa daerah tertinggal, sisa prompt (&ldquo;As an AI, I conclude&hellip;&rdquo;), atau sitasi palsu.</td></tr>
+      </tbody></table></div>
+
+    <h2 id="ingat"><span class="num">11</span>Kartu Ingatan</h2>
+    <div id="fc"></div>
+    <h2 id="kuis"><span class="num">12</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah bisa menulis abstrak 5 kalimat dan membaca tabel ablation?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="publikasi.html"><span>Sebelumnya</span>&larr; Publikasi Ilmiah</a><a class="next" href="peer-review.html"><span>Berikutnya</span>Peer-Review &rarr;</a></div>
+<footer class="ft">Sumber: materi <em>Metodologi Riset Kecerdasan Artifisial</em> oleh Andi Dharmawan.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/lab.js"></script>
+<script>
+MR.init('paper');
+document.addEventListener('DOMContentLoaded',()=>{
+LAB.abstract('lab-abstract');
+  LAB.ablation('lab-ablation');
+  MR.cards('fc',[
+    {q:'Apa beda tesis dan paper?',a:'Tesis: laporan lengkap A&ndash;Z termasuk trial and error. Paper: argumen ramping yang menonjolkan satu garis eksperimen terbaik untuk menjual novelty.'},
+    {q:'Apa itu salami slicing?',a:'Memecah riset setipis mungkin tanpa kontribusi baru di tiap naskah, demi jumlah publikasi. Pelanggaran etika publikasi.'},
+    {q:'Apa dua jenis slice yang etis?',a:'Methodological slice (modifikasi arsitektur/algoritma/loss) dan domain/application slice (implementasi nyata, robustness, error analysis).'},
+    {q:'Apa lima kalimat abstrak?',a:'Context, gap, proposed method, experimental setup, results &amp; impact (dengan angka).'},
+    {q:'Apa itu strawman baseline?',a:'Baseline yang sengaja dibuat lemah agar model usulan terlihat unggul. Setiap baseline wajib disitasi dari publikasi atau benchmark resmi.'},
+    {q:'Apa tujuan ablation study?',a:'Membuktikan kontribusi tiap komponen dengan mencabutnya satu per satu, mencegah efek black box.'},
+    {q:'Apa empat langkah menulis diskusi?',a:'Itu hasil apa? Dari mana terlihat? Kok bisa begitu? Sejauh mana menyelesaikan gap?'},
+    {q:'Sebutkan lima penyebab desk rejection.',a:'Out of scope, melanggar format, similarity tinggi, zero novelty, bahasa berantakan/halusinasi AI.'},
+  ]);
+  MR.quiz('kuis',[
+    {q:'Tabel ablation: utuh 90,1; tanpa A 89,9; tanpa B 85,0. Kesimpulan yang tepat?',opts:['A paling berkontribusi','B paling berkontribusi; A hampir tidak berpengaruh','Keduanya sama penting','Tidak bisa disimpulkan'],a:1,
+     exp:'Mencabut B menurunkan 5,1 poin, mencabut A hanya 0,2. <strong>B</strong> yang berjasa; A perlu dipertanyakan karena hanya menambah komputasi.'},
+    {q:'Mana yang <strong>tidak boleh</strong> ada di abstrak?',opts:['Angka peningkatan','Nama dataset','Sitasi &ldquo;[12]&rdquo; dan rumus loss','Nama metode usulan'],a:2,
+     exp:'Abstrak harus berdiri sendiri: <strong>tanpa sitasi dan rumus rumit</strong>, tetapi wajib ada angka.'},
+    {q:'Baseline untuk riset NLP tahun 2026 sebaiknya berasal dari...',opts:['Paper tahun 2015','Maksimal 3 tahun terakhir, tersitasi','Model buatan sendiri tanpa rujukan','Tidak perlu baseline'],a:1,
+     exp:'NLP termasuk <strong>domain dinamis</strong>: baseline maksimal 3 tahun terakhir dan wajib disitasi.'},
+    {q:'Paragraf diskusi &ldquo;Akurasi model usulan 91,2%, baseline 88,4%, selisih 2,8%&rdquo; kurang karena...',opts:['Terlalu pendek','Hanya menyalin angka tabel tanpa menjelaskan mengapa dan kaitannya dengan gap','Memakai persen','Tidak menyebut dataset'],a:1,
+     exp:'Diskusi harus menjawab <strong>kok bisa begitu</strong> dan <strong>sejauh mana gap terselesaikan</strong>.'},
+    {q:'Naskah ditolak editor dalam 3 hari tanpa komentar reviewer karena topiknya tentang robotika, padahal jurnalnya tentang NLP. Penyebabnya?',opts:['Zero novelty','Out of scope','Similarity tinggi','Major revision'],a:1,
+     exp:'Itu <strong>out of scope</strong>, salah kamar. Baca aims &amp; scope sebelum submit.'},
+  ]);
+});
+</script>
+</body>
+</html>

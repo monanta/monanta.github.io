@@ -49,6 +49,18 @@ window.KULIAH = {
       warna: 'hijau'
     },
 
+    {
+      folder: 'metodologi-riset-kecerdasan-artifisial',
+      kode: '',
+      nama: 'Metodologi Riset Kecerdasan Artifisial',
+      bidang: 'Kecerdasan Artifisial',
+      ringkas: 'Menyusun proposal riset AI Bab 1–4, mengelola sitasi, lalu menulis paper dan menghadapi peer-review.',
+      topik: ['Rumusan Masalah', 'Tinjauan Pustaka', 'SOTA', 'Desain Eksperimen', 'Data Leakage',
+              'Mendeley', 'h-index', 'Jurnal Predator', 'Abstrak', 'Ablation Study', 'Rebuttal'],
+      statistik: { topik: 10, alat: 13, soal: 58, kartu: 54 },
+      warna: 'merah'
+    },
+
     /* ---- Materi yang sedang disiapkan. ---- */
 
     {
@@ -70,7 +82,7 @@ window.KULIAH = {
       ringkas: 'Metode analisis data dan penarikan kesimpulan dari data.',
       topik: ['Analisis Data', 'Statistika'],
       statistik: null,
-      warna: 'merah'
+      warna: 'jingga'
     },
 
     {

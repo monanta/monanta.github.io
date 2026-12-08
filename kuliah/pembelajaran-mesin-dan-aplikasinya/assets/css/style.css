@@ -152,6 +152,7 @@ html[data-theme="dark"] .btn{color:#0e1016}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:var(--surface);color:var(--t-dark);border:1px solid var(--t)}
+html[data-theme="dark"] .btn.ghost{color:var(--t-dark)}
 .btn.grey{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}

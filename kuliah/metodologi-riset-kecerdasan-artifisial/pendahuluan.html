@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bab 1 Pendahuluan — Metodologi Riset AI</title>
+<meta name="description" content="Bab 1 menentukan arah seluruh riset. Latar belakangnya meyakinkan pembaca bahwa masalah ini penting dan belum terselesaikan; rumusan masalahnya menetapkan metrik yang nanti diuji; tujuannya harus menjawab rumusan itu secara setara.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+</head>
+<body data-topic="bab1">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Proposal · Bab 1</div>
+      <h1>Pendahuluan: Kompas Riset</h1>
+      <p>Bab 1 menentukan arah seluruh riset. Latar belakangnya meyakinkan pembaca bahwa masalah ini penting dan belum terselesaikan; rumusan masalahnya menetapkan metrik yang nanti diuji; tujuannya harus menjawab rumusan itu secara setara.</p>
+      <div class="meta"><span>Piramida terbalik</span><span>Tools SOTA</span><span>Rumusan masalah</span><span>Batasan</span><span>Tujuan & manfaat</span></div>
+    </div>
+
+<h2 id="struktur"><span class="num">1</span>Struktur Bab 1</h2>
+    <div class="grid g4">
+      <div class="card"><h4 style="margin-top:0">1.1 Latar belakang</h4><p class="small" style="margin:0">Dari kondisi ideal turun ke celah riset.</p></div>
+      <div class="card"><h4 style="margin-top:0">1.2 Rumusan masalah</h4><p class="small" style="margin:0">Pernyataan celah yang terukur.</p></div>
+      <div class="card"><h4 style="margin-top:0">1.3 Batasan masalah</h4><p class="small" style="margin:0">Dataset, algoritma, dan yang tidak dievaluasi.</p></div>
+      <div class="card"><h4 style="margin-top:0">1.4&ndash;1.5 Tujuan & manfaat</h4><p class="small" style="margin:0">Aktivitas + target; kegunaan bagi pengguna.</p></div>
+    </div>
+    <p class="small">Batasan diletakkan <strong>sebelum</strong> tujuan, supaya pembaca tahu batas ekspektasi eksperimen sebelum membaca targetnya.</p>
+
+    <h2 id="piramida"><span class="num">2</span>Latar Belakang: Piramida Terbalik</h2>
+    <p>Latar belakang disusun dari makro ke mikro. Setiap lapisan mempersempit fokus sampai hanya tersisa satu celah yang akan Anda isi.</p>
+    <figure class="fig"><svg viewBox="0 0 760 330" role="img" aria-label="Piramida terbalik latar belakang"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+      <polygon points="20,10 740,10 668,70 92,70" fill="var(--t)" opacity=".95"/><text x="380" y="36" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">1 · Idealita</text><text x="380" y="57" text-anchor="middle" font-size="12.5" fill="#fff">kondisi ideal yang diharapkan di domain AI ini</text>
+      <polygon points="96,76 664,76 592,136 168,136" fill="var(--t)" opacity=".8"/><text x="380" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2 · Masalah riil</text><text x="380" y="123" text-anchor="middle" font-size="12.5" fill="#fff">fakta dan kendala teknis di lapangan</text>
+      <polygon points="172,142 588,142 516,202 244,202" fill="var(--t)" opacity=".65"/><text x="380" y="168" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">3 · State of the art</text><text x="380" y="189" text-anchor="middle" font-size="12.5" fill="#fff">solusi terkini peneliti global</text>
+      <polygon points="248,208 512,208 440,268 320,268" fill="var(--warn)"/><text x="380" y="236" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">4 · The gap</text><text x="380" y="256" text-anchor="middle" font-size="12" fill="#fff">celah yang belum terisi</text>
+      <rect x="300" y="282" width="160" height="40" rx="10" fill="var(--ok)"/><text x="380" y="307" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">5 · Proposed solution</text>
+      <text x="20" y="300" font-size="12.5" fill="var(--muted)">makro → mikro</text>
+      <text x="740" y="300" text-anchor="end" font-size="12.5" fill="var(--muted)">ide teknis Anda</text>
+    </g></svg><figcaption>Di Bab 1, SOTA hanya dibahas di level makro: tren solusi dan kelemahannya secara umum. Pembedahan detail tiap paper adalah tugas Bab 2. Begitu urgensinya terbukti, berhenti.</figcaption></figure>
+    <div class="note"><span class="tag">Contoh alur satu paragraf per lapisan</span>
+      <strong>Idealita:</strong> sistem pemantauan malam hari semestinya mendeteksi pejalan kaki secara real-time apa pun cuacanya. <strong>Masalah riil:</strong> kamera RGB buta di malam hari; kamera termal jadi andalan, tetapi citranya berderau. <strong>SOTA:</strong> detektor satu tahap seperti YOLOv8 cepat, sedangkan detektor dua tahap lebih akurat tetapi lambat. <strong>Gap:</strong> belum ada detektor yang tetap cepat sekaligus stabil pada citra termal berderau tinggi. <strong>Solusi:</strong> menambahkan spatial attention ke YOLOv8.</div>
+
+    <h2 id="tools"><span class="num">3</span>Alat Bantu Mencari SOTA</h2>
+    <div class="grid g2">
+      <div class="card"><ul style="margin:0">
+        <li><strong>Eksplorasi:</strong> Perplexity, SciSpace, Elicit</li>
+        <li><strong>Validasi sitasi:</strong> Scite.ai (apakah paper itu didukung atau dibantah paper lain)</li>
+        <li><strong>Pemetaan literatur:</strong> Connected Papers, Research Rabbit</li>
+        <li><strong>Bibliometrik:</strong> VOSviewer, Publish or Perish</li>
+        <li><strong>Manajer referensi:</strong> Mendeley, Zotero</li></ul></div>
+      <div class="note bad" style="margin:16px 0"><span class="tag">Peringatan AI generatif</span>
+        <strong>Halusinasi sitasi sering terjadi.</strong> Model bahasa bisa mengarang judul, penulis, bahkan DOI yang terlihat meyakinkan.
+        <ul style="margin:6px 0 0"><li>Jangan menyalin sitasi mentah dari AI.</li><li>Validasi di IEEE Xplore, Scopus, ACM, dan basis data sejenis.</li><li>Wajib membaca paper aslinya.</li></ul></div>
+    </div>
+
+    <h2 id="rumusan"><span class="num">4</span>Rumusan Masalah</h2>
+    <div class="grid g2">
+      <div class="card"><ul style="margin:0">
+        <li>Ditulis sebagai <strong>pernyataan</strong>, bukan pertanyaan. Rumusan masalah adalah <em>problem statement</em>, bukan <em>research question</em>.</li>
+        <li>Isinya <strong>gap antara kondisi ideal dan performa metode saat ini</strong>.</li>
+        <li>Ia <strong>menentukan arah eksperimen dan metrik evaluasi</strong>. Metrik yang disebut di sini akan muncul lagi sebagai target di Bab 4.</li></ul></div>
+      <div class="card"><h4 style="margin-top:0">Anatomi contoh yang baik</h4>
+        <p style="margin:0;font-size:14.5px">&ldquo;Meskipun algoritma <mark>YOLOv8</mark> unggul dalam kecepatan inferensi, metode ini memiliki <mark>tingkat False Negative yang tinggi</mark> (tercermin dari <mark>F1-Score yang turun hingga di bawah 60%</mark>) ketika <mark>memproses citra termal dengan derau tinggi di malam hari</mark>, sehingga <mark>sistem rentan gagal mendeteksi objek secara real-time</mark>.&rdquo;</p>
+        <p class="small" style="margin:8px 0 0">Yang disorot: metode SOTA, kelemahan, bukti terukur, kondisi, dampak.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9998;</span><h3>Alat &mdash; Perakit Rumusan Masalah dan Tujuan</h3><span class="hint">ganti isinya dengan topik Anda</span></div>
+      <div class="lab-body" id="lab-problem"></div>
+    </div>
+
+    <h3>Pernyataan atau bukan?</h3>
+    <p>Tentukan mana yang layak menjadi rumusan masalah.</p>
+    <div id="sort-rumusan"></div>
+
+    <h2 id="batasan"><span class="num">5</span>Batasan Masalah</h2>
+    <div class="grid g3">
+      <div class="card"><h4 style="margin-top:0">Dataset</h4><p style="margin:0">Data spesifik yang dipakai. Contoh: hanya dataset citra termal FLIR beresolusi 640&times;512.</p></div>
+      <div class="card"><h4 style="margin-top:0">Algoritma</h4><p style="margin:0">Model yang dikembangkan dan baseline pembandingnya.</p></div>
+      <div class="card"><h4 style="margin-top:0">Limitasi eksperimen</h4><p style="margin:0">Yang <strong>tidak</strong> dievaluasi. Contoh: fokus pada akurasi deteksi, tidak mengukur konsumsi daya perangkat keras.</p></div>
+    </div>
+
+    <h2 id="tujuan"><span class="num">6</span>Tujuan Harus Setara dengan Masalah</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th style="width:22%">Komponen</th><th>Isi</th></tr></thead>
+      <tbody>
+        <tr><td>Rumusan masalah</td><td>&ldquo;&hellip;memiliki tingkat False Negative yang tinggi (tercermin dari <strong>F1-Score</strong> yang turun hingga di bawah 60%) ketika memproses citra termal berderau tinggi di malam hari&hellip;&rdquo;</td></tr>
+        <tr class="hi"><td>Tujuan penelitian</td><td>&ldquo;Menurunkan tingkat False Negative dan meningkatkan <strong>F1-Score</strong> pada klasifikasi citra termal malam hari <em>(target)</em> melalui integrasi mekanisme Spatial Attention pada arsitektur YOLOv8 <em>(aktivitas)</em>.&rdquo;</td></tr>
+      </tbody></table></div>
+    <div class="note"><span class="tag">Formula tujuan</span><strong>Aktivitas teknis (metode) + target terukur (hasil).</strong> Kalau masalahnya F1-Score rendah, tujuannya harus menaikkan F1-Score, bukan &ldquo;membangun aplikasi deteksi&rdquo;.</div>
+
+    <h2 id="manfaat"><span class="num">7</span>Manfaat Penelitian</h2>
+    <p>Fokus pada kegunaan nyata yang dirasakan <strong>pengguna akhir</strong> ketika sistem diterapkan. Ditulis formal dan lugas dalam satu kesatuan, tanpa perlu dipecah menjadi &ldquo;manfaat teoretis&rdquo; dan &ldquo;manfaat praktis&rdquo;.</p>
+    <div class="quote">Menghasilkan sistem penglihatan komputer malam hari yang tangguh terhadap derau visual, sehingga pengguna dapat meminimalkan alarm palsu dan merespons potensi ancaman dengan presisi tinggi.</div>
+
+    <h2 id="ingat"><span class="num">8</span>Kartu Ingatan</h2>
+    <div id="fc"></div>
+    <h2 id="kuis"><span class="num">9</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah bisa menulis rumusan masalah sebagai pernyataan terukur?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="riset-ai.html"><span>Sebelumnya</span>&larr; Hakikat Riset AI</a><a class="next" href="tinjauan-pustaka.html"><span>Berikutnya</span>Bab 2 Tinjauan Pustaka &rarr;</a></div>
+<footer class="ft">Sumber: materi <em>Metodologi Riset Kecerdasan Artifisial</em> oleh Andi Dharmawan.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/lab.js"></script>
+<script>
+MR.init('bab1');
+document.addEventListener('DOMContentLoaded',()=>{
+LAB.problem('lab-problem');
+  LAB.sorter('sort-rumusan',['Layak','Belum layak'],[
+    {t:'&ldquo;Bagaimana cara meningkatkan akurasi deteksi objek pada citra termal?&rdquo;',a:1,why:'Berbentuk <strong>pertanyaan</strong> dan tidak menyebut metode, kelemahan, atau angka.'},
+    {t:'&ldquo;Meskipun BERT-base mencapai F1 0,91 pada ulasan berbahasa Inggris, performanya turun ke 0,68 pada ulasan berbahasa Indonesia yang bercampur bahasa daerah, sehingga analisis sentimen lokal tidak andal.&rdquo;',a:0,why:'Ini layak: ada metode, kondisi, bukti terukur, dan dampak.'},
+    {t:'&ldquo;Penelitian ini membangun aplikasi Android untuk klasifikasi penyakit daun.&rdquo;',a:1,why:'Itu deskripsi <strong>proyek</strong>, bukan celah ilmiah. Tidak ada metode pembanding atau kelemahan yang diukur.'},
+    {t:'&ldquo;Detektor berbasis CNN yang ada mencapai mAP 72% pada citra drone siang hari, tetapi turun menjadi 41% pada citra berkabut, sehingga pemantauan lahan pada musim hujan sering gagal.&rdquo;',a:0,why:'Ini layak: pernyataan, ada angka pembanding, kondisi, dan dampak.'},
+    {t:'&ldquo;Deep learning adalah cabang AI yang sedang berkembang pesat.&rdquo;',a:1,why:'Kalimat ensiklopedis, bukan masalah. Tidak ada gap sama sekali.'},
+  ]);
+  MR.cards('fc',[
+    {q:'Apa lima lapisan piramida terbalik latar belakang?',a:'Idealita &rarr; masalah riil &rarr; state of the art &rarr; the gap &rarr; proposed solution.'},
+    {q:'Rumusan masalah: pertanyaan atau pernyataan?',a:'Pernyataan (problem statement). Isinya gap antara kondisi ideal dan performa metode saat ini, sebaiknya dengan bukti terukur.'},
+    {q:'Apa saja isi batasan masalah?',a:'Dataset spesifik, algoritma yang dikembangkan beserta baseline, dan limitasi eksperimen (apa yang tidak dievaluasi).'},
+    {q:'Apa formula tujuan penelitian?',a:'Aktivitas teknis (metode) + target terukur (hasil). Tujuan harus setara dan langsung menjawab rumusan masalah.'},
+    {q:'Kenapa sitasi dari AI generatif berbahaya?',a:'Sering halusinasi: judul, penulis, atau DOI dikarang. Validasi di basis data resmi dan baca paper aslinya.'},
+    {q:'Seberapa detail SOTA di Bab 1?',a:'Makro: tren solusi dan klaim kelemahan secara umum, cukup untuk membuktikan urgensi. Pembedahan detail di Bab 2.'},
+  ]);
+  MR.quiz('kuis',[
+    {q:'Rumusan masalah menyebut &ldquo;mAP turun di bawah 40% pada citra berkabut&rdquo;. Tujuan mana yang setara?',opts:['Membangun aplikasi deteksi kendaraan berbasis web','Meningkatkan mAP pada citra berkabut melalui modul dehazing terintegrasi pada detektor','Mempelajari sejarah deteksi objek','Mengurangi konsumsi daya perangkat'],a:1,
+     exp:'Tujuan harus menyasar <strong>metrik yang sama</strong> (mAP) pada <strong>kondisi yang sama</strong> (berkabut), dengan aktivitas teknis yang jelas.'},
+    {q:'Di bagian mana kalimat &ldquo;Penelitian ini tidak mengevaluasi konsumsi daya pada perangkat keras&rdquo; ditempatkan?',opts:['Latar belakang','Rumusan masalah','Batasan masalah','Manfaat'],a:2,
+     exp:'Itu <strong>limitasi eksperimen</strong>, bagian dari batasan masalah.'},
+    {q:'Mengapa batasan masalah diletakkan sebelum tujuan?',opts:['Karena aturan format saja','Agar pembaca tahu batas ekspektasi eksperimen sebelum membaca target','Agar bab lebih panjang','Karena tujuan tidak penting'],a:1,
+     exp:'Batasan memberi kejelasan tentang lingkup eksperimen, sehingga target di tujuan dibaca dalam konteks yang benar.'},
+    {q:'Lapisan piramida terbalik yang langsung mendahului proposed solution adalah...',opts:['Idealita','Masalah riil','State of the art','The gap'],a:3,
+     exp:'<strong>The gap</strong>. Solusi Anda adalah penawaran teknis untuk mengisi celah itu.'},
+    {q:'Anda menemukan sitasi menarik dari chatbot AI. Langkah yang benar adalah...',opts:['Langsung masukkan ke daftar pustaka','Cari dan validasi di basis data resmi, lalu baca paper aslinya','Ubah sedikit formatnya','Tanyakan ulang ke chatbot apakah benar'],a:1,
+     exp:'Chatbot bisa berhalusinasi sitasi. Validasi di IEEE, Scopus, ACM, dan sejenisnya, lalu <strong>baca paper aslinya</strong>.'},
+  ]);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metodologi Riset Kecerdasan Artifisial — Materi Interaktif</title>
+<meta name="description" content="Cara menyusun proposal riset AI dari Bab 1 sampai Bab 4, mengelola sitasi, lalu mengubah hasilnya menjadi paper yang lolos peer-review. Tiap topik berisi ringkasan, contoh yang benar dan yang salah, alat bantu interaktif, dan kuis.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+</head>
+<body data-topic="index">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Materi Belajar Terbuka</div>
+      <h1>Metodologi Riset Kecerdasan Artifisial</h1>
+      <p>Cara menyusun proposal riset AI dari Bab 1 sampai Bab 4, mengelola sitasi, lalu mengubah hasilnya menjadi paper yang lolos peer-review. Tiap topik berisi ringkasan, contoh yang benar dan yang salah, alat bantu interaktif, dan kuis.</p>
+      <div class="meta"><span>10 topik</span><span>13 alat interaktif</span><span>58 soal · 54 kartu</span><span>Berjalan tanpa internet</span></div>
+    </div>
+
+<div class="progwrap">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <strong style="font-size:15px">Progres</strong>
+        <span class="small" id="progtxt" style="margin-left:auto">0 dari 10 materi</span>
+      </div>
+      <div class="progbar"><i id="progbar"></i></div>
+      <p class="small" style="margin:0">Tersimpan otomatis di browser ini. Tandai materi sebagai selesai lewat tombol di bawah tiap halaman.</p>
+    </div>
+
+    <h2 id="materi"><span class="num">1</span>Peta Materi</h2>
+    <p class="lead">Urutannya mengikuti perjalanan sebuah riset: memahami apa itu riset AI, menulis proposal bab demi bab, menyiapkan perkakas, lalu menerbitkan hasilnya.</p>
+    <div class="tiles" id="tiles"></div>
+
+    <h2 id="benang"><span class="num">2</span>Satu Benang Merah</h2>
+    <p>Setiap bab proposal menjawab satu pertanyaan, dan jawabannya harus nyambung ke bab berikutnya. Paper nanti memadatkan keempat jawaban itu menjadi satu argumen.</p>
+    <figure class="fig"><svg viewBox="0 0 900 300" role="img" aria-label="Benang merah Bab 1 sampai Bab 4 menuju paper"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+      <defs><marker id="ar0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--muted)"/></marker></defs>
+      <rect x="10" y="20" width="200" height="104" rx="12" fill="#0d7a74"/><text x="110" y="50" text-anchor="middle" font-size="12" fill="#fff" opacity=".85" font-weight="700">BAB 1 · PENDAHULUAN</text><text x="110" y="78" text-anchor="middle" font-size="15.5" fill="#fff" font-weight="700">Kenapa penting?</text><text x="110" y="104" text-anchor="middle" font-size="12" fill="#fff">masalah → gap → tujuan</text>
+      <rect x="240" y="20" width="200" height="104" rx="12" fill="#3c7a34"/><text x="340" y="50" text-anchor="middle" font-size="12" fill="#fff" opacity=".85" font-weight="700">BAB 2 · TINJAUAN PUSTAKA</text><text x="340" y="78" text-anchor="middle" font-size="15.5" fill="#fff" font-weight="700">Di mana posisi kita?</text><text x="340" y="104" text-anchor="middle" font-size="12" fill="#fff">bedah SOTA terdekat</text>
+      <rect x="470" y="20" width="200" height="104" rx="12" fill="#4a4bb5"/><text x="570" y="50" text-anchor="middle" font-size="12" fill="#fff" opacity=".85" font-weight="700">BAB 3 · DASAR TEORI</text><text x="570" y="78" text-anchor="middle" font-size="15.5" fill="#fff" font-weight="700">Teori apa yang dipakai?</text><text x="570" y="104" text-anchor="middle" font-size="12" fill="#fff">rumus untuk semua di Bab 4</text>
+      <rect x="700" y="20" width="190" height="104" rx="12" fill="#9a6212"/><text x="795" y="50" text-anchor="middle" font-size="12" fill="#fff" opacity=".85" font-weight="700">BAB 4 · METODE</text><text x="795" y="78" text-anchor="middle" font-size="15.5" fill="#fff" font-weight="700">Cara membuktikan?</text><text x="795" y="104" text-anchor="middle" font-size="12" fill="#fff">skenario + metrik target</text>
+      <line x1="212" y1="72" x2="236" y2="72" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar0)"/><line x1="442" y1="72" x2="466" y2="72" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar0)"/><line x1="672" y1="72" x2="696" y2="72" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar0)"/>
+      <path d="M110,126 V170 H450 M340,126 V170 M570,126 V170 M795,126 V170 H450 V198" fill="none" stroke="var(--line-strong)" stroke-width="2" marker-end="url(#ar0)"/>
+      <rect x="300" y="202" width="300" height="78" rx="12" fill="#a63a31"/><text x="450" y="230" text-anchor="middle" font-size="12" fill="#fff" opacity=".85" font-weight="700">PAPER ILMIAH</text><text x="450" y="256" text-anchor="middle" font-size="15.5" fill="#fff" font-weight="700">Apa kontribusinya?</text>
+      <text x="620" y="236" font-size="12.5" fill="var(--muted)">satu garis eksperimen terbaik,</text><text x="620" y="254" font-size="12.5" fill="var(--muted)">dijual sebagai novelty ke reviewer</text>
+      <text x="280" y="236" text-anchor="end" font-size="12.5" fill="var(--muted)">tesis = laporan lengkap A–Z</text><text x="280" y="254" text-anchor="end" font-size="12.5" fill="var(--muted)">paper = argumen yang ramping</text>
+    </g></svg><figcaption>Kalau metrik yang disebut di rumusan masalah (Bab 1) tidak muncul lagi sebagai target di Bab 4, atau rumus yang dipakai di Bab 4 tidak dijelaskan di Bab 3, benangnya putus. Pembaca dan penguji paling cepat menemukan cacat di sambungan-sambungan ini.</figcaption></figure>
+
+    <h2 id="roadmap"><span class="num">3</span>Perjalanan Tugas Akhir Magister</h2>
+    <ol class="steps">
+      <li><b>Proposal</b>Bab 1&ndash;4: masalah, posisi riset, teori, dan rancangan eksperimen.</li>
+      <li><b>Seminar</b>Proposal dipresentasikan dan dikritisi sebelum eksperimen utama.</li>
+      <li><b>Publikasi</b>Hasil diringkas menjadi paper dan dikirim ke jurnal atau konferensi. Banyak program menjadikannya syarat ujian.</li>
+      <li><b>Ujian tesis</b>Naskah lengkap dipertahankan di depan penguji.</li>
+      <li><b>Lulus</b>Dengan kontribusi ilmu yang terdokumentasi.</li>
+    </ol>
+    <div class="note"><span class="tag">Cara memakai situs ini</span>Kalau sedang menulis proposal, mulai dari <a href="pendahuluan.html">Pendahuluan</a> dan pakai alat perakit rumusan masalahnya. Kalau sedang menyiapkan paper, langsung ke <a href="menulis-paper.html">Menulis Paper</a> dan <a href="peer-review.html">Peer-Review</a>. Untuk menguji diri, buka <a href="latihan.html">Latihan</a>.</div>
+
+    <h2 id="siap"><span class="num">4</span>Tes Awal</h2>
+    <p>Enam pertanyaan lintas materi. Hasilnya menunjukkan bagian mana yang perlu dibaca lebih dulu.</p>
+    <div id="pretest"></div>
+
+    <footer class="ft">Sumber: materi <em>Metodologi Riset Kecerdasan Artifisial</em> oleh Andi Dharmawan.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/lab.js"></script>
+<script>
+MR.init('index');
+document.addEventListener('DOMContentLoaded',()=>{
+const meta={
+    riset:{d:'Discovery, invention, innovation; apa bedanya riset AI dengan riset IT umum; level tesis S1–S3.',tags:['Novelty','KKNI']},
+    bab1:{d:'Latar belakang piramida terbalik, rumusan masalah sebagai pernyataan, dan tujuan yang setara.',tags:['Gap','Inti']},
+    bab2:{d:'Lingkaran konsentris, sintesis bukan sinopsis, dan matriks perbandingan.',tags:['SOTA','Inti']},
+    bab3:{d:'Aturan benang merah dengan Bab 4, kedalaman teori level magister, dan penulisan rumus.',tags:['Rumus','Sumber']},
+    bab4:{d:'Analisis kebutuhan, bagan alir, skenario eksperimen, serta validasi vs pengujian vs evaluasi.',tags:['Leakage','Inti']},
+    alat:{d:'Membersihkan metadata sitasi di Mendeley dan membangun dokumen dengan Styles di Word.',tags:['DOI','RIS','Heading']},
+    publikasi:{d:'Penerbit vs pengindeks, metrik jurnal dan penulis, jurnal predator, jadwal mundur.',tags:['h-index','Q1–Q4']},
+    paper:{d:'Dari tesis ke paper, abstrak 5 kalimat, baseline, ablation study, diskusi, desk rejection.',tags:['Ablation','Inti']},
+    review:{d:'Memilih jurnal, cover letter, siklus peer-review, keputusan editor, dan rebuttal letter.',tags:['Rebuttal']},
+    latihan:{d:'Soal esai dengan contoh jawaban, latihan mencari kesalahan, dan kuis gabungan.',tags:['Esai','Kuis']},
+  };
+  const prog=MR.load();
+  document.getElementById('tiles').innerHTML=MR.PAGES.filter(p=>p.id!=='index').map(p=>{
+    const m=meta[p.id];
+    return `<a class="tile ${prog[p.id]?'is-done':''}" href="${p.file}" style="--c:${p.c}">
+      <span class="bar"></span><span class="done">&#10003;</span>
+      <div class="pt">${p.pt}</div><h3>${p.t}</h3><p>${m.d}</p>
+      <div class="foot">${m.tags.map(t=>`<span>${t}</span>`).join('')}</div></a>`;
+  }).join('');
+  const total=MR.PAGES.length-1, done=MR.PAGES.filter(p=>p.id!=='index'&&prog[p.id]).length;
+  document.getElementById('progbar').style.width=(done/total*100)+'%';
+  document.getElementById('progtxt').textContent=`${done} dari ${total} materi selesai`;
+  MR.quiz('pretest',[
+    {q:'Rumusan masalah dalam proposal riset AI sebaiknya ditulis sebagai...',opts:['Pertanyaan penelitian','Pernyataan tentang celah antara kondisi ideal dan performa metode saat ini','Daftar fitur aplikasi yang akan dibuat','Ringkasan teori dasar'],a:1,
+     exp:'Rumusan masalah adalah <em>problem statement</em>, bukan <em>research question</em>. Isinya pernyataan tentang gap, idealnya disertai bukti terukur. Lihat <a href="pendahuluan.html">Pendahuluan</a>.'},
+    {q:'Penelitian dengan topik, metode, dan dataset yang sangat mirip dengan riset Anda masuk lingkaran mana di Bab 2?',opts:['Outer circle','Inner circle','Core','Tidak perlu dibahas'],a:2,
+     exp:'Itu <strong>core</strong>: pesaing utama Anda, dan justru harus dibedah paling dalam. Kesalahan umum adalah membahasnya hanya satu paragraf. Lihat <a href="tinjauan-pustaka.html">Tinjauan Pustaka</a>.'},
+    {q:'Data testing dipakai untuk memilih learning rate terbaik. Apa namanya?',opts:['Cross-validation','Data leakage','Ablation study','Fair evaluation'],a:1,
+     exp:'Itu <strong>data leakage</strong>. Memilih hyperparameter adalah tugas data <em>validation</em>; data testing dikunci sampai model selesai. Lihat <a href="metode.html">Metode</a>.'},
+    {q:'Seorang peneliti punya paper dengan sitasi 10, 8, 5, 4, 3. Berapa h-index-nya?',opts:['3','4','5','10'],a:1,
+     exp:'Urutkan menurun: paper ke-4 punya 4 sitasi (&ge; 4), paper ke-5 hanya 3 (&lt; 5). Jadi h = <strong>4</strong>. Coba kalkulatornya di <a href="publikasi.html">Publikasi</a>.'},
+    {q:'Model usulan Anda menggabungkan tiga modifikasi sekaligus. Eksperimen apa yang membuktikan modifikasi mana yang paling berjasa?',opts:['Stress test','Ablation study','Cross-validation','Benchmark kecepatan'],a:1,
+     exp:'<strong>Ablation study</strong>: cabut komponen satu per satu dan lihat seberapa besar performa turun. Lihat <a href="menulis-paper.html">Menulis Paper</a>.'},
+    {q:'Naskah ditolak editor sebelum sempat dikirim ke reviewer. Penyebab yang paling sering adalah...',opts:['Model kurang akurat','Hal administratif: salah scope, melanggar template, similarity tinggi, novelty tidak terlihat','Reviewer tidak setuju','Terlalu banyak eksperimen'],a:1,
+     exp:'Itu <strong>desk rejection</strong>, dan biasanya bukan karena modelnya jelek, melainkan karena kecerobohan administratif dan novelty yang tidak ditonjolkan.'},
+  ],{title:'Tes diagnostik'});
+});
+</script>
+</body>
+</html>

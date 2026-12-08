@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bab 3 Dasar Teori — Metodologi Riset AI</title>
+<meta name="description" content="Bab 3 memberi pijakan teoretis, arsitektural, dan matematis untuk semua yang Anda kerjakan di Bab 4. Ukurannya bukan tebal halaman, melainkan seberapa tepat setiap teori menopang metode yang dipakai.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+</head>
+<body data-topic="bab3">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Proposal · Bab 3</div>
+      <h1>Dasar Teori: Pijakan Bab 4</h1>
+      <p>Bab 3 memberi pijakan teoretis, arsitektural, dan matematis untuk semua yang Anda kerjakan di Bab 4. Ukurannya bukan tebal halaman, melainkan seberapa tepat setiap teori menopang metode yang dipakai.</p>
+      <div class="meta"><span>Aturan benang merah</span><span>Level magister</span><span>Sumber kutipan</span><span>Rumus & gambar</span><span>Tiga penyakit</span></div>
+    </div>
+
+<h2 id="fungsi"><span class="num">1</span>Kenapa Bab Ini Ada</h2>
+    <div class="grid g3">
+      <div class="card"><h4 style="margin-top:0">Fungsi utama</h4><p style="margin:0">Pijakan teoretis, arsitektural, dan matematis bagi semua metode, algoritma, dan metrik evaluasi di Bab 4.</p></div>
+      <div class="card"><h4 style="margin-top:0">Bukan tempat sejarah</h4><p style="margin:0">Jangan buka dengan &ldquo;Sejarah komputer dari zaman Turing&hellip;&rdquo; atau &ldquo;AI didefinisikan sebagai&hellip;&rdquo;. Pembaca sudah tahu.</p></div>
+      <div class="card"><h4 style="margin-top:0">Level magister</h4><p style="margin:0">Langsung menukik ke <em>core engine</em> topik Anda.</p></div>
+    </div>
+
+    <h2 id="benang"><span class="num">2</span>Aturan Benang Merah dengan Bab 4</h2>
+    <figure class="fig"><svg viewBox="0 0 820 300" role="img" aria-label="Pasangan isi Bab 4 dan teori Bab 3"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+      <text x="140" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--t-dark)">YANG DIPAKAI DI BAB 4</text>
+      <text x="680" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--t-dark)">TEORI DI BAB 3</text>
+      <g font-size="13.5">
+      <rect x="20" y="40" width="240" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line-strong)"/><text x="36" y="66" fill="var(--ink)">Backbone YOLOv8 (CSPDarknet)</text>
+      <rect x="20" y="96" width="240" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line-strong)"/><text x="36" y="122" fill="var(--ink)">Modul spatial attention</text>
+      <rect x="20" y="152" width="240" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line-strong)"/><text x="36" y="178" fill="var(--ink)">Fungsi aktivasi Mish</text>
+      <rect x="20" y="208" width="240" height="42" rx="9" fill="var(--surface-2)" stroke="var(--line-strong)"/><text x="36" y="234" fill="var(--ink)">Metrik mAP dan F1-Score</text>
+      <rect x="560" y="40" width="240" height="42" rx="9" fill="var(--t-soft)" stroke="var(--t)"/><text x="576" y="66" fill="var(--ink)">Arsitektur backbone, neck, head</text>
+      <rect x="560" y="96" width="240" height="42" rx="9" fill="var(--t-soft)" stroke="var(--t)"/><text x="576" y="122" fill="var(--ink)">Persamaan attention map</text>
+      <rect x="560" y="152" width="240" height="42" rx="9" fill="var(--t-soft)" stroke="var(--t)"/><text x="576" y="178" fill="var(--ink)">Persamaan Mish(x)</text>
+      <rect x="560" y="208" width="240" height="42" rx="9" fill="var(--t-soft)" stroke="var(--t)"/><text x="576" y="234" fill="var(--ink)">Rumus precision, recall, AP</text>
+      <rect x="560" y="256" width="240" height="38" rx="9" fill="var(--bad-soft)" stroke="var(--bad)" stroke-dasharray="5 4"/><text x="576" y="280" fill="var(--bad)" text-decoration="line-through">Teori RNN dan LSTM</text>
+      </g>
+      <g stroke="var(--t)" stroke-width="2"><line x1="262" y1="61" x2="558" y2="61"/><line x1="262" y1="117" x2="558" y2="117"/><line x1="262" y1="173" x2="558" y2="173"/><line x1="262" y1="229" x2="558" y2="229"/></g>
+      <text x="410" y="52" text-anchor="middle" font-size="11.5" fill="var(--muted)">wajib ada pasangannya</text>
+      <text x="540" y="280" text-anchor="end" font-size="12" fill="var(--bad)" font-weight="700">tidak dipakai di Bab 4 → hapus</text>
+    </g></svg><figcaption>Setiap kotak di kiri harus punya pasangan teori di kanan. Setiap teori di kanan yang tidak punya pasangan di kiri hanya menebalkan halaman.</figcaption></figure>
+    <div class="grid g2">
+      <div class="note ok" style="margin:0"><span class="tag">Wajib</span>Apa yang ada di Bab 4 <strong>wajib</strong> ada teorinya di Bab 3. Pakai aktivasi Mish dan metrik mAP? Persamaan keduanya harus dijelaskan.</div>
+      <div class="note bad" style="margin:0"><span class="tag">Dilarang</span>Apa yang <strong>tidak ada</strong> di Bab 4 tidak boleh masuk Bab 3. Riset 100% deteksi objek dengan YOLO? Jangan tulis teori RNN, LSTM, atau NLP.</div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#10003;</span><h3>Alat &mdash; Masuk Bab 3 atau Tidak?</h3><span class="hint">riset: klasifikasi sentimen ulasan dengan IndoBERT + focal loss, dievaluasi dengan macro-F1</span></div>
+      <div class="lab-body" id="sort-teori"></div>
+    </div>
+
+    <h2 id="level"><span class="num">3</span>Kedalaman: Hindari Level S1</h2>
+    <div class="grid g2">
+      <div class="note bad" style="margin:0"><span class="tag">Level S1 (hindari)</span>Narasi panjang &ldquo;apa itu machine learning vs deep learning&rdquo;.</div>
+      <div class="note ok" style="margin:0"><span class="tag">Level magister</span>Langsung ke arsitektur spesifik: struktur backbone, neck, head, dan bagaimana fungsi loss-nya dihitung secara matematis.</div>
+    </div>
+    <h3>Sumber kutipan</h3>
+    <ul><li><strong>Buku teks tingkat lanjut</strong>, atau</li><li><strong>Paper asli penemu algoritmanya</strong> (misal paper &ldquo;Attention Is All You Need&rdquo; untuk teori Transformer).</li><li>Jangan mengutip blog, Wikipedia, apalagi media sosial.</li></ul>
+
+    <h2 id="rumus"><span class="num">4</span>Standar Penulisan Rumus dan Gambar</h2>
+    <div class="grid g2">
+      <div class="card"><h4 style="margin-top:0">Persamaan</h4>
+        <ul><li>Jangan di-screenshot.</li><li>Ketik ulang dengan Equation Editor atau LaTeX.</li><li>Setiap variabel wajib didefinisikan.</li></ul>
+        <div class="formula">Fungsi sigmoid didefinisikan melalui persamaan berikut:<br><br>&nbsp;&nbsp;&nbsp;&nbsp;<em>f</em>(<em>x</em>) = 1 / (1 + <em>e</em><sup>&minus;<em>x</em></sup>)&nbsp;&nbsp;&nbsp;&nbsp;(3.1)<br><br>di mana <em>x</em> adalah nilai input dari node sebelumnya.</div></div>
+      <div class="card"><h4 style="margin-top:0">Gambar arsitektur</h4>
+        <ul style="margin:0"><li>Gambar dari paper orang lain wajib disitasi di <strong>caption</strong>.</li><li>Lebih disarankan <strong>menggambar ulang</strong> agar sesuai konteks riset Anda, tetap dengan sitasi di caption, misal &ldquo;Arsitektur YOLOv8 (digambar ulang dari Jocher dkk., 2023)&rdquo;.</li></ul></div>
+    </div>
+
+    <h2 id="penyakit"><span class="num">5</span>Tiga Penyakit Fatal Bab 3</h2>
+    <div class="grid g3">
+      <div class="note bad" style="margin:0"><span class="tag">Sindrom kamus</span>Isinya rentetan definisi singkat (&ldquo;A adalah&hellip;, B adalah&hellip;&rdquo;) dalam bullet points, tanpa menjelaskan cara kerjanya secara utuh.</div>
+      <div class="note bad" style="margin:0"><span class="tag">Tertukar dengan Bab 2</span>Tiba-tiba ada &ldquo;Menurut paper B, kelemahan algoritma ini&hellip;&rdquo;. Analisis kelemahan paper orang ada di Bab 2. Bab 3 murni teori objektif.</div>
+      <div class="note bad" style="margin:0"><span class="tag">Teori basa-basi</span>Setengah bab menjelaskan machine learning klasik, padahal risetnya tentang generative AI tingkat lanjut.</div>
+    </div>
+
+    <h2 id="ingat"><span class="num">6</span>Kartu Ingatan</h2>
+    <div id="fc"></div>
+    <h2 id="kuis"><span class="num">7</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah bisa memutuskan teori mana yang masuk dan mana yang dibuang?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="tinjauan-pustaka.html"><span>Sebelumnya</span>&larr; Bab 2 Tinjauan Pustaka</a><a class="next" href="metode.html"><span>Berikutnya</span>Bab 4 Metode &rarr;</a></div>
+<footer class="ft">Sumber: materi <em>Metodologi Riset Kecerdasan Artifisial</em> oleh Andi Dharmawan.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/lab.js"></script>
+<script>
+MR.init('bab3');
+document.addEventListener('DOMContentLoaded',()=>{
+LAB.sorter('sort-teori',['Masuk','Buang'],[
+    {t:'Arsitektur Transformer encoder dan mekanisme self-attention yang dipakai IndoBERT.',a:0,why:'Inilah <em>core engine</em> model Anda: <strong>masuk</strong>.'},
+    {t:'Persamaan focal loss beserta arti parameter &gamma; dan &alpha;.',a:0,why:'Focal loss dipakai di Bab 4, jadi rumusnya wajib: <strong>masuk</strong>.'},
+    {t:'Rumus precision, recall, F1, dan cara merata-ratakan menjadi macro-F1.',a:0,why:'Metrik evaluasi Bab 4 wajib dijelaskan: <strong>masuk</strong>.'},
+    {t:'Sejarah kecerdasan buatan sejak konferensi Dartmouth 1956.',a:1,why:'Sejarah bukan pijakan metode: <strong>buang</strong>.'},
+    {t:'Teori CNN untuk klasifikasi citra.',a:1,why:'Tidak dipakai di Bab 4: <strong>buang</strong>.'},
+    {t:'&ldquo;Menurut Putra (2023), IndoBERT lemah pada teks gaul.&rdquo;',a:1,why:'Analisis kelemahan paper orang lain tempatnya di <strong>Bab 2</strong>, bukan Bab 3.'},
+    {t:'Tokenisasi WordPiece yang dipakai saat praproses teks.',a:0,why:'Bagian dari pipeline Bab 4: <strong>masuk</strong>.'},
+  ]);
+  MR.cards('fc',[
+    {q:'Apa fungsi utama Bab 3?',a:'Memberi pijakan teoretis, arsitektural, dan matematis bagi semua metode, algoritma, dan metrik di Bab 4.'},
+    {q:'Apa dua sisi aturan benang merah?',a:'Yang ada di Bab 4 wajib ada teorinya di Bab 3. Yang tidak ada di Bab 4 tidak boleh masuk Bab 3.'},
+    {q:'Dari mana teori sebaiknya dikutip?',a:'Buku teks tingkat lanjut atau paper asli penemu algoritmanya. Bukan blog, Wikipedia, atau media sosial.'},
+    {q:'Bagaimana menulis rumus yang benar?',a:'Diketik dengan Equation Editor/LaTeX (bukan screenshot), diberi nomor, dan setiap variabel didefinisikan.'},
+    {q:'Apa itu sindrom kamus?',a:'Bab 3 berisi rentetan definisi singkat dalam bullet tanpa menjelaskan cara kerja secara utuh.'},
+  ]);
+  MR.quiz('kuis',[
+    {q:'Riset Anda memakai metrik mAP di Bab 4, tetapi Bab 3 tidak menjelaskannya. Apa masalahnya?',opts:['Tidak masalah, mAP sudah umum','Melanggar aturan benang merah: semua yang dipakai di Bab 4 wajib ada teorinya','Harus dipindah ke Bab 2','Cukup disebut di abstrak'],a:1,
+     exp:'Metrik evaluasi juga bagian dari metode. Rumusnya <strong>wajib</strong> ada di Bab 3.'},
+    {q:'Kalimat &ldquo;Menurut paper B, kelemahan metode ini adalah lambat&rdquo; muncul di Bab 3. Penyakit apa?',opts:['Sindrom kamus','Tertukar dengan tinjauan pustaka','Teori basa-basi','Tidak ada masalah'],a:1,
+     exp:'Analisis kelemahan paper lain adalah tugas <strong>Bab 2</strong>. Bab 3 murni teori objektif.'},
+    {q:'Cara yang paling tepat menyajikan diagram arsitektur dari paper lain adalah...',opts:['Screenshot tanpa keterangan','Gambar ulang sesuai konteks riset dan sitasi sumbernya di caption','Tidak perlu gambar','Tempel tautan ke paper'],a:1,
+     exp:'Menggambar ulang lebih disarankan, tetapi <strong>sumber tetap disitasi di caption</strong>.'},
+    {q:'Sumber mana yang paling tepat untuk teori Transformer?',opts:['Artikel blog populer','Wikipedia','Paper asli Vaswani dkk. (2017)','Utas media sosial'],a:2,
+     exp:'Kutip <strong>paper penemu aslinya</strong> atau buku teks tingkat lanjut.'},
+  ]);
+});
+</script>
+</body>
+</html>

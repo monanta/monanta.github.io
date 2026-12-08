@@ -15,6 +15,13 @@ kuliah/
   prinsip-kecerdasan-artifisial/
     index.html               materi interaktif, berdiri sendiri
     assets/...
+  pembelajaran-mesin-dan-aplikasinya/
+    *.html                   satu halaman per topik
+    assets/...
+  metodologi-riset-kecerdasan-artifisial/
+    *.html                   satu halaman per topik (Bab 1–4, sitasi, publikasi, peer-review)
+    assets/js/core.js        navigasi, tema, kuis, kartu ingatan
+    assets/js/lab.js         alat interaktif (rumusan masalah, h-index, abstrak, ablation, ...)
 ```
 
 ## Menambah materi baru

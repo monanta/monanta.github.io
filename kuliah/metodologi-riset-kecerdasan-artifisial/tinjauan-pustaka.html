@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bab 2 Tinjauan Pustaka — Metodologi Riset AI</title>
+<meta name="description" content="Bab 1 membuktikan bahwa masalahnya penting. Bab 2 menjawab pertanyaan berbeda: di antara semua yang sudah meneliti topik ini, di mana posisi teknis riset Anda, dan apa bedanya?">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+</head>
+<body data-topic="bab2">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Proposal · Bab 2</div>
+      <h1>Tinjauan Pustaka: Memetakan Posisi</h1>
+      <p>Bab 1 membuktikan bahwa masalahnya penting. Bab 2 menjawab pertanyaan berbeda: di antara semua yang sudah meneliti topik ini, di mana posisi teknis riset Anda, dan apa bedanya?</p>
+      <div class="meta"><span>Bab 1 vs Bab 2</span><span>Lingkaran konsentris</span><span>Tiga penyakit</span><span>Sintesis vs sinopsis</span><span>Matriks perbandingan</span></div>
+    </div>
+
+<h2 id="beda"><span class="num">1</span>Logika Bab 1 vs Bab 2</h2>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Aspek</th><th>Bab 1: Latar belakang</th><th>Bab 2: Tinjauan pustaka</th></tr></thead>
+      <tbody>
+        <tr><td>Bentuk visual</td><td>Piramida terbalik</td><td>Lingkaran konsentris</td></tr>
+        <tr><td>Fungsi SOTA</td><td>Batu loncatan untuk membuktikan masalah belum terselesaikan</td><td>Peta literatur untuk menemukan posisi teknis riset</td></tr>
+        <tr><td>Tingkat detail</td><td><strong>Makro:</strong> tren solusi dan klaim kelemahan secara umum</td><td><strong>Mikro:</strong> arsitektur, dataset, metrik evaluasi, limitasi teknis</td></tr>
+        <tr><td>Arah logika</td><td>Masalah riil &rarr; SOTA &rarr; solusi kita</td><td>SOTA terdekat (core) &rarr; SOTA yang lebih luas (outer)</td></tr>
+        <tr><td>Fungsi intelektual</td><td>Meyakinkan bahwa riset ini <strong>urgen</strong></td><td>Memetakan <strong>posisi dan kontribusi</strong></td></tr>
+        <tr><td>Pertanyaan yang dijawab</td><td>&ldquo;Kenapa solusi yang ada masih kurang?&rdquo;</td><td>&ldquo;Di mana perbedaan teknis riset kita dibanding mereka?&rdquo;</td></tr>
+      </tbody></table></div>
+    <div class="grid g2">
+      <div class="card"><h4 style="margin-top:0">Cara bercerita di Bab 1</h4><ol style="margin:0"><li>Banyak kecelakaan kursi roda otomatis.</li><li>Metode deteksi saat ini masih terbatas.</li><li>Penelitian sebelumnya punya kelemahan di kondisi tertentu.</li><li>Maka perlu penelitian ini. <strong>Berhenti di sini</strong>; urgensinya sudah dapat.</li></ol></div>
+      <div class="card"><h4 style="margin-top:0">Cara bercerita di Bab 2</h4><ol style="margin:0"><li>Penelitian A menyelesaikannya dengan YOLO.</li><li>Penelitian B dengan CNN.</li><li>Penelitian C dengan LiDAR.</li><li>&ldquo;Penelitian saya berbeda <strong>di sini</strong>, mengisi celah A, B, dan C.&rdquo;</li></ol></div>
+    </div>
+
+    <h2 id="lingkaran"><span class="num">2</span>Lingkaran Konsentris (Inside-Out)</h2>
+    <p>Bab 2 dimulai dari pusat: <strong>judul penelitian Anda</strong>. Semakin jauh dari pusat, semakin tipis pembahasannya.</p>
+    <div class="grid g2">
+    <figure class="fig" style="margin-top:0"><svg viewBox="0 0 420 400" role="img" aria-label="Tiga lingkaran konsentris tinjauan pustaka"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+      <circle cx="210" cy="200" r="190" fill="var(--t-soft)" stroke="var(--t)" stroke-opacity=".35"/>
+      <circle cx="210" cy="200" r="128" fill="var(--t)" fill-opacity=".28" stroke="var(--t)" stroke-opacity=".5"/>
+      <circle cx="210" cy="200" r="66" fill="var(--t)"/>
+      <text x="210" y="194" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">CORE</text><text x="210" y="213" text-anchor="middle" font-size="11.5" fill="#fff">judul riset Anda</text>
+      <text x="210" y="98" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--t-dark)">INNER CIRCLE</text>
+      <text x="210" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--t-dark)">OUTER CIRCLE</text>
+      <text x="210" y="300" text-anchor="middle" font-size="11.5" fill="var(--ink)">metode sama, domain beda</text><text x="210" y="315" text-anchor="middle" font-size="11.5" fill="var(--ink)">atau domain sama, metode beda</text>
+      <text x="210" y="360" text-anchor="middle" font-size="11.5" fill="var(--ink)">ranah AI lebih luas yang beririsan</text>
+    </g></svg><figcaption>Di luar lingkaran ketiga? Jangan dimasukkan.</figcaption></figure>
+    <div>
+      <div class="card"><h4 style="margin-top:0">Lingkaran 1 &mdash; Core</h4><p style="margin:0">Topik, metode, dan dataset <strong>sangat mirip</strong> dengan Anda. Pesaing utama. <strong>Dibahas sangat mendalam.</strong></p></div>
+      <div class="card"><h4 style="margin-top:0">Lingkaran 2 &mdash; Inner circle</h4><p style="margin:0">Metode sama tapi domain berbeda, atau domain sama tapi metode berbeda. <strong>Cukup mendalam.</strong></p></div>
+      <div class="card"><h4 style="margin-top:0">Lingkaran 3 &mdash; Outer circle</h4><p style="margin:0">Ranah AI lebih luas yang masih beririsan dengan masalah teknis Anda. <strong>Singkat, sekilas.</strong></p></div>
+    </div></div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#9673;</span><h3>Alat &mdash; Taruh Paper di Lingkaran yang Tepat</h3><span class="hint">judul riset: deteksi pejalan kaki pada citra termal malam hari dengan YOLOv8 + attention</span></div>
+      <div class="lab-body" id="sort-lingkaran"></div>
+    </div>
+
+    <h2 id="penyakit"><span class="num">3</span>Tiga Penyakit Utama Bab 2</h2>
+    <div class="grid g3">
+      <div class="note bad" style="margin:0"><span class="tag">Terjebak di outer circle</span>Berlembar-lembar tentang sejarah AI, definisi deep learning, cara kerja computer vision. Itu buku teks S1, bukan tinjauan pustaka.</div>
+      <div class="note bad" style="margin:0"><span class="tag">Lupa membedah core</span>Paper yang paling mirip justru hanya numpang lewat satu paragraf, padahal jeroan teknisnya harus dibongkar.</div>
+      <div class="note bad" style="margin:0"><span class="tag">Kloning Bab 1</span>Memindahkan paragraf SOTA dari latar belakang tanpa menambah kedalaman analisis komparatif.</div>
+    </div>
+
+    <h2 id="sintesis"><span class="num">4</span>Sintesis, Bukan Sinopsis</h2>
+    <div class="grid g2">
+      <div class="note bad"><span class="tag">Sinopsis (daftar belanja)</span>
+        <p>&ldquo;Peneliti A (2024) menggunakan metode YOLO untuk deteksi objek. Peneliti B (2025) menggunakan algoritma CNN untuk kasus yang sama. Peneliti C (2025) menggunakan LiDAR.&rdquo;</p>
+        <p class="small">Terputus-putus. Menceritakan ulang abstrak tanpa menganalisis hubungannya.</p></div>
+      <div class="note ok"><span class="tag">Sintesis (pemetaan analitis)</span>
+        <p>&ldquo;Dalam mengatasi deteksi malam hari, pendekatan berbasis kamera seperti A (YOLO) dan B (CNN) terbukti ringan secara komputasi, <strong>namun</strong> gagal saat cuaca buruk. <strong>Di sisi lain</strong>, LiDAR pada C akurat di cuaca buruk <strong>namun</strong> mahal. <strong>Oleh karena itu</strong>, penelitian ini memposisikan diri di tengah dengan cara&hellip;&rdquo;</p>
+        <p class="small">Menghubungkan kelemahan antarpeneliti untuk menancapkan posisi riset sendiri.</p></div>
+    </div>
+    <div class="note"><span class="tag">Trik praktis</span>Kelompokkan paper berdasarkan <strong>pendekatan</strong>, bukan berdasarkan penulis. Setiap kelompok diakhiri dengan kelemahan bersama. Kata penghubung seperti <em>namun</em>, <em>di sisi lain</em>, <em>berbeda dengan</em>, <em>oleh karena itu</em> adalah tanda bahwa Anda sedang menyintesis.</div>
+
+    <h2 id="matriks"><span class="num">5</span>Matriks Perbandingan</h2>
+    <p>Tabel ini memaksa Anda membaca setiap paper core dengan kolom yang sama, dan baris terakhirnya adalah posisi Anda.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Peneliti (tahun)</th><th>Metode/arsitektur</th><th>Domain/dataset</th><th>Hasil utama</th><th>Kelemahan / celah</th></tr></thead>
+      <tbody>
+        <tr><td>Peneliti A (2024)</td><td>YOLOv8 standar</td><td>FLIR (malam)</td><td>mAP 45%</td><td>Akurasi turun saat noise tinggi</td></tr>
+        <tr><td>Peneliti B (2025)</td><td>Faster R-CNN</td><td>Waymo (malam)</td><td>mAP 55%</td><td>Inferensi terlalu lambat untuk real-time</td></tr>
+        <tr class="hi"><td>Penelitian ini</td><td>YOLOv8 + Spatial Attention</td><td>FLIR + noise sintetis</td><td>(target mAP &gt; 55%)</td><td>(mengatasi noise, tetap real-time)</td></tr>
+      </tbody></table></div>
+
+    <h2 id="ingat"><span class="num">6</span>Kartu Ingatan</h2>
+    <div id="fc"></div>
+    <h2 id="kuis"><span class="num">7</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah bisa menulis paragraf sintesis, bukan daftar belanja?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="pendahuluan.html"><span>Sebelumnya</span>&larr; Bab 1 Pendahuluan</a><a class="next" href="dasar-teori.html"><span>Berikutnya</span>Bab 3 Dasar Teori &rarr;</a></div>
+<footer class="ft">Sumber: materi <em>Metodologi Riset Kecerdasan Artifisial</em> oleh Andi Dharmawan.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/lab.js"></script>
+<script>
+MR.init('bab2');
+document.addEventListener('DOMContentLoaded',()=>{
+LAB.sorter('sort-lingkaran',['Core','Inner','Outer','Buang'],[
+    {t:'YOLOv8 dengan modul CBAM untuk deteksi pejalan kaki pada dataset termal FLIR.',a:0,why:'Topik, metode, dan data hampir identik: <strong>core</strong>.'},
+    {t:'Spatial attention pada YOLO untuk deteksi cacat permukaan baja.',a:1,why:'Metode sama, domain berbeda: <strong>inner circle</strong>.'},
+    {t:'Faster R-CNN untuk deteksi pejalan kaki pada citra termal malam hari.',a:1,why:'Domain sama, metode berbeda: <strong>inner circle</strong>.'},
+    {t:'Survei teknik denoising citra dengan deep learning.',a:2,why:'Ranah lebih luas yang beririsan dengan masalah noise: <strong>outer circle</strong>, cukup sekilas.'},
+    {t:'Sejarah jaringan saraf tiruan dari perceptron hingga deep learning.',a:3,why:'Di luar lingkaran ketiga. Ini materi buku teks: <strong>buang</strong>.'},
+    {t:'Model bahasa besar untuk menjawab soal matematika.',a:3,why:'Tidak beririsan dengan masalah teknis Anda: <strong>buang</strong>.'},
+  ],'Semua tepat. Sekarang alokasikan halaman sesuai lingkarannya: core paling tebal.');
+  MR.cards('fc',[
+    {q:'Bentuk visual Bab 1 vs Bab 2?',a:'Bab 1: piramida terbalik (makro ke mikro). Bab 2: lingkaran konsentris (dari core keluar).'},
+    {q:'Apa isi lingkaran core?',a:'Penelitian dengan topik, metode, dan dataset sangat mirip. Pesaing utama, dibahas sangat mendalam.'},
+    {q:'Apa isi inner circle?',a:'Metode sama tetapi domain berbeda, atau domain sama tetapi metode berbeda. Dibahas cukup mendalam.'},
+    {q:'Apa prinsip minimalisme Bab 2?',a:'Semakin jauh dari pusat, pembahasan semakin tipis. Di luar lingkaran ketiga, jangan dimasukkan.'},
+    {q:'Apa beda sinopsis dan sintesis?',a:'Sinopsis mendaftar isi paper satu per satu. Sintesis mengelompokkan dan menghubungkan kelemahan antarpaper untuk menunjukkan posisi riset sendiri.'},
+    {q:'Apa kolom matriks perbandingan?',a:'Peneliti (tahun), metode/arsitektur, domain/dataset, hasil utama, kelemahan/celah. Baris terakhir: penelitian ini.'},
+  ]);
+  MR.quiz('kuis',[
+    {q:'Bab 2 Anda dibuka dengan tiga halaman tentang definisi machine learning dan sejarah AI. Penyakit apa ini?',opts:['Lupa membedah core','Terjebak di outer circle','Kloning Bab 1','Sintesis berlebihan'],a:1,
+     exp:'Itu <strong>terjebak di outer circle</strong>, bahkan di luar lingkaran ketiga. Materi seperti itu tidak termasuk tinjauan pustaka.'},
+    {q:'Pertanyaan yang dijawab Bab 2 adalah...',opts:['Kenapa solusi yang ada masih kurang?','Di mana perbedaan teknis riset kita dibanding mereka?','Teori apa yang dipakai?','Berapa target akurasinya?'],a:1,
+     exp:'Pertanyaan pertama milik Bab 1. Bab 2 memetakan <strong>posisi dan kontribusi</strong>.'},
+    {q:'Paragraf mana yang termasuk sintesis?',opts:['&ldquo;A memakai SVM. B memakai Random Forest. C memakai XGBoost.&rdquo;','&ldquo;Pendekatan berbasis tree (B, C) unggul pada data tabular kecil, namun keduanya belum diuji pada data dengan drift musiman yang menjadi fokus penelitian ini.&rdquo;','&ldquo;SVM ditemukan oleh Vapnik.&rdquo;','&ldquo;Banyak peneliti tertarik pada topik ini.&rdquo;'],a:1,
+     exp:'Paragraf kedua <strong>mengelompokkan</strong>, menyebut kelemahan bersama, dan mengaitkannya dengan posisi riset.'},
+    {q:'Dalam matriks perbandingan, baris &ldquo;penelitian ini&rdquo; berisi hasil berupa...',opts:['Hasil final yang sudah diperoleh','Target yang ingin dicapai, karena eksperimen belum dilakukan di tahap proposal','Kosong','Hasil dari peneliti lain'],a:1,
+     exp:'Di proposal, baris itu berisi <strong>target</strong> (misal mAP &gt; 55%) dan celah yang ingin diatasi.'},
+  ]);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Soal — Metodologi Riset AI</title>
+<meta name="description" content="Soal esai dengan contoh jawaban, latihan mencari kesalahan pada paragraf proposal, dan kuis gabungan dari seluruh materi. Coba jawab sendiri dulu sebelum membuka contoh jawaban.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+</head>
+<body data-topic="latihan">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Latihan</div>
+      <h1>Latihan Soal</h1>
+      <p>Soal esai dengan contoh jawaban, latihan mencari kesalahan pada paragraf proposal, dan kuis gabungan dari seluruh materi. Coba jawab sendiri dulu sebelum membuka contoh jawaban.</p>
+      <div class="meta"><span>6 soal esai</span><span>2 latihan mencari kesalahan</span><span>Kuis gabungan 12 soal</span><span>Tugas menulis</span></div>
+    </div>
+
+<h2 id="esai"><span class="num">1</span>Soal Esai</h2>
+    <p>Jawaban yang baik tidak hanya menyebut definisi, tetapi juga <strong>alasan</strong> dan <strong>contoh</strong>. Klik tiap soal untuk melihat contoh jawabannya.</p>
+
+    <details class="ans"><summary>1. Jelaskan perbedaan dari penyusunan Bab 2 Tinjauan Pustaka dan Bab 3 Dasar Teori.</summary><div>
+      <p><strong>Bab 2</strong> memetakan penelitian orang lain untuk menemukan <strong>posisi dan kontribusi</strong> riset sendiri. Isinya analisis kritis: metode, dataset, hasil, dan <strong>kelemahan</strong> tiap penelitian, disusun dengan pola lingkaran konsentris (core paling dalam, outer paling sekilas) dan ditulis secara sintesis, biasanya ditutup dengan matriks perbandingan.</p>
+      <p><strong>Bab 3</strong> berisi teori objektif yang menjadi <strong>pijakan matematis dan arsitektural</strong> bagi semua yang dipakai di Bab 4: arsitektur model, persamaan loss dan aktivasi, rumus metrik evaluasi. Bab 3 tidak menilai kelemahan paper orang lain.</p>
+      <p>Aturan pembeda praktis: kalimat &ldquo;menurut penelitian B, metode ini lemah pada&hellip;&rdquo; milik Bab 2; persamaan F1-Score beserta definisi variabelnya milik Bab 3. Bab 3 juga terikat aturan benang merah: hanya teori yang dipakai di Bab 4 yang boleh masuk.</p></div></details>
+
+    <details class="ans"><summary>2. Jelaskan tujuan dari adanya Bab Metode/Metodologi Penelitian.</summary><div>
+      <p>Bab metode menjelaskan <strong>alat dan teknik</strong> yang dipakai (algoritma, pengumpulan data, metrik) serta <strong>rancangan langkah</strong> untuk membawa riset dari masalah ke hasil. Tujuannya:</p>
+      <ol><li><strong>Membuktikan rancangan logis, terukur, dan selesai tepat waktu.</strong> Pembaca bisa menilai kelayakan sebelum eksperimen dimulai.</li>
+      <li><strong>Menetapkan kriteria sukses sejak awal</strong> lewat analisis kebutuhan data, perangkat, dan evaluasi, sehingga hasil tidak dinilai secara subjektif.</li>
+      <li><strong>Menyambung benang merah</strong>: setiap metrik di rumusan masalah muncul sebagai target di skenario eksperimen (baseline, usulan, stress test).</li>
+      <li><strong>Menjamin validitas dan reproducibility</strong>: pembagian data train/validation/test yang benar mencegah data leakage, dan rincian hyperparameter memungkinkan peneliti lain mengulang eksperimen.</li></ol></div></details>
+
+    <details class="ans"><summary>3. Jelaskan transformasi alur berpikir dari naskah tesis (dokumentatif, komprehensif) menjadi paper ilmiah (fokus, kontributif). Mengapa pemetaan SOTA di Pendahuluan menjadi penentu utama justifikasi novelty?</summary><div>
+      <p><strong>Transformasi:</strong> tesis adalah laporan pertanggungjawaban yang mencatat seluruh proses termasuk trial and error. Paper adalah argumen persuasif: hanya satu garis eksperimen terbaik yang mendukung klaim kontribusi. Bagian sejarah, teori umum, dan eksperimen gagal dipangkas; yang tersisa adalah gap, metode usulan, eksperimen pembuktian (baseline, ablation, robustness), dan diskusi mengapa hasilnya terjadi. Satu tesis boleh dipecah menjadi methodological slice dan application slice, asal masing-masing punya kontribusi baru (bukan salami slicing).</p>
+      <p><strong>Peran SOTA:</strong> novelty selalu relatif terhadap apa yang sudah ada. Tanpa peta SOTA, reviewer tidak bisa menilai apakah kontribusi Anda baru. Pemetaan yang bersifat sintesis (mengelompokkan pendekatan dan kelemahan bersamanya) memperlihatkan lubang yang belum diisi, lalu scientific claim di akhir introduction menunjukkan bahwa riset Anda mengisi lubang itu. Kegagalan bagian ini adalah salah satu penyebab desk rejection (&ldquo;zero novelty&rdquo;).</p></div></details>
+
+    <details class="ans"><summary>4. Mengapa penggunaan AI generatif untuk perbaikan tata bahasa wajib dideklarasikan? Apa risiko halusinasi referensi dan dampaknya terhadap kredibilitas penulis?</summary><div>
+      <p><strong>Deklarasi</strong> diperlukan karena prinsip transparansi dan integritas: pembaca dan editor berhak tahu bagian mana yang dibantu alat, banyak penerbit mewajibkannya, dan deklarasi memisahkan bantuan bahasa dari logika penalaran yang harus tetap milik penulis. Deklarasi biasanya ditaruh di acknowledgment atau bagian khusus sesuai kebijakan jurnal.</p>
+      <p><strong>Risiko halusinasi:</strong> model bahasa bisa mengarang judul, penulis, tahun, bahkan DOI yang tampak meyakinkan. Sitasi fiktif berarti klaim di naskah tidak punya dasar. <strong>Dampaknya:</strong> desk rejection, retraksi bila lolos terbit, tuduhan pelanggaran integritas, dan rusaknya reputasi penulis serta pembimbing. Pencegahannya: jangan menyalin sitasi dari AI, validasi di IEEE Xplore/Scopus/ACM, dan baca paper aslinya.</p></div></details>
+
+    <details class="ans"><summary>5. Identifikasi tiga faktor (administratif dan substansi) yang menyebabkan naskah ditolak langsung oleh editor sebelum peer-review.</summary><div>
+      <ol><li><strong>Out of scope (administratif):</strong> topik tidak sesuai aims &amp; scope jurnal.</li>
+      <li><strong>Pelanggaran format dan similarity (administratif):</strong> mengabaikan template atau batas halaman, atau skor Turnitin/iThenticate di atas toleransi (umumnya &gt; 15&ndash;20%).</li>
+      <li><strong>Zero novelty (substansi):</strong> abstrak dan introduction tidak menunjukkan gap dan kebaruan dengan jelas.</li></ol>
+      <p>Faktor lain yang juga sering muncul: bahasa berantakan, kalimat berbahasa Indonesia tertinggal, sisa prompt AI, atau sitasi palsu. Desk rejection biasanya terjadi sebelum kualitas teknis model dinilai.</p></div></details>
+
+    <details class="ans"><summary>6. Riset Anda menambahkan modul attention dan teknik augmentasi sekaligus. Bagaimana membuktikan bahwa keduanya benar-benar berkontribusi?</summary><div>
+      <p>Dengan <strong>ablation study</strong>: latih dan uji empat konfigurasi dengan protokol yang sama (model utuh, tanpa attention, tanpa augmentasi, tanpa keduanya). Penurunan performa saat satu komponen dicabut menunjukkan kontribusinya. Contoh: utuh 88,4%, tanpa attention 86,4% (turun 2,0), tanpa augmentasi 86,9% (turun 1,5), baseline 85,2%. Kesimpulan: attention berkontribusi paling besar. Bila salah satu komponen dicabut tanpa penurunan berarti, komponen itu tidak efektif dan hanya menambah beban komputasi. Pembandingnya juga harus baseline tersitasi, bukan strawman.</p></div></details>
+
+    <h2 id="kesalahan"><span class="num">2</span>Cari Kesalahannya</h2>
+    <h3>A. Paragraf tinjauan pustaka</h3>
+    <div class="quote">Peneliti A dkk. (2012) membuat sebuah model tambak udang menggunakan metode ANN. Objek yang diteliti adalah pH air tambak yang dalam penelitiannya dianggap dapat mempengaruhi daya hidup udang, sementara itu tidak hanya pH air yang menjadi tolak ukur kualitas air tambak udang, kadar oksigen terlarut juga memiliki peran penting dalam menjaga kualitas air tambak (Peneliti B, 2014). Sedangkan, Peneliti C &amp; D (2010) membuat sebuah rancang bangun kendali cerdas kincir air pada tambak udang sekaligus dapat dipantau menggunakan metode ANFIS sebagai sistem kontrol kincir air tambak udang. Sistem yang dibuat memiliki komponen utama, yaitu sebuah data logger yang memiliki fitur SMS gateway berbasis jaringan GSM, dan dua komponen sensor yang digunakan untuk mengukur parameter DO dan pH.</div>
+    <p>Sebutkan kesalahan-kesalahannya dan berikan saran perbaikan.</p>
+    <details class="ans"><summary>Lihat pembahasan</summary><div>
+      <ol><li><strong>Gaya sinopsis.</strong> Paper diceritakan satu per satu (&ldquo;A membuat&hellip;, sedangkan C membuat&hellip;&rdquo;) tanpa dikelompokkan atau dihubungkan.</li>
+      <li><strong>Tidak ada analisis kelemahan dan gap.</strong> Tidak disebut hasil (akurasi, galat) maupun limitasi tiap penelitian, sehingga tidak terlihat celah yang akan diisi.</li>
+      <li><strong>Tidak ada posisi riset sendiri.</strong> Paragraf berhenti tanpa menyebut bagaimana penelitian ini berbeda.</li>
+      <li><strong>Detail yang tidak relevan.</strong> SMS gateway dan GSM adalah detail perangkat yang tidak membantu perbandingan metode, sementara detail penting (data, metrik) justru hilang.</li>
+      <li><strong>Referensi tua dan tercampur.</strong> Literatur 2010&ndash;2014 tanpa SOTA terbaru; kutipan Peneliti B tentang oksigen terlarut adalah fakta domain (cocok di latar belakang), bukan pembanding metode.</li>
+      <li><strong>Kalimat tidak baku.</strong> Kalimat panjang yang bertumpuk dan kalimat yang diawali &ldquo;Sedangkan,&rdquo;.</li></ol>
+      <p><strong>Contoh perbaikan (sintesis):</strong> &ldquo;Pemantauan kualitas air tambak berbasis kecerdasan artifisial umumnya berfokus pada satu parameter. Model ANN pada Peneliti A (2012) hanya memprediksi pH, padahal oksigen terlarut juga menentukan daya hidup udang. Sistem ANFIS pada Peneliti C &amp; D (2010) sudah memantau DO dan pH, tetapi berfungsi sebagai pengendali kincir, bukan prediktor kondisi ke depan. Dengan demikian, belum ada model yang memprediksi DO dan pH secara bersamaan untuk peringatan dini. Penelitian ini mengisi celah tersebut dengan&hellip;&rdquo; Lengkapi dengan penelitian lima tahun terakhir dan matriks perbandingan.</p></div></details>
+
+    <h3>B. Rumusan masalah</h3>
+    <div class="quote">Rumusan masalah yang menjadi dasar dalam penelitian ini adalah membangun sebuah sistem yang dapat melakukan opinion mining terhadap sejumlah resensi mengenai video games menggunakan SVM.</div>
+    <details class="ans"><summary>Lihat pembahasan</summary><div>
+      <ol><li><strong>Itu tujuan/aktivitas, bukan masalah.</strong> &ldquo;Membangun sistem&rdquo; adalah pekerjaan, bukan celah ilmiah.</li>
+      <li><strong>Berorientasi proyek.</strong> Ukurannya sistem jadi, bukan kontribusi ilmu.</li>
+      <li><strong>Tidak ada gap atau kondisi ideal.</strong> Tidak disebut apa yang kurang dari metode saat ini.</li>
+      <li><strong>Solusi disisipkan ke dalam masalah.</strong> SVM disebut sebagai jawaban sebelum masalahnya jelas.</li>
+      <li><strong>Tidak terukur dan kabur.</strong> &ldquo;Sejumlah resensi&rdquo; tidak spesifik; tidak ada metrik atau angka.</li></ol>
+      <p><strong>Contoh perbaikan:</strong> &ldquo;Meskipun SVM dengan fitur TF-IDF mencapai F1 sekitar 0,85 pada ulasan produk umum, performanya turun di bawah 0,70 pada ulasan video game yang banyak memuat istilah gim dan sarkasme, sehingga ringkasan opini pemain menjadi tidak andal.&rdquo; Angka harus diambil dari literatur atau eksperimen awal. Tujuannya lalu menyasar kenaikan F1 pada ulasan video game melalui aktivitas teknis tertentu.</p></div></details>
+
+    <h2 id="kuis"><span class="num">3</span>Kuis Gabungan</h2>
+    <div id="kuis"></div>
+
+    <h2 id="tugas"><span class="num">4</span>Tugas Menulis</h2>
+    <div class="note"><span class="tag">Susun draf proposal Bab 1 dan Bab 2</span>
+      Tentukan judul atau topik riset Anda, lalu tulis:
+      <ul style="margin-bottom:6px"><li>1.1 Latar Belakang (piramida terbalik)</li><li>1.2 Rumusan Masalah (pakai <a href="pendahuluan.html#rumusan">perakit rumusan masalah</a>)</li><li>1.3 Batasan Masalah</li><li>1.4 Tujuan Penelitian</li><li>1.5 Manfaat Penelitian</li><li>Bab 2 Tinjauan Pustaka, diakhiri matriks perbandingan</li></ul>
+      Lalu tulis satu abstrak bahasa Inggris maksimal 250 kata dengan 5 keywords memakai <a href="menulis-paper.html#abstrak">perakit abstrak</a>. Boleh memakai AI untuk tata bahasa, tetapi logikanya harus dari Anda sendiri.</div>
+
+    <div class="markdone"><p>Sudah mencoba semua latihan?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="peer-review.html"><span>Sebelumnya</span>&larr; Peer-Review</a><a class="next" href="index.html"><span>Selesai</span>Kembali ke beranda &rarr;</a></div>
+<footer class="ft">Sumber: materi <em>Metodologi Riset Kecerdasan Artifisial</em> oleh Andi Dharmawan.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/lab.js"></script>
+<script>
+MR.init('latihan');
+document.addEventListener('DOMContentLoaded',()=>{
+MR.quiz('kuis',[
+    {q:'Riset tingkat magister (level 8 KKNI) dituntut untuk...',opts:['Menerapkan ilmu','Mengembangkan ilmu/teknologi lewat riset dengan pembanding state of the art','Menemukan teori baru yang orisinal','Membuat produk komersial'],a:1,exp:'Penerapan adalah level S1; originalitas teori adalah level S3.'},
+    {q:'Urutan lapisan latar belakang yang benar...',opts:['Gap &rarr; SOTA &rarr; idealita &rarr; masalah','Idealita &rarr; masalah riil &rarr; SOTA &rarr; gap &rarr; solusi','SOTA &rarr; solusi &rarr; masalah','Masalah &rarr; teori &rarr; metode'],a:1,exp:'Piramida terbalik: dari makro ke mikro.'},
+    {q:'Tujuan penelitian yang baik berformula...',opts:['Judul + manfaat','Aktivitas teknis + target terukur','Daftar fitur','Pertanyaan penelitian'],a:1,exp:'Dan harus setara dengan rumusan masalah.'},
+    {q:'Paper dengan dataset, metode, dan topik hampir sama dengan riset Anda dibahas...',opts:['Sekilas','Sangat mendalam sebagai core','Di Bab 3','Tidak dibahas'],a:1,exp:'Core adalah pesaing utama.'},
+    {q:'Rumus focal loss yang dipakai di eksperimen ditempatkan di...',opts:['Bab 1','Bab 2','Bab 3','Abstrak'],a:2,exp:'Aturan benang merah: yang dipakai di Bab 4 wajib ada teorinya di Bab 3.'},
+    {q:'Data apa yang dipakai untuk memilih hyperparameter?',opts:['Training','Validation','Testing','Semua'],a:1,exp:'Testing dikunci sampai akhir; memakainya untuk tuning adalah data leakage.'},
+    {q:'Metode paling akurat untuk memperbaiki metadata referensi di Mendeley?',opts:['Drag &amp; drop PDF','Mengetik manual','Impor RIS dari penerbit','Menyalin dari chatbot'],a:2,exp:'RIS identik dengan basis data penerbit.'},
+    {q:'SJR dan CiteScore adalah metrik milik...',opts:['Web of Science','Scopus','Google Scholar','SINTA'],a:1,exp:'Impact Factor milik WoS.'},
+    {q:'Memecah satu model 5-penyakit menjadi 5 paper dengan arsitektur identik disebut...',opts:['Methodological slice','Salami slicing','Ablation','Replikasi'],a:1,exp:'Pelanggaran etika publikasi.'},
+    {q:'Baseline yang sengaja dibuat lemah agar model usulan unggul disebut...',opts:['Strawman baseline','Lower bound','Proof of concept','Benchmark'],a:0,exp:'Setiap baseline wajib disitasi.'},
+    {q:'Langkah ketiga menulis diskusi adalah menjawab...',opts:['Itu hasil apa?','Dari mana terlihat?','Kok bisa begitu?','Apa judulnya?'],a:2,exp:'Rasionalisasi teoretis, lalu langkah keempat mengaitkan dengan gap.'},
+    {q:'Dalam rebuttal letter, komentar reviewer yang tidak Anda setujui sebaiknya...',opts:['Diabaikan','Ditanggapi dengan justifikasi ilmiah dan bukti','Dihapus','Diteruskan ke editor tanpa jawaban'],a:1,exp:'Setiap komentar wajib ditanggapi.'},
+  ],{title:'Kuis gabungan'});
+});
+</script>
+</body>
+</html>

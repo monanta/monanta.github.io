@@ -14,7 +14,7 @@
   };
   var LABEL = {
     modul: 'modul', demo: 'demo', soal: 'soal', kartu: 'kartu',
-    bab: 'bab', latihan: 'latihan', materi: 'materi', video: 'video'
+    bab: 'bab', latihan: 'latihan', materi: 'materi', video: 'video', topik: 'topik', lab: 'lab', alat: 'alat'
   };
 
   /* ---------- tema ---------- */

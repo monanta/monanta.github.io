@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitasi dan Styles — Metodologi Riset AI</title>
+<meta name="description" content="Dua kebiasaan teknis yang menyelamatkan ratusan jam: metadata referensi yang bersih di Mendeley, dan dokumen yang dibangun dengan Styles di Microsoft Word. Keduanya membuat daftar pustaka, daftar isi, dan pindah template menjadi otomatis.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+</head>
+<body data-topic="alat">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+    <div class="hero">
+      <div class="kicker">Perkakas Menulis</div>
+      <h1>Sitasi Rapi dan Dokumen Berstruktur</h1>
+      <p>Dua kebiasaan teknis yang menyelamatkan ratusan jam: metadata referensi yang bersih di Mendeley, dan dokumen yang dibangun dengan Styles di Microsoft Word. Keduanya membuat daftar pustaka, daftar isi, dan pindah template menjadi otomatis.</p>
+      <div class="meta"><span>Ekosistem Mendeley</span><span>DOI · Look Up · RIS</span><span>Sitasi & daftar pustaka</span><span>Styles = DNA dokumen</span><span>Navigation Pane</span></div>
+    </div>
+
+<h2 id="mendeley"><span class="num">1</span>Ekosistem Mendeley</h2>
+    <figure class="fig"><svg viewBox="0 0 860 200" role="img" aria-label="Alur data Mendeley"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+      <defs><marker id="ar6" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--muted)"/></marker></defs>
+      <rect x="10" y="60" width="180" height="80" rx="12" fill="var(--t-soft)" stroke="var(--t)"/><text x="100" y="90" text-anchor="middle" font-size="14" font-weight="800" fill="var(--t-dark)">Web Importer</text><text x="100" y="112" text-anchor="middle" font-size="12" fill="var(--muted)">ekstensi browser,</text><text x="100" y="128" text-anchor="middle" font-size="12" fill="var(--muted)">impor sekali klik</text>
+      <rect x="240" y="60" width="200" height="80" rx="12" fill="var(--t)"/><text x="340" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Reference Manager</text><text x="340" y="116" text-anchor="middle" font-size="12" fill="#fff">aplikasi desktop,</text><text x="340" y="132" text-anchor="middle" font-size="12" fill="#fff">mesin utama</text>
+      <rect x="490" y="60" width="180" height="80" rx="12" fill="var(--t-soft)" stroke="var(--t)"/><text x="580" y="90" text-anchor="middle" font-size="14" font-weight="800" fill="var(--t-dark)">Mendeley Cite</text><text x="580" y="112" text-anchor="middle" font-size="12" fill="var(--muted)">add-in Microsoft</text><text x="580" y="128" text-anchor="middle" font-size="12" fill="var(--muted)">Word</text>
+      <rect x="720" y="60" width="130" height="80" rx="12" fill="var(--surface-2)" stroke="var(--line-strong)"/><text x="785" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">Dokumen</text><text x="785" y="118" text-anchor="middle" font-size="12" fill="var(--muted)">sitasi + pustaka</text>
+      <line x1="192" y1="100" x2="236" y2="100" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar6)"/><line x1="442" y1="100" x2="486" y2="100" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar6)"/><line x1="672" y1="100" x2="716" y2="100" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar6)"/>
+      <rect x="250" y="6" width="180" height="34" rx="17" fill="var(--surface)" stroke="var(--line-strong)"/><text x="340" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Akun Mendeley (cloud)</text>
+      <path d="M330,42 V56 M350,56 V42" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ar6)"/>
+      <text x="340" y="170" text-anchor="middle" font-size="12" fill="var(--muted)">sinkron ke cloud agar perpustakaan aman dari kehilangan data lokal</text>
+    </g></svg><figcaption>Empat komponen: akun sebagai pusat sinkronisasi, Web Importer untuk mengumpulkan, Reference Manager sebagai mesin utama, dan Mendeley Cite untuk menyisipkan sitasi ke Word. Zotero punya alur yang sama bila Anda lebih suka alat sumber terbuka.</figcaption></figure>
+
+    <h2 id="metadata"><span class="num">2</span>Bahaya Otomatisasi PDF</h2>
+    <div class="grid g2">
+      <div class="note bad" style="margin:0"><span class="tag">Drag &amp; drop PDF</span>Mendeley sering salah membaca PDF: judul rusak, urutan penulis terbalik, prosiding terbaca sebagai jurnal, judul menjadi huruf kapital semua.</div>
+      <div class="note ok" style="margin:0"><span class="tag">Aturan emas</span>Jangan percaya 100% hasil scan otomatis. Metadata harus selalu divalidasi, karena daftar pustaka hanya sebersih metadatanya.</div>
+    </div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th></th><th>Drag &amp; drop PDF</th><th>Validasi DOI</th><th>Impor RIS</th></tr></thead>
+      <tbody><tr><td>Kecepatan</td><td>Tinggi</td><td>Tinggi</td><td>Sedang</td></tr><tr><td>Akurasi</td><td>Rendah</td><td>Tinggi</td><td>Sama persis dengan penerbit</td></tr><tr><td>Risiko</td><td>Tinggi</td><td>Rendah</td><td>Nihil</td></tr></tbody></table></div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="ic">&#10140;</span><h3>Alat &mdash; Metode Mana yang Harus Saya Pakai?</h3><span class="hint">jawab pertanyaannya</span></div>
+      <div class="lab-body" id="lab-mendeley"></div>
+    </div>
+
+    <h2 id="sitasi"><span class="num">3</span>Menyisipkan Sitasi dan Daftar Pustaka</h2>
+    <ol class="steps">
+      <li><b>Pasang gaya sitasi</b>Di Mendeley Cite: <em>Citation Settings &rarr; Change Citation Style &rarr; Add a custom style</em>, tempel URL berkas CSL yang diwajibkan institusi atau jurnal Anda, lalu <em>Update Citation Style</em>. Gaya umum seperti IEEE dan APA sudah tersedia tanpa URL.</li>
+      <li><b>Sisipkan sitasi</b>Letakkan kursor di akhir kalimat kutipan, cari penulis/judul di panel Mendeley Cite, centang, lalu <em>Insert Citation</em>.</li>
+      <li><b>Buat daftar pustaka</b>Arahkan kursor ke halaman daftar pustaka, klik ikon tiga titik, pilih <em>Insert Bibliography</em>. Hasilnya terurut dan terformat otomatis.</li>
+    </ol>
+    <h3>Tiga pilar perawatan</h3>
+    <div class="grid g3">
+      <div class="card"><h4 style="margin-top:0">Sinkron</h4><p style="margin:0">Klik ikon awan secara rutin agar perpustakaan tersimpan di cloud.</p></div>
+      <div class="card"><h4 style="margin-top:0">Update</h4><p style="margin:0">Setelah mengubah metadata di Mendeley, klik <em>Update from Library</em> di Word agar sitasi di dokumen ikut berubah.</p></div>
+      <div class="card"><h4 style="margin-top:0">Sentence case</h4><p style="margin:0">Judul artikel hanya huruf pertama yang kapital, kecuali akronim dan nama diri.</p></div>
+    </div>
+
+    <h2 id="styles"><span class="num">4</span>Styles: DNA Dokumen</h2>
+    <p>Styles bukan sekadar ukuran dan warna font. Styles adalah kumpulan format yang diberi <strong>identitas struktural</strong> (Heading 1, Normal, Caption). Ubah DNA-nya sekali, dan ratusan halaman beradaptasi dalam satu detik.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Aspek</th><th>Cara manual</th><th>Dengan Styles</th></tr></thead>
+      <tbody>
+        <tr><td>Daftar isi</td><td>Diketik dan dicari nomor halamannya satu per satu</td><td>Dirangkai otomatis dari semua Heading</td></tr>
+        <tr><td>Konsistensi</td><td>Cek visual bab per bab, rawan salah</td><td>Format seluruh bab dijamin sama</td></tr>
+        <tr><td>Revisi besar</td><td>Ganti spasi 1,5 ke 2 berarti memblok semua lalu memperbaiki yang rusak</td><td>Ubah satu Style, seluruh dokumen menyesuaikan</td></tr>
+        <tr><td>Navigasi</td><td>Menggulir ratusan halaman</td><td>Lompat lewat Navigation Pane</td></tr>
+      </tbody></table></div>
+    <h3>Cetak biru tesis</h3>
+    <div class="grid g2">
+    <figure class="fig" style="margin-top:0"><svg viewBox="0 0 400 250" role="img" aria-label="Contoh Navigation Pane dengan hierarki heading"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+      <rect x="1" y="1" width="398" height="248" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="16" y="26" font-size="12" font-weight="800" fill="var(--muted)">NAVIGATION PANE</text>
+      <g font-size="13">
+      <rect x="10" y="38" width="380" height="26" rx="6" fill="var(--t)"/><text x="20" y="56" font-weight="800" fill="#fff">BAB I PENDAHULUAN</text><text x="380" y="56" text-anchor="end" font-size="11" fill="#fff">Heading 1</text>
+      <text x="36" y="86" fill="var(--ink)" font-weight="650">1.1 Latar Belakang</text><text x="380" y="86" text-anchor="end" font-size="11" fill="var(--muted)">Heading 2</text>
+      <text x="58" y="110" fill="var(--ink)">1.1.1 Identifikasi Masalah</text><text x="380" y="110" text-anchor="end" font-size="11" fill="var(--muted)">Heading 3</text>
+      <text x="36" y="134" fill="var(--ink)" font-weight="650">1.2 Rumusan Masalah</text><text x="380" y="134" text-anchor="end" font-size="11" fill="var(--muted)">Heading 2</text>
+      <rect x="10" y="148" width="380" height="26" rx="6" fill="var(--t-soft)"/><text x="20" y="166" font-weight="800" fill="var(--t-dark)">BAB II TINJAUAN PUSTAKA</text><text x="380" y="166" text-anchor="end" font-size="11" fill="var(--muted)">Heading 1</text>
+      <text x="36" y="196" fill="var(--ink)" font-weight="650">2.1 Penelitian Terkait</text><text x="380" y="196" text-anchor="end" font-size="11" fill="var(--muted)">Heading 2</text>
+      <text x="16" y="232" font-size="11.5" fill="var(--muted)">seret judul untuk memindahkan seluruh isinya</text></g>
+    </g></svg><figcaption>Panel ini (View &rarr; Navigation Pane) hanya muncul kalau judul memakai Heading Styles.</figcaption></figure>
+    <div class="tbl-wrap" style="margin-top:0"><table class="tbl" style="margin-top:0">
+      <thead><tr><th>Style</th><th>Untuk</th></tr></thead>
+      <tbody>
+        <tr><td><code>Heading 1</code></td><td>Judul bab. Jangan menebalkan atau membesarkan font manual.</td></tr>
+        <tr><td><code>Heading 2</code></td><td>Subbab tingkat 1 (1.1 Latar Belakang)</td></tr>
+        <tr><td><code>Heading 3</code></td><td>Subbab tingkat 2 (1.1.1 &hellip;)</td></tr>
+        <tr><td><code>Normal</code></td><td>Seluruh paragraf isi</td></tr>
+        <tr><td><code>Caption</code></td><td>Label dan nomor otomatis gambar/tabel</td></tr>
+        <tr><td><code>Bibliography</code></td><td>Entri daftar pustaka</td></tr>
+      </tbody></table>
+      <p class="small">Pintasan: <code>Ctrl+Alt+1</code> Heading 1 &middot; <code>Ctrl+Alt+2</code> Heading 2 &middot; <code>Ctrl+Shift+N</code> Normal.</p></div>
+    </div>
+
+    <h3>Menyesuaikan dengan pedoman</h3>
+    <ol class="steps">
+      <li><b>Klik kanan Style di Ribbon &rarr; Modify</b>Ubah Style-nya, bukan teksnya. Warna bawaan Word sering biru, padahal pedoman meminta hitam.</li>
+      <li><b>Atur parameter sesuai pedoman</b>Misal Times New Roman 14, tebal, Automatic/Black, rata tengah.</li>
+      <li><b>Pilih cakupan penyimpanan</b><em>Only in this document</em> untuk naskah ini saja, atau <em>New documents based on this template</em> untuk semua naskah berikutnya.</li>
+    </ol>
+    <div class="note"><span class="tag">Tulis sekali, format di mana saja</span>Teks yang disiplin memakai Styles bisa disalin ke template jurnal (IEEE, APA, Elsevier) dengan <em>Paste &rarr; Merge Formatting</em>: format lamanya dilucuti dan ia mengikuti Heading dan Normal milik template baru. Investasi di awal, ketenangan di akhir.</div>
+
+    <h2 id="ingat"><span class="num">5</span>Kartu Ingatan</h2>
+    <div id="fc"></div>
+    <h2 id="kuis"><span class="num">6</span>Cek Pemahaman</h2>
+    <div id="kuis"></div>
+
+    <div class="markdone"><p>Sudah memasang Mendeley Cite dan memakai Heading Styles?</p><button class="btn">Tandai sudah dipelajari</button></div>
+    <div class="pager"><a href="metode.html"><span>Sebelumnya</span>&larr; Bab 4 Metode</a><a class="next" href="publikasi.html"><span>Berikutnya</span>Publikasi Ilmiah &rarr;</a></div>
+<footer class="ft">Sumber: materi <em>Metodologi Riset Kecerdasan Artifisial</em> oleh Andi Dharmawan.</footer>
+  </main>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/lab.js"></script>
+<script>
+MR.init('alat');
+document.addEventListener('DOMContentLoaded',()=>{
+LAB.mendeley('lab-mendeley');
+  MR.cards('fc',[
+    {q:'Apa empat komponen ekosistem Mendeley?',a:'Akun (sinkronisasi), Web Importer (ekstensi browser), Reference Manager (desktop), Mendeley Cite (add-in Word).'},
+    {q:'Apa fungsi tombol kaca pembesar (Look Up)?',a:'Menarik metadata resmi dari basis data global (Crossref) berdasarkan DOI dan menimpa data PDF yang rusak.'},
+    {q:'Kapan memakai impor RIS?',a:'Jalur terakhir bila DOI tidak ditemukan atau data tetap rusak. Ekspor sitasi format RIS dari situs penerbit lalu impor ke Mendeley.'},
+    {q:'Kenapa PDF tetap dilampirkan meski metadata dari RIS?',a:'Agar bisa dianotasi (highlight) dan dicari teksnya di seluruh koleksi.'},
+    {q:'Apa yang dimaksud Styles sebagai DNA dokumen?',a:'Format yang diberi identitas struktural. Mengubah satu Style otomatis mengubah semua teks yang memakainya.'},
+    {q:'Apa syarat daftar isi otomatis dan Navigation Pane berfungsi?',a:'Semua judul bab dan subbab memakai Heading Styles, bukan teks yang ditebalkan manual.'},
+  ]);
+  MR.quiz('kuis',[
+    {q:'Setelah drag &amp; drop PDF, DOI terdeteksi di panel. Langkah pertama?',opts:['Biarkan saja','Klik ikon kaca pembesar (Look Up)','Hapus lalu ketik manual','Langsung impor RIS'],a:1,
+     exp:'Kalau DOI sudah ada, <strong>Look Up</strong> menarik metadata resmi. RIS adalah jalur terakhir.'},
+    {q:'Anda memperbaiki nama penulis di Mendeley, tetapi sitasi di Word masih salah. Apa yang terlupa?',opts:['Restart komputer','Update from Library di panel Mendeley Cite','Ganti gaya sitasi','Hapus daftar pustaka'],a:1,
+     exp:'Perubahan metadata baru masuk ke dokumen setelah <strong>Update from Library</strong>.'},
+    {q:'Judul &ldquo;DEEP LEARNING FOR LUNG NODULE DETECTION&rdquo; di daftar pustaka seharusnya ditulis...',opts:['Tetap huruf kapital','Deep Learning For Lung Nodule Detection','Deep learning for lung nodule detection','deep learning for lung nodule detection'],a:2,
+     exp:'Standar yang dipakai materi ini adalah <strong>sentence case</strong>: hanya huruf pertama (dan akronim/nama diri) yang kapital.'},
+    {q:'Pedoman meminta judul bab hitam dan rata tengah. Cara yang benar?',opts:['Blok tiap judul bab lalu ubah manual','Modify Style Heading 1','Ganti font seluruh dokumen','Pakai WordArt'],a:1,
+     exp:'Ubah <strong>Style-nya</strong>, bukan teksnya. Semua judul bab ikut berubah.'},
+    {q:'Cara memindahkan subbab 2.3 beserta isinya ke posisi 2.1 dengan cepat?',opts:['Cut-paste per paragraf','Seret judulnya di Navigation Pane','Ketik ulang','Tidak bisa'],a:1,
+     exp:'Seret judul di <strong>Navigation Pane</strong>; paragraf, tabel, dan gambar di bawahnya ikut pindah.'},
+  ]);
+});
+</script>
+</body>
+</html>
