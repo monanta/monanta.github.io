@@ -274,5 +274,56 @@ function cover(id) {
   el.querySelectorAll('input').forEach((i) => i.addEventListener('input', draw)); draw();
 }
 
-return { problem, sorter, split, mendeley, hindex, backward, abstract, ablation, predator, cover };
+/* ---------- Trik UAS: pembagi waktu ---------- */
+function timeplan(id) {
+  const el = $(id); if (!el) return;
+  el.innerHTML = `<div class="form grid g3">
+      <label>Durasi ujian (menit)<input type="number" id="${id}-t" value="120" min="30"></label>
+      <label>Membaca &amp; memetakan soal (menit)<input type="number" id="${id}-r" value="10" min="0"></label>
+      <label>Memeriksa ulang di akhir (menit)<input type="number" id="${id}-c" value="10" min="0"></label></div>
+    <div class="form" style="margin-top:12px"><label>Bobot tiap soal, pisahkan dengan koma (kosongkan bobotnya bila sama)<input id="${id}-w" value="7.5, 7.5, 7.5, 7.5"></label></div>
+    <div class="split" id="${id}-bar" style="margin:16px 0 8px;height:40px"></div><ol class="steps" id="${id}-o" style="margin-top:14px"></ol>`;
+  const pal = ['var(--accent)', 'var(--violet)', 'var(--ok)', 'var(--warn)', 'var(--bad)', 'var(--t)'];
+  const draw = () => {
+    const T = Math.max(1, +$(`${id}-t`).value || 0), R = +$(`${id}-r`).value || 0, C = +$(`${id}-c`).value || 0;
+    let w = ($(`${id}-w`).value.match(/\d+(?:[.,]\d+)?/g) || ['1']).map((x) => parseFloat(x.replace(',', '.')));
+    const sum = w.reduce((a, b) => a + b, 0), work = Math.max(0, T - R - C);
+    const m = w.map((x) => Math.floor(work * x / sum));
+    const pct = (v) => v / T * 100;
+    $(`${id}-bar`).innerHTML = `<div style="flex-basis:${pct(R)}%;background:var(--faint)">baca</div>` +
+      m.map((v, i) => `<div style="flex-basis:${pct(v)}%;background:${pal[i % pal.length]}">S${i + 1} · ${v}′</div>`).join('') +
+      `<div style="flex-basis:${pct(C)}%;background:var(--faint)">cek</div>`;
+    let t = R;
+    $(`${id}-o`).innerHTML = `<li><b>Menit 0&ndash;${R}: baca semua soal</b>Tandai sub-soal (a, b), kata perintah (&ldquo;jelaskan&rdquo;, &ldquo;sebutkan&rdquo;, &ldquo;identifikasi tiga&rdquo;), lalu kerjakan dari soal yang paling Anda kuasai.</li>` +
+      m.map((v, i) => { const a = t; t += v; return `<li><b>Soal ${i + 1}: menit ${a}&ndash;${t} (${v} menit)</b>Sekitar ${Math.max(1, Math.round(v * 0.15))} menit untuk kerangka, sisanya menulis. Kalau waktunya habis, tulis poin-poin sisanya dan pindah soal.</li>`; }).join('') +
+      `<li><b>Menit ${t}&ndash;${T}: periksa ulang</b>Semua sub-soal terjawab? Jumlah faktor sesuai yang diminta? Ada contoh dari riset AI di tiap jawaban?</li>`;
+  };
+  el.querySelectorAll('input').forEach((i) => i.addEventListener('input', draw)); draw();
+}
+
+/* ---------- Trik UAS: simulasi ---------- */
+function examsim(id, bank) {
+  const el = $(id); if (!el) return;
+  let left = 0, timer = null, picked = [];
+  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  const tick = () => { left = Math.max(0, left - 1); $(`${id}-clk`).textContent = fmt(left); if (!left) { clearInterval(timer); timer = null; $(`${id}-clk`).textContent = 'Waktu habis'; } };
+  el.innerHTML = `<div class="btnrow"><button class="btn" id="${id}-new">Acak 4 soal</button>
+      <label class="small" style="display:flex;align-items:center;gap:6px">Durasi <select id="${id}-dur" style="font:inherit;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:3px 6px"><option value="30">30 menit (latihan cepat)</option><option value="60">60 menit</option><option value="120" selected>120 menit (seperti ujian)</option></select></label></div>
+    <div id="${id}-box"><p class="small">Tekan &ldquo;Acak 4 soal&rdquo;. Kerjakan di kertas dengan buku terbuka, lalu buka kerangka jawabannya untuk menilai diri.</p></div>`;
+  $(`${id}-new`).onclick = () => {
+    const pool = bank.slice(); picked = [];
+    while (picked.length < 4 && pool.length) picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    left = +$(`${id}-dur`).value * 60;
+    if (timer) clearInterval(timer); timer = null;
+    $(`${id}-box`).innerHTML = `<div style="display:flex;align-items:center;gap:12px;margin:10px 0"><span style="font-family:var(--mono);font-size:26px;font-weight:700" id="${id}-clk">${fmt(left)}</span><button class="btn ghost" id="${id}-go">Mulai</button></div>` +
+      picked.map((q, i) => `<div class="card" style="margin:10px 0"><p style="margin:0 0 6px"><strong>Soal ${i + 1}.</strong> ${q.q}</p><p class="small" style="margin:0">Topik: <a href="${q.href}">${q.topik}</a></p>
+        <details class="ans" style="box-shadow:none;margin:10px 0 0"><summary>Kerangka jawaban</summary><div>${q.k}</div></details></div>`).join('');
+    $(`${id}-go`).onclick = (e) => {
+      if (timer) { clearInterval(timer); timer = null; e.target.textContent = 'Lanjut'; }
+      else if (left) { timer = setInterval(tick, 1000); e.target.textContent = 'Jeda'; }
+    };
+  };
+}
+
+return { problem, sorter, split, mendeley, hindex, backward, abstract, ablation, predator, cover, timeplan, examsim };
 })();

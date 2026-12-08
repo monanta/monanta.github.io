@@ -40,6 +40,7 @@ body[data-topic="publikasi"]{--t:#7a3a94;--t-dark:#5c2a70;--t-soft:#f4eaf8}
 body[data-topic="paper"]{--t:#a63a31;--t-dark:#7f2a23;--t-soft:#fbeae8}
 body[data-topic="review"]{--t:#0f6d8c;--t-dark:#0a5169;--t-soft:#e4f2f7}
 body[data-topic="latihan"]{--t:#b0432e;--t-dark:#8a3222;--t-soft:#fceee9}
+body[data-topic="uas"]{--t:#5b4a9e;--t-dark:#433575;--t-soft:#efecf9}
 body[data-topic="index"]{--t:#8a3222;--t-dark:#6b2418;--t-soft:#fceee9}
 html[data-theme="dark"] body[data-topic="riset"]{--t:#7fa6ff;--t-dark:#a9c3ff;--t-soft:#1d2740}
 html[data-theme="dark"] body[data-topic="bab1"]{--t:#5ccfc6;--t-dark:#8fe3dc;--t-soft:#11312f}
@@ -51,6 +52,7 @@ html[data-theme="dark"] body[data-topic="publikasi"]{--t:#c592dd;--t-dark:#dab5e
 html[data-theme="dark"] body[data-topic="paper"]{--t:#f0867a;--t-dark:#f7aaa1;--t-soft:#331a17}
 html[data-theme="dark"] body[data-topic="review"]{--t:#5fbcd9;--t-dark:#95d4e8;--t-soft:#102730}
 html[data-theme="dark"] body[data-topic="latihan"]{--t:#f09078;--t-dark:#f5b3a2;--t-soft:#331c15}
+html[data-theme="dark"] body[data-topic="uas"]{--t:#ad9ef0;--t-dark:#cbc1f7;--t-soft:#231d3d}
 html[data-theme="dark"] body[data-topic="index"]{--t:#f09078;--t-dark:#f5b3a2;--t-soft:#331c15}
 
 *{box-sizing:border-box}

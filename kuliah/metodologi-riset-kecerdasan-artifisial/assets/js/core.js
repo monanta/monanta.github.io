@@ -12,6 +12,7 @@ const PAGES = [
   {id:'paper',     file:'menulis-paper.html',    t:'Menulis Paper',  pt:'Publikasi', c:'#a63a31'},
   {id:'review',    file:'peer-review.html',      t:'Peer-Review',    pt:'Publikasi', c:'#0f6d8c'},
   {id:'latihan',   file:'latihan.html',          t:'Latihan',        pt:'Latihan',   c:'#b0432e'},
+  {id:'uas',       file:'trik-uas.html',         t:'Trik UAS',       pt:'Strategi ujian', c:'#5b4a9e'},
 ];
 const KEY='mrka-progress-v1';
 const TH={light:{bg:'#ffffff',grid:'#eef0f3',axis:'#c8ced6',label:'#8a93a0',ink:'#16212c',ink2:'#5b6572',line:'#dfe3e8',panel:'#fbfcfd'},

@@ -56,8 +56,8 @@ window.KULIAH = {
       bidang: 'Kecerdasan Artifisial',
       ringkas: 'Menyusun proposal riset AI Bab 1–4, mengelola sitasi, lalu menulis paper dan menghadapi peer-review.',
       topik: ['Rumusan Masalah', 'Tinjauan Pustaka', 'SOTA', 'Desain Eksperimen', 'Data Leakage',
-              'Mendeley', 'h-index', 'Jurnal Predator', 'Abstrak', 'Ablation Study', 'Rebuttal'],
-      statistik: { topik: 10, alat: 13, soal: 58, kartu: 54 },
+              'Mendeley', 'h-index', 'Jurnal Predator', 'Abstrak', 'Ablation Study', 'Rebuttal', 'Trik UAS'],
+      statistik: { topik: 10, alat: 15, soal: 58, kartu: 54 },
       warna: 'merah'
     },
 
