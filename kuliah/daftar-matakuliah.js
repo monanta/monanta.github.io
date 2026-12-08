@@ -37,6 +37,18 @@ window.KULIAH = {
       warna: 'biru'
     },
 
+    {
+      folder: 'pembelajaran-mesin-dan-aplikasinya',
+      kode: '',
+      nama: 'Pembelajaran Mesin dan Aplikasinya',
+      bidang: 'Kecerdasan Artifisial',
+      ringkas: 'k-NN, decision tree, SVM, ensemble, clustering, plus studi kasus hackathon dan fraud detection.',
+      topik: ['k-NN', 'Decision Tree', 'SVM', 'Ensemble', 'Bagging', 'Boosting',
+              'K-Means', 'DBSCAN', 'Fraud Detection', 'Cross-Validation'],
+      statistik: { topik: 9, lab: 26, soal: '100+' },
+      warna: 'hijau'
+    },
+
     /* ---- Materi yang sedang disiapkan. ---- */
 
     {
@@ -58,7 +70,7 @@ window.KULIAH = {
       ringkas: 'Metode analisis data dan penarikan kesimpulan dari data.',
       topik: ['Analisis Data', 'Statistika'],
       statistik: null,
-      warna: 'hijau'
+      warna: 'merah'
     },
 
     {
