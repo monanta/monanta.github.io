@@ -108,8 +108,8 @@ PKA.modules.push({
 <h4>Kesimpulan paper</h4>
 <p>Fitur hand-crafted sebaiknya <strong>tidak dibuang begitu saja</strong>. Praktik terbaik menurut paper: injeksi pada <strong>lapisan FC terakhir</strong>, dengan mode <strong>DUW-Cat-FN</strong>; kenaikan maksimum yang dicatat adalah <strong>+6,75%</strong> pada FUSAR-Ship. Interpretabilitas naik, akurasi juga naik.</p>
 
-<div class="callout exam"><div class="ct">Tugas yang menempel pada materi ini</div>
-<p>Cari <strong>2 paper (2020–2026)</strong> dari arXiv/IEEE/ACM/ScienceDirect/Springer yang mengusulkan atau membahas metode <em>multimodal fusion</em> — menggabungkan dua sumber data atau tipe fitur atau lebih (image+text, image+audio, hand-crafted+deep, multi-sensor). Untuk tiap paper ringkas: judul, penulis, tahun, sumber (link); masalah yang dibahas; metode fusi yang diusulkan (apa dan bagaimana); hasil utama; kaitannya dengan kuliah.</p></div>
+<div class="callout exam"><div class="ct">Coba sendiri</div>
+<p>Cari <strong>2 paper (2020–2026)</strong> dari arXiv/IEEE/ACM/ScienceDirect/Springer yang mengusulkan atau membahas metode <em>multimodal fusion</em> — menggabungkan dua sumber data atau tipe fitur atau lebih (image+text, image+audio, hand-crafted+deep, multi-sensor). Untuk tiap paper ringkas: judul, penulis, tahun, sumber (link); masalah yang dibahas; metode fusi yang diusulkan (apa dan bagaimana); hasil utama; kaitannya dengan materi ini.</p></div>
 `,
   check: [
     { q: 'Menurut paper, lokasi injeksi fitur hand-crafted yang direkomendasikan adalah…',

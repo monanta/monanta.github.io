@@ -1,6 +1,6 @@
 /* ============================================================
    Modul 14 : Retrieval-Augmented Generation (RAG)
-   Sumber: Lewis dkk. (2020) + bagian retrieval presentasi NLP
+   Sumber: Lewis dkk. (2020) + bagian retrieval modul NLP
    ============================================================ */
 window.PKA = window.PKA || { modules: [], quiz: [], cards: [] };
 
@@ -72,7 +72,7 @@ PKA.modules.push({
 </div>
 
 <h3>3. Coba sendiri: retrieval berjalan sungguhan</h3>
-<p>Korpusnya adalah ringkasan materi kuliah ini. Skor kemiripan dihitung betulan di browser — bukan contoh yang sudah disiapkan:</p>
+<p>Korpusnya adalah ringkasan materi di situs ini. Skor kemiripan dihitung betulan di browser — bukan contoh yang sudah disiapkan:</p>
 
 <div data-widget="ragDemo"></div>
 
@@ -151,7 +151,7 @@ PKA.modules.push({
     { q: 'Query "cara merawat gigi" perlu menemukan dokumen "tips menjaga kesehatan gigi". Pendekatan mana yang lebih tepat?',
       o: ['Sparse retrieval (BM25) karena kata-katanya persis sama', 'Dense retrieval karena mencocokkan makna, bukan kata yang sama',
           'Keduanya sama saja', 'Tidak satu pun bisa'], a: 1,
-      e: 'Tidak ada kata yang benar-benar sama selain "gigi", sehingga pencocokan leksikal lemah. Dense retrieval mencocokkan kemiripan semantik — persis contoh yang dipakai di presentasi NLP.' },
+      e: 'Tidak ada kata yang benar-benar sama selain "gigi", sehingga pencocokan leksikal lemah. Dense retrieval mencocokkan kemiripan semantik — persis contoh yang dipakai di modul NLP.' },
     { q: 'Jawaban RAG salah. Langkah diagnosis yang pertama dilakukan adalah…',
       o: ['Mengganti LLM dengan yang lebih besar', 'Memperbaiki kalimat prompt',
           'Memeriksa apakah chunk yang benar ada di antara k teratas', 'Menambah jumlah epoch pelatihan'], a: 2,

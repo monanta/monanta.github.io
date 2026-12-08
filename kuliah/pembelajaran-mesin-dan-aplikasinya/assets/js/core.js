@@ -2,15 +2,15 @@
 const PMA = (() => {
 const PAGES = [
   {id:'index',       file:'index.html',        t:'Beranda',      pt:'',          c:'#2f6fae'},
-  {id:'knn',         file:'knn.html',          t:'k-NN',          pt:'Pertemuan 8A', c:'#0d7a74'},
-  {id:'tree',        file:'decision-tree.html',t:'Decision Tree', pt:'Pertemuan 8B', c:'#3c7a34'},
-  {id:'svm',         file:'svm.html',          t:'SVM',           pt:'Pertemuan 9A', c:'#4a4bb5'},
-  {id:'ensemble',    file:'ensemble.html',     t:'Ensemble',      pt:'Pertemuan 9B', c:'#9a6212'},
-  {id:'hackathon',   file:'hackathon.html',    t:'Hackathon',     pt:'Pertemuan 10 & 12', c:'#2c5f7a'},
-  {id:'fraud',       file:'fraud.html',        t:'Fraud Detection',pt:'Pertemuan 11', c:'#a63a31'},
-  {id:'async',       file:'async.html',        t:'Video Async',   pt:'Pertemuan 13', c:'#0f6d8c'},
-  {id:'clustering',  file:'clustering.html',   t:'Clustering',    pt:'Pertemuan 14', c:'#7a3a94'},
-  {id:'latihan',     file:'latihan.html',      t:'Latihan Soal',  pt:'Simulasi ujian', c:'#b0432e'},
+  {id:'knn',         file:'knn.html',          t:'k-NN',          pt:'Topik 1', c:'#0d7a74'},
+  {id:'tree',        file:'decision-tree.html',t:'Decision Tree', pt:'Topik 2', c:'#3c7a34'},
+  {id:'svm',         file:'svm.html',          t:'SVM',           pt:'Topik 3', c:'#4a4bb5'},
+  {id:'ensemble',    file:'ensemble.html',     t:'Ensemble',      pt:'Topik 4', c:'#9a6212'},
+  {id:'hackathon',   file:'hackathon.html',    t:'Hackathon',     pt:'Studi kasus', c:'#2c5f7a'},
+  {id:'fraud',       file:'fraud.html',        t:'Fraud Detection',pt:'Studi kasus', c:'#a63a31'},
+  {id:'async',       file:'async.html',        t:'Video Pengayaan',   pt:'Pengayaan', c:'#0f6d8c'},
+  {id:'clustering',  file:'clustering.html',   t:'Clustering',    pt:'Topik 5', c:'#7a3a94'},
+  {id:'latihan',     file:'latihan.html',      t:'Latihan Soal',  pt:'Latihan', c:'#b0432e'},
 ];
 const KEY='pma-progress-v1';
 const TH={light:{bg:'#ffffff',grid:'#eef0f3',axis:'#c8ced6',label:'#8a93a0',ink:'#16212c',ink2:'#5b6572',line:'#dfe3e8',panel:'#fbfcfd'},
@@ -36,8 +36,8 @@ function chrome(active){
   const top=document.createElement('div');
   top.className='topbar';
   top.innerHTML=`<div class="topbar-in">
-    <a class="backlink" href="../index.html" title="Semua mata kuliah">&larr; Mata kuliah</a>
-    <a class="brand" href="index.html"><span class="dot">ML</span><span>PMA &mdash; Setelah UTS</span></a>
+    <a class="backlink" href="../index.html" title="Semua materi">&larr; Semua materi</a>
+    <a class="brand" href="index.html"><span class="dot">ML</span><span>Pembelajaran Mesin</span></a>
     <nav class="topnav">${PAGES.map(x=>`<a href="${x.file}" class="${x.id===active?'on':''}">${x.t}</a>`).join('')}</nav>
     <button class="icon-btn burger" aria-label="Menu">&#9776;</button>
     <button class="icon-btn" id="pma-theme" title="Ganti tema terang/gelap">&#9681;</button>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Video Asynchronous — PMA Interaktif</title>
+<title>Video Pengayaan — PMA Interaktif</title>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 </head>
@@ -12,20 +12,20 @@
   <aside class="side"></aside>
   <main>
     <div class="hero">
-      <div class="kicker">Pertemuan 13 &middot; Materi Pelengkap</div>
-      <h1>Bedah Video Asynchronous</h1>
-      <p>Tujuh video dari kanal <strong>AfiaKenkyu</strong> &mdash; kanal dosen pengampu sendiri. Isinya bukan tutorial umum: satu presentasi paper riset tentang navigasi robot, dan enam video yang menjadi fondasi langsung Pertemuan 14.</p>
+      <div class="kicker">Materi Pelengkap</div>
+      <h1>Bedah Video Pengayaan</h1>
+      <p>Tujuh video dari kanal <strong>AfiaKenkyu</strong> &mdash; kanal milik Afiahayati. Isinya bukan tutorial umum: satu presentasi paper riset tentang navigasi robot, dan enam video yang menjadi fondasi langsung topik Clustering.</p>
       <div class="meta"><span>Deep RL &middot; 45 menit</span><span>Intro Clustering &middot; 34 menit</span><span>K-means &middot; 41 menit</span></div>
     </div>
 
     <h2 id="daftar"><span class="num">1</span>Isi Ketiga Video</h2>
     <div class="tbl-wrap"><table class="tbl">
       <tr><th style="width:26%">Video</th><th style="width:12%">Durasi</th><th>Isi sebenarnya</th></tr>
-      <tr><td><strong>A Framework for DRL Navigation</strong></td><td>45:38</td><td><strong>Presentasi paper riset</strong> oleh penulisnya: Chandra Kusuma Dewa (Toyohashi University of Technology; dosen Informatika UII) bersama Prof. Jun Miura. Terbit di <strong>IEEE Access Vol. 8 (2020)</strong>. Bukan pengantar Deep RL umum.</td></tr>
+      <tr><td><strong>A Framework for DRL Navigation</strong></td><td>45:38</td><td><strong>Presentasi paper riset</strong> oleh penulisnya: Chandra Kusuma Dewa (Toyohashi University of Technology) bersama Prof. Jun Miura. Terbit di <strong>IEEE Access Vol. 8 (2020)</strong>. Bukan pengantar Deep RL umum.</td></tr>
       <tr><td><strong>Introduction to Clustering</strong> Part 1&ndash;3</td><td>12:14 + 15:02 + 6:44</td><td>Pengantar unsupervised learning, definisi cluster, asal-usul dari John Snow, proximity measure, evaluasi cluster, dan taksonomi algoritma.</td></tr>
-      <tr><td><strong>K-means Clustering Algorithm</strong> Part 1&ndash;3</td><td>14:33 + 13:28 + 13:08</td><td>Algoritma dan hitungan manual, kode <em>from scratch</em> vs sklearn, analisis kelebihan dan kelemahan, elbow method, aplikasi, dan tugas.</td></tr>
+      <tr><td><strong>K-means Clustering Algorithm</strong> Part 1&ndash;3</td><td>14:33 + 13:28 + 13:08</td><td>Algoritma dan hitungan manual, kode <em>from scratch</em> vs sklearn, analisis kelebihan dan kelemahan, elbow method, aplikasi, dan latihan.</td></tr>
     </table></div>
-    <div class="note"><span class="tag">Catatan silabus</span>Reinforcement Learning dipelajari tuntas di <strong>Kapita Selekta</strong>, dan Neural Network di <strong>Pembelajaran Mesin Mendalam Lanjut</strong>. Di mata kuliah ini sifatnya <strong>pengayaan</strong> &mdash; yang diuji tetap materi Pertemuan 8 sampai 14.</div>
+    <div class="note"><span class="tag">Catatan</span>Reinforcement Learning dan Neural Network layak dipelajari tersendiri secara mendalam. Di sini sifatnya <strong>pengayaan</strong> &mdash; inti seri ini tetap k-NN sampai clustering.</div>
 
     <h2 id="drl"><span class="num">2</span>Video 1 &mdash; Deep RL untuk Navigasi Robot</h2>
     <p><strong>Pertanyaan risetnya:</strong> bisakah robot dilatih bernavigasi <strong>cepat tetapi tetap aman</strong> (<em>fast yet safe navigation</em>)? Robot harus bergerak dari posisinya menuju target berupa seorang manusia, menghindari rintangan di antaranya.</p>
@@ -96,10 +96,10 @@
     <p class="small">Nama rujukan (Ramstedt &amp; Pal, Tallec, Sampedro, Khatib, Haarnoja) ditulis sesuai penyebutan lisan di video; periksa ejaan persisnya pada paper aslinya bila hendak dikutip.</p>
 
     <h2 id="intro"><span class="num">4</span>Video 2 &mdash; Introduction to Clustering</h2>
-    <p>Tiga bagian yang menjadi <strong>fondasi langsung Pertemuan 14</strong>. Beberapa hal di sini tidak muncul di slide PPT14, jadi layak dibaca sebelum mengerjakan soal clustering.</p>
+    <p>Tiga bagian yang menjadi <strong>fondasi langsung topik Clustering</strong>. Beberapa hal di sini tidak muncul di slide clustering, jadi layak dibaca sebelum mengerjakan soal clustering.</p>
     <div class="grid g3">
       <div class="card"><h4>Part 1 &mdash; Intuisi</h4>
-        <p class="small">Analogi 50 mahasiswa dibagi tiga kelompok tanpa ditentukan anggotanya. Supervised = ada label (contoh: customer <em>risiko rendah</em> vs <em>risiko tinggi</em>); unsupervised = tidak ada label, yang perlu ditentukan hanya jumlah cluster.</p>
+        <p class="small">Analogi 50 orang dibagi tiga kelompok tanpa ditentukan anggotanya. Supervised = ada label (contoh: customer <em>risiko rendah</em> vs <em>risiko tinggi</em>); unsupervised = tidak ada label, yang perlu ditentukan hanya jumlah cluster.</p>
         <p class="small" style="margin-bottom:0"><strong>Asal-usul:</strong> John Snow memetakan kematian kolera di London. <strong>Aplikasi:</strong> object detection pada self-driving car lewat image segmentation.</p></div>
       <div class="card"><h4>Part 2 &mdash; Aplikasi &amp; proximity</h4>
         <p class="small">Deteksi kanker payudara: memisahkan sel kanker dan sel normal lewat segmentasi. Segmentasi pelanggan dengan <em>annual income</em> dan <em>spending score</em>; titik kuning = centroid.</p>
@@ -113,16 +113,16 @@
     <div class="grid g2">
       <div class="card"><h4>Part 1 &mdash; Algoritma &amp; hitungan</h4>
         <p class="small">Diusulkan <strong>MacQueen, 1967</strong>. Tiga langkah: pilih K centroid acak &rarr; assign ke terdekat &rarr; hitung ulang centroid; ulangi sampai konvergen. Tiga kriteria konvergen: tidak ada perpindahan anggota, centroid tidak berubah, atau penurunan SSE minimum.</p>
-        <p class="small" style="margin-bottom:0">Contoh hitung 5 data dengan K = 2, lengkap sampai pengecekan konvergensi di akhir iterasi kedua &mdash; bagian yang paling sering dilewatkan mahasiswa.</p></div>
+        <p class="small" style="margin-bottom:0">Contoh hitung 5 data dengan K = 2, lengkap sampai pengecekan konvergensi di akhir iterasi kedua &mdash; bagian yang paling sering dilewatkan.</p></div>
       <div class="card" style="border-left:4px solid #0f6d8c"><h4>Part 2 &mdash; Kode dan analisis</h4>
         <p class="small">Video menampilkan dua versi berdampingan: <strong>from scratch</strong> (kiri) dan <strong>sklearn KMeans</strong> (kanan, disebut <em>black box</em>).</p>
-        <div class="note" style="margin:0"><span class="tag">Pernyataan dosen</span>Untuk tugas, yang diminta adalah <strong>versi kiri &mdash; yang mendesain sendiri</strong>, <em>&ldquo;karena kita computer scientist&rdquo;</em>. Kode from scratch itu memakai <strong>kriteria konvergensi nomor 2</strong>: mengecek apakah centroid iterasi ini sama dengan iterasi sebelumnya.</div></div>
+        <div class="note" style="margin:0"><span class="tag">Penekanan video</span>Yang dianjurkan untuk dikuasai adalah <strong>versi kiri &mdash; yang mendesain sendiri</strong>, <em>&ldquo;karena kita computer scientist&rdquo;</em>. Kode from scratch itu memakai <strong>kriteria konvergensi nomor 2</strong>: mengecek apakah centroid iterasi ini sama dengan iterasi sebelumnya.</div></div>
     </div>
-    <div class="note warn"><span class="tag">Part 3 &mdash; tugas dan pola penilaiannya</span>
-      <p style="margin:0 0 8px">Dua dataset: citra <strong>panoramic</strong> (pemandangan pantai) dan citra <strong>biomedis</strong> dari penelitian dosen tentang <strong>deteksi kerusakan DNA</strong>, di mana clustering dipakai untuk tahap <em>image segmentation</em>, bukan klasifikasi.</p>
-      <p style="margin:0 0 8px"><strong>Yang diminta:</strong> (1) implementasi me-load citra; (2) <strong>mendesain sendiri fungsi k-means</strong>, tidak boleh dari <code>sklearn.cluster</code>; (3) terapkan dengan <strong>K = 2</strong> dan <strong>K = 3</strong>; (4) <strong>visualisasikan dan analisis</strong> hasilnya &mdash; harus ada pembahasan, bukan sekadar gambar.</p>
-      <p style="margin:0"><strong>Bonus tidak wajib:</strong> mencoba <strong>elbow method</strong> untuk mencari K terbaik tiap dataset &rarr; tambahan <strong>20 dari 100</strong>. Dikumpulkan dalam bentuk notebook Python <em>dan</em> PDF.</p></div>
-    <div class="note ok"><span class="tag">Penilaian dosen atas k-means</span>Walaupun kelemahannya banyak, k-means tetap paling banyak dipakai karena <strong>sederhana dan efisien</strong>, dan <strong>tidak ada bukti jelas bahwa metode lain lebih baik</strong>. Sebabnya: ini unsupervised &mdash; membandingkan hasil clustering itu sulit, karena <em>no one knows the correct cluster</em>.</div>
+    <div class="note warn"><span class="tag">Part 3 &mdash; latihan yang diusulkan</span>
+      <p style="margin:0 0 8px">Dua dataset: citra <strong>panoramic</strong> (pemandangan pantai) dan citra <strong>biomedis</strong> dari penelitian Afiahayati tentang <strong>deteksi kerusakan DNA</strong>, di mana clustering dipakai untuk tahap <em>image segmentation</em>, bukan klasifikasi.</p>
+      <p style="margin:0 0 8px"><strong>Langkahnya:</strong> (1) implementasi me-load citra; (2) <strong>mendesain sendiri fungsi k-means</strong>, tidak boleh dari <code>sklearn.cluster</code>; (3) terapkan dengan <strong>K = 2</strong> dan <strong>K = 3</strong>; (4) <strong>visualisasikan dan analisis</strong> hasilnya &mdash; harus ada pembahasan, bukan sekadar gambar.</p>
+      <p style="margin:0"><strong>Pengayaan:</strong> coba <strong>elbow method</strong> untuk mencari K terbaik tiap dataset.</p></div>
+    <div class="note ok"><span class="tag">Penilaian atas k-means</span>Walaupun kelemahannya banyak, k-means tetap paling banyak dipakai karena <strong>sederhana dan efisien</strong>, dan <strong>tidak ada bukti jelas bahwa metode lain lebih baik</strong>. Sebabnya: ini unsupervised &mdash; membandingkan hasil clustering itu sulit, karena <em>no one knows the correct cluster</em>.</div>
     <p>Seluruh isi kedua playlist clustering dibahas tuntas, lengkap dengan lab interaktifnya, di <a href="clustering.html"><strong>halaman Clustering</strong></a>.</p>
 
     <h2 id="kuis"><span class="num">6</span>Cek Pemahaman</h2>
@@ -130,7 +130,7 @@
 
     <div class="markdone"><p>Sudah mencoba mematikan State Transition Checking dan melihat akibatnya?</p><button class="btn">Tandai sudah dipelajari</button></div>
     <div class="pager"><a href="fraud.html"><span>Sebelumnya</span>&larr; Fraud Detection</a><a class="next" href="clustering.html"><span>Berikutnya</span>Clustering &rarr;</a></div>
-    <footer class="ft">Sumber: PPT13 Asynchronous &mdash; tujuh video kanal AfiaKenkyu, dibedah dari transkrip resmi tiap video.</footer>
+    <footer class="ft">Sumber: tujuh video kanal AfiaKenkyu (Afiahayati), dibedah dari transkrip resmi tiap video.</footer>
   </main>
 </div>
 <script src="assets/js/core.js"></script>
@@ -155,9 +155,9 @@ document.addEventListener('DOMContentLoaded',()=>{
      exp:'<strong>Curriculum learning</strong>: agen dilatih dari yang paling mudah ke yang paling sulit, kesulitan dinaikkan bertahap. Di sini &ldquo;mudah&rdquo; berarti kecepatan rendah, karena peluang collision-nya kecil.'},
     {q:'Berapa jumlah neural network dalam Soft Actor-Critic menurut video?',type:'num',ans:5,tol:0.1,
      exp:'<strong>Lima</strong>: satu policy network sebagai <em>actor</em>, serta dua Q network, satu value network dan satu target value network sebagai <em>critic</em>. Saat validasi, hanya policy network yang dipakai.'},
-    {q:'Pada video k-means, apa yang diminta dosen untuk tugas?',
+    {q:'Pada video k-means, versi kode mana yang dianjurkan untuk dikuasai?',
      opts:['Memakai sklearn.cluster.KMeans agar cepat','Mendesain sendiri fungsi k-means dari nol','Hanya membuat visualisasi','Membandingkan dengan DBSCAN'],a:1,
-     exp:'Dosen menyatakan tegas bahwa yang diminta adalah versi <strong>from scratch</strong>, <em>&ldquo;karena kita computer scientist&rdquo;</em>, diterapkan pada K = 2 dan K = 3, lalu divisualisasikan <strong>dan dianalisis</strong>. Mencoba elbow method memberi bonus 20 dari 100.'},
+     exp:'Video menegaskan bahwa yang dianjurkan adalah versi <strong>from scratch</strong>, <em>&ldquo;karena kita computer scientist&rdquo;</em>, diterapkan pada K = 2 dan K = 3, lalu divisualisasikan <strong>dan dianalisis</strong>. Elbow method menjadi pengayaan.'},
   ]);
 });
 </script>

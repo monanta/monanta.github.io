@@ -1,6 +1,6 @@
 /* ============================================================
-   PMA Interaktif — Pembelajaran Mesin dan Aplikasinya (setelah UTS)
-   Memakai token warna yang sama dengan halaman daftar mata kuliah.
+   PMA Interaktif — Pembelajaran Mesin dan Aplikasinya
+   Memakai token warna yang sama dengan halaman daftar materi.
    ============================================================ */
 :root{
   --bg:#f6f5f2; --surface:#ffffff; --surface-2:#fbfaf8;
@@ -269,3 +269,8 @@ footer.ft{border-top:1px solid var(--line);margin-top:50px;padding:22px 0;color:
   .topbar,.side,.lab,.quiz,.markdone,.pager,.burger{display:none!important}
   body{background:#fff}.wrap{display:block}
 }
+
+/* ---------- diagram penjelas ---------- */
+.fig{margin:20px 0 24px;padding:16px 18px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}

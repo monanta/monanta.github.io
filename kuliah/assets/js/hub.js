@@ -1,5 +1,5 @@
 /* ============================================================
-   Halaman daftar mata kuliah
+   Halaman daftar materi
    Membaca window.KULIAH dari daftar-matakuliah.js
    ============================================================ */
 (function () {
@@ -36,7 +36,7 @@
 
   var tersedia = MK.filter(function (m) { return m.folder; }).length;
   document.getElementById('foot').innerHTML =
-    tersedia + ' dari ' + MK.length + ' mata kuliah sudah punya materi.';
+    tersedia + ' dari ' + MK.length + ' seri materi sudah bisa dibuka.';
 
   /* ---------- kartu ---------- */
   function esc(s) {
@@ -57,7 +57,7 @@
         return '<div><b>' + esc(m.statistik[k]) + '</b><span>' + esc(LABEL[k] || k) + '</span></div>';
       }).join('') + '</div>';
     }
-    var meta = [m.kode, m.sks ? m.sks + ' SKS' : ''].filter(Boolean).join(' · ');
+    var meta = m.kode || '';
     var tag2 = live ? 'a' : 'div';
     // saat dibuka sebagai berkas lokal (file://), sebagian peramban tidak
     // otomatis mengambil index.html dari sebuah folder — jadi sebutkan saja.
@@ -67,7 +67,6 @@
       (live ? '' : '<span class="badge">segera</span>') +
       (meta ? '<span class="kode">' + esc(meta) + '</span>' : '') +
       '<h3>' + esc(m.nama) + '</h3>' +
-      (m.dosen ? '<p class="dosen">' + esc(m.dosen) + '</p>' : '') +
       (m.ringkas ? '<p class="ring">' + esc(m.ringkas) + '</p>' : '<p class="ring"></p>') +
       (tag ? '<div class="tags">' + tag + lebih + '</div>' : '') +
       st +
@@ -83,30 +82,30 @@
     var q = qE.value.trim().toLowerCase();
     var hasil = MK.filter(function (m) {
       if (!q) return true;
-      var hay = [m.nama, m.kode, m.dosen, m.ringkas, m.semester]
+      var hay = [m.nama, m.kode, m.ringkas, m.bidang]
         .concat(m.topik || []).join(' ').toLowerCase();
       return hay.indexOf(q) >= 0;
     });
 
     cE.textContent = q
-      ? hasil.length + ' dari ' + MK.length + ' mata kuliah'
-      : MK.length + ' mata kuliah';
+      ? hasil.length + ' dari ' + MK.length + ' seri materi'
+      : MK.length + ' seri materi';
 
     if (!hasil.length) {
-      listE.innerHTML = '<div class="empty">Tidak ada mata kuliah yang cocok dengan <strong>' +
+      listE.innerHTML = '<div class="empty">Tidak ada materi yang cocok dengan <strong>' +
         esc(qE.value) + '</strong>.</div>';
       return;
     }
 
     var sem = [];
     hasil.forEach(function (m) {
-      var s = m.semester || 'Lainnya';
+      var s = m.bidang || 'Lainnya';
       if (sem.indexOf(s) < 0) sem.push(s);
     });
 
     listE.innerHTML = sem.map(function (s) {
-      var isi = hasil.filter(function (m) { return (m.semester || 'Lainnya') === s; });
-      return '<section class="semgroup"><h2>' + esc(s) + ' · ' + isi.length + ' mata kuliah</h2>' +
+      var isi = hasil.filter(function (m) { return (m.bidang || 'Lainnya') === s; });
+      return '<section class="semgroup"><h2>' + esc(s) + ' · ' + isi.length + ' seri materi</h2>' +
         '<div class="cards">' + isi.map(kartu).join('') + '</div></section>';
     }).join('');
   }

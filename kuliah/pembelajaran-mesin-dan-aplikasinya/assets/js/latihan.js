@@ -1,4 +1,4 @@
-/* ===== Bank soal & simulasi ujian ===== */
+/* ===== Bank soal & latihan ===== */
 (function(){
 const BANK={
 knn:[
@@ -95,7 +95,7 @@ hack:[
  {q:'Model mana yang CV-nya tertinggi di notebook hackathon?',opts:['Ensemble soft voting','CatBoost','LightGBM','Random Forest'],a:1,
   exp:'<strong>CatBoost 0,8140</strong>. Ensemble justru lebih rendah di 0,8101 &mdash; merata-ratakan tiga model menarik turun anggota terbaiknya.'},
  {q:'Dengan 3 seed dan 5 fold, berapa kali satu model boosting dilatih?',type:'num',ans:15,tol:0.1,
-  exp:'3 &times; 5 = <strong>15</strong> pelatihan penuh. Itulah arti multiseed yang diminta dosen.'},
+  exp:'3 &times; 5 = <strong>15</strong> pelatihan penuh. Itulah arti multiseed.'},
  {q:'Aturan imputasi CryoSleep berasal dari bukti apa?',opts:['Dokumentasi Kaggle','Pengeluaran maksimum penumpang cryosleep = 0,0','Hasil tuning','Asumsi umum'],a:1,
   exp:'Notebook memeriksanya langsung. Imputasi berbasis bukti jauh lebih kuat daripada mengisi semuanya dengan median.'},
 ],
@@ -118,7 +118,7 @@ function mix(hostId,keys,n){
 function selector(hostId,quizId){
   const host=document.getElementById(hostId);if(!host)return;
   const topics=[['knn','k-NN'],['tree','Decision Tree'],['svm','SVM'],['ensemble','Ensemble'],
-                ['clustering','Clustering'],['fraud','Fraud Detection'],['hack','Hackathon'],['async_','Video Async']];
+                ['clustering','Clustering'],['fraud','Fraud Detection'],['hack','Hackathon'],['async_','Video Pengayaan']];
   let sel=new Set(topics.map(t=>t[0]));
   host.innerHTML=`<div class="panel"><h5>Pilih materi</h5>
     <div class="chips" id="${hostId}-c" style="margin-bottom:12px">

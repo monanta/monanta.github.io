@@ -12,7 +12,7 @@ function playground(hostId){
       <span><i style="background:#16212c"></i>Data uji (bisa digeser)</span>
       <span><i style="background:#c8ced6"></i>lingkaran = jangkauan k tetangga</span></div>
       <div class="btnrow">
-        <button class="btn" data-p="ujian">Dataset soal ujian</button>
+        <button class="btn" data-p="ujian">Dataset soal latihan</button>
         <button class="btn ghost" data-p="acak">Dataset acak</button>
         <button class="btn ghost" data-p="noise">Dataset dengan outlier</button>
         <button class="btn grey" id="${hostId}-undo">Hapus titik terakhir</button>
@@ -139,7 +139,7 @@ function playground(hostId){
        <div class="stat"><span>Suara kelas +1</span><b>${r.n2}</b></div>
        <div class="stat"><span>Prediksi</span><b style="color:${col};font-size:16px">${pred}</b></div>
        ${r.pred===0?'<p class="small" style="margin:8px 0 0;color:#a4571f"><b>Suara imbang.</b> Inilah alasan k ganjil dipilih untuk masalah 2 kelas.</p>':''}
-       ${tieAt(r)?'<p class="small" style="margin:8px 0 0;color:#a4571f"><b>Ada seri jarak tepat di batas k.</b> Tetangga ke-'+k+' dan ke-'+(k+1)+' berjarak sama, jadi <em>tetangga mana yang ikut memilih bersifat sembarang</em> dan prediksinya bisa berubah tergantung urutan data. Di lembar ujian, tulis fakta ini lalu pakai pemecah seri (misalnya tetangga paling dekat).</p>':''}`;
+       ${tieAt(r)?'<p class="small" style="margin:8px 0 0;color:#a4571f"><b>Ada seri jarak tepat di batas k.</b> Tetangga ke-'+k+' dan ke-'+(k+1)+' berjarak sama, jadi <em>tetangga mana yang ikut memilih bersifat sembarang</em> dan prediksinya bisa berubah tergantung urutan data. Saat menjawab, tulis fakta ini lalu pakai pemecah seri (misalnya tetangga paling dekat).</p>':''}`;
     const rows=r.sorted.slice(0,8).map((t,i)=>{
       const inK=i<Math.min(k,r.sorted.length);
       return `${inK?'<span class="g">&#9656;</span>':' '} ${String(i+1).padStart(2)}. (${t.s.x.toFixed(2)}, ${t.s.y.toFixed(2)})  kelas ${t.s.c===-1?'<span class="b">-1</span>':'<span class="y">+1</span>'}   d = ${t.d.toFixed(4)}${inK?'  <span class="g">[ikut memilih]</span>':''}`;

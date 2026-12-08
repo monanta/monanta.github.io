@@ -12,15 +12,15 @@
   <aside class="side"></aside>
   <main>
     <div class="hero">
-      <div class="kicker">Pertemuan 8A &middot; Supervised Learning</div>
+      <div class="kicker">Supervised Learning</div>
       <h1>Nearest-Neighbor Model (k-NN)</h1>
-      <p>Algoritma yang tidak pernah benar-benar &ldquo;belajar&rdquo;. Ia hanya mengingat, lalu saat ditanya ia melihat siapa tetangga terdekatnya. Sederhana, tapi justru itu yang membuatnya sering jadi soal hitung manual di ujian.</p>
+      <p>Algoritma yang tidak pernah benar-benar &ldquo;belajar&rdquo;. Ia hanya mengingat, lalu saat ditanya ia melihat siapa tetangga terdekatnya. Sederhana, tapi justru itu yang membuatnya sering jadi soal hitung manual.</p>
       <div class="meta"><span>Instance-Based Learning</span><span>Lazy learner</span><span>Euclidean</span><span>Memilih k</span></div>
     </div>
 
     <h2 id="intuisi"><span class="num">1</span>Intuisi: Prinsip Bebek</h2>
     <div class="note"><span class="tag">Kalimat kunci</span><em>&ldquo;If it walks like a duck, quacks like a duck, then it's probably a duck.&rdquo;</em> Seluruh k-NN hanya penerjemahan kalimat ini ke dalam angka: kalau sebuah data <strong>mirip</strong> dengan sekumpulan data berlabel A, kemungkinan besar ia juga A. &ldquo;Mirip&rdquo; diterjemahkan menjadi <strong>jarak yang kecil</strong>.</div>
-
+    <figure class="fig"><svg viewBox="0 0 640 300" role="img" aria-label="Pengaruh nilai k pada k-NN"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><circle cx="320" cy="150" r="110" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="6 5"/><circle cx="320" cy="150" r="62" fill="var(--t-soft)" fill-opacity=".55" stroke="var(--t)" stroke-width="2"/><text x="320" y="34" font-size="12" fill="var(--muted)" text-anchor="middle" font-weight="700">k = 5</text><text x="320" y="82" font-size="12" fill="var(--t-dark)" text-anchor="middle" font-weight="700">k = 3</text><circle cx="300" cy="110" r="7" fill="var(--accent)"/><circle cx="230" cy="120" r="7" fill="var(--accent)"/><circle cx="400" cy="210" r="7" fill="var(--accent)"/><circle cx="190" cy="60" r="7" fill="var(--accent)"/><circle cx="150" cy="200" r="7" fill="var(--accent)"/><circle cx="210" cy="250" r="7" fill="var(--accent)"/><rect x="353.5" y="123.5" width="13" height="13" rx="2" fill="var(--warn)"/><rect x="283.5" y="178.5" width="13" height="13" rx="2" fill="var(--warn)"/><rect x="473.5" y="73.5" width="13" height="13" rx="2" fill="var(--warn)"/><rect x="493.5" y="223.5" width="13" height="13" rx="2" fill="var(--warn)"/><rect x="443.5" y="258.5" width="13" height="13" rx="2" fill="var(--warn)"/><polygon points="320.0,139.0 322.9,146.0 330.5,146.6 324.7,151.5 326.5,158.9 320.0,154.9 313.5,158.9 315.3,151.5 309.5,146.6 317.1,146.0" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><text x="628" y="24" font-size="12.5" fill="var(--ink)" text-anchor="end" font-weight="650">k = 3 → ■ menang 2 : 1</text><text x="628" y="44" font-size="12.5" fill="var(--ink)" text-anchor="end" font-weight="650">k = 5 → ● menang 3 : 2</text><circle cx="20" cy="284" r="6" fill="var(--accent)"/><text x="32" y="288" font-size="11.5" fill="var(--muted)" text-anchor="start">kelas ●</text><rect x="86.5" y="278.5" width="11" height="11" rx="2" fill="var(--warn)"/><text x="104" y="288" font-size="11.5" fill="var(--muted)" text-anchor="start">kelas ■</text><polygon points="166.0,276.0 168.1,281.1 173.6,281.5 169.4,285.1 170.7,290.5 166.0,287.6 161.3,290.5 162.6,285.1 158.4,281.5 163.9,281.1" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><text x="179" y="288" font-size="11.5" fill="var(--muted)" text-anchor="start">data uji</text></g></svg><figcaption>Satu data uji (★), dua jawaban. Dengan k = 3, dua dari tiga tetangga terdekat adalah ■. Dengan k = 5, lingkaran melebar dan ● menang 3 : 2. Pilihan k mengubah keputusan, karena itu k dipilih lewat validasi.</figcaption></figure>
     <h3>Instance-Based Learning (IBL)</h3>
     <div class="grid g2">
       <div class="card">
@@ -79,7 +79,7 @@
     </div>
     <div class="note"><span class="tag">Tiga percobaan</span>
       <ol style="margin-bottom:0">
-        <li>Pakai <strong>Dataset soal ujian</strong>, set k = 1 lalu k = 5. Perhatikan jawabannya tetap &minus;1 &mdash; itulah mengapa jawaban &minus;1 bisa disebut &ldquo;stabil&rdquo;.</li>
+        <li>Pakai <strong>Dataset soal latihan</strong>, set k = 1 lalu k = 5. Perhatikan jawabannya tetap &minus;1 &mdash; itulah mengapa jawaban &minus;1 bisa disebut &ldquo;stabil&rdquo;.</li>
         <li>Nyalakan <strong>Batas keputusan</strong>, lalu geser k dari 1 ke 9. Lihat bagaimana batas yang semula bergerigi dan penuh kantong kecil berubah menjadi halus. Itulah wujud visual dari <em>bias-variance tradeoff</em>.</li>
         <li>Pakai <strong>Dataset dengan outlier</strong>, letakkan titik uji tepat di sebelah outlier, lalu bandingkan k = 1 dan k = 7. Pada k = 1 prediksi ikut tertarik ke outlier; pada k = 7 pengaruhnya hilang.</li>
       </ol></div>
@@ -96,7 +96,7 @@
     </table></div>
     <p>Tiga tetangga terdekat: <strong>P3 (3; GOOD)</strong>, <strong>P4 (3,60; GOOD)</strong>, <strong>P1 (4; BAD)</strong>. Majority vote 2 lawan 1 &rarr; <strong>P5 = GOOD</strong>.</p>
 
-    <details class="acc"><summary>Soal ujian: dua data uji sekaligus, dan satu jebakan</summary><div class="acc-body">
+    <details class="acc"><summary>Soal latihan: dua data uji sekaligus, dan satu jebakan</summary><div class="acc-body">
       <p>Data latih: (2,2,&minus;1), (1,2,+1), (2,3,&minus;1), (3,3,+1), (1,0,+1), (3,2,&minus;1). Data uji: <strong>A(2,1)</strong> dan <strong>B(1,1)</strong>.</p>
       <h4>Titik A = (2, 1)</h4>
       <table class="tbl"><tr><th>Titik latih</th><th>Y</th><th>d</th><th>Urutan</th></tr>
@@ -110,7 +110,7 @@
       <p>k = 1 &rarr; &minus;1. k = 5 &rarr; 3 : 2 &rarr; &minus;1. <strong>Jawaban A = &minus;1</strong>, konsisten.</p>
       <h4>Titik B = (1, 1)</h4>
       <p>Dua terdekat (1,0) dan (1,2) keduanya +1 pada d = 1,000; lalu (2,2) dengan &minus;1 pada 1,414. k = 1 &rarr; +1, k = 3 &rarr; 2 : 1 &rarr; <strong>+1</strong>. Pada k = 5 berubah jadi &minus;1 karena tetangga sudah melebar ke kelas lain &mdash; bukti nyata bahaya k terlalu besar.</p>
-      <p class="small">Buka Lab 2 di atas, pilih <strong>Dataset soal ujian</strong>, dan geser titik uji ke (2,1) lalu (1,1) untuk memverifikasi angka-angka ini sendiri.</p>
+      <p class="small">Buka Lab 2 di atas, pilih <strong>Dataset soal latihan</strong>, dan geser titik uji ke (2,1) lalu (1,1) untuk memverifikasi angka-angka ini sendiri.</p>
     </div></details>
 
     <h2 id="memilih-k"><span class="num">5</span>Memilih Nilai k</h2>
@@ -118,7 +118,7 @@
       <div class="card" style="border-left:4px solid #c9643c"><h4>k terlalu kecil</h4><p>Prediksi <strong>sensitif terhadap noise</strong>. Pada k = 1, satu titik salah label di tempat yang salah sudah cukup membalik jawaban.</p></div>
       <div class="card" style="border-left:4px solid #0d7a74"><h4>k terlalu besar</h4><p>Lingkungan tetangga <strong>memuat titik dari kelas lain</strong>. Pada ekstremnya, prediksi hanya mengembalikan kelas mayoritas global dan sifat lokalnya hilang.</p></div>
     </div>
-    <div class="note ok"><span class="tag">Tiga argumen untuk ujian</span>
+    <div class="note ok"><span class="tag">Tiga argumen kunci</span>
       <ol style="margin-bottom:0"><li>k kecil &rarr; sensitif noise. k besar &rarr; tetangga lintas kelas.</li>
       <li>Pilih <strong>k ganjil</strong> pada masalah dua kelas agar tidak terjadi seri suara.</li>
       <li>Aturan praktis <strong>k &asymp; &radic;N</strong>; pembuktian formalnya lewat <strong>cross-validation</strong> atau <strong>leave-one-out</strong>.</li></ol></div>
@@ -147,7 +147,7 @@
 
     <div class="markdone"><p>Sudah paham k-NN dan sudah mencoba ketiga lab?</p><button class="btn">Tandai sudah dipelajari</button></div>
     <div class="pager"><a href="index.html"><span>Sebelumnya</span>Beranda</a><a class="next" href="decision-tree.html"><span>Berikutnya</span>Decision Tree &rarr;</a></div>
-    <footer class="ft">Sumber: PPT8(1) Nearest-Neighbor Model &mdash; Diyah Utami Kusumaning Putri &amp; Afiahayati, DCSE UGM.</footer>
+    <footer class="ft">Sumber: materi Nearest-Neighbor Model oleh Diyah Utami Kusumaning Putri &amp; Afiahayati.</footer>
   </main>
 </div>
 <script src="assets/js/core.js"></script>

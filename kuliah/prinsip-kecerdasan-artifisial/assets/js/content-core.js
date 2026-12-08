@@ -1,6 +1,6 @@
 /* ============================================================
    Modul 1–2 : Pattern Recognition & Sinyal 1D
-   Sumber: slide Dr. Dyah Aruming Tyas (DCSE/DIKE UGM)
+   Sumber: materi Dyah Aruming Tyas
    ============================================================ */
 window.PKA = window.PKA || { modules: [], quiz: [], cards: [] };
 
@@ -10,8 +10,8 @@ PKA.modules.push({
   group: 'Fondasi',
   title: 'Pengantar Pattern Recognition',
   short: 'Pola, kelas masalah, pipeline generik, dan empat pendekatan pengenalan pola.',
-  kicker: 'Fondasi · Dr. Dyah Aruming Tyas',
-  lede: 'Pattern recognition adalah teori, algoritma, dan sistem untuk memasukkan sebuah pola ke dalam satu kategori. Semua materi setelah Mid berdiri di atas satu kerangka yang sama: akuisisi → praproses → segmentasi → ekstraksi fitur → seleksi fitur → pencocokan.',
+  kicker: 'Fondasi · Dyah Aruming Tyas',
+  lede: 'Pattern recognition adalah teori, algoritma, dan sistem untuk memasukkan sebuah pola ke dalam satu kategori. Semua modul berikutnya berdiri di atas satu kerangka yang sama: akuisisi → praproses → segmentasi → ekstraksi fitur → seleksi fitur → pencocokan.',
   html: `
 <h3>1. Pola, kelas pola, dan data</h3>
 
@@ -40,7 +40,7 @@ jika performa pada T — diukur dengan P — <strong>meningkat seiring pengalama
 <span class="note">Hafalkan trio T–P–E; ini definisi yang paling sering ditanyakan.</span></div>
 
 <h3>2. Empat kelas masalah</h3>
-<p>Setiap persoalan pengenalan pola jatuh ke salah satu dari empat kelas. Membedakannya adalah soal klasik ujian.</p>
+<p>Setiap persoalan pengenalan pola jatuh ke salah satu dari empat kelas. Membedakannya adalah soal klasik.</p>
 
 <div class="grid c4">
   <div class="mini"><h6>Detection</h6><p>Ada atau tidak ada objeknya? Di mana letaknya? Contoh: <em>face detection</em>.</p></div>
@@ -68,6 +68,8 @@ jika performa pada T — diukur dengan P — <strong>meningkat seiring pengalama
   </div>
 </div>
 
+<figure class="fig"><div class="svgwrap"><svg viewBox="0 0 860 186" role="img" aria-label="Dua fase sistem pengenalan pola"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><defs><marker id="m2f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--faint)"/></marker></defs><text x="10" y="22" font-size="11" fill="var(--accent)" text-anchor="start" font-weight="800">TRAINING PHASE · belajar dari contoh</text><rect x="10" y="34" width="140" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><text x="80" y="59" font-size="12.5" fill="var(--ink)" text-anchor="middle">Data latih + label</text><line x1="152" y1="54" x2="177" y2="54" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#m2f)"/><rect x="180" y="34" width="140" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><text x="250" y="59" font-size="12.5" fill="var(--ink)" text-anchor="middle">Praproses</text><line x1="322" y1="54" x2="347" y2="54" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#m2f)"/><rect x="350" y="34" width="140" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><text x="420" y="59" font-size="12.5" fill="var(--ink)" text-anchor="middle">Ekstraksi fitur</text><line x1="492" y1="54" x2="517" y2="54" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#m2f)"/><rect x="520" y="34" width="140" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><text x="590" y="59" font-size="12.5" fill="var(--ink)" text-anchor="middle">Belajar</text><line x1="662" y1="54" x2="687" y2="54" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#m2f)"/><rect x="690" y="34" width="140" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="760" y="59" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="650">Classifier q</text><text x="10" y="122" font-size="11" fill="var(--accent-2)" text-anchor="start" font-weight="800">RECOGNITION PHASE · memakai yang sudah dipelajari</text><rect x="10" y="134" width="140" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><text x="80" y="159" font-size="12.5" fill="var(--ink)" text-anchor="middle">Data baru</text><line x1="152" y1="154" x2="177" y2="154" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#m2f)"/><rect x="180" y="134" width="140" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><text x="250" y="159" font-size="12.5" fill="var(--ink)" text-anchor="middle">Praproses</text><line x1="322" y1="154" x2="347" y2="154" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#m2f)"/><rect x="350" y="134" width="140" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><text x="420" y="159" font-size="12.5" fill="var(--ink)" text-anchor="middle">Ekstraksi fitur x</text><line x1="492" y1="154" x2="517" y2="154" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#m2f)"/><rect x="520" y="134" width="140" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1"/><text x="590" y="159" font-size="12.5" fill="var(--ink)" text-anchor="middle">Klasifikasi q(x)</text><line x1="662" y1="154" x2="687" y2="154" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#m2f)"/><rect x="690" y="134" width="140" height="40" rx="8" fill="var(--accent-2-soft)" stroke="var(--accent-2)" stroke-width="1.5"/><text x="760" y="159" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="650">Kelas ŷ</text><path d="M760,74 C760,104 590,100 590,131" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m2f)"/><text x="770" y="104" font-size="11" fill="var(--accent)" text-anchor="start" font-weight="650">dipakai ulang</text></g></svg></div><figcaption>Kedua fase memakai praproses dan ekstraksi fitur yang sama. Bedanya, fase training menghasilkan classifier q dari data berlabel, sedangkan fase recognition memakai q itu untuk menebak kelas data baru.</figcaption></figure>
+
 <h4>Konsep fundamental</h4>
 <ul>
   <li><strong>Feature vector x ∈ X</strong> — berasal dari pengukuran; x adalah satu titik di ruang vektor.</li>
@@ -86,7 +88,7 @@ q(x) = H  jika  w·x + b ≥ 0
 
 <div data-widget="prPipeline"></div>
 
-<div class="callout exam"><div class="ct">Kemungkinan keluar di ujian</div>
+<div class="callout exam"><div class="ct">Sering ditanyakan</div>
 <p>Hafalkan urutan enam tahap generic process ini apa adanya: <strong>Acquisition → Pre-processing → Segmentation → Feature extraction → Feature selection → Feature matching</strong>. Urutan yang sama dipakai lagi persis di materi sinyal 1D.</p></div>
 
 <h4>Empat syarat fitur yang baik</h4>
@@ -169,7 +171,7 @@ PKA.modules.push({
   group: 'Fondasi',
   title: 'Sinyal 1D & Ekstraksi Fitur Audio',
   short: 'Sampling, Nyquist, aliasing, fitur domain waktu dan frekuensi, spektrogram.',
-  kicker: 'Fondasi · Dr. Dyah Aruming Tyas',
+  kicker: 'Fondasi · Dyah Aruming Tyas',
   lede: 'Pipeline-nya sama persis dengan pengenalan pola umum; yang berubah hanya isi tiap kotak. Di sinilah muncul angka-angka yang wajib hafal: Nyquist, laju cuplik suara manusia, dan tiga fitur domain waktu.',
   html: `
 <h3>1. Aplikasi sinyal 1D</h3>
@@ -287,8 +289,8 @@ Silence ratio = (total durasi hening) / (total durasi audio)</div>
 
 <div data-widget="spectrogram"></div>
 
-<div class="callout exam"><div class="ct">Tugas yang menempel pada materi ini</div>
-<p>Data: sinyal 1D apa saja, minimal 2 kelas. Laporan berisi <strong>cover</strong> (judul, nama, NIM), <strong>body</strong> (pendahuluan, metode berisi langkah demi langkah pemrosesan, hasil eksperimen dan pembahasan), serta <strong>lampiran</strong> source code minimal untuk proses utama. Dikumpulkan lewat Simaster.</p></div>
+<div class="callout exam"><div class="ct">Coba sendiri</div>
+<p>Ambil sinyal 1D apa saja dengan minimal 2 kelas, lalu bangun pipeline klasifikasinya. Tuliskan langkah pemrosesan satu per satu, hasil eksperimen beserta pembahasannya, dan simpan source code untuk proses utamanya.</p></div>
 `,
   check: [
     { q: 'Sinyal musik memiliki kandungan frekuensi hingga 20.000 Hz. Berapa laju cuplik minimum (Nyquist rate) agar tidak terjadi aliasing?',

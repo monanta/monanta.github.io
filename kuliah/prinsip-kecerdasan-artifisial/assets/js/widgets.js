@@ -889,7 +889,7 @@ PKA.widgets.kernelTrick = function (host) {
    ============================================================ */
 PKA.widgets.giniCalc = function (host) {
   var body = shell(host, 'Kalkulator impuritas Gini', 'hitung',
-    '<div class="ctrl"><div class="f"><label>Dari 10 mahasiswa, yang memilih warteg: <output id="gi-o">5</output></label>' +
+    '<div class="ctrl"><div class="f"><label>Dari 10 orang, yang memilih warteg: <output id="gi-o">5</output></label>' +
     '<input type="range" id="gi-n" min="0" max="10" step="1" value="5"></div></div>' +
     '<div id="gi-d" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px"></div>' +
     '<div class="formula" id="gi-f" style="margin:0"></div><div class="readout" id="gi-r"></div>',
@@ -1276,7 +1276,7 @@ PKA.widgets.ragDemo = function (host) {
     '<div id="rg-res"></div>' +
     '<h5 style="margin-top:20px">Prompt yang dirakit untuk LLM</h5>' +
     '<div class="formula" id="rg-prompt" style="white-space:pre-wrap"></div>',
-    'Korpusnya 12 potongan materi kuliah ini. Perhatikan bedanya: TF-IDF cosine mencari kata yang sama, BM25 menormalkan panjang dokumen. Keduanya sparse — potongan yang benar bisa terlewat bila pertanyaan Anda tidak memakai kata yang sama, dan di situlah dense retrieval dibutuhkan.');
+    'Korpusnya 12 potongan materi di situs ini. Perhatikan bedanya: TF-IDF cosine mencari kata yang sama, BM25 menormalkan panjang dokumen. Keduanya sparse — potongan yang benar bisa terlewat bila pertanyaan Anda tidak memakai kata yang sama, dan di situlah dense retrieval dibutuhkan.');
 
   var qE = body.querySelector('#rg-q'), preE = body.querySelector('#rg-pre'),
       seg = body.querySelector('#rg-seg'), kS = body.querySelector('#rg-k'),

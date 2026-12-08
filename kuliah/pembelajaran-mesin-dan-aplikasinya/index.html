@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pembelajaran Mesin dan Aplikasinya — Web Interaktif Setelah UTS</title>
+<title>Pembelajaran Mesin dan Aplikasinya — Materi Interaktif</title>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
 </head>
@@ -12,10 +12,10 @@
   <aside class="side"></aside>
   <main>
     <div class="hero">
-      <div class="kicker">Magister Kecerdasan Artifisial &middot; UGM</div>
+      <div class="kicker">Materi Belajar Terbuka</div>
       <h1>Pembelajaran Mesin dan Aplikasinya</h1>
-      <p>Materi setelah UTS, Pertemuan 8 sampai 14. Tiap topik berisi ringkasan teori, lab yang bisa dijalankan sendiri, dan kuis di akhir halaman.</p>
-      <div class="meta"><span>7 pertemuan</span><span>26 lab interaktif</span><span>100+ soal latihan</span><span>Berjalan tanpa internet</span></div>
+      <p>k-NN, decision tree, SVM, ensemble, studi kasus, dan clustering. Tiap topik berisi ringkasan teori, lab yang bisa dijalankan sendiri, dan kuis di akhir halaman.</p>
+      <div class="meta"><span>9 topik</span><span>26 lab interaktif</span><span>100+ soal latihan</span><span>Berjalan tanpa internet</span></div>
     </div>
 
     <div class="progwrap">
@@ -28,11 +28,11 @@
     </div>
 
     <h2 id="materi"><span class="num">1</span>Peta Materi</h2>
-    <p class="lead">Urutannya mengikuti kuliah. Tiga materi bertanda <strong>inti</strong> paling sering muncul sebagai soal hitung.</p>
+    <p class="lead">Urutannya disusun dari dasar ke lanjut. Tiga materi bertanda <strong>inti</strong> paling sering muncul sebagai soal hitung.</p>
     <div class="tiles" id="tiles"></div>
 
     <h2 id="peta"><span class="num">2</span>Posisi Tiap Algoritma</h2>
-    <p>Seluruh algoritma setelah UTS berada di dua cabang besar machine learning: supervised dan unsupervised.</p>
+    <p>Seluruh algoritma di sini berada di dua cabang besar machine learning: supervised dan unsupervised.</p>
     <div class="card" style="padding:10px">
       <svg viewBox="0 0 900 390" style="width:100%;height:auto">
         <defs><style>
@@ -46,7 +46,7 @@
         <rect class="bx" x="100" y="84" width="180" height="32" fill="#2f6fae"/><text class="lb" x="190" y="105">Supervised</text>
         <rect class="bx" x="370" y="84" width="160" height="32" fill="#a4502b"/><text class="lb" x="450" y="105">Reinforcement</text>
         <rect class="bx" x="570" y="84" width="180" height="32" fill="#7a3a94"/><text class="lb" x="660" y="105">Unsupervised</text>
-        <text class="sm" x="450" y="132">Pertemuan 13 (video)</text>
+        <text class="sm" x="450" y="132">video pengayaan</text>
 
         <path class="ln" d="M190,116 V140 H80 V162"/><path class="ln" d="M190,116 V140 H190 V162"/><path class="ln" d="M190,116 V140 H300 V162"/>
         <rect class="bx" x="20" y="162" width="120" height="30" fill="#0d7a74"/><text class="lb" x="80" y="182">k-NN</text>
@@ -69,16 +69,16 @@
         <text class="sm" x="560" y="206">partitional</text><text class="sm" x="700" y="206">dendrogram</text><text class="sm" x="835" y="206">density</text>
         <path class="ln" d="M700,192 V224 H700 V246"/>
         <rect class="bx" x="590" y="246" width="220" height="30" fill="#a63a31"/><text class="lb" x="700" y="266">Anomaly / Isolation Forest</text>
-        <text class="sm" x="700" y="292">fraud tanpa label &rarr; Pertemuan 11</text>
+        <text class="sm" x="700" y="292">fraud tanpa label &rarr; studi kasus</text>
       </svg>
     </div>
-    <div class="note"><span class="tag">Cara membaca</span>Random Forest, Gradient Boosting, XGBoost, LightGBM dan CatBoost semuanya <strong>kumpulan decision tree</strong>. Pertemuan 9B, 11 dan 12 bertumpu pada materi pohon di Pertemuan 8B.</div>
+    <div class="note"><span class="tag">Cara membaca</span>Random Forest, Gradient Boosting, XGBoost, LightGBM dan CatBoost semuanya <strong>kumpulan decision tree</strong>. Topik ensemble, fraud detection, dan hackathon bertumpu pada materi decision tree.</div>
 
     <h2 id="siap"><span class="num">3</span>Tes Awal</h2>
     <p>Enam pertanyaan lintas materi. Hasilnya menunjukkan bagian mana yang perlu dibaca lebih dulu.</p>
     <div id="pretest"></div>
 
-    <footer class="ft">Disusun dari slide kuliah PPT8&ndash;PPT14, notebook hackathon kelompok, dan rekaman video asynchronous kanal AfiaKenkyu.</footer>
+    <footer class="ft">Disusun dari materi Diyah Utami Kusumaning Putri &amp; Afiahayati, notebook hackathon Kaggle Spaceship Titanic, dan rekaman video kanal AfiaKenkyu.</footer>
   </main>
 </div>
 <script src="assets/js/core.js"></script>
@@ -86,15 +86,15 @@
 PMA.init('index');
 document.addEventListener('DOMContentLoaded',()=>{
   const meta={
-    knn:{d:'Lazy learner berbasis jarak. Hitung manual yang paling sering keluar di ujian.',tags:['Euclidean','Memilih k','Inti']},
+    knn:{d:'Lazy learner berbasis jarak. Hitung manual yang paling sering muncul di soal latihan.',tags:['Euclidean','Memilih k','Inti']},
     tree:{d:'Gini index, membangun pohon, dan menelusuri satu data uji sampai daun.',tags:['Gini','Pruning','Inti']},
     svm:{d:'Margin maksimum, soft margin dengan C, dan kernel trick untuk data non-linear.',tags:['Margin','Kernel','SRM']},
     ensemble:{d:'Bagging, boosting, random forest, dan stacking.',tags:['AdaBoost','Voting','Inti']},
     hackathon:{d:'Spaceship Titanic: dari EDA sampai submission, plus jebakan validasi.',tags:['Group CV','CatBoost']},
-    fraud:{d:'Kuliah tamu: metrik fraud, isolation forest tanpa label, Spark & Airflow.',tags:['Recall','Anomali']},
+    fraud:{d:'Studi kasus industri: metrik fraud, isolation forest tanpa label, Spark & Airflow.',tags:['Recall','Anomali']},
     async:{d:'Bedah tiga video: Deep RL untuk navigasi robot, pengantar clustering, k-means.',tags:['Deep RL','Elbow']},
     clustering:{d:'K-Means, hierarchical dengan dendrogram, dan DBSCAN untuk bentuk sembarang.',tags:['WCSS','Dendrogram','DBSCAN']},
-    latihan:{d:'Simulasi lima tipe soal ujian lengkap dengan pembahasan bertahap.',tags:['Hitung','Uraian']},
+    latihan:{d:'Lima tipe soal hitung dan uraian lengkap dengan pembahasan bertahap.',tags:['Hitung','Uraian']},
   };
   const prog=PMA.load();
   document.getElementById('tiles').innerHTML=PMA.PAGES.filter(p=>p.id!=='index').map(p=>{

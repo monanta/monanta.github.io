@@ -1,5 +1,5 @@
 /* ============================================================
-   PKA Interaktif — Prinsip Kecerdasan Artifisial (setelah Mid)
+   PKA Interaktif — Prinsip Kecerdasan Artifisial 
    ============================================================ */
 
 :root{
@@ -423,3 +423,7 @@ canvas{display:block;max-width:100%;border-radius:var(--radius-s);background:var
   .content{max-width:none;padding:0}
   .card,.widget{break-inside:avoid}
 }
+
+/* ---------- diagram penjelas ---------- */
+.fig{margin:20px 0 24px;padding:16px 18px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.fig figcaption{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}

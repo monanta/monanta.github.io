@@ -12,19 +12,18 @@
   <aside class="side"></aside>
   <main>
     <div class="hero">
-      <div class="kicker">Simulasi Ujian &amp; Bank Soal</div>
+      <div class="kicker">Latihan &amp; Bank Soal</div>
       <h1>Latihan Soal</h1>
-      <p>Lima tipe soal yang benar-benar keluar di ujian After-Mid, dikerjakan tuntas langkah demi langkah &mdash; plus bank soal acak lintas materi. Kerjakan dulu di kertas, baru buka pembahasannya.</p>
-      <div class="meta"><span>5 tipe soal ujian</span><span>40+ soal bank</span><span>Pembahasan bertahap</span></div>
+      <p>Lima tipe soal hitung dan uraian, dikerjakan tuntas langkah demi langkah &mdash; plus bank soal acak lintas materi. Kerjakan dulu di kertas, baru buka pembahasannya.</p>
+      <div class="meta"><span>5 tipe soal</span><span>40+ soal bank</span><span>Pembahasan bertahap</span></div>
     </div>
 
     <div class="note warn"><span class="tag">Cara memakai halaman ini</span>Jangan langsung membuka pembahasan. Kerjakan dulu di kertas, lalu tekan <strong>&ldquo;Tampilkan langkah berikutnya&rdquo;</strong> satu per satu dan bandingkan dengan pekerjaanmu. Mengingat kembali jauh lebih efektif daripada membaca jawaban yang sudah jadi.</div>
 
-    <h2 id="tipe"><span class="num">1</span>Lima Tipe Soal Ujian</h2>
-    <p class="lead">Dari naskah <em>Machine Learning and Its Applications &mdash; AfterMID</em>.</p>
+    <h2 id="tipe"><span class="num">1</span>Lima Tipe Soal</h2>
     <div id="exam"></div>
 
-    <div class="note bad"><span class="tag">Perhatian: satu tipe soal di luar folder Setelah UTS</span>Soal nomor 4 menampilkan potongan kode <code>naive_bayes.CategoricalNB()</code>. <strong>Naive Bayes tidak muncul di slide PPT8 sampai PPT14 mana pun</strong> &mdash; artinya soal itu menarik materi dari sebelum UTS. Siapkan bagian itu sendiri; kanal <strong>AfiaKenkyu</strong> punya rekaman <em>Naive Bayes Classifier</em> (19:54) dan <em>Decision Tree Classifier</em> (23:54).</div>
+    <div class="note bad"><span class="tag">Perhatian: satu tipe soal di luar seri ini</span>Soal nomor 4 menampilkan potongan kode <code>naive_bayes.CategoricalNB()</code>. <strong>Naive Bayes tidak dibahas di topik mana pun di seri ini</strong>. Pelajari bagian itu tersendiri; kanal <strong>AfiaKenkyu</strong> punya rekaman <em>Naive Bayes Classifier</em> (19:54) dan <em>Decision Tree Classifier</em> (23:54).</div>
 
     <h2 id="bank"><span class="num">2</span>Bank Soal Acak</h2>
     <p>Pilih materi yang ingin diuji, lalu susun latihan baru. Setiap sesi diacak ulang, jadi kamu bisa mengulang sampai mantap.</p>
@@ -52,7 +51,7 @@
 
     <div class="markdone"><p>Sudah mengerjakan kelima tipe soal tanpa membuka pembahasan?</p><button class="btn">Tandai sudah dipelajari</button></div>
     <div class="pager"><a href="clustering.html"><span>Sebelumnya</span>&larr; Clustering</a><a class="next" href="index.html"><span>Kembali ke</span>Beranda &rarr;</a></div>
-    <footer class="ft">Soal diambil dari naskah ujian <em>Machine Learning and Its Applications &mdash; AfterMID</em> (Afiahayati, S.Kom., M.Cs., Ph.D.); pembahasan disusun dari slide PPT8&ndash;PPT14.</footer>
+    <footer class="ft">Soal disusun mengikuti materi Afiahayati &amp; Diyah Utami Kusumaning Putri; pembahasan disusun dari materi seri ini.</footer>
   </main>
 </div>
 <script src="assets/js/core.js"></script>
@@ -79,7 +78,7 @@ LAT.steps('exam',[
     <tr><td><b>X1</b></td><td>2</td><td>1</td><td>2</td><td>3</td><td>1</td><td>3</td><td>2</td><td>1</td></tr>
     <tr><td><b>X2</b></td><td>2</td><td>2</td><td>3</td><td>3</td><td>0</td><td>2</td><td>1</td><td>1</td></tr>
     <tr><td><b>Y</b></td><td>&minus;1</td><td>+1</td><td>&minus;1</td><td>+1</td><td>+1</td><td>&minus;1</td><td>???</td><td>???</td></tr></table>
-    <p class="small"><a href="knn.html#cara">Buka Playground k-NN</a>, pilih <em>Dataset soal ujian</em>, lalu geser titik uji untuk memverifikasi.</p>`,
+    <p class="small"><a href="knn.html#cara">Buka Playground k-NN</a>, pilih <em>Dataset soal latihan</em>, lalu geser titik uji untuk memverifikasi.</p>`,
  s:[['Baca tabelnya per kolom','Titik latih: (2,2,&minus;1), (1,2,+1), (2,3,&minus;1), (3,3,+1), (1,0,+1), (3,2,&minus;1). Titik uji: <strong>A(2,1)</strong> dan <strong>B(1,1)</strong>.'],
     ['Hitung jarak untuk A(2,1)','(2,2) &rarr; 1,000 (&minus;1) &middot; (1,2) &rarr; &radic;2 = 1,414 (+1) &middot; (1,0) &rarr; 1,414 (+1) &middot; (3,2) &rarr; 1,414 (&minus;1) &middot; (2,3) &rarr; 2,000 (&minus;1) &middot; (3,3) &rarr; 2,236 (+1).'],
     ['Sadari jebakannya','<strong>Tiga titik berjarak sama persis &radic;2.</strong> Pada k = 3, &ldquo;dua dari tiga yang mana&rdquo; bersifat sembarang. <strong>Tulis fakta ini di lembar jawab</strong> &mdash; itu menunjukkan kamu teliti, bukan asal menghitung.'],

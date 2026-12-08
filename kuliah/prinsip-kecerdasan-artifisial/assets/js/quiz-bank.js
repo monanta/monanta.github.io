@@ -360,7 +360,7 @@ PKA.quiz = [
 {m:'nlp-pipeline',q:'Metrik BLEU dipakai untuk task…',
  o:['Named entity recognition','Translation','Retrieval','Classification'],a:1,
  e:'BLEU (Papineni dkk., 2002) untuk translation; ROUGE untuk summarization; Exact Match & F1 untuk QA; entity-level P/R/F1 untuk NER.'},
-{m:'nlp-pipeline',q:'Model pretrained bahasa Indonesia yang disebut dalam presentasi adalah…',
+{m:'nlp-pipeline',q:'Model pretrained bahasa Indonesia yang disebut dalam modul adalah…',
  o:['mBERT','IndoBERT','XLM-R','PhoBERT'],a:1,
  e:'IndoBERT dari IndoLEM (Koto dkk., 2020), dipakai pada contoh end-to-end sentiment analysis bahasa Indonesia.'}
 ];

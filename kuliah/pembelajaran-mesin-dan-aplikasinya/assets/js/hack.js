@@ -7,8 +7,8 @@ function pipeline(hostId){
   const host=document.getElementById(hostId);if(!host)return;
   const S=[
     {k:'Data Loading',t:'Memuat dan menggabungkan',b:`<p><strong>train 8.693 &times; 14</strong>, <strong>test 4.277</strong>. Keduanya digabung menjadi <strong>12.970 baris</strong> supaya informasi kelompok perjalanan konsisten.</p>
-      <p>Target <strong>nyaris seimbang</strong>: True 4.378 vs False 4.315. Karena itu <strong>accuracy adalah metrik yang adil</strong> di sini &mdash; tidak seperti kasus fraud di Pertemuan 11.</p>
-      <p class="small"><b>Siap ditanya:</b> &ldquo;Kenapa menggabung train dan test?&rdquo; &rarr; agar fitur kelompok dan Label Encoder konsisten. Ini <strong>bukan kebocoran label</strong>, karena tidak satu pun fitur itu menyentuh kolom <code>Transported</code>.</p>`},
+      <p>Target <strong>nyaris seimbang</strong>: True 4.378 vs False 4.315. Karena itu <strong>accuracy adalah metrik yang adil</strong> di sini &mdash; tidak seperti kasus fraud detection.</p>
+      <p class="small"><b>Pertanyaan wajar:</b> &ldquo;Kenapa menggabung train dan test?&rdquo; &rarr; agar fitur kelompok dan Label Encoder konsisten. Ini <strong>bukan kebocoran label</strong>, karena tidak satu pun fitur itu menyentuh kolom <code>Transported</code>.</p>`},
     {k:'EDA',t:'Menemukan aturan di dalam data',b:`<table class="tbl"><tr><th>Temuan</th><th>Angka</th></tr>
       <tr><td>Missing value tersebar acak</td><td>&plusmn;2% per kolom &mdash; CryoSleep 217, ShoppingMall 208, VIP 203, HomePlanet 201, Cabin 199, Age 179</td></tr>
       <tr class="hi"><td>CryoSleep sangat prediktif</td><td>Transported: <b>True &rarr; 0,818</b> vs <b>False &rarr; 0,329</b></td></tr>
@@ -26,7 +26,7 @@ function pipeline(hostId){
       <div class="panel"><h5>Pengeluaran</h5><p class="small" style="margin:0"><code>TotalSpent</code>, <code>ServiceSpent</code> (RoomService+Spa+VRDeck), <code>ShopSpent</code> (FoodCourt+ShoppingMall), <code>NumServicesUsed</code>, <code>HasSpent</code>, dan <strong>log transform</strong> <code>np.log1p</code>.</p></div>
       <div class="panel"><h5>Kelompok &amp; kabin</h5><p class="small" style="margin:0"><code>GroupSize</code>, <code>IsAlone</code>, <code>GroupSpentMean</code>, <code>GroupAgeMean</code>, <code>GroupCryoMean</code>, <code>FamilySize</code>, <code>CabinRegion</code>, <code>CabinOccupancy</code>.</p></div>
       <div class="panel"><h5>Umur &amp; kombinasi</h5><p class="small" style="margin:0"><code>AgeBin</code> (12/17/25/32/50), <code>IsChild</code>, <code>Planet_Dest</code>, <code>Deck_Side</code>.</p></div></div>
-      <p class="small" style="margin-top:10px"><b>Siap ditanya:</b> &ldquo;Apakah AgeBin tidak membuang informasi?&rdquo; &rarr; ya, tetapi kolom <code>Age</code> asli tetap dipertahankan, jadi model punya keduanya.</p>`},
+      <p class="small" style="margin-top:10px"><b>Pertanyaan wajar:</b> &ldquo;Apakah AgeBin tidak membuang informasi?&rdquo; &rarr; ya, tetapi kolom <code>Age</code> asli tetap dipertahankan, jadi model punya keduanya.</p>`},
     {k:'Preprocessing',t:'Encoding dan pemilihan kolom',b:`<p><strong>Label Encoding</strong> untuk 7 kolom: HomePlanet, Destination, Deck, Side, AgeBin, Planet_Dest, Deck_Side. Encoder di-fit pada train + test sekaligus agar tidak ada kategori tak dikenal.</p>
       <p><strong>Kolom yang dibuang dan alasannya</strong> &mdash; bagian ini sering ditanyakan:</p>
       <table class="tbl"><tr><th style="width:30%">Kolom</th><th>Alasan</th></tr>

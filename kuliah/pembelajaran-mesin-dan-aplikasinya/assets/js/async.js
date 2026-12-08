@@ -1,4 +1,4 @@
-/* ===== Pertemuan 13 labs ===== */
+/* ===== Lab video pengayaan ===== */
 (function(){
 const T='#0f6d8c',G='#3c7a34',R='#b24a3a',Y='#b8902a';
 

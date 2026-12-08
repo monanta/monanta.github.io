@@ -1,33 +1,7 @@
 /* ============================================================
-   Latihan soal bergaya UAS — esai/uraian
-   Pola disarikan dari dua lembar UAS: Genap 2023/2024 dan
-   Genap 2025/2026, keduanya diampu Dr. Dyah Aruming Tyas.
-   Teks soal di bawah ini ditulis ulang, bukan salinan lembar asli.
+   Latihan soal esai/uraian, lengkap dengan kerangka jawaban.
    ============================================================ */
 window.PKA = window.PKA || {};
-
-PKA.uasFormat = {
-  dosen: 'Dr. Dyah Aruming Tyas',
-  sifat: 'Buku terbuka (tanpa laptop/gadget pada UAS Genap 2025/2026)',
-  durasi: '100–120 menit',
-  jumlah: '3–4 nomor, masing-masing dengan sub-soal a, b, c',
-  bobot: 'Tiap nomor diberi bobot 3–5% dan dipetakan ke satu Course Outcome dan Program Learning Outcome',
-  bentuk: 'Esai/uraian. Tidak ada pilihan ganda sama sekali.'
-};
-
-PKA.uasRiwayat = [
-  { thn: 'Genap 2023/2024', mk: 'Pengantar Kecerdasan Artifisial', durasi: '100 menit', n: 3, isi: [
-    { co: 'CO5 – PLO3', bobot: '5%', topik: 'Pengolahan bahasa alami', minta: 'Menjelaskan konsep tokenisasi dan POS tagging dengan contoh sederhana, lalu menilai satu aplikasi NLP sehari-hari dan mengusulkan perbaikannya.' },
-    { co: 'CO6 – PLO4', bobot: '5%', topik: 'Pengenalan pola & computer vision', minta: 'Menjelaskan proses umum pengenalan pola, lalu tantangan implementasinya di bidang computer vision.' },
-    { co: 'CO7 – PLO2', bobot: '5%', topik: 'Pembelajaran mesin', minta: 'Contoh penerapan pembelajaran terawasi dan tidak terawasi di dunia nyata; menyebut satu algoritma density-based clustering dan cara kerjanya; refleksi peran pribadi pada final project.' }
-  ]},
-  { thn: 'Genap 2025/2026', mk: 'Prinsip Kecerdasan Artifisial', durasi: '120 menit', n: 4, isi: [
-    { co: 'CO2 – PLO2', bobot: '4%', topik: 'Pencarian solusi', minta: 'Dari peta Romania: menggambar graph sederhana, menyusun tree Breadth-First Search, lalu menentukan rute terpilih beserta path-cost-nya.' },
-    { co: 'CO3 – PLO3', bobot: '3%', topik: 'Representasi pengetahuan', minta: 'Menuliskan representasi First-Order Logic untuk tiga kalimat bahasa Inggris.' },
-    { co: 'CO5 – PLO3', bobot: '4%', topik: 'Pengenalan pola & computer vision', minta: 'Studi kasus klasifikasi score warna larutan teh dari foto: mengusulkan metode, menentukan fitur dan cara ekstraksinya, lalu menjelaskan proses matching secara berurutan.' },
-    { co: 'CO6 – PLO4', bobot: '4%', topik: 'Pembelajaran mesin & tren riset', minta: 'Menjelaskan adversarial machine learning dan penyebab kerentanan model, lalu membedakan white-box dan black-box attack dengan contoh situasi.' }
-  ]}
-];
 
 PKA.uasPola = [
   { v: 'Jelaskan konsep …', k: 'Definisi + mekanisme + mengapa penting. Hampir selalu diikuti permintaan contoh.' },
@@ -37,12 +11,12 @@ PKA.uasPola = [
   { v: 'Jelaskan tantangan yang mungkin dihadapi …', k: 'Sebut 3–4 tantangan, masing-masing dengan akibatnya. Menyebut nama saja tanpa akibat biasanya kurang nilai.' },
   { v: 'Metode yang akan Anda usulkan untuk kasus ini', k: 'Studi kasus terapan. Jawab mengikuti pipeline: akuisisi → praproses → segmentasi → ekstraksi fitur → seleksi → matching.' },
   { v: 'Sebutkan satu algoritma yang termasuk …', k: 'Pilih satu, lalu jelaskan cara kerjanya langkah demi langkah. Jangan menyebut banyak algoritma tanpa menjelaskan satu pun.' },
-  { v: 'Berikan pendapat Anda …', k: 'Dinilai pada alasannya, bukan pada posisi yang dipilih. Sertakan dasar dari materi kuliah.' }
+  { v: 'Berikan pendapat Anda …', k: 'Dinilai pada alasannya, bukan pada posisi yang dipilih. Sertakan dasar dari materi.' }
 ];
 
 PKA.uasSoal = [
 
-{ id: 'u1', co: 'CO5 – PLO3', bobot: '4%', tipe: 'Studi kasus terapan',
+{ id: 'u1', tipe: 'Studi kasus terapan',
   modul: ['pattern-recognition'],
   judul: 'Klasifikasi tingkat kematangan buah kopi dari citra',
   intro: 'Sebuah koperasi petani kopi hendak membuat alat untuk memilah buah kopi menjadi empat kelas kematangan dari citra. Akuisisi memakai kamera yang dipasang pada jarak tetap di atas ban berjalan. Asumsikan data foto, label kelas, dan jumlah kelas sudah tersedia.',
@@ -77,7 +51,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u2', co: 'CO5 – PLO3', bobot: '4%', tipe: 'Studi kasus terapan',
+{ id: 'u2', tipe: 'Studi kasus terapan',
   modul: ['sinyal-1d', 'cochleaspecnet'],
   judul: 'Deteksi kelainan paru dari rekaman suara batuk',
   intro: 'Sebuah puskesmas ingin menyaring pasien berdasarkan rekaman suara batuk, dengan dua kelas: perlu dirujuk dan tidak perlu dirujuk. Rekaman diambil memakai mikrofon ponsel di ruangan yang tidak kedap suara.',
@@ -108,7 +82,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u3', co: 'CO5 – PLO3', bobot: '5%', tipe: 'Konsep',
+{ id: 'u3', tipe: 'Konsep',
   modul: ['pattern-recognition'],
   judul: 'Proses dan pendekatan pengenalan pola',
   sub: [
@@ -141,7 +115,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u4', co: 'CO6 – PLO4', bobot: '4%', tipe: 'Konsep',
+{ id: 'u4', tipe: 'Konsep',
   modul: ['adversarial-ml'],
   judul: 'Adversarial machine learning dan jenis serangannya',
   sub: [
@@ -172,7 +146,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u5', co: 'CO6 – PLO4', bobot: '4%', tipe: 'Konsep',
+{ id: 'u5', tipe: 'Konsep',
   modul: ['adversarial-ml'],
   judul: 'Serangan pada tahap latih dan tahap uji',
   sub: [
@@ -204,7 +178,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u6', co: 'CO6 – PLO4', bobot: '5%', tipe: 'Konsep',
+{ id: 'u6', tipe: 'Konsep',
   modul: ['dbscan', 'random-forest'],
   judul: 'Pembelajaran terawasi, tidak terawasi, dan clustering berbasis kepadatan',
   sub: [
@@ -234,7 +208,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u7', co: 'CO6 – PLO4', bobot: '4%', tipe: 'Konsep',
+{ id: 'u7', tipe: 'Konsep',
   modul: ['random-forest', 'gradient-boosting'],
   judul: 'Ensemble learning: bagging dan boosting',
   sub: [
@@ -264,7 +238,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u8', co: 'CO6 – PLO4', bobot: '4%', tipe: 'Konsep',
+{ id: 'u8', tipe: 'Konsep',
   modul: ['svm'],
   judul: 'Support Vector Machine',
   sub: [
@@ -295,7 +269,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u9', co: 'CO5 – PLO3', bobot: '4%', tipe: 'Konsep',
+{ id: 'u9', tipe: 'Konsep',
   modul: ['multimodal-fusion', 'feature-fusion'],
   judul: 'Fusi fitur dan fusi multimodal',
   sub: [
@@ -326,7 +300,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u10', co: 'CO5 – PLO3', bobot: '5%', tipe: 'Konsep',
+{ id: 'u10', tipe: 'Konsep',
   modul: ['nlp-pipeline'],
   judul: 'Pengolahan bahasa alami',
   sub: [
@@ -356,7 +330,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u11', co: 'CO6 – PLO4', bobot: '4%', tipe: 'Tren riset',
+{ id: 'u11', tipe: 'Tren riset',
   modul: ['rag', 'nlp-pipeline'],
   judul: 'Retrieval-Augmented Generation sebagai tren riset',
   sub: [
@@ -387,7 +361,7 @@ PKA.uasSoal = [
     ]}
   ]},
 
-{ id: 'u12', co: 'CO6 – PLO4', bobot: '4%', tipe: 'Konsep',
+{ id: 'u12', tipe: 'Konsep',
   modul: ['dual-ids', 'regresi'],
   judul: 'Evaluasi model pada data yang timpang',
   sub: [

@@ -1,6 +1,6 @@
-# Materi Kuliah
+# Materi Belajar AI
 
-Halaman daftar mata kuliah untuk monanta.web.id/kuliah. Setiap mata kuliah berdiri di foldernya sendiri dan tidak saling bergantung — menambah yang baru tidak akan merusak yang lama.
+Halaman daftar materi belajar terbuka tentang kecerdasan artifisial dan machine learning. Setiap seri materi berdiri di foldernya sendiri dan tidak saling bergantung — menambah yang baru tidak akan merusak yang lama.
 
 ## Struktur
 
@@ -11,13 +11,13 @@ kuliah/
   README.md
   assets/
     css/style.css            sistem desain bersama (warna, tipografi, komponen)
-    js/hub.js                penyaringan, pengelompokan semester, tema gelap
+    js/hub.js                penyaringan, pengelompokan per bidang, tema gelap
   prinsip-kecerdasan-artifisial/
     index.html               materi interaktif, berdiri sendiri
     assets/...
 ```
 
-## Menambah mata kuliah baru
+## Menambah materi baru
 
 **1 — taruh foldernya.** Buat folder di dalam `kuliah/` dengan `index.html` di dalamnya, misalnya `kuliah/sains-dan-analisis-data/index.html`. Pakai huruf kecil dan tanda hubung pada nama folder.
 
@@ -26,11 +26,9 @@ kuliah/
 ```js
 {
   folder: 'sains-dan-analisis-data',   // null bila materinya belum ada
-  kode: 'MIK226405',
+  kode: '',
   nama: 'Sains dan Analisis Data',
-  sks: 3,
-  semester: 'Semester 1',
-  dosen: 'Nama pengampu',
+  bidang: 'Kecerdasan Artifisial',
   ringkas: 'Satu kalimat tentang isinya.',
   topik: ['Regresi', 'Visualisasi'],
   statistik: { modul: 10, demo: 6, soal: 60 },
@@ -38,13 +36,13 @@ kuliah/
 }
 ```
 
-Selesai. Kartunya langsung muncul, ikut tersaring kotak pencarian, dan masuk ke kelompok semester yang sesuai.
+Selesai. Kartunya langsung muncul, ikut tersaring kotak pencarian, dan masuk ke kelompok bidang yang sesuai.
 
 Catatan kecil:
 
-- `folder: null` membuat kartunya tampil dengan tanda **segera** dan tidak bisa diklik. Berguna untuk menandai mata kuliah yang materinya belum sempat dibuat.
+- `folder: null` membuat kartunya tampil dengan tanda **segera** dan tidak bisa diklik. Berguna untuk menandai materi yang sedang disiapkan.
 - Kunci pada `statistik` ditampilkan apa adanya, jadi `{ bab: 12, latihan: 40 }` juga boleh. Isi `null` bila tidak ingin menampilkan apa-apa.
-- Label semester bebas. Nilai yang sama dikelompokkan menjadi satu bagian, dan urutan bagiannya mengikuti urutan kemunculan pertama di dalam array.
+- Label bidang bebas. Nilai yang sama dikelompokkan menjadi satu bagian, dan urutan bagiannya mengikuti urutan kemunculan pertama di dalam array.
 
 ## Supaya materi baru seragam
 

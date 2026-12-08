@@ -12,9 +12,9 @@
   <aside class="side"></aside>
   <main>
     <div class="hero">
-      <div class="kicker">Pertemuan 8B &middot; Supervised Learning</div>
+      <div class="kicker">Supervised Learning</div>
       <h1>Decision Tree</h1>
-      <p>Satu-satunya algoritma di mata kuliah ini yang hasilnya bisa dibaca manusia tanpa penerjemah. Ia juga fondasi dari Random Forest, AdaBoost, XGBoost dan CatBoost &mdash; kuasai pohonnya, dan separuh Pertemuan 9B sampai 12 ikut terbuka.</p>
+      <p>Satu-satunya algoritma di seri ini yang hasilnya bisa dibaca manusia tanpa penerjemah. Ia juga fondasi dari Random Forest, AdaBoost, XGBoost dan CatBoost &mdash; kuasai pohonnya, dan separuh topik ensemble sampai hackathon ikut terbuka.</p>
       <div class="meta"><span>Gini Index</span><span>Entropy</span><span>Pruning</span><span>Klasifikasi &amp; regresi</span></div>
     </div>
 
@@ -39,7 +39,7 @@
         <div class="note ok" style="margin-bottom:0"><span class="tag">Satu kalimat</span>Pohon keputusan adalah mesin yang berulang kali bertanya: <em>&ldquo;pertanyaan mana yang paling banyak memisahkan YES dari NO?&rdquo;</em></div>
       </div>
     </div>
-
+    <figure class="fig"><svg viewBox="0 0 760 270" role="img" aria-label="Anatomi decision tree Play Tennis"><g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><defs><marker id="mt" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--faint)"/></marker></defs><line x1="320" y1="54" x2="150" y2="118" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#mt)"/><rect x="205" y="77" width="60" height="17" rx="8" fill="var(--surface)"/><text x="235" y="90" font-size="11" fill="var(--muted)" text-anchor="middle" font-style="italic">Sunny</text><line x1="320" y1="54" x2="320" y2="118" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#mt)"/><rect x="290" y="77" width="60" height="17" rx="8" fill="var(--surface)"/><text x="320" y="90" font-size="11" fill="var(--muted)" text-anchor="middle" font-style="italic">Overcast</text><line x1="320" y1="54" x2="490" y2="118" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#mt)"/><rect x="375" y="77" width="60" height="17" rx="8" fill="var(--surface)"/><text x="405" y="90" font-size="11" fill="var(--muted)" text-anchor="middle" font-style="italic">Rain</text><line x1="150" y1="154" x2="80" y2="218" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#mt)"/><rect x="85" y="177" width="60" height="17" rx="8" fill="var(--surface)"/><text x="115" y="190" font-size="11" fill="var(--muted)" text-anchor="middle" font-style="italic">High</text><line x1="150" y1="154" x2="220" y2="218" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#mt)"/><rect x="155" y="177" width="60" height="17" rx="8" fill="var(--surface)"/><text x="185" y="190" font-size="11" fill="var(--muted)" text-anchor="middle" font-style="italic">Normal</text><line x1="490" y1="154" x2="420" y2="218" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#mt)"/><rect x="425" y="177" width="60" height="17" rx="8" fill="var(--surface)"/><text x="455" y="190" font-size="11" fill="var(--muted)" text-anchor="middle" font-style="italic">Strong</text><line x1="490" y1="154" x2="560" y2="218" stroke="var(--faint)" stroke-width="1.4" marker-end="url(#mt)"/><rect x="495" y="177" width="60" height="17" rx="8" fill="var(--surface)"/><text x="525" y="190" font-size="11" fill="var(--muted)" text-anchor="middle" font-style="italic">Weak</text><rect x="265" y="20" width="110" height="34" rx="8" fill="var(--t-soft)" stroke="var(--t)" stroke-width="1.5"/><text x="320" y="41" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="650">Outlook?</text><rect x="95" y="120" width="110" height="34" rx="8" fill="var(--t-soft)" stroke="var(--t)" stroke-width="1.5"/><text x="150" y="141" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="650">Humidity?</text><rect x="280" y="120" width="80" height="34" rx="17" fill="var(--surface)" stroke="var(--ok)" stroke-width="2"/><text x="320" y="142" font-size="13" fill="var(--ok)" text-anchor="middle" font-weight="750">YES</text><rect x="435" y="120" width="110" height="34" rx="8" fill="var(--t-soft)" stroke="var(--t)" stroke-width="1.5"/><text x="490" y="141" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="650">Wind?</text><rect x="40" y="220" width="80" height="34" rx="17" fill="var(--surface)" stroke="var(--bad)" stroke-width="2"/><text x="80" y="242" font-size="13" fill="var(--bad)" text-anchor="middle" font-weight="750">NO</text><rect x="180" y="220" width="80" height="34" rx="17" fill="var(--surface)" stroke="var(--ok)" stroke-width="2"/><text x="220" y="242" font-size="13" fill="var(--ok)" text-anchor="middle" font-weight="750">YES</text><rect x="380" y="220" width="80" height="34" rx="17" fill="var(--surface)" stroke="var(--bad)" stroke-width="2"/><text x="420" y="242" font-size="13" fill="var(--bad)" text-anchor="middle" font-weight="750">NO</text><rect x="520" y="220" width="80" height="34" rx="17" fill="var(--surface)" stroke="var(--ok)" stroke-width="2"/><text x="560" y="242" font-size="13" fill="var(--ok)" text-anchor="middle" font-weight="750">YES</text><text x="752" y="41" font-size="12" fill="var(--muted)" text-anchor="end">← root node</text><text x="752" y="141" font-size="12" fill="var(--muted)" text-anchor="end">← internal node</text><text x="752" y="241" font-size="12" fill="var(--muted)" text-anchor="end">← leaf (daun)</text></g></svg><figcaption>Pohon Play Tennis. Kotak biru adalah node yang menguji satu atribut, teks miring pada panah adalah nilai atribut (cabang), dan kotak bulat adalah daun berisi keputusan. Data baru cukup ditelusuri dari root sampai daun.</figcaption></figure>
     <h2 id="impurity"><span class="num">2</span>Impurity: Gini dan Entropy</h2>
     <p>Impurity mengukur <strong>homogenitas</strong> sebuah node. Dua ukuran paling umum:</p>
     <div class="formula">Gini = 1 &minus; &Sigma; p<sub>k</sub>&sup2;<span class="why">Bernilai 0 sampai 1. Nilai <strong>0</strong> berarti sampel sempurna homogen dan semua elemen sama; nilai mendekati 1 berarti ketidaksetaraan maksimal antar elemen.</span></div>
@@ -52,7 +52,7 @@
     <div class="note"><span class="tag">Yang perlu diamati</span>Geser slider ke <strong>0 YES</strong> dan ke <strong>10 YES</strong>: kedua ujung memberi impurity <strong>nol</strong>, karena node sudah murni &mdash; tidak peduli murni YES atau murni NO. Lalu geser ke <strong>5 YES</strong>: di situlah puncaknya. Kurvanya simetris, dan itulah sebabnya split yang menghasilkan dua anak sangat timpang biasanya lebih baik daripada split yang membelah rata.</div>
 
     <h2 id="gini"><span class="num">3</span>Menghitung Gini di Data Nyata</h2>
-    <p>Dataset Play Tennis versi soal ujian: 10 hari, empat atribut, dua kelas. Total <strong>7 YES : 3 NO</strong>, sehingga Gini induk = 1 &minus; (7/10)&sup2; &minus; (3/10)&sup2; = <strong>0,42</strong>.</p>
+    <p>Dataset Play Tennis versi soal latihan: 10 hari, empat atribut, dua kelas. Total <strong>7 YES : 3 NO</strong>, sehingga Gini induk = 1 &minus; (7/10)&sup2; &minus; (3/10)&sup2; = <strong>0,42</strong>.</p>
     <div class="tbl-wrap"><table class="tbl">
       <tr><th>Day</th><th>Outlook</th><th>Temperature</th><th>Humidity</th><th>Wind</th><th>PlayTennis</th></tr>
       <tr><td>D1</td><td>Sunny</td><td>Hot</td><td>High</td><td>Weak</td><td>NO</td></tr>
@@ -124,7 +124,7 @@
         <li>Kurang baik bila data <strong>imbalanced</strong>.</li>
         <li><strong>Sensitif terhadap perubahan kecil</strong> pada data &rarr; struktur pohon bisa berubah total.</li></ul></div>
     </div>
-    <div class="note"><span class="tag">Jembatan ke Pertemuan 9B</span>Dua keterbatasan terakhir itulah alasan <strong>ensemble ada</strong>. Satu pohon tidak stabil; rata-ratakan ratusan pohon di atas data yang sedikit berbeda, maka ketidakstabilannya saling meniadakan. Itu persis definisi <strong>bagging</strong> dan <strong>random forest</strong>.</div>
+    <div class="note"><span class="tag">Jembatan ke Ensemble</span>Dua keterbatasan terakhir itulah alasan <strong>ensemble ada</strong>. Satu pohon tidak stabil; rata-ratakan ratusan pohon di atas data yang sedikit berbeda, maka ketidakstabilannya saling meniadakan. Itu persis definisi <strong>bagging</strong> dan <strong>random forest</strong>.</div>
 
     <h2 id="ingat"><span class="num">8</span>Kartu Ingatan</h2>
     <div id="fc"></div>
@@ -134,7 +134,7 @@
 
     <div class="markdone"><p>Sudah bisa menghitung Gini dan membangun pohonnya sendiri?</p><button class="btn">Tandai sudah dipelajari</button></div>
     <div class="pager"><a href="knn.html"><span>Sebelumnya</span>&larr; k-NN</a><a class="next" href="svm.html"><span>Berikutnya</span>Support Vector Machine &rarr;</a></div>
-    <footer class="ft">Sumber: PPT8(2) Decision Tree &mdash; Diyah Utami Kusumaning Putri &amp; Afiahayati, DCSE UGM.</footer>
+    <footer class="ft">Sumber: materi Decision Tree oleh Diyah Utami Kusumaning Putri &amp; Afiahayati.</footer>
   </main>
 </div>
 <script src="assets/js/core.js"></script>
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      exp:'Outlook = Rain &rarr; turun ke node Wind. Wind = Strong &rarr; daun <strong>NO</strong>. Temperature dan Humidity D11 tidak pernah diperiksa karena tidak berada di jalur itu &mdash; sebutkan fakta ini saat menjawab, itu menunjukkan kamu paham cara pohon bekerja.'},
     {q:'Mengapa decision tree kurang baik pada data imbalanced?',
      opts:['Karena tidak bisa menangani data numerik','Karena Gini node induk sudah sangat kecil sehingga reduction yang mungkin pun kecil','Karena selalu memerlukan pruning','Karena tidak bisa menangani missing value'],a:1,
-     exp:'Dengan fraud rate p, Gini induk &asymp; 2p. Pada p = 1%, Gini induk hanya &plusmn;0,02, sehingga reduction terbesar yang mungkin juga &plusmn;0,02. Split yang menguntungkan kelas minoritas punya bobot n<sub>left</sub>/n yang kecil, jadi suku berbobotnya hampir tidak bergerak. Solusinya: <strong>class weights</strong>. Ini dibahas tuntas di Pertemuan 11.'},
+     exp:'Dengan fraud rate p, Gini induk &asymp; 2p. Pada p = 1%, Gini induk hanya &plusmn;0,02, sehingga reduction terbesar yang mungkin juga &plusmn;0,02. Split yang menguntungkan kelas minoritas punya bobot n<sub>left</sub>/n yang kecil, jadi suku berbobotnya hampir tidak bergerak. Solusinya: <strong>class weights</strong>. Ini dibahas tuntas di topik Fraud Detection.'},
   ]);
 });
 </script>
