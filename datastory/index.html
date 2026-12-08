@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Story · Monanta</title>
+<meta name="description" content="Kumpulan data story interaktif berbasis data BPS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FE6D00;--ye:#FEBD26;--ink:#1F1F1F;--ink2:#4A4A4A;--muted:#767676;--line:#E7E2DC;--bg:#FCFAF7;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:#1E1035;color:#fff;padding:72px 16px 56px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.4px;color:#FFD9A0;border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:6px 14px}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-1px;line-height:1.05;margin:18px 0 12px}
+h1 span{color:#FFB547}
+header p{color:rgba(255,240,225,.88);max-width:560px}
+main{padding:40px 0 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+a.card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(60,30,0,.1);border-color:var(--or)}
+.card .tag{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--or);text-transform:uppercase}
+.card h2{font-size:20px;font-weight:800;line-height:1.25}
+.card .sub{font-size:14px;color:var(--ink2);font-weight:600}
+.card .desc{font-size:14px;color:var(--muted)}
+.card .go{margin-top:auto;font-size:13px;font-weight:700;color:var(--or)}
+.state{color:var(--muted);text-align:center;padding:40px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">DATA STORY</span>
+    <h1>Cerita di balik <span>angka</span></h1>
+    <p>Kumpulan data story interaktif berbasis data mikro BPS.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div id="list" class="grid"></div>
+  <p id="state" class="state">Memuat daftar…</p>
+</main>
+<footer>Daftar ini dibuat otomatis dari isi folder <code>datastory/</code>.</footer>
+
+<script>
+// Daftar dibaca langsung dari isi folder di repo GitHub, jadi cukup tambah/hapus
+// folder (berisi index.html) di datastory/ — halaman ini tidak perlu diubah.
+const REPO = 'monanta/monanta.github.io';
+const DIR = 'datastory';
+const CACHE_KEY = 'datastory-list-v1';
+const listEl = document.getElementById('list');
+const stateEl = document.getElementById('state');
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function getFolders() {
+  const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${DIR}`);
+  if (!res.ok) throw new Error('GitHub API ' + res.status);
+  const items = await res.json();
+  return items.filter(i => i.type === 'dir').map(i => i.name);
+}
+
+async function getMeta(name) {
+  const meta = { name, title: name.replace(/-/g, ' '), sub: '', desc: '' };
+  try {
+    const res = await fetch(`${encodeURIComponent(name)}/`);
+    if (!res.ok) return null; // folder tanpa index.html → tidak ditampilkan
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const t = (doc.querySelector('title')?.textContent || '').trim();
+    if (t) { const [a, ...b] = t.split(' · '); meta.title = a; meta.sub = b.join(' · '); }
+    meta.desc = doc.querySelector('meta[name="description"]')?.content || '';
+  } catch (e) { /* tampilkan dengan nama folder saja */ }
+  return meta;
+}
+
+function render(items) {
+  listEl.innerHTML = items.map(m => `
+    <a class="card" href="${encodeURIComponent(m.name)}/">
+      <span class="tag">${esc(m.name.replace(/-/g, ' '))}</span>
+      <h2>${esc(m.title)}</h2>
+      ${m.sub ? `<div class="sub">${esc(m.sub)}</div>` : ''}
+      ${m.desc ? `<p class="desc">${esc(m.desc)}</p>` : ''}
+      <span class="go">Baca cerita →</span>
+    </a>`).join('');
+  stateEl.textContent = items.length ? '' : 'Belum ada data story.';
+  stateEl.hidden = !!items.length;
+}
+
+(async () => {
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) {}
+  if (cached?.length) render(cached);
+  try {
+    const folders = await getFolders();
+    const items = (await Promise.all(folders.map(getMeta))).filter(Boolean);
+    render(items);
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(items)); } catch (e) {}
+  } catch (e) {
+    if (!cached?.length) stateEl.textContent = 'Daftar gagal dimuat. Coba muat ulang halaman.';
+  }
+})();
+</script>
+</body>
+</html>
