@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Label Undangan 103 — 62 × 30 mm</title>
+<style>
+  :root{
+    --pw: 200mm;  /* lebar lembar */
+    --ph: 140mm;  /* tinggi lembar */
+    --lw: 62mm;   /* lebar label */
+    --lh: 30mm;   /* tinggi label */
+    --ox: 4mm;    /* offset kiri */
+    --oy: 4mm;    /* offset atas */
+    --gx: 3mm;    /* jarak antar kolom */
+    --gy: 4mm;    /* jarak antar baris */
+    --tw: 44mm;   /* lebar maksimal teks */
+    --pad: 3mm;   /* jarak blok teks dari tepi label */
+    --fs: 10pt;
+    --zoom: .86;
+    --ink: #17171a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#edeae4;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+
+  /* ---------- panel kontrol ---------- */
+  .ui{position:sticky;top:0;z-index:50;background:#fff;
+    border-bottom:1px solid #d8d3ca;padding:13px 18px 15px;
+    box-shadow:0 2px 14px rgba(0,0,0,.06)}
+  .ui h1{margin:0 0 2px;font-size:15px;font-weight:650}
+  .ui .sub{font-size:12px;color:#6d6a63;margin-bottom:11px}
+  .row{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
+  .fld{display:flex;flex-direction:column;gap:4px}
+  .fld label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;
+    color:#7a776f;font-weight:600}
+  .fld input[type=number]{width:72px;padding:6px 8px;border:1px solid #cdc8bf;
+    border-radius:6px;font:inherit;font-size:13px;background:#fcfbf9}
+  .fld select{padding:6px 8px;border:1px solid #cdc8bf;border-radius:6px;
+    font:inherit;font-size:13px;background:#fcfbf9}
+  .chk{display:flex;align-items:center;gap:7px;font-size:13px;color:#3d3a35}
+  .chk input{width:15px;height:15px;accent-color:#8a6a3d}
+  button{font:inherit;font-size:13px;font-weight:600;padding:8px 15px;
+    border-radius:7px;border:1px solid #8a6a3d;background:#8a6a3d;color:#fff;cursor:pointer}
+  button.ghost{background:#fff;color:#6b5330}
+  button:active{transform:translateY(1px)}
+  details.names{margin-top:11px}
+  details.names summary{font-size:12.5px;cursor:pointer;color:#6b5330;font-weight:600}
+  details.names textarea{width:100%;height:170px;margin-top:8px;padding:10px;
+    border:1px solid #cdc8bf;border-radius:8px;background:#fcfbf9;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5}
+  .hint{font-size:11.5px;color:#7a776f;line-height:1.6;margin-top:10px;max-width:64em}
+  .hint b{color:#4a473f}
+
+  /* ---------- lembar ---------- */
+  .pages{padding:24px 0 60px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .sheet{position:relative;width:var(--pw);height:var(--ph);background:#fff;
+    box-shadow:0 3px 18px rgba(0,0,0,.14)}
+  @media screen{ .sheet{ zoom:var(--zoom) } }
+  .sheet.flip{transform:rotate(180deg)}
+
+  .grid{position:absolute;left:var(--ox);top:var(--oy);display:grid;
+    grid-template-columns:repeat(3,var(--lw));grid-auto-rows:var(--lh);
+    column-gap:var(--gx);row-gap:var(--gy)}
+
+  /* label: teks selalu di tengah, dibatasi lebar --tw */
+  .lbl{position:relative;width:var(--lw);height:var(--lh);
+    display:flex;align-items:center;overflow:hidden}
+  .box{width:var(--tw)}
+  .pos-left  .lbl{justify-content:flex-start;padding-left:var(--pad)}
+  .pos-center .lbl{justify-content:center}
+  .pos-right .lbl{justify-content:flex-end;padding-right:var(--pad)}
+  .al-center .box{text-align:center}
+  .al-left   .box{text-align:left}
+  .lbl.empty{visibility:hidden}
+
+  .kpd{font-size:6pt;letter-spacing:.17em;text-transform:uppercase;
+    color:#8c8577;margin-bottom:.9mm}
+  .nm{font-family:Georgia,"Times New Roman",Cambria,serif;font-size:var(--fs);
+    line-height:1.22;font-weight:600;letter-spacing:.004em}
+  .ps{font-family:Georgia,"Times New Roman",Cambria,serif;
+    font-size:calc(var(--fs) * .8);font-style:italic;font-weight:400;
+    color:#54524b;margin-top:.5mm}
+  .lbl[data-len="m"]  .nm{font-size:calc(var(--fs) * .93)}
+  .lbl[data-len="l"]  .nm{font-size:calc(var(--fs) * .85)}
+  .lbl[data-len="xl"] .nm{font-size:calc(var(--fs) * .77)}
+
+  /* ---------- panduan (layar saja) ---------- */
+  .guides .lbl{outline:.25mm dashed #c6c0b5}
+  .guides .box{outline:.25mm dashed #d8a6b4}
+  .guides .lbl.empty{visibility:visible;opacity:.3}
+
+  /* ---------- cetak ---------- */
+  @page{ size:200mm 140mm; margin:0 }
+  @media print{
+    body{background:#fff}
+    .ui{display:none !important}
+    .pages{padding:0;gap:0}
+    .sheet{box-shadow:none;zoom:1;page-break-after:always;break-after:page}
+    .sheet:last-child{page-break-after:auto;break-after:auto}
+    .guides .lbl, .guides .box{outline:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="ui">
+  <h1>Label Undangan — Kertas Label No. 103</h1>
+  <div class="sub">Lembar 200 × 140 mm · label 62 × 30 mm · 3 kolom × 4 baris · <span id="stat"></span></div>
+
+  <div class="row">
+    <div class="fld">
+      <label>Posisi blok teks</label>
+      <select id="pos">
+        <option value="pos-left">Kiri (bunga di kanan)</option>
+        <option value="pos-center">Tengah</option>
+        <option value="pos-right">Kanan (bunga di kiri)</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label>Rata teks</label>
+      <select id="al">
+        <option value="al-center">Tengah</option>
+        <option value="al-left">Kiri</option>
+      </select>
+    </div>
+    <div class="fld"><label>Lebar teks maks</label><input type="number" id="tw" value="44" step="1" min="20" max="62"></div>
+    <div class="fld"><label>Jarak tepi</label><input type="number" id="pad" value="3" step="0.5" min="0" max="15"></div>
+    <div class="fld"><label>Font (pt)</label><input type="number" id="fs" value="10" step="0.2" min="6" max="16"></div>
+    <div class="fld">
+      <label>Baris “& Pasangan”</label>
+      <select id="pas">
+        <option value="split">Baris kedua, italic</option>
+        <option value="inline">Sebaris dengan nama</option>
+      </select>
+    </div>
+    <div class="fld"><label>Lembar lebar</label><input type="number" id="pw" value="200" step="1" min="100" max="300"></div>
+    <div class="fld"><label>Lembar tinggi</label><input type="number" id="ph" value="140" step="1" min="80" max="300"></div>
+    <div class="fld"><label>Label lebar</label><input type="number" id="lw" value="62" step="0.5" min="40" max="80"></div>
+    <div class="fld"><label>Label tinggi</label><input type="number" id="lh" value="30" step="0.5" min="20" max="45"></div>
+    <div class="fld"><label>Offset kiri</label><input type="number" id="ox" value="4" step="0.5" min="0" max="30"></div>
+    <div class="fld"><label>Offset atas</label><input type="number" id="oy" value="4" step="0.5" min="0" max="30"></div>
+    <div class="fld"><label>Gap kolom</label><input type="number" id="gx" value="3" step="0.5" min="0" max="12"></div>
+    <div class="fld"><label>Gap baris</label><input type="number" id="gy" value="4" step="0.5" min="0" max="12"></div>
+    <div class="fld"><label>Zoom layar</label><input type="number" id="zoom" value="0.86" step="0.04" min="0.3" max="1.5"></div>
+    <label class="chk"><input type="checkbox" id="kpd"> “Kepada”</label>
+    <label class="chk"><input type="checkbox" id="flip"> Putar 180°</label>
+    <label class="chk"><input type="checkbox" id="guides" checked> Panduan</label>
+    <button id="pdf">Export PDF</button>
+    <button class="ghost" id="cetak">Cetak</button>
+    <button class="ghost" id="reset">Reset</button>
+  </div>
+
+  <details class="names">
+    <summary>Edit daftar nama (satu nama per baris)</summary>
+    <textarea id="src"></textarea>
+  </details>
+
+  <div class="hint">
+    <b>Cetak:</b> ukuran kertas <b>Custom 200 × 140 mm</b>, margin <b>None</b>, skala <b>100%</b> — jangan “Fit to page”.
+    <b>Kalibrasi:</b> tes di HVS dulu, tumpuk dengan lembar label di depan cahaya, geser <i>Offset kiri/atas</i> dan <i>Gap</i> sampai pas.
+    Kalau hasilnya terbalik ujung-ke-ujung, centang <b>Putar 180°</b>.
+    Kotak putus-putus merah muda di preview = blok teks 44 mm; sisa ruang di kanan dibiarkan kosong untuk bunga cetakan pabrik. Garis panduan tidak ikut tercetak.
+    <b>Export PDF:</b> tombolnya otomatis mematikan garis panduan, lalu di jendela yang muncul pilih tujuan <b>Save as PDF</b> / <b>Microsoft Print to PDF</b>.
+  </div>
+</div>
+
+<div class="pages" id="pages"></div>
+
+<script>
+const RAW = `Suri Handayani S.Si, M.Si & Pasangan
+Harlina, SE, MM & Pasangan
+Fajaruddin Djarir, SE, MM & Pasangan
+Suherman Bontong, SP & Pasangan
+Reski, S.Si & Pasangan
+Eva Resvani, S.Psi & Pasangan
+Muhamad Ferdian Saputra, SE, M.Si & Pasangan
+Yusinindya Yeni Pramanasari, SST
+Hamka, S.E. & Pasangan
+Katherine Permata Rusung, S.Tr.Stat
+Isba Syukurniaty Bakri, A.Md & Pasangan
+Muhammad Alfian Hidayat, S.Tr.Stat & Pasangan
+Nurul Khaerul Amaliah, S.Tr.Stat.
+Haeruh Umma, S.E & Pasangan
+Harianto, S.E. & Pasangan
+Abi Kayana Hibatullah Yahya, S.Tr.Stat
+Alya Nur Septiyana, S.Tr.Stat
+Fauzin Eduardo, S.H. & Pasangan
+Aurora Kartika Alail, A.Md.Kb.N & Pasangan
+Irfan Pratama, A.Md.Ak.
+Oktin Nurhayati, A.Md.Ak. & Pasangan
+Abdul Gafur & Pasangan
+Abd Hamid & Pasangan
+Asmar & Pasangan
+Erwin & Pasangan
+Masdalia & Pasangan
+Muh. Irfan
+Ronaldi & Pasangan
+Suharjo. U & Pasangan
+Sri Mulyani, S.ST, MM & Pasangan
+Andra Citta Passadhi Arya, SST., M.Stat. & Pasangan
+Immawan Mujahid Maruddani, SST & Pasangan
+Fajar Rizki Pujo Prastowo, S.Tr.Stat.
+Muhammad Hanif Permana, S.Tr.Stat.
+Saiyed Andi Supardi, SP, MM & Pasangan
+Abdul Hafid, SST., MM & Pasangan
+Muhammad Mitsaq Zamir, SST & Pasangan
+Deni Widya Ariani, SST
+Dimas Agung Satrio Prakoso, S.Tr.Stat & Pasangan
+Muh. Feby Putra, S.Stat.
+Eka Khaerandy Oktafianto, SST, M.Si & Pasangan
+M.S. Alim Sudiasto, SST, M.Med.Kom & Pasangan
+Saiyed Andi Bangsawan, SE., MM & Pasangan
+Susi Yulianti, S.Tr.Stat & Pasangan
+Izhar Amal Pramuditya, S.Tr.Stat.
+Dr. Marsono, SST, M.Si & Pasangan
+Irwanti Hadnus, SST & Pasangan
+Didiq Rosadi Ali, SST, M.Sc. & Pasangan
+Dwi Ardian, S.Tr.Stat., SE., MM. & Pasangan
+M. Fajar Firmansyah, SST
+Muhammad Said, SST & Pasangan
+Uhat Dies Toga Julius, SST & Pasangan
+Misnawati Mansur, SST, MM & Pasangan
+Mohammad Jufri, SST., MM. & Pasangan
+Budi Setiawan Akkas, SST & Pasangan
+Haryo Satriaji, SST & Pasangan
+Herawati, SE, MM & Pasangan
+Ancy Rini Artya Julima, S.Si
+M. Arham Arsyad, SE & Pasangan
+Muhammad Nur, SE & Pasangan
+Julmiati, SST & Pasangan
+Muhammad Pandi Ridho, SST
+Asriyanti, A.Md. Kom & Pasangan
+Muhammad Sabri & Pasangan
+Yamin, S.M. & Pasangan
+Prima Khaisar Islam, S.Tr.Stat
+Yusuf Yahya, S.Tr.Stat. & Pasangan
+Andine Wahyu Agustin, S.Tr.Stat.
+Adriady Syamsul, ST., S.E. & Pasangan
+Lalu Akhmad Sahir, SE & Pasangan
+Muhammad Hasbi Ashshidiq, S.Tr.Stat
+Putri Fitrah Insani, S.Tr.Stat.
+Rekayati Cahya Adi, S.Tr.Stat.
+Ahmad Satria Irmanto, S.Tr.Stat. & Pasangan
+Hijrah Arsyad
+Sukri
+Sitta Auliya Salsabila, S.Tr.Stat
+Putri Agustiningrum, S.Tr.Stat.
+Nurin Salsabila Ishak, S.Tr.Stat.
+Rafel Ilham Febrian, S.Tr.Stat.
+Nikodemus, A.Md.
+Ady Wirawan, A.Md.Kom & Pasangan
+Aris Tarkus
+Irfandi & Pasangan
+Muh Khaidir & Pasangan
+Sulfitrah Yusuf & Pasangan
+Aan Setyawan, SST, M.Si & Pasangan
+Fitria Ramadhan, S.Tr.Stat
+Abd. Rahim, S.M. & Pasangan
+Anggoro Rahmadi, SST & Pasangan
+Ibnu Abas, S.Tr.Stat & Pasangan
+Dedi Siswanto, S.M. & Pasangan
+Pramanda Abruri Fahmi, S.Tr.Stat & Pasangan
+Nustawatir & Pasangan
+Miftahuddin, S.Tr.Stat & Pasangan
+Muh. Rifky Fajrin Hasrin, S.Tr.Stat.
+Ivan Masduqi Mahfuds, S.Tr.Stat. & Pasangan
+Anisa Rahma Subagio, S.Tr.Stat.
+Fredika Angling Maulana, S.Tr.Stat.
+Hasna Hanuni Zhafira, S.Tr.Stat.
+Muhammad Yunus & Pasangan
+Anastasya Kunsita Dewi, S.Tr.Stat.
+Achmad Nasir, S.Si, MM & Pasangan
+Hirlan Khaeri, SST, M.Stat & Pasangan`;
+
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const PER = 12;
+$('src').value = RAW;
+
+const lenClass = s => s.length <= 20 ? 's' : s.length <= 28 ? 'm' : s.length <= 38 ? 'l' : 'xl';
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function render(){
+  const names = $('src').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const useKpd = $('kpd').checked;
+  const split = $('pas').value === 'split';
+  const cls = [$('pos').value, $('al').value];
+  if($('guides').checked) cls.push('guides');
+  if($('flip').checked) cls.push('flip');
+
+  const pages = Math.max(1, Math.ceil(names.length / PER));
+  $('stat').textContent = names.length + ' nama · ' + pages + ' lembar';
+
+  let html = '';
+  for(let p = 0; p < pages; p++){
+    html += '<div class="sheet ' + cls.join(' ') + '"><div class="grid">';
+    for(let i = 0; i < PER; i++){
+      const raw = names[p * PER + i];
+      if(!raw){ html += '<div class="lbl empty"><div class="box"></div></div>'; continue; }
+
+      let nama = raw, pas = '';
+      const mp = raw.match(/^(.*?)\s*(?:&|dan)\s*Pasangan\.?$/i);
+      if(mp && split){ nama = mp[1].trim(); pas = '& Pasangan'; }
+
+      html += '<div class="lbl" data-len="' + lenClass(nama) + '"><div class="box">'
+            + (useKpd ? '<div class="kpd">Kepada</div>' : '')
+            + '<div class="nm">' + esc(nama) + '</div>'
+            + (pas ? '<div class="ps">' + pas + '</div>' : '')
+            + '</div></div>';
+    }
+    html += '</div></div>';
+  }
+  $('pages').innerHTML = html;
+}
+
+const units = {fs:'pt', pw:'mm', ph:'mm', lw:'mm', lh:'mm', ox:'mm', oy:'mm', gx:'mm', gy:'mm', tw:'mm', pad:'mm'};
+function applyVars(){
+  for(const k in units) root.style.setProperty('--' + k, $(k).value + units[k]);
+  root.style.setProperty('--zoom', $('zoom').value);
+  let st = document.getElementById('pagerule');
+  if(!st){ st = document.createElement('style'); st.id = 'pagerule'; document.head.appendChild(st); }
+  st.textContent = '@page{size:' + $('pw').value + 'mm ' + $('ph').value + 'mm;margin:0}';
+}
+
+Object.keys(units).concat(['zoom']).forEach(id => $(id).addEventListener('input', applyVars));
+['pas','pos','al','kpd','guides','flip'].forEach(id => $(id).addEventListener('change', render));
+$('src').addEventListener('input', render);
+
+function cetak(matikanPanduan){
+  const g = $('guides'), semula = g.checked;
+  if(matikanPanduan && semula){ g.checked = false; render(); }
+  const pulihkan = () => {
+    if(matikanPanduan && semula){ g.checked = true; render(); }
+    window.removeEventListener('afterprint', pulihkan);
+  };
+  window.addEventListener('afterprint', pulihkan);
+  setTimeout(() => { window.print(); setTimeout(pulihkan, 1500); }, 80);
+}
+$('pdf').addEventListener('click', () => cetak(true));
+$('cetak').addEventListener('click', () => cetak(true));
+
+$('reset').addEventListener('click', () => {
+  const d = {fs:10, pw:200, ph:140, lw:62, lh:30, ox:4, oy:4, gx:3, gy:4, tw:44, pad:3, zoom:.86};
+  for(const k in d) $(k).value = d[k];
+  applyVars();
+});
+
+applyVars();
+render();
+</script>
+</body>
+</html>
