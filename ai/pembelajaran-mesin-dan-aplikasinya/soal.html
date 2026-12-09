@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cara Menjawab — PMA Setelah UTS</title>
+<meta name="description" content="Pilih topik dan bentuk soal, keluar kerangka jawabannya.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<style>
+  .pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+  .pick button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);
+    font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;line-height:1.3}
+  .pick button:hover{border-color:var(--line-strong);color:var(--ink)}
+  .pick button.on{background:var(--t);border-color:var(--t);color:#fff}
+  html[data-theme="dark"] .pick button.on{color:#0e1016}
+  .pick button small{display:block;font-size:10.5px;opacity:.75;font-weight:500}
+  .pick button.on small{opacity:.85}
+  .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-top:14px}
+  #out{margin-top:16px}
+  #out .ask{display:block;font-style:italic;color:var(--muted);font-size:14.5px;
+    border-left:3px solid var(--t);padding:2px 0 2px 12px;margin-bottom:14px}
+  #out ol{counter-reset:s;list-style:none;padding:0;margin:0 0 14px}
+  #out ol li{counter-increment:s;position:relative;padding:0 0 9px 32px;font-size:15px;line-height:1.5}
+  #out ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
+    background:var(--t-soft);color:var(--t-dark);display:grid;place-items:center;font-size:12px;font-weight:700}
+  #out ol li:last-child{padding-bottom:0}
+  .badge-ujian{display:inline-block;background:var(--bad);color:#fff;font-size:11px;font-weight:700;
+    padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:2px;letter-spacing:.03em}
+  html[data-theme="dark"] .badge-ujian{color:#0e1016}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+  .mini-note{border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.5}
+  .mini-note b.h{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+  .mn-k{background:var(--ok-soft);border-left:3px solid var(--ok)} .mn-k b.h{color:var(--ok)}
+  .mn-j{background:var(--bad-soft);border-left:3px solid var(--bad)} .mn-j b.h{color:var(--bad)}
+  .fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:10px}
+  .fx div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2);font-size:13.5px}
+  .fx b{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+  .fx code{background:none;border:none;padding:0;font-size:14px;color:var(--ink)}
+</style>
+</head>
+<body data-topic="soal">
+<div class="wrap">
+  <aside class="side"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Ringkas &middot; satu layar</div>
+      <h1>Cara Menjawab</h1>
+      <p>Pilih topiknya, pilih bentuk soalnya, kerangka jawabannya keluar. 46 kombinasi, disarikan dari slide kuliah dan contoh soal latihan.</p>
+    </div>
+
+    <h2 id="pilih"><span class="num">1</span>Pilih Topik dan Bentuk Soal</h2>
+    <div class="card" style="padding:16px 18px">
+      <div class="lbl" style="margin-top:0">Topik</div>
+      <div class="pick" id="pm"></div>
+      <div class="lbl">Bentuk soal</div>
+      <div class="pick" id="pb"></div>
+      <div id="out"></div>
+    </div>
+
+    <h2 id="rumus"><span class="num">2</span>Rumus yang Dipakai</h2>
+    <div class="fx">
+      <div><b>Jarak Minkowski</b><code>d = (&Sigma;|x<sub>i</sub>&minus;y<sub>i</sub>|<sup>p</sup>)<sup>1/p</sup></code><br><span class="small">p=2 Euclidean &middot; p=1 Manhattan</span></div>
+      <div><b>Gini</b><code>1 &minus; &Sigma;p<sub>i</sub>&sup2;</code><br><span class="small">maks 0,5 untuk 2 kelas</span></div>
+      <div><b>Entropy</b><code>&minus;&Sigma;p<sub>i</sub> log&#8322;p<sub>i</sub></code><br><span class="small">maks 1,0 untuk 2 kelas</span></div>
+      <div><b>Gini atribut</b><code>&Sigma;(n<sub>v</sub>/n) &middot; Gini(v)</code><br><span class="small">berbobot, bukan rata-rata biasa</span></div>
+      <div><b>Margin SVM</b><code>2 / &#8214;w&#8214;</code><br><span class="small">kelas = sign(w&middot;x + b)</span></div>
+      <div><b>Bobot AdaBoost</b><code>&alpha;<sub>t</sub> = &frac12; ln((1&minus;&epsilon;<sub>t</sub>)/&epsilon;<sub>t</sub>)</code><br><span class="small">&epsilon;=0,3 &rarr; &alpha;=0,4236</span></div>
+      <div><b>Bagging</b><code>F(x) = sign(&Sigma; f<sub>i</sub>(x))</code><br><span class="small">tiap bootstrap &asymp;63,21% data unik</span></div>
+      <div><b>Naive Bayes</b><code>P(y)&prod;P(x<sub>i</sub>|y)</code><br><span class="small">Laplace: (count+1)/(n<sub>y</sub>+k<sub>i</sub>)</span></div>
+      <div><b>WCSS</b><code>&Sigma;&Sigma; &#8214;x &minus; c&#8214;&sup2;</code><br><span class="small">jarak dikuadratkan</span></div>
+      <div><b>Isolation Forest</b><code>s(x) = 2<sup>&minus;E[h(x)]/c(n)</sup></code><br><span class="small">s&rarr;1 anomali, s&rarr;0,5 normal</span></div>
+      <div><b>Precision / Recall</b><code>TP/(TP+FP) &middot; TP/(TP+FN)</code><br><span class="small">F1 = 2PR/(P+R)</span></div>
+      <div><b>Random Forest</b><code>m = &radic;M fitur per node</code><br><span class="small">menurunkan korelasi error</span></div>
+    </div>
+
+    <h2 id="kunci"><span class="num">3</span>Contoh Soal &mdash; Jawaban Satu Baris</h2>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <tr><th style="width:52px">No</th><th style="width:150px">Topik &amp; bentuk</th><th>Jawaban inti</th></tr>
+      <tr><td><b>1</b></td><td>Decision Tree<br><span class="small">Hitung</span></td><td>Gini induk 0,42. Outlook terkecil (0,3333) jadi root. Cabang Rain: Wind GI = 0 &rarr; dipilih. D11 Rain&rarr;Strong &rarr; <b>PlayTennis = NO</b>. Temperature dan Humidity tidak pernah diperiksa.</td></tr>
+      <tr><td><b>2</b></td><td>k-NN<br><span class="small">Hitung</span></td><td>A(2,1) = <b>&minus;1</b> di k = 1, 3, 5 (tiga tetangga berjarak &radic;2 &mdash; sebutkan serinya). B(1,1) = <b>+1</b> di k = 1 dan 3, berbalik &minus;1 di k = 5. Pilih <b>k = 3</b>; N hanya 6.</td></tr>
+      <tr><td><b>3</b></td><td>SVM<br><span class="small">Cocok untuk apa</span></td><td>Dua kelas &middot; dimensi tinggi sampel terbatas (generalisasi tak dipengaruhi dimensi &mdash; data biomedis) &middot; margin jelas &middot; linear/non-linear lewat kernel &middot; numerik ternormalisasi &middot; boleh tumpang tindih lewat soft margin. Tutup dengan batas: QP mahal, multiclass terbuka.</td></tr>
+      <tr><td><b>4</b></td><td>Naive Bayes<br><span class="small">Baca kode</span></td><td>CategoricalNB untuk fitur kategorik berkode integer. P(y|x) &prop; P(y)&prod;P(x<sub>i</sub>|y) dengan asumsi kebebasan bersyarat. <code>fit</code> hanya menghitung frekuensi &mdash; tanpa iterasi. Sebut <b>Laplace smoothing</b>.</td></tr>
+      <tr><td><b>5a</b></td><td>Ensemble<br><span class="small">Jelaskan + Banding</span></td><td>Bagging bootstrap paralel voting setara (variance) &middot; Boosting sekuensial bobot berubah voting berbobot &alpha; (bias) &middot; Stacking model berbeda jenis, meta-classifier belajar menggabungkan.</td></tr>
+      <tr><td><b>5b</b></td><td>Ensemble<br><span class="small">Baca kode</span></td><td><code>base_classifier</code> model lemah berulang, syaratnya akurasi &gt; 0,5 &middot; <code>n_estimators</code> jumlah maksimum model (T) &middot; <code>learning_rate</code> penyusut kontribusi &alpha;; makin kecil butuh T makin banyak.</td></tr>
+      <tr><td><b>5c</b></td><td>Ensemble<br><span class="small">Hitung</span></td><td>3 bootstrap dengan pengembalian &rarr; satu stump tiap bootstrap &rarr; prediksi untuk <b>seluruh 6 data asli</b> &rarr; Sign(Sum). Data terpisah antara 3,7 dan 4,4, jadi satu-satunya titik rawan adalah <b>x = 4,4</b>. Jawaban tiap orang berbeda &mdash; itu sah.</td></tr>
+    </table>
+    </div>
+
+    <div class="note"><span class="tag">Catatan</span>Contoh soal nomor 4 memakai <b>Naive Bayes</b>, materi dari paruh pertama kuliah yang tidak dibahas di topik-topik di atas. Kerangka jawabannya tetap tersedia di pemilih.</div>
+
+    <div class="pager">
+      <a href="latihan.html"><span>Lanjut berlatih</span>Latihan Soal &mdash; lima tipe dengan pembahasan bertahap</a>
+      <a class="next" href="index.html"><span>Kembali</span>Beranda</a>
+    </div>
+
+    <footer class="ft">Disarikan dari slide kuliah dan contoh soal latihan.</footer>
+  </main>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/soal.js"></script>
+<script>
+PMA.init('soal');
+(function(){
+  const {MATERI,BENTUK,D}=SOAL;
+  const pm=document.getElementById('pm'), pb=document.getElementById('pb'), out=document.getElementById('out');
+  let m='knn', b='hitung';
+
+  pm.innerHTML=MATERI.map(x=>`<button data-m="${x.id}">${x.t}<small>${x.pt}</small></button>`).join('');
+  function drawB(){
+    pb.innerHTML=BENTUK.filter(x=>D[m][x.id]).map(x=>`<button data-b="${x.id}">${x.t}</button>`).join('');
+    if(!D[m][b]) b=Object.keys(D[m])[0];
+  }
+  function draw(){
+    [...pm.children].forEach(e=>e.classList.toggle('on',e.dataset.m===m));
+    [...pb.children].forEach(e=>e.classList.toggle('on',e.dataset.b===b));
+    const d=D[m][b], bf=BENTUK.find(x=>x.id===b), mf=MATERI.find(x=>x.id===m);
+    out.innerHTML=
+      `<h3 style="margin:4px 0 2px">${mf.t} &middot; ${bf.t}`+
+      (d.u?`<span class="badge-ujian">contoh soal ${d.u}</span>`:'')+`</h3>`+
+      `<span class="ask">${bf.d}</span>`+
+      `<ol>${d.s.map(s=>`<li>${s}</li>`).join('')}</ol>`+
+      `<div class="two">
+         <div class="mini-note mn-k"><b class="h">Yang menambah nilai</b>${d.k}</div>
+         <div class="mini-note mn-j"><b class="h">Jebakannya</b>${d.j}</div>
+       </div>`;
+  }
+  pm.onclick=e=>{const t=e.target.closest('button'); if(!t)return; m=t.dataset.m; drawB(); draw();};
+  pb.onclick=e=>{const t=e.target.closest('button'); if(!t)return; b=t.dataset.b; draw();};
+  drawB(); draw();
+})();
+</script>
+</body>
+</html>

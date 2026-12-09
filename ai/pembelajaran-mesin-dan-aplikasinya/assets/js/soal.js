@@ -1,0 +1,391 @@
+/* ========= Cara Menjawab: materi x bentuk soal ========= */
+window.SOAL = (() => {
+
+const MATERI = [
+  {id:'knn',   t:'k-NN',          pt:'Topik 1'},
+  {id:'tree',  t:'Decision Tree', pt:'Topik 2'},
+  {id:'svm',   t:'SVM',           pt:'Topik 3'},
+  {id:'ens',   t:'Ensemble',      pt:'Topik 4'},
+  {id:'nb',    t:'Naive Bayes',   pt:'Tambahan'},
+  {id:'clu',   t:'Clustering',    pt:'Topik 5'},
+  {id:'fra',   t:'Fraud & IF',    pt:'Studi kasus'},
+  {id:'alur',  t:'Alur Kerja ML', pt:'Studi kasus'},
+];
+
+const BENTUK = [
+  {id:'hitung',  t:'Hitung',   d:'&ldquo;Apply&hellip; / Determine&hellip; / Calculate&hellip;&rdquo;'},
+  {id:'jelaskan',t:'Jelaskan', d:'&ldquo;Explain the algorithm of&hellip;&rdquo;'},
+  {id:'banding', t:'Bandingkan',d:'&ldquo;Explain the differences!&rdquo;'},
+  {id:'cocok',   t:'Cocok untuk apa',d:'&ldquo;For which data is X suitable?&rdquo;'},
+  {id:'kode',    t:'Baca kode',d:'&ldquo;Explain how the method in Figure 1 works&rdquo;'},
+  {id:'lemah',   t:'Kelemahan',d:'&ldquo;What are the weaknesses&hellip;&rdquo;'},
+];
+
+/* u = nomor contoh soal yang memakai kombinasi ini */
+const D = {
+knn:{
+ hitung:{u:'no. 2',s:[
+  'Tulis ulang tabel per kolom jadi (x1, x2, y). Pisahkan titik ujinya.',
+  'Hitung d = &radic;((x1&minus;a1)&sup2; + (x2&minus;a2)&sup2;) ke <b>semua</b> data latih.',
+  'Urutkan jarak dari terkecil, cantumkan kelas tiap tetangga.',
+  'Cek seri: kalau d ke-k = d ke-(k+1), tulis bahwa terjadi seri.',
+  'Voting untuk k = 1, 3, dan 5 &mdash; jangan cuma satu k.',
+  'Pilih k, beri tiga alasan: noise, lintas kelas, ganjil. k &asymp; &radic;N.'],
+  k:'&ldquo;Dengan k = 3, kelas data uji adalah &hellip; &rdquo; &mdash; sebut k-nya secara eksplisit.',
+  j:'Salah membaca tabel mendatar, dan mendiamkan seri.'},
+ jelaskan:{s:[
+  '3 syarat: data tersimpan, distance metric, nilai k.',
+  '3 langkah: hitung jarak &rarr; ambil k terdekat &rarr; voting mayoritas.',
+  'Sebut <b>lazy learner</b>: tidak ada pelatihan, model = data latih itu sendiri.',
+  'Bekerja lokal, tidak membentuk fungsi global.'],
+  k:'&ldquo;k-NN adalah instance-based learner yang memutuskan berdasarkan k tetangga terdekat.&rdquo;',
+  j:'Lupa menyebut lazy learner &mdash; itu pembeda utamanya.'},
+ banding:{s:[
+  'Euclidean p=2 &middot; Manhattan p=1 &middot; Minkowski umum &middot; Hamming untuk kategorik.',
+  'k kecil &rarr; varians tinggi, ikut noise. k besar &rarr; bias tinggi, batas melembek.',
+  'Lazy (k-NN): murah saat latih, mahal saat prediksi. Eager (tree): sebaliknya.'],
+  k:'Hafalkan satu rumus saja: <b>Minkowski</b>. Dua lainnya tinggal ganti p.',
+  j:'Menulis empat rumus terpisah padahal semuanya satu keluarga.'},
+ cocok:{s:[
+  'Fitur numerik <b>berskala sebanding</b> &mdash; keputusannya murni jarak.',
+  'Batas kelas tidak linear &mdash; non-parametrik, tanpa asumsi bentuk fungsi.',
+  'Data latih kecil&ndash;menengah &mdash; biaya prediksi tumbuh linear.',
+  'Dimensi rendah &mdash; dimensi tinggi membuat semua jarak mirip.',
+  'Data relatif bersih &mdash; satu outlier menentukan hasil saat k kecil.'],
+  k:'Tiap sifat <b>wajib disertai alasan</b>. Daftar tanpa alasan bernilai setengah.',
+  j:'Menyebut sifat data tanpa menjelaskan kenapa.'},
+ kode:{s:[
+  '<code>n_neighbors</code> = nilai k.',
+  '<code>metric</code> + <code>p</code> = ukuran jarak; p=2 Euclidean, p=1 Manhattan.',
+  "<code>weights</code>: 'uniform' suara setara, 'distance' yang dekat bersuara lebih besar.",
+  '<code>fit()</code> hanya <b>menyimpan</b> data, tidak melatih apa pun.'],
+  k:'Jelaskan apa yang terjadi saat fit dan saat predict, bukan terjemahkan baris per baris.',
+  j:'Mengira fit() melatih model.'},
+ lemah:{s:[
+  'Prediksi mahal &rarr; KD-tree, condensing, reduksi dimensi.',
+  'Sensitif skala &rarr; normalisasi dulu.',
+  'Sensitif noise &rarr; perbesar k, pakai weights=distance.',
+  'Curse of dimensionality &rarr; seleksi fitur.',
+  'Tidak bisa dibaca &rarr; pakai decision tree bila perlu interpretasi.'],
+  k:'Pasangkan tiap kelemahan dengan perbaikannya.',
+  j:'Menyebut kelemahan tanpa solusi.'}},
+
+tree:{
+ hitung:{u:'no. 1',s:[
+  'Gini node induk = 1 &minus; &Sigma;p&sup2;.',
+  'Tiap atribut: GI = &Sigma; (n<sub>v</sub>/n) &times; Gini(v). <b>Berbobot</b>, bukan rata-rata biasa.',
+  'GI terkecil jadi root. Kalau seri, pilih yang cabangnya lebih sedikit, tulis alasannya.',
+  'Ulangi hanya pada <b>cabang yang dilewati data uji</b>.',
+  'Berhenti bila node murni (Gini 0), atribut habis, atau data habis.',
+  'Telusuri data uji dari root sampai daun.'],
+  k:'Sebut atribut mana yang <b>tidak pernah diperiksa</b> karena tidak di jalur itu.',
+  j:'Gini atribut dirata-rata biasa &mdash; kesalahan paling sering.'},
+ jelaskan:{s:[
+  'Mulai dari seluruh data di root.',
+  'Hitung impurity berbobot untuk tiap atribut.',
+  'Pilih impurity terkecil jadi node keputusan, data terbagi ke cabang.',
+  'Rekursif ke tiap cabang (greedy, top-down, divide and conquer).',
+  'Berhenti bila murni / atribut habis / syarat pruning terpenuhi.'],
+  k:'Satu jalur root&rarr;daun = satu aturan IF &hellip; AND &hellip; THEN kelas.',
+  j:'Lupa menyebut sifat greedy &mdash; pohon tidak mencari solusi optimal global.'},
+ banding:{s:[
+  'Gini = 1&minus;&Sigma;p&sup2;, maks 0,5. Entropy = &minus;&Sigma;p log&#8322;p, maks 1,0.',
+  'Gini lebih murah (tanpa log); hasil pohonnya hampir selalu sama.',
+  'Pre-pruning: batasi max_depth saat tumbuh. Post-pruning: tumbuh penuh lalu pangkas.',
+  'Post-pruning umumnya lebih baik, tapi lebih mahal.'],
+  k:'Pakai satu ukuran impurity secara konsisten sepanjang jawaban.',
+  j:'Mencampur Gini dan Entropy di satu soal.'},
+ cocok:{s:[
+  'Campuran kategorik &amp; numerik, tanpa encoding atau normalisasi.',
+  'Hubungan non-linear dan interaksi antar fitur.',
+  'Saat keputusan harus bisa <b>dijelaskan</b> &mdash; terbaca sebagai aturan if-then.',
+  'Ada nilai hilang atau skala aneh &mdash; tidak menghitung jarak.',
+  'Kurang cocok bila batas kelas miring: pohon hanya memotong sejajar sumbu.'],
+  k:'Interpretabilitas adalah alasan tree masih dipakai di perbankan dan asuransi.',
+  j:'Lupa menyebut batasan potongan sejajar sumbu.'},
+ kode:{s:[
+  "<code>criterion</code> = 'gini' atau 'entropy'.",
+  '<code>max_depth</code> = pre-pruning utama; None berarti tumbuh sampai murni.',
+  '<code>min_samples_leaf</code> mencegah daun berisi satu titik noise.',
+  '<code>ccp_alpha</code> = kekuatan post-pruning.'],
+  k:'predict() hanya menelusuri satu jalur &mdash; karena itu sangat cepat.',
+  j:'Mengira max_depth=None aman.'},
+ lemah:{s:[
+  'Overfitting &rarr; pruning, batasi kedalaman.',
+  '<b>Tidak stabil</b> &rarr; bagging / Random Forest. Inilah alasan ensemble ada.',
+  'Bias ke atribut banyak nilai unik &rarr; Gain Ratio.',
+  'Lemah pada class imbalance (Gini &asymp; 2p saat p kecil) &rarr; class_weight.',
+  'Batas sejajar sumbu &rarr; SVM kernel atau fitur turunan.'],
+  k:'Ketidakstabilan adalah jembatan ke materi ensemble.',
+  j:'Menyebut overfitting saja, padahal yang khas tree adalah instabilitas.'}},
+
+svm:{
+ cocok:{u:'no. 3',s:[
+  '<b>Klasifikasi dua kelas</b> &mdash; prinsipnya mencari satu hyperplane.',
+  '<b>Dimensi tinggi, sampel terbatas</b> &mdash; generalisasi tidak dipengaruhi dimensi input (Vapnik). Contoh: data biomedis.',
+  '<b>Margin pemisah jelas</b> &mdash; yang dioptimalkan lebar margin.',
+  '<b>Linear maupun non-linear</b> &mdash; kernel trick, teori Cover.',
+  '<b>Numerik ternormalisasi</b> &mdash; semuanya berbasis dot product dan jarak.',
+  '<b>Tidak harus terpisah sempurna</b> &mdash; soft margin dengan slack &xi; dan C.'],
+  k:'Tutup dengan batasnya: mahal untuk sampel sangat besar (QP), multiclass masih riset terbuka.',
+  j:'Menulis daftar sifat tanpa alasan teoretis di sebelahnya.'},
+ hitung:{s:[
+  'margin = 2 / &#8214;w&#8214;. Makin kecil &#8214;w&#8214;, makin lebar margin.',
+  'w = &Sigma; &alpha;<sub>i</sub> y<sub>i</sub> x<sub>i</sub>, hanya support vector yang menyumbang.',
+  'Paksa y(w&middot;x+b) = 1 di support vector untuk mendapat b.',
+  'Klasifikasi: kelas = sign(w&middot;x + b).',
+  'Contoh: SV (3,3)&nbsp;+1 dan (1,1)&nbsp;&minus;1 &rarr; w=(0,5;&nbsp;0,5), b=&minus;2, margin = 2,83.'],
+  k:'&#8214;w&#8214; = 2 &rarr; margin = 1. Soal sering sesederhana ini.',
+  j:'Lupa mengakarkan saat menghitung &#8214;w&#8214;.'},
+ jelaskan:{s:[
+  'Cari hyperplane w&middot;x + b = 0 yang memisahkan dua kelas.',
+  'Dari tak hingga banyak pilihan, ambil yang <b>marginnya terbesar</b> &mdash; Structural Risk Minimization.',
+  'Maksimalkan 2/&#8214;w&#8214; = minimalkan &frac12;&#8214;w&#8214;&sup2; dengan kendala y(w&middot;x+b) &ge; 1.',
+  'Ubah ke bentuk dual lewat Lagrange &rarr; hanya bergantung dot product.',
+  'Titik dengan &alpha; &gt; 0 = support vector, hanya itu yang menentukan hyperplane.'],
+  k:'Dualnya punya satu global maximum &mdash; tidak ada local optimum seperti neural network.',
+  j:'Menyebut &ldquo;mencari garis pemisah&rdquo; tanpa menyebut margin maksimum.'},
+ banding:{s:[
+  'Hard margin: data harus terpisah sempurna, sangat sensitif outlier.',
+  'Soft margin: kendala jadi y(w&middot;x+b) &ge; 1 &minus; &xi;, dikendalikan C.',
+  'C besar &rarr; margin sempit, overfitting. C kecil &rarr; margin lebar, underfitting.',
+  'Kernel: linear, polynomial, RBF (default praktis), sigmoid.'],
+  k:'C mengatur tukar-ganti antara margin lebar dan kesalahan latih.',
+  j:'Membalik arah C.'},
+ kode:{s:[
+  '<code>C</code> = penalti pelanggaran margin.',
+  '<code>kernel</code> = pengganti dot product; menurut teori Mercer, &Phi; tidak pernah dihitung.',
+  '<code>gamma</code> = jangkauan satu titik pada RBF; besar &rarr; batas berkelok.',
+  '<code>degree</code> = pangkat kernel polinomial.'],
+  k:'Itulah sebabnya disebut &ldquo;trick&rdquo;: pemetaan ke dimensi tinggi tanpa pernah menghitungnya.',
+  j:'Menjelaskan kernel sebagai &ldquo;menambah fitur&rdquo; tanpa menyebut Mercer.'},
+ lemah:{s:[
+  'Mahal pada data besar (QP) &rarr; linear SVM / SGD.',
+  'Multiclass tidak langsung &rarr; One-vs-Rest atau One-vs-One.',
+  'Pemilihan kernel dan C sulit &rarr; grid search + CV.',
+  'Tidak memberi probabilitas &rarr; kalibrasi Platt.',
+  'Sensitif skala &rarr; standardisasi.'],
+  k:'Dua yang wajib disebut: biaya pada sampel besar, dan multiclass.',
+  j:'Menyebut &ldquo;lambat&rdquo; tanpa menjelaskan kenapa (quadratic programming).'}},
+
+ens:{
+ jelaskan:{u:'no. 5a',s:[
+  '<b>Bagging:</b> T bootstrap (with replacement, P=1/N) &rarr; satu model per subset, <b>paralel</b> &rarr; F(x)=sign(&Sigma;f<sub>i</sub>(x)), voting setara. Menekan variance.',
+  '<b>Boosting:</b> D(i)=1/m &rarr; tiap t: latih, hitung &epsilon;<sub>t</sub>, &alpha;<sub>t</sub>=&frac12;ln((1&minus;&epsilon;)/&epsilon;), naikkan bobot yang salah, normalisasi &rarr; F(x)=sign(&Sigma;&alpha;<sub>t</sub>f<sub>t</sub>(x)). <b>Sekuensial</b>, menekan bias.',
+  '<b>Stacking:</b> beberapa model berbeda jenis pada seluruh data &rarr; prediksinya jadi fitur bagi <b>meta-classifier</b> yang belajar cara menggabungkan.'],
+  k:'Tiap bootstrap memuat &asymp;63,21% data unik. Angka ini sering diminta.',
+  j:'Menulis bagging dan boosting sama-sama &ldquo;menggabungkan banyak model&rdquo; tanpa pembeda.'},
+ banding:{u:'no. 5a',s:[
+  'Data: bagging bootstrap acak &middot; boosting seluruh data berbobot &middot; stacking seluruh data sama.',
+  'Model: bagging &amp; boosting sejenis &middot; stacking <b>berbeda jenis</b>.',
+  'Urutan: paralel &middot; sekuensial &middot; paralel lalu meta.',
+  'Gabung: suara setara &middot; suara berbobot &alpha; &middot; model lain yang belajar.',
+  'Menekan: variance &middot; bias &middot; keduanya.'],
+  k:'Bagging mengubah datanya; boosting mengubah bobot datanya; stacking mengubah cara menggabungnya.',
+  j:'Menjawab dengan tiga uraian terpisah tanpa sumbu pembanding.'},
+ hitung:{u:'no. 5c',s:[
+  'Buat 3 bootstrap seukuran data asli, <b>dengan pengembalian</b> &mdash; harus ada yang berulang dan ada yang hilang.',
+  'Latih satu stump per bootstrap: if x &lt; t then +1 else &minus;1, t = titik tengah antar kelas <b>di bootstrap itu</b>.',
+  'Tabel prediksi tiap model untuk <b>seluruh data asli</b>, bukan hanya bootstrapnya.',
+  'Sum = &Sigma;f<sub>i</sub>(x), lalu Sign(Sum) = prediksi akhir.',
+  'Akurasi = benar/total. Bandingkan dengan tiap model tunggal.'],
+  k:'Tulis: &ldquo;karena bootstrap acak, jawaban tiap orang berbeda dan itu sah.&rdquo;',
+  j:'Menilai model hanya pada bootstrapnya sendiri, bukan pada seluruh data.'},
+ kode:{u:'no. 5b',s:[
+  '<code>base_classifier</code> = model lemah yang dipakai berulang (f<sub>t</sub>). Default: decision stump. Syarat: akurasi &gt; 0,5 dan bisa menerima bobot sampel.',
+  '<code>n_estimators=50</code> = jumlah maksimum model lemah (T). Bisa berhenti lebih awal bila error nol.',
+  '<code>learning_rate=1.0</code> = penyusut kontribusi &alpha;<sub>t</sub>. Makin kecil &rarr; butuh T lebih banyak, lebih tahan overfitting.',
+  '<code>random_state</code> hanya untuk reproduksibilitas.'],
+  k:'n_estimators dan learning_rate saling tukar, biasanya di-tuning berpasangan.',
+  j:'Menyebut learning_rate sebagai &ldquo;kecepatan belajar&rdquo; tanpa kaitan ke &alpha;.'},
+ cocok:{s:[
+  'Syarat menolong: tiap model <b>&gt; 50%</b> akurat <b>dan</b> error antar model tidak berkorelasi.',
+  'Di bawah 50%, menambah model justru memperburuk.',
+  'Paling menolong pada model <b>tidak stabil</b> (decision tree); tipis pada k-NN.',
+  'Random Forest = bagging + subset fitur acak tiap node (m = &radic;M).'],
+  k:'Ensemble bisa <b>lebih buruk</b> dari anggota terbaiknya &mdash; voting 0,8101 vs CatBoost 0,8140.',
+  j:'Menganggap ensemble selalu menaikkan akurasi.'},
+ lemah:{s:[
+  'Interpretabilitas hilang &rarr; pakai feature importance atau SHAP.',
+  'Biaya komputasi berlipat &rarr; batasi jumlah model.',
+  'Boosting sensitif noise &amp; outlier &rarr; bersihkan data dulu.',
+  'Meta-model stacking rawan overfit &rarr; latih dengan out-of-fold prediction.'],
+  k:'Merata-ratakan bisa menarik turun anggota terbaik.',
+  j:'Lupa bahwa boosting justru memperbesar bobot data salah, termasuk noise.'}},
+
+nb:{
+ kode:{u:'no. 4',s:[
+  'Sebut metodenya: <b>Naive Bayes untuk fitur kategorik</b>; CategoricalNB butuh fitur berkode integer (OrdinalEncoder).',
+  'Dasar: P(y|x) &prop; P(y) &middot; P(x<sub>1</sub>,&hellip;,x<sub>n</sub>|y); penyebut Bayes sama untuk semua kelas.',
+  'Asumsi naive: fitur <b>saling bebas bila kelas diketahui</b> &rarr; &#375; = argmax P(y)&prod;P(x<sub>i</sub>|y).',
+  '<code>fit</code>: hitung prior dan probabilitas bersyarat. <b>Tanpa iterasi, tanpa optimasi</b> &mdash; hanya frekuensi.',
+  '<code>predict</code>: hitung posterior tiap kelas, ambil terbesar.',
+  '<b>Laplace smoothing</b> (alpha=1) mencegah perkalian jadi nol &mdash; zero-frequency problem.'],
+  k:'Menyebut Laplace smoothing hampir selalu jadi nilai tambah.',
+  j:'Menerjemahkan kode baris per baris, bukan menjelaskan metodenya.'},
+ hitung:{s:[
+  'P(x<sub>i</sub>|y) = (count + 1) / (n<sub>y</sub> + k<sub>i</sub>), k<sub>i</sub> = banyak kategori atribut itu.',
+  'Kalikan prior dengan semua P(x<sub>i</sub>|y) untuk tiap kelas.',
+  'Bandingkan hasil kali; yang terbesar jadi prediksi.',
+  'Normalisasi bila diminta persentase.',
+  'Contoh D11 (Rain, Mild, Normal, Strong): YES 0,0140 vs NO 0,0040 &rarr; <b>YES, 77,8%</b>.'],
+  k:'Pada data yang sama, pohon menjawab NO &mdash; karena ia mengabaikan Temperature dan Humidity.',
+  j:'Lupa menambahkan k<sub>i</sub> di penyebut saat smoothing.'},
+ jelaskan:{s:[
+  'Teorema Bayes: posterior &prop; prior &times; likelihood.',
+  'Asumsi naive membuat likelihood gabungan jadi perkalian likelihood tiap fitur.',
+  'Pelatihan = menghitung frekuensi, jadi sangat cepat.',
+  'Prediksi = argmax posterior.'],
+  k:'Eager learner: modelnya terbentuk saat latih, berbeda dari k-NN.',
+  j:'Menyebut &ldquo;naive&rdquo; tanpa menjelaskan asumsi kebebasannya.'},
+ banding:{s:[
+  'CategoricalNB kategorik &middot; GaussianNB numerik normal &middot; MultinomialNB cacah &middot; BernoulliNB biner.',
+  'vs Decision Tree: NB memakai semua atribut sekaligus; pohon sebagian, berurutan.',
+  'vs k-NN: NB eager, k-NN lazy.'],
+  k:'Pilih varian NB berdasarkan tipe fitur, bukan tipe target.',
+  j:'Memakai CategoricalNB untuk fitur kontinu.'},
+ cocok:{s:[
+  'Fitur kategorik atau cacah.',
+  'Data latih sedikit &mdash; hanya butuh estimasi frekuensi.',
+  'Fitur sangat banyak: klasifikasi teks, filter spam.',
+  'Butuh baseline cepat sebelum model berat.'],
+  k:'Kecepatan latih adalah alasan utamanya dipilih sebagai baseline.',
+  j:'Mengabaikan bahwa fitur harus sudah dikodekan integer.'},
+ lemah:{s:[
+  'Asumsi kebebasan jarang benar &rarr; buang fitur yang sangat berkorelasi.',
+  'Zero frequency &rarr; Laplace smoothing.',
+  'Probabilitasnya terlalu yakin &rarr; pakai untuk peringkat, bukan nilai mentah.',
+  'Kategori baru saat prediksi &rarr; min_categories atau kelompokkan jadi &ldquo;lainnya&rdquo;.'],
+  k:'Pada PlayTennis, Humidity dan Outlook jelas berkorelasi &mdash; contoh asumsi yang dilanggar.',
+  j:'Menyebut asumsi independensi sebagai kelebihan.'}},
+
+clu:{
+ hitung:{s:[
+  '<b>K-Means:</b> pilih k centroid &rarr; tetapkan tiap titik ke centroid terdekat &rarr; centroid baru = rata-rata anggota &rarr; ulangi.',
+  'WCSS = &Sigma;&Sigma; &#8214;x &minus; c&#8214;&sup2; &mdash; jarak <b>kuadrat</b>.',
+  '<b>Hierarchical:</b> tiap titik satu cluster &rarr; gabung dua terdekat menurut linkage &rarr; perbarui matriks &rarr; ulangi. Tinggi sambungan = jarak saat digabung.',
+  '<b>DBSCAN:</b> hitung tetangga dalam &epsilon; (termasuk diri sendiri). &ge; minPts &rarr; core; dalam &epsilon; dari core &rarr; border; sisanya &rarr; noise.',
+  'Contoh K-Means: (1,1)(2,1)(4,3)(5,4), k=2 &rarr; konvergen di (1,5;&nbsp;1) dan (4,5;&nbsp;3,5), WCSS 1,5.'],
+  k:'Tulis tabel jarak tiap iterasi &mdash; itulah bukti kerja yang dinilai.',
+  j:'Lupa mengkuadratkan saat menghitung WCSS.'},
+ jelaskan:{s:[
+  '3 yang dibutuhkan: ukuran jarak, kriteria pengelompokan, algoritma.',
+  'Unsupervised: jumlah kelompok bisa diberikan, isinya ditemukan sendiri.',
+  '3 kriteria berhenti K-Means: tidak ada perpindahan anggota, centroid tidak berubah, penurunan SSE di bawah ambang.'],
+  k:'Asal-usul: John Snow memplot kematian kolera di peta London.',
+  j:'Menyamakan clustering dengan klasifikasi.'},
+ banding:{s:[
+  'Masukan: K-Means butuh k &middot; Hierarchical butuh linkage &middot; DBSCAN butuh &epsilon; dan minPts.',
+  'Bentuk: bulat seukuran &middot; bertingkat bebas &middot; <b>sembarang</b>.',
+  'Noise: dipaksa masuk &middot; dipaksa masuk &middot; <b>ditandai</b>.',
+  'Hasil berulang: berubah (seed acak) &middot; tetap &middot; tetap.',
+  'Linkage: single = dua anggota terdekat (merantai) &middot; complete = terjauh (kompak) &middot; average.'],
+  k:'K-Means <b>memaksa</b> semua titik masuk; DBSCAN membiarkan sebagian jadi noise.',
+  j:'Mengira dendrogram menentukan jumlah cluster secara otomatis.'},
+ cocok:{s:[
+  'K-Means: cluster bulat seukuran, data besar, k sudah diketahui.',
+  'Hierarchical: ingin melihat struktur bertingkat, data kecil (biaya kuadratik).',
+  'DBSCAN: bentuk tidak beraturan, ada outlier, jumlah cluster tak diketahui.',
+  'Elbow: plot WCSS terhadap k, cari titik siku.'],
+  k:'Yang dicari <b>bukan WCSS terkecil</b> &mdash; tiap titik jadi satu cluster memberi WCSS = 0.',
+  j:'Memilih k dengan WCSS minimum.'},
+ kode:{s:[
+  '<code>KMeans(n_clusters, init="k-means++", n_init=10)</code> &mdash; n_init mengulang dengan seed berbeda lalu ambil WCSS terbaik.',
+  '<code>AgglomerativeClustering(linkage)</code> &mdash; single / complete / average / ward.',
+  '<code>DBSCAN(eps, min_samples)</code> &mdash; dua parameter inti.',
+  '<code>labels_ = -1</code> pada DBSCAN berarti <b>noise</b>.'],
+  k:'n_init ada justru karena K-Means sensitif centroid awal.',
+  j:'Mengira label &minus;1 adalah cluster pertama.'},
+ lemah:{s:[
+  'k ditentukan di muka &rarr; elbow / silhouette / DBSCAN.',
+  'Sensitif centroid awal &rarr; k-means++, n_init banyak.',
+  'Sensitif outlier (pakai rata-rata) &rarr; K-Medoids.',
+  'Hanya cluster bulat seukuran &rarr; DBSCAN / GMM.',
+  'Semua titik dipaksa masuk &rarr; DBSCAN.',
+  'Sulit dievaluasi tanpa label &rarr; interpretasi ahli bidang.'],
+  k:'Walau kelemahannya banyak, k-means tetap paling banyak dipakai karena sederhana dan efisien.',
+  j:'Melupakan sensitivitas terhadap inisialisasi &mdash; yang paling sering ditanya.'}},
+
+fra:{
+ hitung:{s:[
+  'Precision = TP/(TP+FP) &mdash; dari yang ditandai fraud, berapa yang benar.',
+  'Recall = TP/(TP+FN) &mdash; dari seluruh fraud, berapa yang tertangkap.',
+  'F1 = 2PR/(P+R).',
+  'Skor Isolation Forest: s(x) = 2<sup>&minus;E[h(x)]/c(n)</sup>. s&rarr;1 anomali, s&rarr;0,5 normal.',
+  'Memilih ambang: menurunkan ambang menaikkan recall tapi membanjiri analis.'],
+  k:'Bila fraud 0,1%, model &ldquo;semua bukan fraud&rdquo; berakurasi 99,9% dengan recall 0%.',
+  j:'Memakai akurasi sebagai metrik pada data timpang.'},
+ jelaskan:{s:[
+  'Isolation Forest memberi skor anomali tanpa label.',
+  'Urutkan transaksi menurut skor, ambil teratas sebagai alert.',
+  'Analis me-review alert &rarr; keputusannya menjadi <b>label</b>.',
+  'Setelah label terkumpul, latih model supervised yang lebih tajam.',
+  'Latih ulang berkala karena pola fraud berubah (concept drift).'],
+  k:'Cara kerjanya: split acak membuat anomali terisolasi pada kedalaman kecil.',
+  j:'Mengira Isolation Forest langsung menjawab &ldquo;fraud / bukan&rdquo;.'},
+ banding:{s:[
+  'Rule-based: dibuat pakar, transparan, pola baru harus ditambah manual.',
+  'ML: dipelajari dari data, menemukan interaksi fitur, ikut lewat pelatihan ulang.',
+  'Supervised butuh label (langka dan terlambat); unsupervised tidak, tapi hanya menunjuk &ldquo;aneh&rdquo;.'],
+  k:'Keduanya berlapis, bukan saling menggantikan.',
+  j:'Menyatakan ML sepenuhnya menggantikan aturan.'},
+ cocok:{s:[
+  'Label sangat langka atau belum ada &mdash; alasan utama Isolation Forest.',
+  'Kelas positif sangat timpang (jauh di bawah 1%).',
+  'Pola normal lebih mudah dipelajari daripada pola serangan yang berubah.',
+  'Butuh daftar prioritas, bukan keputusan ya/tidak.'],
+  k:'Tree tetap relevan: ratusan fitur saling bergantung, joint probability sulit diestimasi.',
+  j:'Menyebut deteksi anomali untuk masalah yang sebenarnya punya label lengkap.'},
+ kode:{s:[
+  '<code>IsolationForest(n_estimators, contamination, max_samples)</code>.',
+  '<code>contamination</code> = perkiraan proporsi anomali; menentukan ambang.',
+  '<code>max_samples</code> = ukuran subsample tiap pohon; kecil justru sering lebih baik.',
+  '<code>decision_function()</code> memberi skor &mdash; pakai ini untuk mengurutkan alert.'],
+  k:'Keluaran yang berguna adalah <b>skor</b>, bukan label biner.',
+  j:'Menyetel contamination sembarangan tanpa dasar.'},
+ lemah:{s:[
+  'Class imbalance ekstrem &rarr; metrik berbasis recall, class_weight.',
+  'Label langka &amp; terlambat &rarr; pipeline semi-supervised lewat review analis.',
+  'Lawan beradaptasi (concept drift) &rarr; latih ulang berkala.',
+  'Batas waktu nyata: BI-Fast &asymp; 25 detik end-to-end &rarr; model harus ringan.',
+  'Biaya kesalahan tidak simetris &rarr; ambang ditentukan bisnis, bukan statistik.'],
+  k:'Lima alasan fraud detection sulit &mdash; hafalkan daftarnya.',
+  j:'Menyebut hanya imbalance, padahal ada empat alasan lain.'}},
+
+alur:{
+ jelaskan:{s:[
+  'Pahami masalah &amp; data: tentukan target, satuan baris, dan <b>metrik</b> sebelum menyentuh model.',
+  'EDA: distribusi, nilai hilang, keseimbangan kelas, korelasi.',
+  'Praproses: imputasi, encoding, penskalaan (k-NN &amp; SVM perlu; tree tidak).',
+  '<b>Tetapkan skema validasi sebelum melatih.</b>',
+  'Baseline sederhana &rarr; model lanjutan &rarr; tuning &rarr; ensemble bila terbukti memperbaiki CV.',
+  'Evaluasi akhir <b>disertai pembahasan</b>, bukan hanya grafik.'],
+  k:'Skema validasi ditetapkan lebih dulu &mdash; itu yang membedakan hasil jujur dan menipu diri.',
+  j:'Menaruh praproses di luar pipeline CV.'},
+ lemah:{s:[
+  '<b>Data leakage</b> terjadi bila satu unit nyata punya banyak baris: pasien banyak kunjungan, pengguna banyak transaksi.',
+  'Pemisahan acak menaruh baris unit yang sama di latih dan validasi sekaligus.',
+  'Model mengenali unitnya, bukan polanya &rarr; skor validasi terlalu bagus lalu anjlok.',
+  'Perbaikan: GroupKFold dengan pengenal unit sebagai group.',
+  'Praproses di luar CV juga kebocoran &rarr; bungkus dalam Pipeline.'],
+  k:'Tanya: &ldquo;satu baris di sini mewakili apa, dan apakah ada yang muncul di banyak baris?&rdquo;',
+  j:'Menganggap train_test_split acak selalu aman.'},
+ banding:{s:[
+  'Holdout: data besar, ingin cepat.',
+  'K-Fold: baku, estimasi lebih stabil.',
+  'StratifiedKFold: kelas timpang.',
+  '<b>GroupKFold</b>: satu unit banyak baris.',
+  'Hasil hackathon: linear 0,790 &lt; bagging 0,798 &lt; boosting 0,806&ndash;0,814 &mdash; persis urutan teori P9B.'],
+  k:'Seed averaging mengulang satu model; multiseed mengulang seluruh prosedur &mdash; yang kedua lebih jujur.',
+  j:'Melaporkan rata-rata CV tanpa simpangannya.'},
+ kode:{s:[
+  '<code>GroupKFold(n_splits=5)</code> &mdash; tiap lipatan sekali jadi data uji.',
+  '<code>groups</code> = pengenal unit; inilah yang mencegah kebocoran.',
+  '<code>cross_val_score</code> mengembalikan satu skor per lipatan.',
+  'Bungkus praproses dalam <code>Pipeline</code> agar dihitung hanya dari data latih tiap lipatan.'],
+  k:'Laporkan rata-rata <b>dan</b> simpangan antar lipatan.',
+  j:'Menghitung scaler dari seluruh data sebelum CV.'}}
+};
+
+return {MATERI, BENTUK, D};
+})();

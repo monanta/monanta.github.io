@@ -40,6 +40,7 @@ body[data-topic="hackathon"] {--t:#2c5f7a;--t-dark:#1e465b;--t-soft:#e8f1f6}
 body[data-topic="async"]     {--t:#0f6d8c;--t-dark:#0a5169;--t-soft:#e4f2f7}
 body[data-topic="latihan"]   {--t:#b0432e;--t-dark:#8a3222;--t-soft:#fceee9}
 body[data-topic="index"]     {--t:#b0432e;--t-dark:#8a3222;--t-soft:#fceee9}
+body[data-topic="soal"]      {--t:#a3285c;--t-dark:#801f47;--t-soft:#fbe9f0}
 html[data-theme="dark"] body[data-topic="knn"]       {--t:#5ccfc6;--t-dark:#8fe3dc;--t-soft:#11312f}
 html[data-theme="dark"] body[data-topic="tree"]      {--t:#7ec872;--t-dark:#a6dd9c;--t-soft:#16301a}
 html[data-theme="dark"] body[data-topic="svm"]       {--t:#9b9cf0;--t-dark:#bcbdf7;--t-soft:#1f2040}
@@ -50,6 +51,7 @@ html[data-theme="dark"] body[data-topic="hackathon"] {--t:#79b4d1;--t-dark:#a4cf
 html[data-theme="dark"] body[data-topic="async"]     {--t:#5fbcd9;--t-dark:#95d4e8;--t-soft:#102730}
 html[data-theme="dark"] body[data-topic="latihan"]   {--t:#f09078;--t-dark:#f5b3a2;--t-soft:#331c15}
 html[data-theme="dark"] body[data-topic="index"]     {--t:#f09078;--t-dark:#f5b3a2;--t-soft:#331c15}
+html[data-theme="dark"] body[data-topic="soal"]      {--t:#ef85ae;--t-dark:#f5aac7;--t-soft:#331620}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:86px}

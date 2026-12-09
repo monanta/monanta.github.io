@@ -10,6 +10,7 @@ const PAGES = [
   {id:'fraud',       file:'fraud.html',        t:'Fraud Detection',pt:'Studi kasus', c:'#a63a31'},
   {id:'async',       file:'async.html',        t:'Video Pengayaan',   pt:'Pengayaan', c:'#0f6d8c'},
   {id:'clustering',  file:'clustering.html',   t:'Clustering',    pt:'Topik 5', c:'#7a3a94'},
+  {id:'soal',        file:'soal.html',         t:'Cara Menjawab', pt:'Semua topik', c:'#a3285c'},
   {id:'latihan',     file:'latihan.html',      t:'Latihan Soal',  pt:'Latihan', c:'#b0432e'},
 ];
 const KEY='pma-progress-v1';

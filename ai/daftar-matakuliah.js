@@ -45,7 +45,7 @@ window.KULIAH = {
       ringkas: 'k-NN, decision tree, SVM, ensemble, clustering, plus studi kasus hackathon dan fraud detection.',
       topik: ['k-NN', 'Decision Tree', 'SVM', 'Ensemble', 'Bagging', 'Boosting',
               'K-Means', 'DBSCAN', 'Fraud Detection', 'Cross-Validation'],
-      statistik: { topik: 9, lab: 26, soal: '100+' },
+      statistik: { topik: 10, lab: 26, soal: '100+' },
       warna: 'hijau'
     },
 
