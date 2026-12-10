@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 2 — Splitting, Cross-Validation &amp; Kebocoran Data</title>
+<link rel="stylesheet" href="assets/sd.css">
+</head>
+<body data-page="m2">
+
+<header class="topbar">
+  <div class="inner">
+    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <nav>
+      <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
+      <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
+      <a href="03-evaluasi-model.html" data-for="m3">3 · Evaluasi</a>
+      <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
+      <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
+      <a href="06-latihan.html" data-for="m6">Latihan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap hero">
+  <span class="badge">Modul 2 · CPMK MIK226405.4</span>
+  <h1>Splitting, cross-validation, dan kebocoran data</h1>
+  <p class="lede">Satu kalimat yang menyelamatkan separuh jawaban UAS:
+  <strong>bagi dulu, fit hanya di data latih, uji sekali saja.</strong>
+  Sebagian besar kegagalan machine learning berasal dari proses di sekitar model, bukan dari algoritmanya.</p>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Mengapa ini penting</p>
+    <h2>Jebakan ini bukan kesalahan pemula</h2>
+    <p class="muted narrow">Tiga angka berikut berasal dari publikasi ilmiah yang sudah lolos <em>peer review</em>.
+    Layak dikutip di jawaban esai kalau diminta argumen mengapa protokol validasi itu penting.</p>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card stat">
+        <div class="n">294</div>
+        <div class="l">artikel di 17 bidang ilmu terdampak kebocoran data<br><small class="faint">Kapoor &amp; Narayanan (2023), <em>Patterns</em></small></div>
+      </div>
+      <div class="card stat">
+        <div class="n">92%</div>
+        <div class="l">dari 53 praktisi AI pernah mengalami setidaknya satu <em>data cascade</em><br><small class="faint">Sambasivan dkk. (2021), CHI</small></div>
+      </div>
+      <div class="card stat">
+        <div class="n">11–14%</div>
+        <div class="l">penurunan akurasi model ImageNet pada data uji yang dibuat ulang<br><small class="faint">Recht dkk. (2019), ICML</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Alur kerja bebas kebocoran</h2>
+    <p class="muted narrow">Hafalkan urutannya. Kalau satu kotak ditukar posisinya, hasil yang dilaporkan jadi terlalu optimistis.</p>
+
+    <figure class="fig figbox">
+      <svg viewBox="0 0 960 230" role="img" aria-label="Lima langkah alur kerja bebas kebocoran data">
+        <defs>
+          <marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0 0 L9 4.5 L0 9 z" fill="#8a93a3"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, sans-serif">
+          <g>
+            <rect x="6" y="40" width="172" height="110" rx="12" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <circle cx="30" cy="66" r="13" fill="#16233a"/><text x="30" y="71" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+            <text x="52" y="71" font-size="14" font-weight="700" fill="#16233a">Data mentah</text>
+            <text x="22" y="98" font-size="11.5" fill="#4a5668">Hapus duplikat;</text>
+            <text x="22" y="115" font-size="11.5" fill="#4a5668">tentukan kelompok</text>
+            <text x="22" y="132" font-size="11.5" fill="#4a5668">dan urutan waktu</text>
+          </g>
+          <line x1="184" y1="95" x2="204" y2="95" stroke="#8a93a3" stroke-width="1.6" marker-end="url(#a2)"/>
+          <g>
+            <rect x="210" y="40" width="172" height="110" rx="12" fill="#e8f0f9" stroke="#cfe0f1"/>
+            <circle cx="234" cy="66" r="13" fill="#1f5b9e"/><text x="234" y="71" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+            <text x="256" y="71" font-size="14" font-weight="700" fill="#16233a">Pembagian</text>
+            <text x="226" y="98" font-size="11.5" fill="#4a5668">Latih / validasi / uji</text>
+            <text x="226" y="115" font-size="11.5" fill="#4a5668">terstratifikasi,</text>
+            <text x="226" y="132" font-size="11.5" fill="#4a5668">berkelompok, kronologis</text>
+          </g>
+          <line x1="388" y1="95" x2="408" y2="95" stroke="#8a93a3" stroke-width="1.6" marker-end="url(#a2)"/>
+          <g>
+            <rect x="414" y="40" width="172" height="110" rx="12" fill="#e4f2ec" stroke="#c9e4d8"/>
+            <circle cx="438" cy="66" r="13" fill="#2b7a5b"/><text x="438" y="71" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+            <text x="460" y="71" font-size="14" font-weight="700" fill="#16233a">Praproses</text>
+            <text x="430" y="98" font-size="11.5" fill="#4a5668">Imputasi, scaling,</text>
+            <text x="430" y="115" font-size="11.5" fill="#4a5668">encoding, seleksi,</text>
+            <text x="430" y="132" font-size="11.5" fill="#4a5668">resampling — di data latih</text>
+          </g>
+          <line x1="592" y1="95" x2="612" y2="95" stroke="#8a93a3" stroke-width="1.6" marker-end="url(#a2)"/>
+          <g>
+            <rect x="618" y="40" width="160" height="110" rx="12" fill="#fdf4dd" stroke="#efdfae"/>
+            <circle cx="642" cy="66" r="13" fill="#b8860b"/><text x="642" y="71" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+            <text x="664" y="71" font-size="14" font-weight="700" fill="#16233a">Latih &amp; setel</text>
+            <text x="634" y="98" font-size="11.5" fill="#4a5668">Cross-validation</text>
+            <text x="634" y="115" font-size="11.5" fill="#4a5668">di dalam data latih</text>
+            <text x="634" y="132" font-size="11.5" fill="#4a5668">(nested bila perlu)</text>
+          </g>
+          <line x1="784" y1="95" x2="804" y2="95" stroke="#8a93a3" stroke-width="1.6" marker-end="url(#a2)"/>
+          <g>
+            <rect x="810" y="40" width="144" height="110" rx="12" fill="#fbe9e5" stroke="#f2d2cb"/>
+            <circle cx="834" cy="66" r="13" fill="#b03f2d"/><text x="834" y="71" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+            <text x="856" y="71" font-size="14" font-weight="700" fill="#16233a">Uji akhir</text>
+            <text x="826" y="98" font-size="11.5" fill="#4a5668">Evaluasi sekali</text>
+            <text x="826" y="115" font-size="11.5" fill="#4a5668">pada data uji yang</text>
+            <text x="826" y="132" font-size="11.5" fill="#4a5668">belum tersentuh</text>
+          </g>
+          <text x="6" y="24" font-size="12" font-weight="700" fill="#8a93a3">URUTAN YANG TIDAK BOLEH DITUKAR</text>
+          <text x="6" y="190" font-size="12.5" fill="#8e3123" font-weight="600">Kesalahan umum: imputasi, scaling, seleksi fitur, SMOTE, atau augmentasi dilakukan pada seluruh dataset, baru kemudian dibagi.</text>
+          <text x="6" y="210" font-size="12.5" fill="#4a5668">Setiap langkah itu membocorkan informasi data uji ke proses pelatihan.</text>
+        </g>
+      </svg>
+      <figcaption>Catatan penting untuk soal esai: pembagian dan penguncian test set dilakukan <strong>setelah</strong> penilaian data (langkah 1–2) dan <strong>sebelum</strong> praproses apa pun.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Dua wajah kebocoran yang paling sering muncul</h2>
+    <div class="vs" style="margin-top:20px">
+      <div class="bad">
+        <h4>✗ Salah</h4>
+        <p style="font-size:.92rem;margin:0 0 10px">Data penuh → SMOTE / seleksi fitur / scaling → split CV → skor CV dilaporkan.</p>
+        <ul>
+          <li>Informasi dari data validasi bocor ke pelatihan</li>
+          <li>Skor terlalu optimistis dan tidak bisa direproduksi</li>
+          <li>Pada data dengan label acak, seleksi fitur di luar CV bisa memberi akurasi jauh di atas 50%</li>
+        </ul>
+      </div>
+      <div class="good">
+        <h4>✓ Benar</h4>
+        <p style="font-size:.92rem;margin:0 0 10px">Split dan kunci test set → fit praproses di <em>train fold</em> → evaluasi di <em>validation fold</em> (nested CV) → test set dipakai sekali.</p>
+        <ul>
+          <li>Gunakan <code>Pipeline</code> agar seluruh langkah di-fit ulang per fold</li>
+          <li>Di dalam pipeline, akurasi pada label acak kembali ke sekitar 50% — sebagaimana mestinya</li>
+          <li>Hasilnya bisa dipertanggungjawabkan saat direplikasi</li>
+        </ul>
+      </div>
+    </div>
+
+    <pre class="code"><span class="c"># SALAH — statistik seluruh data ikut masuk ke pelatihan</span>
+X_s = StandardScaler().fit_transform(X)
+X_tr, X_te = split(X_s)
+
+<span class="c"># BENAR — scaler di-fit ulang di setiap fold</span>
+pipe = make_pipeline(StandardScaler(), LogisticRegression())
+cross_val_score(pipe, X_tr, y_tr, cv=5)</pre>
+
+    <div class="note key" style="margin-top:18px">
+      <span class="lbl">Mengapa perlu nested CV</span>
+      <p>CV yang dipakai sekaligus untuk <em>tuning</em> dan untuk <em>pelaporan</em> menghasilkan estimasi yang bias,
+      karena terjadi overfitting pada tahap seleksi model (Cawley &amp; Talbot, 2010). Loop dalam untuk memilih konfigurasi,
+      loop luar untuk mengestimasi kinerja.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Nested cross-validation, digambar</h2>
+    <figure class="fig figbox">
+      <svg viewBox="0 0 900 290" role="img" aria-label="Diagram nested cross validation dengan loop luar dan loop dalam">
+        <g font-family="Inter, sans-serif">
+          <text x="10" y="22" font-size="12" font-weight="700" fill="#8a93a3">LOOP LUAR — mengestimasi kinerja (5 fold)</text>
+          <!-- outer folds -->
+          <g>
+            <rect x="10" y="34" width="620" height="26" rx="5" fill="#fbe9e5" stroke="#f2d2cb"/>
+            <rect x="10" y="34" width="124" height="26" rx="5" fill="#b03f2d"/>
+            <text x="72" y="52" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">uji luar</text>
+            <text x="382" y="52" font-size="11.5" fill="#4a5668" text-anchor="middle">data latih luar (dipakai untuk loop dalam)</text>
+            <text x="646" y="52" font-size="11.5" fill="#8a93a3">fold 1</text>
+          </g>
+          <g>
+            <rect x="10" y="68" width="620" height="26" rx="5" fill="#fbe9e5" stroke="#f2d2cb"/>
+            <rect x="134" y="68" width="124" height="26" rx="5" fill="#b03f2d"/>
+            <text x="196" y="86" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">uji luar</text>
+            <text x="646" y="86" font-size="11.5" fill="#8a93a3">fold 2</text>
+          </g>
+          <g>
+            <rect x="10" y="102" width="620" height="26" rx="5" fill="#fbe9e5" stroke="#f2d2cb"/>
+            <rect x="258" y="102" width="124" height="26" rx="5" fill="#b03f2d"/>
+            <text x="320" y="120" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">uji luar</text>
+            <text x="646" y="120" font-size="11.5" fill="#8a93a3">fold 3 …</text>
+          </g>
+
+          <path d="M382 134 L382 158" stroke="#8a93a3" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="394" y="152" font-size="11.5" fill="#8a93a3">tiap data latih luar dibagi lagi</text>
+
+          <text x="10" y="182" font-size="12" font-weight="700" fill="#8a93a3">LOOP DALAM — memilih hyperparameter (3 fold)</text>
+          <g>
+            <rect x="10" y="194" width="500" height="24" rx="5" fill="#e8f0f9" stroke="#cfe0f1"/>
+            <rect x="10" y="194" width="166" height="24" rx="5" fill="#1f5b9e"/>
+            <text x="93" y="211" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">validasi dalam</text>
+            <text x="524" y="211" font-size="11.5" fill="#8a93a3">cari konfigurasi terbaik</text>
+          </g>
+          <g>
+            <rect x="10" y="224" width="500" height="24" rx="5" fill="#e8f0f9" stroke="#cfe0f1"/>
+            <rect x="176" y="224" width="166" height="24" rx="5" fill="#1f5b9e"/>
+            <text x="259" y="241" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">validasi dalam</text>
+          </g>
+          <g>
+            <rect x="10" y="254" width="500" height="24" rx="5" fill="#e8f0f9" stroke="#cfe0f1"/>
+            <rect x="342" y="254" width="168" height="24" rx="5" fill="#1f5b9e"/>
+            <text x="426" y="271" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">validasi dalam</text>
+          </g>
+          <text x="680" y="200" font-size="11.5" fill="#4a5668">Konfigurasi dipilih</text>
+          <text x="680" y="218" font-size="11.5" fill="#4a5668">di loop dalam saja.</text>
+          <text x="680" y="244" font-size="11.5" fill="#8e3123" font-weight="600">Uji luar tidak pernah</text>
+          <text x="680" y="262" font-size="11.5" fill="#8e3123" font-weight="600">dipakai mengambil keputusan.</text>
+        </g>
+      </svg>
+      <figcaption>Yang dilaporkan adalah rata-rata ± simpangan baku skor <strong>loop luar</strong>. Sebutkan juga berapa banyak konfigurasi yang dicoba.</figcaption>
+    </figure>
+
+    <pre class="code">inner = GridSearchCV(model, grid, cv=5)              <span class="c"># memilih konfigurasi</span>
+outer = cross_val_score(inner, X, y, cv=5)           <span class="c"># mengestimasi kinerja</span>
+print(outer.mean(), outer.std())                     <span class="c"># laporkan: 20 konfigurasi dicoba</span></pre>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Memilih jenis split</h2>
+    <p class="muted narrow">Soal biasanya memberi petunjuk di kalimat pertama: ada pasien berulang? ada urutan waktu? kelas langka?
+    Petunjuk itu menentukan jenis split, dan itulah yang dinilai.</p>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card" style="border-left:3px solid var(--blue)">
+        <h4>Stratified split</h4>
+        <p class="muted" style="font-size:.92rem">Mempertahankan proporsi kelas di setiap subset. Default untuk klasifikasi, wajib saat kelas tidak seimbang.</p>
+        <pre class="code" style="margin-bottom:0">tts(X, y, test_size=.15, stratify=y)</pre>
+      </div>
+      <div class="card" style="border-left:3px solid var(--green)">
+        <h4>Group-aware split</h4>
+        <p class="muted" style="font-size:.92rem">Satu pelanggan, pasien, penulis, atau perangkat hanya boleh muncul di satu sisi pembagian. Kalau tidak, model diuji pada entitas yang sudah dikenalnya.</p>
+        <pre class="code" style="margin-bottom:0">GroupShuffleSplit(test_size=.2)
+  .split(X, y, groups=df["id_pasien"])</pre>
+      </div>
+      <div class="card" style="border-left:3px solid var(--gold)">
+        <h4>Kronologis / time-series split</h4>
+        <p class="muted" style="font-size:.92rem">Data latih selalu mendahului data uji. Tambahkan <code>gap</code> agar observasi berdekatan (autokorelasi) tidak bocor antar-blok.</p>
+        <pre class="code" style="margin-bottom:0">TimeSeriesSplit(n_splits=5, gap=7)</pre>
+      </div>
+      <div class="card" style="border-left:3px solid var(--purple)">
+        <h4>Repeated stratified k-fold</h4>
+        <p class="muted" style="font-size:.92rem">Satu pembagian menghasilkan satu angka yang bising; seed berbeda bisa mengubah peringkat model. Ulangi, lalu laporkan rerata ± SD.</p>
+        <pre class="code" style="margin-bottom:0">RepeatedStratifiedKFold(
+  n_splits=5, n_repeats=10)</pre>
+      </div>
+    </div>
+
+    <div class="note warn" style="margin-top:18px">
+      <span class="lbl">Ilustrasi yang mudah diingat</span>
+      <p>Satu split memberi AUC <strong>0,86</strong>; lima puluh ulangan memberi <strong>0,82 ± 0,03</strong>.
+      Angka tunggal tadi kebetulan tinggi. Inilah alasan melaporkan rerata ± SD, bukan satu angka.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Empat belas jebakan: sebelum dan saat membangun model</h2>
+    <p class="muted narrow">Delapan dari tahap “sebelum mulai membangun model” dan enam dari tahap “membangun model secara andal”,
+    mengikuti struktur Lones (2024). Saring dengan tombol di bawah.</p>
+
+    <div class="chips" data-chipset="#jebakan" style="margin-top:20px">
+      <button class="chip on" data-filter="all">Semua (14)</button>
+      <button class="chip" data-filter="t1">Tahap 1 — sebelum membangun (8)</button>
+      <button class="chip" data-filter="t2">Tahap 2 — membangun model (6)</button>
+      <button class="chip" data-filter="bocor">Yang menyebabkan kebocoran</button>
+    </div>
+
+    <div id="jebakan">
+      <details class="acc" data-tag="t1 bocor">
+        <summary><span class="acc-n">1</span> Pikirkan bagaimana dan di mana data akan digunakan</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> prediksi churn telekomunikasi, 10.000 pelanggan dengan 20% churner. Data yang sama harus melayani pelatihan, penyetelan, dan pengujian akhir.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> melatih dan menguji pada data yang sama tidak <em>menyebabkan</em> overfitting — melainkan <strong>menyembunyikannya</strong>. Skornya mengukur hafalan.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> bagi data sejak awal (mis. 70/15/15, terstratifikasi menurut churn). Setel pada data validasi atau dengan CV; gunakan data uji sekali saja, di akhir.</p>
+          <pre class="code">X_tmp, X_te, y_tmp, y_te = tts(X, y, test_size=0.15, stratify=y, random_state=42)
+X_tr, X_va, y_tr, y_va = tts(X_tmp, y_tmp, test_size=0.1765, stratify=y_tmp, random_state=42)
+<span class="c"># 0.1765 x 85% = 15%  ->  70/15/15, proporsi churn 20% di ketiganya</span></pre>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t1">
+        <summary><span class="acc-n">2</span> Luangkan waktu untuk memahami data</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> prediksi penyakit jantung dengan nilai kolesterol dan tekanan darah yang hilang.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> mengabaikan atau mengisi nilai hilang secara naif membuat model bias. Pada data klinis, <strong>ketiadaan nilai sering informatif</strong> — pemeriksaan tidak diminta untuk pasien berisiko rendah.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> EDA pada data latih (pola nilai hilang, pencilan, kualitas label). Latih imputer hanya pada data latih.</p>
+          <pre class="code">imp = SimpleImputer(strategy="median", add_indicator=True)
+imp.fit(X_tr)   <span class="c"># data latih saja; add_indicator menyimpan pola ketiadaan data</span></pre>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t1 bocor">
+        <summary><span class="acc-n">3</span> Jangan melihat seluruh data Anda</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> deteksi fraud dengan akses ke seluruh dataset, termasuk calon data uji.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> mengeksplorasi data uji membuat polanya memengaruhi pilihan fitur, ambang batas, dan aturan pencilan — <strong>kebocoran tidak langsung</strong>.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> bagi data <em>sebelum</em> EDA. Eksplorasi dan rumuskan hipotesis hanya pada data latih.</p>
+          <pre class="code"><span class="c"># SALAH</span> q = df["nominal"].quantile(0.99)
+<span class="c"># BENAR</span> q = train["nominal"].quantile(0.99)</pre>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t1 bocor">
+        <summary><span class="acc-n">4</span> Bersihkan data Anda</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> prediksi penjualan ritel, sebagian transaksi tercatat dua kali.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> duplikat memberi bobot berlebih dan dapat masuk ke data latih sekaligus data uji — model diuji pada baris yang sudah pernah dilihatnya.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> hapus duplikat persis maupun hampir-sama <em>sebelum</em> membagi data, lalu pakai group-aware split.</p>
+          <pre class="code">df = df.drop_duplicates(subset=["id_trx", "tanggal", "nilai"])
+gss = GroupShuffleSplit(test_size=0.2, random_state=0)
+tr, te = next(gss.split(X, y, groups=df["id_pelanggan"]))</pre>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t1">
+        <summary><span class="acc-n">5</span> Pastikan jumlah data memadai</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> prediksi penyakit langka, 100 sampel dengan hanya 5 positif.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> dengan 5 kasus positif, model dan estimasi kinerjanya sangat tidak stabil. SMOTE <strong>tidak menciptakan informasi baru</strong>, dan bila diterapkan sebelum pembagian akan bocor ke data uji.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> kumpulkan atau gabungkan data tambahan lebih dulu; utamakan model sederhana teregularisasi dan class weight; SMOTE hanya di dalam fold latih.</p>
+          <pre class="code">proportion_confint(4, 5, method="wilson")   <span class="c"># (0.376, 0.964)</span>
+<span class="c"># Recall 4/5 = 80% terdengar baik, tetapi IK 95%-nya 38–96%.</span>
+pipe = ImbPipeline([("smote", SMOTE(k_neighbors=3)),
+                    ("clf", LogisticRegression(class_weight="balanced"))])</pre>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t1 bocor">
+        <summary><span class="acc-n">6</span> Berdiskusilah dengan pakar domain</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> credit scoring, tidak yakin fitur mana yang relevan atau diperbolehkan.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> tanpa masukan domain, Anda bisa memakai fitur yang tidak relevan, dilindungi hukum, atau <strong>bocor</strong> — misalnya penanda “rekening ditutup” yang baru tercatat <em>setelah</em> gagal bayar.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> libatkan analis kredit untuk mendefinisikan target dan fitur kunci, serta mengecualikan data yang belum tersedia saat keputusan diambil.</p>
+          <pre class="code">bocor = ["status_tutup", "tgl_tagih", "jml_tunggakan_akhir"]
+X = X.drop(columns=bocor)
+for c in X.columns: print(c, roc_auc_score(y, X[c]))
+<span class="c"># Fitur yang sendirian memberi AUC mendekati 1 hampir pasti bocor.</span></pre>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t1">
+        <summary><span class="acc-n">7</span> Lakukan kajian literatur</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> analisis sentimen unggahan media sosial.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> mengabaikan penelitian terdahulu membuang waktu dan melewatkan baseline, dataset benchmark, serta kesulitan yang sudah dikenal: sarkasme, campur kode, label bising.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> telaah survei dan benchmark; catat dataset, metrik, baseline, dan skor terbaik. Untuk bahasa Indonesia, benchmark <strong>IndoNLU</strong> (Wilie dkk., 2020) menyediakan tugas sentimen SmSA sebagai pembanding.</p>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t1">
+        <summary><span class="acc-n">8</span> Pikirkan bagaimana model akan diterapkan</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> rekomendasi produk real-time pada platform e-commerce.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> model yang akurat secara offline bisa gagal di produksi — terlalu lambat, terlalu mahal, atau menurun akibat <em>data drift</em>.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> tetapkan batasan latensi, memori, dan pembaruan sejak awal; ukur waktu inferensi; rencanakan pemantauan dan pelatihan ulang sejak tahap desain. (Paleyes dkk., 2022; Sculley dkk., 2015 — lihat modul 5)</p>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t2 bocor">
+        <summary><span class="acc-n">9</span> Jangan biarkan data uji bocor ke proses pelatihan</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> deteksi spam, fitur distandardisasi memakai rerata dan simpangan baku <em>seluruh</em> dataset.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> statistik data uji ikut masuk ke pelatihan, sehingga kinerja pada data uji terlalu optimistis.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> fit setiap langkah praproses hanya pada data latih, <strong>di dalam pipeline</strong>, agar CV mengulanginya di setiap fold.</p>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t2">
+        <summary><span class="acc-n">10</span> Cobalah beragam model</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> prediksi harga rumah — mulai dan berhenti pada regresi linear.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> tidak ada algoritma yang terbaik untuk semua masalah (<em>no free lunch</em>, Wolpert 1996).</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> bandingkan beberapa keluarga model dengan protokol CV dan <strong>anggaran penyetelan yang sama</strong>, memakai objek <code>cv</code> yang identik agar setiap model dinilai pada fold yang sama.</p>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t2">
+        <summary><span class="acc-n">11</span> Jangan gunakan model yang tidak sesuai</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> peramalan harga saham dengan model yang dilatih pada baris data yang diacak.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> masalahnya adalah <strong>mengabaikan urutan waktu</strong>, bukan regresi linear itu sendiri. Galat berautokorelasi, dan pengacakan membuat model belajar dari masa depan.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> pendekatan yang memperhatikan waktu (ARIMA/ETS, GBM dengan fitur lag, LSTM), pembagian kronologis, serta baseline <em>naive</em> dan <em>seasonal-naive</em>. Model yang tidak mengalahkan baseline naive belum memberi nilai tambah.</p>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t2">
+        <summary><span class="acc-n">12</span> Ikuti perkembangan deep learning (dan jebakannya)</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> klasifikasi citra, CNN dilatih dari nol pada 2.000 citra berlabel.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> pelatihan dari nol pada data kecil rentan overfitting; sekaligus bisa melewatkan arsitektur yang lebih kuat — atau memakainya tanpa manfaat nyata.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> mulai dari model pre-trained (ResNet, EfficientNet, ViT, ConvNeXt) dengan transfer learning, lalu <em>verifikasi</em> peningkatannya terhadap baseline yang kuat.</p>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t2">
+        <summary><span class="acc-n">13</span> Optimalkan hiperparameter model</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> random forest dengan pengaturan bawaan dibandingkan gradient boosting yang disetel cermat.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> membandingkan model yang disetel dengan yang tidak disetel itu tidak adil; menyetel pada data uji membuat model overfit terhadap data uji.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> setel setiap model dengan <strong>anggaran yang sama</strong> (random, grid, atau Bayesian search) lewat CV pada data latih; bungkus pencarian itu dalam <code>cross_val_score</code> bila sekaligus mengestimasi kinerja.</p>
+          <pre class="code">search = RandomizedSearchCV(HistGradientBoostingClassifier(), param,
+                            n_iter=50, cv=5, scoring="roc_auc", random_state=0)
+<span class="c"># beri random forest anggaran n_iter yang sama</span></pre>
+        </div>
+      </details>
+
+      <details class="acc" data-tag="t2 bocor">
+        <summary><span class="acc-n">14</span> Cermati di mana dan bagaimana seleksi fitur dilakukan</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> klasifikasi ekspresi gen — 5.000 gen, 100 pasien; 50 gen teratas dipilih dari seluruh dataset, lalu CV dijalankan.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> seleksi fitur sudah “melihat” sampel uji, sehingga galat CV tampak sangat baik — <strong>bahkan ketika fiturnya murni derau</strong>.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> tempatkan seleksi fitur di dalam loop CV (dalam pipeline) agar diulang pada setiap fold latih; pakai nested CV bila jumlah fitur turut disetel.</p>
+          <pre class="code">pipe = Pipeline([("sel", SelectKBest(f_classif, k=50)),
+                 ("clf", LogisticRegression())])
+cross_val_score(pipe, X, y, cv=5)   <span class="c"># seleksi diulang di setiap fold</span></pre>
+          <p class="muted" style="font-size:.9rem">Ambroise &amp; McLachlan (2002); Varma &amp; Simon (2006).</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>Enam prinsip utama</h2>
+    <p class="muted">Kalau hanya sempat menghafal satu halaman dari modul ini, halaman ini.</p>
+    <div class="steps" style="margin-top:20px">
+      <div class="step"><span class="sn"></span><div><h4>Bagi data dulu</h4><p>Sebelum EDA, praproses, atau augmentasi.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Fit pada data latih</h4><p>Setiap langkah yang bergantung pada data berada di dalam pipeline.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Uji sekali saja</h4><p>Setel dengan CV; sentuh data uji hanya di akhir.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Bandingkan secara adil</h4><p>Pembagian dan anggaran tuning sama, baseline kuat, uji statistik yang tepat.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Laporkan ketidakpastian</h4><p>Beragam metrik, selang kepercayaan, dan ukuran efek.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Bagikan semuanya</h4><p>Kode, pembagian data, seed — dan daftar periksa REFORMS.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <p class="eyebrow">Cek pemahaman</p>
+    <h2>Enam soal modul 2</h2>
+    <div id="kuis2" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="pagenav">
+    <a href="01-taksonomi.html"><span class="dir">Sebelumnya</span><div class="t">1 · Taksonomi &amp; 8 dimensi ML</div></a>
+    <a class="next" href="03-evaluasi-model.html"><span class="dir">Modul berikutnya</span><div class="t">3 · Evaluasi &amp; perbandingan model</div></a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="ft"><div class="wrap"><p>Modul 2 — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial UGM.</p></div></footer>
+
+<script src="assets/sd.js"></script>
+<script>
+SD.quiz('#kuis2', [
+  {
+    q: 'Seorang peneliti melakukan SMOTE pada seluruh data sebelum menjalankan 10-fold CV. Apa dampaknya terhadap skor yang dilaporkan?',
+    opts: [
+      'Tidak berdampak, karena SMOTE hanya menambah sampel minoritas',
+      'Skor menjadi terlalu optimistis, karena sampel sintetis dari data validasi ikut masuk ke fold latih',
+      'Skor menjadi terlalu pesimistis, karena data jadi lebih sulit',
+      'Dampaknya hanya pada waktu komputasi'
+    ],
+    a: 1,
+    e: 'SMOTE membangkitkan sampel sintetis dari tetangga terdekat. Bila dijalankan sebelum split, sampel sintetis yang dibuat dari baris-baris validasi ikut masuk ke fold latih — kebocoran berupa data yang hampir identik. Solusinya memakai <code>ImbPipeline</code> agar SMOTE hanya berjalan di fold latih.'
+  },
+  {
+    q: 'Data berisi kunjungan berulang dari pasien yang sama. Split seperti apa yang tepat?',
+    opts: [
+      'Stratified split berdasarkan label diagnosis',
+      'Split acak 80/20 dengan random_state tetap',
+      'Group-aware split dengan groups = id_pasien',
+      'TimeSeriesSplit dengan gap'
+    ],
+    a: 2,
+    e: 'Kalau satu pasien muncul di data latih sekaligus data uji, model diuji pada entitas yang sudah dikenalnya dan skornya menggelembung. Stratifikasi tetap boleh ditambahkan, tetapi yang menyelesaikan masalah di sini adalah pengelompokan (<code>GroupShuffleSplit</code> / <code>StratifiedGroupKFold</code>).'
+  },
+  {
+    q: 'Mengapa cross-validation yang dipakai sekaligus untuk tuning dan pelaporan menghasilkan estimasi yang bias?',
+    opts: [
+      'Karena jumlah fold-nya terlalu sedikit',
+      'Karena terjadi overfitting pada tahap seleksi model: konfigurasi dipilih berdasarkan fold yang sama dengan yang dilaporkan',
+      'Karena cross-validation tidak cocok untuk data tabular',
+      'Karena stratifikasi tidak diterapkan'
+    ],
+    a: 1,
+    e: 'Begitu skor CV dipakai untuk <em>memilih</em>, skor itu berhenti menjadi estimasi yang tak bias atas kinerja. Cawley &amp; Talbot (2010) menyebutnya <em>selection bias in performance evaluation</em>. Solusinya nested CV: loop dalam memilih, loop luar melaporkan.'
+  },
+  {
+    q: 'Pada peramalan cuaca, k-fold CV standar (diacak) memberi hasil yang sangat baik. Apa masalahnya?',
+    opts: [
+      'Tidak ada masalah selama jumlah fold ≥ 5',
+      'Fold mencampur observasi masa lalu dan masa depan, sehingga model seolah melihat masa depan',
+      'k-fold selalu bias untuk semua jenis data',
+      'Masalahnya hanya pada ukuran test set'
+    ],
+    a: 1,
+    e: 'Pengacakan menghancurkan urutan waktu. Pakai rolling-origin (expanding window) atau blocked CV, dan tambahkan <code>gap</code> supaya observasi berdekatan yang berautokorelasi tidak bocor dari blok latih ke blok uji (Bergmeir &amp; Benítez, 2012).'
+  },
+  {
+    q: 'Sebuah fitur, kalau dipakai sendirian, memberi ROC-AUC 0,98. Apa langkah pertama yang paling tepat?',
+    opts: [
+      'Langsung jadikan fitur utama karena jelas sangat informatif',
+      'Hapus fitur itu agar model tidak bias',
+      'Curigai kebocoran: cek kapan dan bagaimana fitur itu dicatat relatif terhadap saat keputusan diambil',
+      'Lakukan scaling pada fitur tersebut'
+    ],
+    a: 2,
+    e: 'AUC mendekati 1 dari satu fitur hampir selalu tanda <em>target leakage</em>: fitur itu tercatat setelah hasil diketahui — misalnya “status rekening ditutup” pada data credit scoring. Konfirmasikan ke pakar domain dulu; menghapus tanpa memahami juga bisa salah kalau ternyata fitur itu memang tersedia saat prediksi.'
+  },
+  {
+    q: 'Mana urutan kerja yang benar?',
+    opts: [
+      'EDA seluruh data → imputasi → scaling → split → CV → uji',
+      'Hapus duplikat → split dan kunci test set → fit praproses di data latih (dalam pipeline) → CV/tuning → uji sekali',
+      'Split → CV → imputasi seluruh data → uji berkali-kali sampai hasil memuaskan',
+      'Imputasi → split → EDA data uji → tuning pada data uji'
+    ],
+    a: 1,
+    e: 'Pembersihan yang tidak bergantung pada statistik data (menghapus duplikat persis, menentukan kelompok dan urutan waktu) boleh mendahului split. Semua yang <em>belajar</em> dari data — imputer, scaler, encoder, seleksi fitur, resampling — harus di-fit setelah split, di dalam pipeline, per fold.'
+  }
+], { judul: 'Modul 2 — validasi &amp; kebocoran' });
+</script>
+</body>
+</html>

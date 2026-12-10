@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 1 — Taksonomi Analisis Data &amp; 8 Dimensi ML</title>
+<link rel="stylesheet" href="assets/sd.css">
+</head>
+<body data-page="m1">
+
+<header class="topbar">
+  <div class="inner">
+    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <nav>
+      <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
+      <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
+      <a href="03-evaluasi-model.html" data-for="m3">3 · Evaluasi</a>
+      <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
+      <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
+      <a href="06-latihan.html" data-for="m6">Latihan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap hero">
+  <span class="badge">Modul 1 · CPMK MIK226405.5</span>
+  <h1>Taksonomi analisis data dan delapan dimensi machine learning</h1>
+  <p class="lede">Satu kalimat yang memayungi seluruh modul ini: <strong>mulailah dari pertanyaan, bukan dari metode.</strong>
+  Memilih algoritma adalah langkah kedua; langkah pertama adalah memilih tujuan analisis.</p>
+</section>
+
+<!-- ================= BAGIAN A ================= -->
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Bagian A · Pendekatan analisis data</p>
+    <h2>Satu dataset, enam pertanyaan</h2>
+    <p class="muted narrow">Data FNA kanker payudara (569 pasien) dipakai sepanjang semester. Dataset yang sama
+    bisa melayani enam tujuan analisis yang sangat berbeda — dan metodenya berbeda
+    <em>karena pertanyaannya berbeda</em>, bukan karena datanya berbeda.</p>
+
+    <figure class="fig figbox">
+      <svg viewBox="0 0 920 340" role="img" aria-label="Satu dataset bercabang ke enam jenis pertanyaan analitis">
+        <g font-family="Inter, sans-serif">
+          <circle cx="110" cy="170" r="62" fill="#16233a"/>
+          <text x="110" y="162" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Data FNA</text>
+          <text x="110" y="182" font-size="12" fill="#b9c3d4" text-anchor="middle">569 pasien</text>
+
+          <g stroke="#d8d4ca" stroke-width="1.5" fill="none">
+            <path d="M172 170 C 230 170, 230 42, 290 42"/>
+            <path d="M172 170 C 230 170, 230 94, 290 94"/>
+            <path d="M172 170 C 230 170, 230 146, 290 146"/>
+            <path d="M172 170 C 230 170, 230 198, 290 198"/>
+            <path d="M172 170 C 230 170, 230 250, 290 250"/>
+            <path d="M172 170 C 230 170, 230 302, 290 302"/>
+          </g>
+
+          <g font-size="13">
+            <rect x="290" y="20" width="612" height="44" rx="9" fill="#e8f0f9" stroke="#cfe0f1"/>
+            <text x="306" y="40" font-weight="700" fill="#17497f">Deskriptif</text>
+            <text x="306" y="56" fill="#4a5668" font-size="12">Berapa proporsi malignant, dan bagaimana sebaran tiap fitur?</text>
+
+            <rect x="290" y="72" width="612" height="44" rx="9" fill="#e8f0f9" stroke="#cfe0f1"/>
+            <text x="306" y="92" font-weight="700" fill="#17497f">Eksploratif</text>
+            <text x="306" y="108" fill="#4a5668" font-size="12">Apakah sel membentuk kelompok alami tanpa melihat label?</text>
+
+            <rect x="290" y="124" width="612" height="44" rx="9" fill="#e4f2ec" stroke="#c9e4d8"/>
+            <text x="306" y="144" font-weight="700" fill="#1d6147">Inferensial</text>
+            <text x="306" y="160" fill="#4a5668" font-size="12">Apakah concave points berbeda bermakna antara benign dan malignant?</text>
+
+            <rect x="290" y="176" width="612" height="44" rx="9" fill="#fdf4dd" stroke="#efdfae"/>
+            <text x="306" y="196" font-weight="700" fill="#7a5a06">Prediktif</text>
+            <text x="306" y="212" fill="#4a5668" font-size="12">Apakah massa pada pasien baru ini ganas?</text>
+
+            <rect x="290" y="228" width="612" height="44" rx="9" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <text x="306" y="248" font-weight="700" fill="#8a93a3">Kausal</text>
+            <text x="306" y="264" fill="#8a93a3" font-size="12">Apakah suatu terapi mengubah morfologi sel? — data ini tidak dapat menjawabnya</text>
+
+            <rect x="290" y="280" width="612" height="44" rx="9" fill="#efe9f8" stroke="#ded1f1"/>
+            <text x="306" y="300" font-weight="700" fill="#543a7e">Preskriptif</text>
+            <text x="306" y="316" fill="#4a5668" font-size="12">Pada probabilitas berapa pasien sebaiknya dirujuk biopsi?</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Kotak abu-abu bukan kelalaian: menyatakan apa yang <em>tidak</em> bisa dijawab oleh data adalah bagian dari jawaban yang benar. Data FNA bersifat observasional dan satu titik waktu, tanpa intervensi.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Enam jenis pertanyaan beserta standar buktinya</h2>
+    <p class="muted narrow">Diadaptasi dari Leek &amp; Peng (2015) dan Hernán dkk. (2019); preskriptif berasal dari
+    kontinum analitik bisnis. Buka satu per satu — kolom terakhir (<em>ukuran keberhasilan</em>) adalah yang paling
+    sering ditanyakan di soal esai.</p>
+
+    <div style="margin-top:22px">
+      <details class="acc" open>
+        <summary><span class="acc-n">1</span> Deskriptif — <span class="faint" style="font-weight:400">Apa yang terjadi?</span></summary>
+        <div class="body">
+          <div class="grid g2">
+            <div><h4>Pendekatan</h4><p class="muted">Statistik deskriptif, tabulasi, OLAP, dashboard/KPI.</p>
+            <h4>Keluaran</h4><p class="muted">Ringkasan, tabel, visual.</p></div>
+            <div><h4>Ukuran keberhasilan</h4><p class="muted">Data representatif dan definisi metrik yang konsisten.</p>
+            <h4>Pada kasus FNA</h4><p class="muted">Proporsi diagnosis 357 benign / 212 malignant, histogram dan boxplot tiap fitur. Setara tahap <em>Data Understanding</em>.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">2</span> Eksploratif — <span class="faint" style="font-weight:400">Pola apa yang ada?</span></summary>
+        <div class="body">
+          <div class="grid g2">
+            <div><h4>Pendekatan</h4><p class="muted">EDA, visualisasi, PCA, clustering, association rules, deteksi anomali.</p>
+            <h4>Keluaran</h4><p class="muted">Hipotesis, kelompok, aturan — <strong>bukan bukti</strong>.</p></div>
+            <div><h4>Ukuran keberhasilan</h4><p class="muted">Pola tetap stabil saat diuji ulang dan bermakna menurut pakar.</p>
+            <h4>Jebakan khas</h4><p class="muted">Menganggap cluster sebagai kelas yang ditemukan: “k-means menghasilkan 3 kelompok, berarti ada 3 subtipe penyakit.” Uji stabilitas cluster dan validasi dengan data eksternal dulu.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">3</span> Inferensial — <span class="faint" style="font-weight:400">Apakah pola berlaku di populasi?</span></summary>
+        <div class="body">
+          <div class="grid g2">
+            <div><h4>Pendekatan</h4><p class="muted">Uji hipotesis, interval kepercayaan, GLM, ANOVA, model campuran, Bayesian.</p>
+            <h4>Keluaran</h4><p class="muted">Estimasi parameter beserta ketidakpastiannya.</p></div>
+            <div><h4>Ukuran keberhasilan</h4><p class="muted">Asumsi terpenuhi, desain sampling jelas, <em>power</em> memadai.</p>
+            <h4>Pada kasus FNA</h4><p class="muted">Uji Mann–Whitney antar-diagnosis; regresi logistik yang dilaporkan sebagai odds ratio dengan CI 95%.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">4</span> Prediktif — <span class="faint" style="font-weight:400">Apa yang terjadi pada kasus baru?</span></summary>
+        <div class="body">
+          <div class="grid g2">
+            <div><h4>Pendekatan</h4><p class="muted">Machine learning supervised, forecasting (ARIMA, ETS).</p>
+            <h4>Keluaran</h4><p class="muted">Prediksi atau probabilitas.</p></div>
+            <div><h4>Ukuran keberhasilan</h4><p class="muted"><strong>Kinerja di luar sampel</strong> dan kalibrasi — bukan goodness-of-fit.</p>
+            <h4>Catatan</h4><p class="muted">Inilah satu-satunya tujuan yang memakai kedelapan dimensi taksonomi ML secara penuh.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">5</span> Kausal — <span class="faint" style="font-weight:400">Apa yang terjadi bila X diubah?</span></summary>
+        <div class="body">
+          <div class="grid g2">
+            <div><h4>Pendekatan</h4><p class="muted">RCT, A/B test, propensity score, difference-in-differences, instrumental variable, regression discontinuity, DAG.</p>
+            <h4>Keluaran</h4><p class="muted">Besar efek intervensi (mis. ATE) beserta CI.</p></div>
+            <div><h4>Ukuran keberhasilan</h4><p class="muted">Asumsi identifikasi masuk akal dan lolos analisis sensitivitas.</p>
+            <h4>Jebakan khas</h4><p class="muted">Membaca nilai SHAP sebagai efek kausal. SHAP menjelaskan perilaku <em>model</em>, bukan akibat intervensi di dunia nyata.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">6</span> Preskriptif — <span class="faint" style="font-weight:400">Apa yang sebaiknya dilakukan?</span></summary>
+        <div class="body">
+          <div class="grid g2">
+            <div><h4>Pendekatan</h4><p class="muted">Optimasi (LP/IP), simulasi Monte Carlo, decision analysis, reinforcement learning.</p>
+            <h4>Keluaran</h4><p class="muted">Keputusan atau kebijakan.</p></div>
+            <div><h4>Ukuran keberhasilan</h4><p class="muted">Nilai keputusan: biaya, manfaat, risiko.</p>
+            <h4>Pada kasus FNA</h4><p class="muted">Optimasi ambang keputusan (F2 mengarah ke ambang 0,16) dan Decision Curve Analysis.</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="note" style="margin-top:20px">
+      <span class="lbl">Jenis ketujuh</span>
+      <p>Leek &amp; Peng juga menyebut pertanyaan <strong>mekanistik</strong>: model berbasis teori yang menerangkan
+      mekanisme secara deterministik, misalnya model SIR pada epidemi. Jarang muncul di slide, tapi layak disebut
+      kalau soal menanyakan “jenis pertanyaan analitis menurut Leek &amp; Peng”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Cara mengingatnya: tiga aspek</h2>
+    <p class="muted narrow">Enam tujuan terlalu banyak untuk dihafal berurutan. Kelompokkan jadi tiga pasang —
+    dan ingat bahwa <strong>setiap kelompok menuntut jenis bukti yang berbeda</strong>.</p>
+
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card" style="border-top:3px solid var(--blue)">
+        <span class="pill b">1 · Memahami</span>
+        <h3 style="margin-top:12px">Apa isi data ini?</h3>
+        <p class="muted" style="font-size:.93rem"><strong>Deskriptif</strong> meringkas apa adanya.<br>
+        <strong>Eksploratif</strong> menemukan pola dan hipotesis baru.</p>
+        <p style="font-size:.86rem;color:var(--ink-faint);margin-top:12px">Jenis bukti: <strong>data yang representatif</strong>.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--green)">
+        <span class="pill g">2 · Menjelaskan</span>
+        <h3 style="margin-top:12px">Mengapa, dan seberapa yakin?</h3>
+        <p class="muted" style="font-size:.93rem"><strong>Inferensial</strong> menggeneralisasi sampel ke populasi.<br>
+        <strong>Kausal</strong> mengukur efek bila sesuatu diubah.</p>
+        <p style="font-size:.86rem;color:var(--ink-faint);margin-top:12px">Jenis bukti: <strong>asumsi dan desain studi</strong>.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gold)">
+        <span class="pill y">3 · Bertindak</span>
+        <h3 style="margin-top:12px">Apa selanjutnya?</h3>
+        <p class="muted" style="font-size:.93rem"><strong>Prediktif</strong> memperkirakan kasus baru.<br>
+        <strong>Preskriptif</strong> memilih tindakan terbaik.</p>
+        <p style="font-size:.86rem;color:var(--ink-faint);margin-top:12px">Jenis bukti: <strong>validasi di data baru, nilai keputusan</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Dua budaya pemodelan (Breiman, 2001)</h2>
+    <p class="muted narrow">Statistik dan machine learning berangkat dari tujuan yang berbeda. Keduanya sah.
+    Yang keliru adalah memakai tujuan satu budaya dengan cara validasi budaya lain.</p>
+
+    <div class="vs" style="margin-top:22px">
+      <div class="good" style="background:var(--blue-soft);border-color:#cfe0f1">
+        <h4 style="color:#17497f">Data modeling — budaya statistik</h4>
+        <p style="font-size:.92rem;margin:0 0 10px"><strong>Asumsi:</strong> data dibangkitkan oleh model stokastik tertentu.</p>
+        <p style="font-size:.92rem;margin:0 0 10px"><strong>Tujuan:</strong> memahami mekanisme, mengestimasi parameter.</p>
+        <p style="font-size:.92rem;margin:0 0 10px"><strong>Validasi:</strong> goodness-of-fit, uji asumsi, interval kepercayaan.</p>
+        <p style="font-size:.92rem;margin:0"><strong>Contoh:</strong> regresi linear/logistik, GLM, Cox PH.</p>
+      </div>
+      <div class="good" style="background:var(--gold-soft);border-color:#efdfae">
+        <h4 style="color:#7a5a06">Algorithmic modeling — budaya ML</h4>
+        <p style="font-size:.92rem;margin:0 0 10px"><strong>Asumsi:</strong> mekanisme pembangkit data dianggap kotak hitam.</p>
+        <p style="font-size:.92rem;margin:0 0 10px"><strong>Tujuan:</strong> akurasi prediksi pada data baru.</p>
+        <p style="font-size:.92rem;margin:0 0 10px"><strong>Validasi:</strong> kinerja pada data yang tidak dipakai melatih.</p>
+        <p style="font-size:.92rem;margin:0"><strong>Contoh:</strong> Random Forest, boosting, SVM, neural network.</p>
+      </div>
+    </div>
+
+    <div class="note key" style="margin-top:20px">
+      <span class="lbl">Kalimat yang layak dihafal</span>
+      <p>Shmueli (2010): <strong>menjelaskan ≠ memprediksi.</strong> Variabel yang signifikan secara statistik
+      belum tentu prediktor yang baik (Lo dkk., 2015), dan model dengan AUC tinggi belum tentu menerangkan mekanisme apa pun.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Satu metode, banyak tujuan</h2>
+    <p class="muted narrow">Regresi logistik pada data yang sama. Metodenya identik; yang berubah adalah
+    apa yang dilaporkan, bagaimana divalidasi, dan jebakan yang mengintai.</p>
+
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card">
+        <span class="pill g">Inferensial</span>
+        <p style="font-size:.9rem;margin:12px 0 0"><strong>Pertanyaan</strong><br>Apakah concave points berasosiasi dengan keganasan setelah fitur lain dikontrol?</p>
+        <p style="font-size:.9rem;margin:10px 0 0"><strong>Dilaporkan</strong><br>Odds ratio, CI 95%, p-value.</p>
+        <p style="font-size:.9rem;margin:10px 0 0"><strong>Validasi</strong><br>Linearitas logit, multikolinearitas, ukuran sampel.</p>
+        <p style="font-size:.88rem;margin:10px 0 0;color:#8e3123"><strong>Jebakan</strong><br>Memilih variabel dari p-value lalu melapor seolah konfirmatori.</p>
+      </div>
+      <div class="card">
+        <span class="pill y">Prediktif</span>
+        <p style="font-size:.9rem;margin:12px 0 0"><strong>Pertanyaan</strong><br>Seberapa tepat model memprediksi pasien baru?</p>
+        <p style="font-size:.9rem;margin:10px 0 0"><strong>Dilaporkan</strong><br>ROC-AUC, recall pada ambang, Brier score.</p>
+        <p style="font-size:.9rem;margin:10px 0 0"><strong>Validasi</strong><br>Nested CV, test set terkunci.</p>
+        <p style="font-size:.88rem;margin:10px 0 0;color:#8e3123"><strong>Jebakan</strong><br>Koefisien model teregularisasi dibaca sebagai efek.</p>
+      </div>
+      <div class="card">
+        <span class="pill">Kausal</span>
+        <p style="font-size:.9rem;margin:12px 0 0"><strong>Pertanyaan</strong><br>Bila faktor X diintervensi, apakah risiko keganasan turun?</p>
+        <p style="font-size:.9rem;margin:10px 0 0"><strong>Dilaporkan</strong><br>Efek rata-rata (ATE) beserta CI.</p>
+        <p style="font-size:.9rem;margin:10px 0 0"><strong>Validasi</strong><br>DAG, kontrol confounder, analisis sensitivitas.</p>
+        <p style="font-size:.88rem;margin:10px 0 0;color:#8e3123"><strong>Jebakan</strong><br>Data FNA observasional satu waktu — tidak cukup untuk klaim ini.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Alur memilih pendekatan</h2>
+    <p class="muted narrow">Jawab berurutan dari atas, berhenti di “ya” pertama. Satu proyek boleh memakai
+    beberapa pendekatan sekaligus — urutan ini hanya menentukan mana yang jadi tulang punggung.</p>
+
+    <div class="steps" style="margin-top:22px">
+      <div class="step"><span class="sn"></span><div>
+        <h4>Ingin memilih tindakan atau kebijakan terbaik? → <span style="color:var(--purple)">Preskriptif</span></h4>
+        <p>Butuh masukan dari analisis prediktif atau kausal lebih dulu.</p></div></div>
+      <div class="step"><span class="sn"></span><div>
+        <h4>Ingin tahu efek bila sesuatu diubah? → <span style="color:var(--ink)">Kausal</span></h4>
+        <p>Desain dulu, baru metode estimasi.</p></div></div>
+      <div class="step"><span class="sn"></span><div>
+        <h4>Ingin memperkirakan nilai atau kelas kasus baru? → <span style="color:var(--gold)">Prediktif</span></h4>
+        <p>Di sinilah delapan dimensi taksonomi ML dipakai penuh.</p></div></div>
+      <div class="step"><span class="sn"></span><div>
+        <h4>Ingin menggeneralisasi temuan ke populasi? → <span style="color:var(--green)">Inferensial</span></h4>
+        <p>Uji asumsi, laporkan ketidakpastian.</p></div></div>
+      <div class="step"><span class="sn"></span><div>
+        <h4>Belum punya hipotesis, ingin menemukan pola? → <span style="color:var(--blue)">Eksploratif</span></h4>
+        <p>Hasilnya hipotesis, bukan bukti.</p></div></div>
+      <div class="step"><span class="sn"></span><div>
+        <h4>Selain itu: meringkas apa yang terjadi → <span style="color:var(--blue)">Deskriptif</span></h4>
+        <p>Pastikan datanya representatif.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Dimensi lintas: struktur data menentukan cara validasi</h2>
+    <p class="muted narrow">Berlaku untuk semua tujuan. Kalau soal menyebut data deret waktu, spasial, atau
+    bercensoring, hampir pasti yang diuji adalah <em>cara validasinya</em>, bukan nama algoritmanya.</p>
+
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Struktur</th><th>Ciri</th><th>Metode khas</th><th>Cara validasi</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>Tabular</strong></td><td>Baris saling bebas</td><td>GLM, tree ensemble</td><td>Split acak / terstratifikasi</td></tr>
+          <tr><td class="nowrap"><strong>Deret waktu</strong></td><td>Urutan, autokorelasi</td><td>ARIMA, ETS, state-space</td><td>Rolling-origin — <strong>jangan diacak</strong></td></tr>
+          <tr><td class="nowrap"><strong>Spasial</strong></td><td>Kedekatan lokasi</td><td>Kriging, regresi spasial (GWR)</td><td>Spatial block CV</td></tr>
+          <tr><td class="nowrap"><strong>Teks</strong></td><td>Tak terstruktur</td><td>TF-IDF, topic model, transformer</td><td>Split per dokumen / penulis</td></tr>
+          <tr><td class="nowrap"><strong>Jaringan</strong></td><td>Relasi antar-entitas</td><td>Sentralitas, community detection</td><td>Awas bocor lewat <em>edge</em></td></tr>
+          <tr><td class="nowrap"><strong>Citra &amp; sinyal</strong></td><td>Dimensi sangat tinggi</td><td>CNN, transfer learning</td><td>Split per pasien / perangkat</td></tr>
+          <tr><td class="nowrap"><strong>Survival</strong></td><td>Ada censoring</td><td>Kaplan–Meier, Cox PH, RSF</td><td>C-index, waktu kejadian</td></tr>
+          <tr><td class="nowrap"><strong>Log proses</strong></td><td>Urutan aktivitas</td><td>Process mining</td><td>Split per kasus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Empat kesalahan yang paling sering ditemui</h2>
+    <p class="muted narrow">Sering muncul di skripsi, tesis, dan artikel — dan karena itu, bahan soal yang empuk.</p>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card" style="border-left:3px solid var(--red)">
+        <h4>1 · Korelasi dibaca sebagai sebab</h4>
+        <p class="muted" style="font-size:.92rem">“Fitur X berkorelasi tinggi dengan target, maka X menyebabkan Y.”</p>
+        <p style="font-size:.92rem;color:var(--green)"><strong>Perbaikan:</strong> nyatakan sebagai asosiasi; klaim kausal perlu desain dan asumsi identifikasi.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--red)">
+        <h4>2 · SHAP dibaca sebagai efek kausal</h4>
+        <p class="muted" style="font-size:.92rem">“Menurunkan concave points akan menurunkan risiko keganasan.”</p>
+        <p style="font-size:.92rem;color:var(--green)"><strong>Perbaikan:</strong> SHAP menjelaskan perilaku model, bukan akibat intervensi di dunia nyata.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--red)">
+        <h4>3 · p-value sebagai bukti prediksi</h4>
+        <p class="muted" style="font-size:.92rem">“Semua variabel signifikan, jadi model memprediksi dengan baik.”</p>
+        <p style="font-size:.92rem;color:var(--green)"><strong>Perbaikan:</strong> signifikansi bukan akurasi pada data baru; ukur di luar sampel.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--red)">
+        <h4>4 · Cluster dianggap kelas yang ditemukan</h4>
+        <p class="muted" style="font-size:.92rem">“k-means menghasilkan 3 kelompok, berarti ada 3 subtipe penyakit.”</p>
+        <p style="font-size:.92rem;color:var(--green)"><strong>Perbaikan:</strong> uji stabilitas cluster dan validasi dengan pakar atau data eksternal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BAGIAN B ================= -->
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Bagian B · Delapan dimensi taksonomi ML</p>
+    <h2>Satu algoritma masuk banyak kategori</h2>
+    <p class="muted narrow">Ini inti dari seluruh bagian: dimensi-dimensi ini <strong>bukan keluarga yang saling terpisah</strong>.
+    Random Forest menempati posisi di beberapa dimensi sekaligus.</p>
+
+    <figure class="fig figbox">
+      <svg viewBox="0 0 820 420" role="img" aria-label="Random Forest dipetakan ke lima dimensi taksonomi sekaligus">
+        <g font-family="Inter, sans-serif">
+          <g stroke="#d8d4ca" stroke-width="1.5">
+            <line x1="410" y1="210" x2="190" y2="86"/>
+            <line x1="410" y1="210" x2="640" y2="86"/>
+            <line x1="410" y1="210" x2="150" y2="300"/>
+            <line x1="410" y1="210" x2="670" y2="300"/>
+            <line x1="410" y1="210" x2="410" y2="368"/>
+          </g>
+          <circle cx="410" cy="210" r="72" fill="#16233a"/>
+          <text x="410" y="203" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Random</text>
+          <text x="410" y="226" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Forest</text>
+
+          <g font-size="12.5">
+            <rect x="60" y="48" width="230" height="56" rx="10" fill="#e8f0f9" stroke="#cfe0f1"/>
+            <text x="76" y="70" font-size="10.5" font-weight="700" fill="#17497f">LEARNING PARADIGM</text>
+            <text x="76" y="90" font-size="15" font-weight="600" fill="#16233a">Supervised</text>
+
+            <rect x="530" y="48" width="230" height="56" rx="10" fill="#e4f2ec" stroke="#c9e4d8"/>
+            <text x="546" y="70" font-size="10.5" font-weight="700" fill="#1d6147">ENSEMBLE STRATEGY</text>
+            <text x="546" y="90" font-size="15" font-weight="600" fill="#16233a">Bagging</text>
+
+            <rect x="24" y="272" width="230" height="56" rx="10" fill="#fdf4dd" stroke="#efdfae"/>
+            <text x="40" y="294" font-size="10.5" font-weight="700" fill="#7a5a06">MODEL FAMILY (DASAR)</text>
+            <text x="40" y="314" font-size="15" font-weight="600" fill="#16233a">Tree-based</text>
+
+            <rect x="566" y="272" width="230" height="56" rx="10" fill="#efe9f8" stroke="#ded1f1"/>
+            <text x="582" y="294" font-size="10.5" font-weight="700" fill="#543a7e">MODEL CAPACITY</text>
+            <text x="582" y="314" font-size="15" font-weight="600" fill="#16233a">Nonparametrik</text>
+
+            <rect x="295" y="368" width="230" height="56" rx="10" fill="#fbe9e5" stroke="#f2d2cb"/>
+            <text x="311" y="390" font-size="10.5" font-weight="700" fill="#8e3123">OBJECTIVE (KLASIFIKASI)</text>
+            <text x="311" y="410" font-size="15" font-weight="600" fill="#16233a">Discriminative</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Yang diuji bukan hafalan nama algoritma, melainkan <strong>dasar pengelompokannya</strong>. Kalau ditanya “klasifikasikan XGBoost dan kNN ke delapan dimensi”, kerangka inilah jawabannya.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Kedelapan dimensi, dasar pengelompokan, dan pertanyaan kuncinya</h2>
+
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Dimensi</th><th>Dasar pengelompokan</th><th>Pertanyaan utama</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>1. Learning Paradigm</strong></td><td>Sumber informasi pembelajaran</td><td>Dari mana model memperoleh sinyal belajar?</td></tr>
+          <tr><td class="nowrap"><strong>2. Learning Task</strong></td><td>Tujuan prediksi atau analisis</td><td>Apa yang ingin dihasilkan model?</td></tr>
+          <tr><td class="nowrap"><strong>3. Model Family</strong></td><td>Struktur atau mekanisme model</td><td>Bagaimana model mempelajari hubungan data?</td></tr>
+          <tr><td class="nowrap"><strong>4. Learning Strategy</strong></td><td>Cara model diperbarui</td><td>Bagaimana proses pelatihannya?</td></tr>
+          <tr><td class="nowrap"><strong>5. Model Capacity</strong></td><td>Kompleksitas dan fleksibilitas</td><td>Seberapa kompleks pola yang dapat dipelajari?</td></tr>
+          <tr><td class="nowrap"><strong>6. Ensemble Strategy</strong></td><td>Penggabungan beberapa model</td><td>Bagaimana beberapa model dikombinasikan?</td></tr>
+          <tr><td class="nowrap"><strong>7. Generalization Strategy</strong></td><td>Pengendalian overfitting</td><td>Bagaimana model bekerja pada data baru?</td></tr>
+          <tr><td class="nowrap"><strong>8. Prediction Properties</strong></td><td>Karakteristik hasil prediksi</td><td>Seberapa cepat, stabil, dan dapat dijelaskan?</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">Membacanya dalam tiga lapisan</h3>
+    <p class="muted">Cara paling aman menjawab soal esai: susun jawaban mengikuti urutan berpikir ini.</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card" style="border-top:3px solid var(--blue)">
+        <span class="pill b">Lapisan 1 · Masalah</span>
+        <p style="font-size:.93rem;margin:12px 0 6px"><strong>Apa yang diselesaikan, dengan data apa?</strong></p>
+        <p class="muted" style="font-size:.9rem;margin:0">Dimensi 1 — Learning Paradigm<br>Dimensi 2 — Learning Task</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gold)">
+        <span class="pill y">Lapisan 2 · Model</span>
+        <p style="font-size:.93rem;margin:12px 0 6px"><strong>Model seperti apa yang cocok?</strong></p>
+        <p class="muted" style="font-size:.9rem;margin:0">Dimensi 3 — Model Family<br>Dimensi 5 — Model Capacity<br>Dimensi 6 — Ensemble Strategy<br>+ lensa generative vs discriminative</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--green)">
+        <span class="pill g">Lapisan 3 · Proses</span>
+        <p style="font-size:.93rem;margin:12px 0 6px"><strong>Bagaimana dilatih dan dinilai?</strong></p>
+        <p class="muted" style="font-size:.9rem;margin:0">Dimensi 4 — Learning Strategy<br>Dimensi 7 — Generalization Strategy<br>Dimensi 8 — Prediction Properties</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Isi tiap dimensi</h2>
+    <p class="muted narrow">Buka yang perlu. Kalau waktu mepet, dimensi 1, 5, dan 6 yang paling sering jadi soal pilihan ganda.</p>
+
+    <div style="margin-top:22px">
+      <details class="acc">
+        <summary><span class="acc-n">1</span> Learning Paradigm — dari mana sinyal belajar datang</summary>
+        <div class="body">
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Paradigma</th><th>Sinyal belajar</th><th>Algoritma</th><th>Kasus nyata (hafalkan satu)</th></tr></thead>
+              <tbody>
+                <tr><td class="nowrap"><strong>Supervised</strong></td><td>Data berlabel (x, y)</td><td>LR, SVM, RF</td><td>Deteksi retinopati diabetik dari 128.175 foto fundus berlabel dokter mata (Gulshan dkk., 2016)</td></tr>
+                <tr><td class="nowrap"><strong>Unsupervised</strong></td><td>Tanpa label target</td><td>k-means, PCA</td><td>k-means pada 6 variabel klinis pasien diabetes dewasa di Swedia menemukan 5 subtipe (Ahlqvist dkk., 2018)</td></tr>
+                <tr><td class="nowrap"><strong>Semi-supervised</strong></td><td>Sedikit label + banyak data tak berlabel</td><td>Pseudo-labeling, self-training</td><td>Noisy Student: pseudo-label pada ~300 juta gambar menaikkan akurasi ImageNet ke 88,4% (Xie dkk., 2020)</td></tr>
+                <tr><td class="nowrap"><strong>Self-supervised</strong></td><td>Target dibentuk dari data itu sendiri</td><td>Masked LM, contrastive</td><td>IndoBERT dilatih dengan masked language modeling pada korpus Indo4B ~4 miliar kata (Wilie dkk., 2020)</td></tr>
+                <tr><td class="nowrap"><strong>Reinforcement</strong></td><td>Reward dari interaksi dengan lingkungan</td><td>Q-learning, PPO</td><td>AlphaGo: belajar dari permainan manusia lalu disempurnakan lewat self-play (Silver dkk., 2016)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:.9rem;margin-top:12px">Variasi lain yang umum di data klinis: <strong>weak supervision</strong> (label bising atau tidak lengkap) dan <strong>multi-instance learning</strong>.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">2</span> Learning Task — keluaran apa yang diinginkan</summary>
+        <div class="body">
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Task</th><th>Output</th><th>Contoh</th><th>Algoritma</th></tr></thead>
+              <tbody>
+                <tr><td class="nowrap">Classification</td><td>Kelas atau probabilitas kelas</td><td>Diabetes / tidak</td><td>LR, Random Forest, XGBoost</td></tr>
+                <tr><td class="nowrap">Regression</td><td>Nilai kontinu</td><td>Prediksi kadar glukosa</td><td>Ridge, Gradient Boosting</td></tr>
+                <tr><td class="nowrap">Clustering</td><td>Kelompok data</td><td>Segmentasi pasien</td><td>k-means, GMM, DBSCAN</td></tr>
+                <tr><td class="nowrap">Dimensionality Reduction</td><td>Representasi fitur ringkas</td><td>Visualisasi data</td><td>PCA, UMAP</td></tr>
+                <tr><td class="nowrap">Anomaly Detection</td><td>Skor atau label anomali</td><td>Transaksi mencurigakan</td><td>Isolation Forest</td></tr>
+                <tr><td class="nowrap">Ranking</td><td>Urutan relevansi</td><td>Pemeringkatan kandidat</td><td>LambdaMART</td></tr>
+                <tr><td class="nowrap">Forecasting</td><td>Nilai pada horizon waktu</td><td>Permintaan energi harian</td><td>ARIMA, GBM + fitur lag</td></tr>
+                <tr><td class="nowrap">Survival Analysis</td><td>Waktu hingga kejadian</td><td>Risiko kekambuhan</td><td>Cox PH, Random Survival Forest</td></tr>
+                <tr><td class="nowrap">Multi-label</td><td>Beberapa label sekaligus</td><td>Diagnosis komorbid</td><td>Binary relevance, classifier chain</td></tr>
+                <tr><td class="nowrap">Ordinal</td><td>Kelas yang berurutan</td><td>Stadium penyakit</td><td>Ordinal regression</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note warn" style="margin-top:14px">
+            <span class="lbl">Dua task yang menuntut perlakuan khusus</span>
+            <p><strong>Survival analysis</strong> — ada <em>censoring</em>: sebagian subjek belum mengalami kejadian saat pengamatan berakhir, jadi tidak sah diperlakukan sebagai klasifikasi atau regresi biasa. Metrik: C-index.<br>
+            <strong>Forecasting</strong> — ada urutan waktu: data tidak boleh diacak saat validasi silang; pakai time-series split atau rolling-origin, dan bentuk fitur lag hanya dari masa lalu.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">3</span> Model Family — bagaimana model mempelajari hubungan</summary>
+        <div class="body">
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Keluarga</th><th>Prinsip utama</th><th>Contoh</th></tr></thead>
+              <tbody>
+                <tr><td class="nowrap">Linear</td><td>Kombinasi linear fitur (linear terhadap parameter)</td><td>Linear/Logistic Regression, Ridge, Lasso</td></tr>
+                <tr><td class="nowrap">Additive (GAM)</td><td>Penjumlahan fungsi nonlinear per fitur</td><td>GAM, Explainable Boosting Machine</td></tr>
+                <tr><td class="nowrap">Tree-based</td><td>Pemisahan ruang fitur dengan aturan</td><td>Decision Tree (CART, C4.5)</td></tr>
+                <tr><td class="nowrap">Kernel-based</td><td>Mengukur kesamaan lewat fungsi kernel</td><td>SVM kernel, Kernel Ridge</td></tr>
+                <tr><td class="nowrap">Distance: instance</td><td>Kedekatan dengan contoh tersimpan</td><td>kNN</td></tr>
+                <tr><td class="nowrap">Distance: prototype</td><td>Kedekatan dengan prototipe yang dipelajari</td><td>LVQ, Nearest Centroid</td></tr>
+                <tr><td class="nowrap">Probabilistic</td><td>Memodelkan distribusi dan ketidakpastian</td><td>Naive Bayes, Bayesian Network</td></tr>
+                <tr><td class="nowrap">Gaussian Process</td><td>Distribusi atas fungsi</td><td>Gaussian Process Regression</td></tr>
+                <tr><td class="nowrap">Rule-based</td><td>Aturan keputusan eksplisit</td><td>RIPPER, CN2; RuleFit (hibrida)</td></tr>
+                <tr><td class="nowrap">Neural Networks</td><td>Transformasi berlapis dengan parameter terlatih</td><td>MLP, CNN, Transformer</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-top:20px">Lensa tambahan: generative vs discriminative</h4>
+          <div class="vs" style="margin-top:10px">
+            <div class="good" style="background:var(--blue-soft);border-color:#cfe0f1">
+              <h4 style="color:#17497f">Generative — memodelkan P(x, y)</h4>
+              <ul><li>Contoh: Naive Bayes, LDA, GMM, HMM, VAE, Diffusion</li>
+              <li>Cepat mencapai performa terbaiknya pada data kecil</li>
+              <li>Dapat membangkitkan sampel baru</li></ul>
+            </div>
+            <div class="good" style="background:var(--gold-soft);border-color:#efdfae">
+              <h4 style="color:#7a5a06">Discriminative — memodelkan P(y | x)</h4>
+              <ul><li>Contoh: Logistic Regression, SVM, Random Forest, Boosting, MLP</li>
+              <li>Error asimtotik umumnya lebih rendah</li>
+              <li>Fokus langsung pada batas keputusan</li></ul>
+            </div>
+          </div>
+          <p class="muted" style="font-size:.9rem;margin-top:12px">Irisan antar-keluarga itu wajar: Gaussian Process = kernel + probabilistik; model generatif bisa berbasis neural (VAE, diffusion); dan <strong>ensemble adalah arsitektur, bukan keluarga yang sejajar</strong>. (Ng &amp; Jordan, 2002; Bishop, 2006)</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">4</span> Learning Strategy — bagaimana model dilatih dan diperbarui</summary>
+        <div class="body">
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Strategi</th><th>Karakteristik</th><th>Contoh</th><th>Kapan dipakai</th></tr></thead>
+              <tbody>
+                <tr><td class="nowrap">Batch</td><td>Dilatih pada kumpulan data tertentu</td><td>Random Forest standar</td><td>Data relatif statis</td></tr>
+                <tr><td class="nowrap">Online</td><td>Diperbarui per sampel/mini-batch</td><td>SGDClassifier (partial_fit)</td><td>Data streaming</td></tr>
+                <tr><td class="nowrap">Incremental</td><td>Menyerap data tambahan tanpa latih ulang penuh</td><td>Incremental PCA</td><td>Data terus bertambah</td></tr>
+                <tr><td class="nowrap">Continual</td><td>Belajar tugas baru tanpa melupakan yang lama</td><td>Elastic Weight Consolidation</td><td>Distribusi/tugas berubah</td></tr>
+                <tr><td class="nowrap">Transfer</td><td>Memanfaatkan representasi pralatih</td><td>Fine-tuning BERT</td><td>Data target sedikit</td></tr>
+                <tr><td class="nowrap">Active</td><td>Memilih sampel yang perlu diberi label</td><td>Uncertainty sampling</td><td>Pelabelan mahal</td></tr>
+                <tr><td class="nowrap">Federated</td><td>Pelatihan terdistribusi tanpa memusatkan data</td><td>Federated Averaging</td><td>Data sensitif atau tersebar</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">5</span> Model Capacity — parametrik, nonparametrik, bias–variance</summary>
+        <div class="body">
+          <div class="grid g3">
+            <div class="card">
+              <h4>Linear vs nonlinear</h4>
+              <p class="muted" style="font-size:.9rem">Linear berarti linear terhadap <em>parameter</em>. Regresi polinomial tetap model linear. Nonlinear menangkap interaksi dan bentuk kompleks.</p>
+            </div>
+            <div class="card">
+              <h4>Parametrik vs nonparametrik</h4>
+              <p class="muted" style="font-size:.9rem">Parametrik: jumlah parameter tetap untuk arsitektur tertentu. Nonparametrik: kompleksitas efektif tumbuh mengikuti data. Model sangat kompleks pun bisa parametrik (MLP).</p>
+            </div>
+            <div class="card">
+              <h4>Bias dan variance</h4>
+              <p class="muted" style="font-size:.9rem">Terlalu sederhana → underfitting (bias tinggi). Terlalu fleksibel → overfitting (variance tinggi), terutama pada data kecil. Kapasitas besar tidak otomatis buruk — lihat <em>double descent</em> (Belkin dkk., 2019).</p>
+            </div>
+          </div>
+
+          <h4 style="margin-top:22px">Tabel yang sering disalahpahami</h4>
+          <p class="muted" style="font-size:.92rem">Perhatikan khususnya baris MLP dan SVM kernel — keduanya jadi soal jebakan favorit.</p>
+          <div class="tablewrap" style="margin-top:12px">
+            <table>
+              <thead><tr><th>Model</th><th>Sifat</th><th>Alasan</th></tr></thead>
+              <tbody>
+                <tr><td class="nowrap">Logistic Regression</td><td><span class="pill b">Parametrik</span></td><td>Satu koefisien per fitur, jumlahnya tetap</td></tr>
+                <tr><td class="nowrap">Gaussian Naive Bayes</td><td><span class="pill b">Parametrik</span></td><td>Mean dan varians per kelas per fitur</td></tr>
+                <tr><td class="nowrap">MLP (arsitektur tetap)</td><td><span class="pill b">Parametrik</span></td><td>Jumlah bobot ditentukan arsitektur, walau sangat kompleks</td></tr>
+                <tr><td class="nowrap">kNN</td><td><span class="pill y">Nonparametrik</span></td><td>Menyimpan seluruh data latih sebagai model</td></tr>
+                <tr><td class="nowrap">Decision Tree</td><td><span class="pill y">Nonparametrik</span></td><td>Jumlah split tumbuh mengikuti data</td></tr>
+                <tr><td class="nowrap">Random Forest</td><td><span class="pill y">Nonparametrik</span></td><td>Kumpulan pohon nonparametrik</td></tr>
+                <tr><td class="nowrap">SVM kernel</td><td><span class="pill y">Nonparametrik</span></td><td>Jumlah support vector tumbuh bersama ukuran data</td></tr>
+                <tr><td class="nowrap">Gaussian Process</td><td><span class="pill y">Nonparametrik</span></td><td>Prediksi bergantung pada seluruh titik latih</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">6</span> Ensemble Strategy — bagaimana model digabungkan</summary>
+        <div class="body">
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Strategi</th><th>Mekanisme</th><th>Efek utama</th><th>Contoh</th></tr></thead>
+              <tbody>
+                <tr><td class="nowrap">Bagging</td><td>Model dilatih pada sampel bootstrap, prediksi diagregasi</td><td><span class="pill b">↓ variance</span></td><td>Bagging Classifier</td></tr>
+                <tr><td class="nowrap">Random Forest</td><td>Bagging + subset fitur acak di tiap split</td><td><span class="pill b">↓ variance</span></td><td>Random Forest, Extra Trees</td></tr>
+                <tr><td class="nowrap">Boosting</td><td>Model ditambahkan bertahap untuk memperbaiki objective</td><td><span class="pill y">↓ bias</span></td><td>AdaBoost, XGBoost, LightGBM</td></tr>
+                <tr><td class="nowrap">Voting</td><td>Menggabungkan prediksi (hard: kelas; soft: probabilitas)</td><td><span class="pill">stabilitas</span></td><td>Voting Classifier</td></tr>
+                <tr><td class="nowrap">Stacking</td><td>Meta-model belajar dari prediksi <strong>out-of-fold</strong></td><td><span class="pill g">kombinasi optimal</span></td><td>Stacking Classifier</td></tr>
+                <tr><td class="nowrap">Blending</td><td>Seperti stacking, memakai satu data holdout</td><td><span class="pill">lebih sederhana</span></td><td>Blending Ensemble</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-top:22px">Random Forest vs Gradient Boosting</h4>
+          <div class="tablewrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th></th><th>Random Forest</th><th>Gradient Boosting</th></tr></thead>
+              <tbody>
+                <tr><td class="nowrap"><strong>Cara membangun pohon</strong></td><td>Paralel, relatif independen</td><td>Berurutan, memperbaiki kesalahan sebelumnya</td></tr>
+                <tr><td class="nowrap"><strong>Yang dikurangi</strong></td><td>Variance</td><td>Bias (dan loss secara bertahap)</td></tr>
+                <tr><td class="nowrap"><strong>Hyperparameter kritis</strong></td><td>Jumlah pohon, max_features</td><td>Learning rate, jumlah pohon, kedalaman</td></tr>
+                <tr><td class="nowrap"><strong>Risiko overfitting</strong></td><td>Rendah saat pohon ditambah</td><td>Perlu early stopping / regularisasi</td></tr>
+                <tr><td class="nowrap"><strong>Kekuatan khas</strong></td><td>Kuat tanpa banyak tuning</td><td>Sering performa tertinggi di data tabular</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">7</span> Generalization Strategy — mengendalikan overfitting</summary>
+        <div class="body">
+          <div class="grid g3">
+            <div class="card"><h4>Tingkat model</h4><p class="muted" style="font-size:.9rem">Regularisasi L1 (lasso) dan L2 (ridge) · pruning dan batas kedalaman pohon · dropout pada neural network · early stopping.</p></div>
+            <div class="card"><h4>Tingkat data</h4><p class="muted" style="font-size:.9rem">Data augmentation · feature selection · penanganan imbalance (class weight, SMOTE) · menambah data representatif.</p></div>
+            <div class="card"><h4>Tingkat prosedur</h4><p class="muted" style="font-size:.9rem">Cross-validation untuk seleksi model dan hyperparameter · nested CV untuk estimasi kinerja · holdout test set yang dikunci.</p></div>
+          </div>
+          <div class="note warn" style="margin-top:16px">
+            <span class="lbl">Sering salah</span>
+            <p>Cross-validation adalah <strong>prosedur evaluasi dan seleksi</strong>, bukan mekanisme regularisasi langsung. Kalau soal menanyakan “sebutkan teknik regularisasi”, CV bukan jawabannya.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">8</span> Prediction Properties — sifat operasional setelah dilatih</summary>
+        <div class="body">
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Aspek</th><th>Pertanyaan evaluasi</th><th>Cara mengukur</th></tr></thead>
+              <tbody>
+                <tr><td class="nowrap">Predictive Performance</td><td>Seberapa akurat prediksinya?</td><td>ROC-AUC, PR-AUC, F1, RMSE</td></tr>
+                <tr><td class="nowrap">Calibration</td><td>Apakah probabilitas sesuai frekuensi nyata?</td><td>Brier score, calibration plot, ECE</td></tr>
+                <tr><td class="nowrap">Robustness</td><td>Tahan noise dan perubahan distribusi?</td><td>Uji perturbasi, validasi eksternal</td></tr>
+                <tr><td class="nowrap">Interpretability</td><td>Dapatkah alasan prediksi dijelaskan?</td><td>Koefisien, SHAP, permutation importance</td></tr>
+                <tr><td class="nowrap">Computational Efficiency</td><td>Berapa waktu dan memori?</td><td>Waktu latih dan inferensi, memori</td></tr>
+                <tr><td class="nowrap">Scalability</td><td>Dapat menangani data lebih besar?</td><td>Kompleksitas komputasi, uji skala</td></tr>
+                <tr><td class="nowrap">Fairness</td><td>Performa berbeda antar kelompok?</td><td>Metrik per subgrup, equalized odds</td></tr>
+                <tr><td class="nowrap">Uncertainty</td><td>Estimasi ketidakpastian dapat dipercaya?</td><td>Interval prediksi, conformal prediction</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Memilih kandidat model dari kondisi data</h2>
+    <p class="muted narrow">Tabel ini praktis untuk soal tipe “data begini, model apa yang Anda prioritaskan dan bagaimana mengujinya?”.</p>
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Kondisi</th><th>Kandidat utama</th><th>Alasan</th></tr></thead>
+        <tbody>
+          <tr><td>n kecil (&lt; ~1.000)</td><td>LR teregularisasi, SVM, RF, TabPFN</td><td>Kapasitas terkendali, variance rendah</td></tr>
+          <tr><td>p ≫ n (mis. genomik)</td><td>LR L1 / Elastic Net, linear SVM</td><td>Seleksi fitur bawaan</td></tr>
+          <tr><td>Tabular besar, fitur campuran</td><td>LightGBM, XGBoost, CatBoost</td><td>Performa tinggi, tangani missing &amp; kategori</td></tr>
+          <tr><td>Banyak fitur kategorikal</td><td>CatBoost</td><td>Target encoding bawaan yang aman dari leakage</td></tr>
+          <tr><td>Kelas tidak seimbang</td><td>Class weight + tuning threshold</td><td>Evaluasi PR-AUC; SMOTE hanya di dalam fold</td></tr>
+          <tr><td>Wajib interpretabel</td><td>LR, EBM/GAM, pohon dangkal</td><td>Tidak bergantung penjelasan post-hoc</td></tr>
+          <tr><td>Butuh probabilitas andal</td><td>LR, atau model apa pun + kalibrasi</td><td>Cek Brier score dan calibration plot</td></tr>
+          <tr><td>Data terus bertambah</td><td>SGDClassifier, model online</td><td>Mendukung online learning</td></tr>
+          <tr><td>Citra, teks, sinyal</td><td>CNN / Transformer + transfer learning</td><td>Representasi dipelajari dari data mentah</td></tr>
+          <tr><td>Ada censoring waktu</td><td>Cox PH, Random Survival Forest</td><td>Klasifikasi biasa tidak valid</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card stat"><div class="n">45</div><div class="l">dataset tabular: tree-based (XGBoost, RF) tetap unggul atas deep learning pada ukuran menengah ~10 ribu sampel <br><small class="faint">Grinsztajn dkk. (2022), NeurIPS</small></div></div>
+      <div class="card stat"><div class="n">8/11</div><div class="l">dataset: XGBoost mengungguli model deep tabular dan butuh tuning jauh lebih sedikit <br><small class="faint">Shwartz-Ziv &amp; Armon (2022)</small></div></div>
+      <div class="card stat"><div class="n">≤10rb</div><div class="l">sampel: TabPFN, foundation model tabular, sangat kompetitif untuk dataset kecil <br><small class="faint">Hollmann dkk. (2025), Nature</small></div></div>
+    </div>
+
+    <div class="note key" style="margin-top:20px">
+      <span class="lbl">No Free Lunch (Wolpert, 1996)</span>
+      <p>Tidak ada algoritma yang unggul untuk semua masalah. Bukti empiris di atas memberi <em>prioritas awal</em>,
+      bukan jawaban final — kandidat tetap harus diuji pada data Anda sendiri.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Rangkuman modul 1</h2>
+    <div class="steps" style="margin-top:20px">
+      <div class="step"><span class="sn"></span><div><h4>Mulai dari pertanyaan</h4><p>Enam jenis pertanyaan analitis menuntut standar bukti yang berbeda-beda.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Taksonomi ML paling relevan untuk tujuan prediktif</h4><p>Dan struktur datalah yang menentukan cara validasinya.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Satu algoritma masuk beberapa dimensi</h4><p>Baca delapan dimensi sebagai tiga lapisan: masalah, model, proses.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Pilih model sesuai masalah dan data</h4><p>Lalu evaluasi dengan nested CV, bebas leakage, dan teruji secara statistik.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Pada domain berisiko tinggi</h4><p>Kalibrasi dan interpretabilitas sama pentingnya dengan akurasi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <p class="eyebrow">Cek pemahaman</p>
+    <h2>Enam soal modul 1</h2>
+    <div id="kuis1" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="pagenav">
+    <a href="index.html"><span class="dir">Kembali</span><div class="t">Peta UAS</div></a>
+    <a class="next" href="02-validasi-kebocoran.html"><span class="dir">Modul berikutnya</span><div class="t">2 · Splitting, CV &amp; kebocoran data</div></a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="ft"><div class="wrap"><p>Modul 1 — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial UGM.</p></div></footer>
+
+<script src="assets/sd.js"></script>
+<script>
+SD.quiz('#kuis1', [
+  {
+    q: 'Sebuah tesis menulis: “pendapatan signifikan (p &lt; 0,01), sehingga model mampu memprediksi gagal bayar dengan baik.” Apa yang keliru?',
+    opts: [
+      'Nilai p terlalu besar untuk dianggap signifikan',
+      'Signifikansi statistik adalah bukti inferensial, bukan bukti kinerja prediksi di luar sampel',
+      'Pendapatan tidak boleh dipakai sebagai fitur dalam credit scoring',
+      'Seharusnya memakai regresi linear, bukan logistik'
+    ],
+    a: 1,
+    e: 'Pertanyaannya tertukar. Signifikansi menjawab pertanyaan inferensial (apakah asosiasi berlaku di populasi), sedangkan klaim “memprediksi dengan baik” menuntut bukti prediktif: kinerja di luar sampel dan kalibrasi. Lo dkk. (2015) menunjukkan variabel signifikan belum tentu prediktor yang baik.'
+  },
+  {
+    q: 'Pertanyaan “berapa jumlah tempat tidur mingguan agar biaya minimal?” termasuk jenis pertanyaan analitis apa?',
+    opts: ['Deskriptif', 'Inferensial', 'Preskriptif', 'Eksploratif'],
+    a: 2,
+    e: 'Pertanyaan itu meminta <strong>tindakan terbaik</strong>, bukan ringkasan atau prediksi. Keluarannya keputusan/kebijakan, pendekatannya optimasi (LP/IP) atau simulasi, dan ukuran keberhasilannya nilai keputusan: biaya, manfaat, risiko.'
+  },
+  {
+    q: 'Manakah pasangan model–sifat yang BENAR?',
+    opts: [
+      'MLP dengan arsitektur tetap → nonparametrik, karena sangat kompleks',
+      'SVM kernel → parametrik, karena hanya punya parameter C dan gamma',
+      'SVM kernel → nonparametrik, karena jumlah support vector tumbuh bersama ukuran data',
+      'Decision Tree → parametrik, karena tiap split punya satu ambang'
+    ],
+    a: 2,
+    e: 'Kuncinya: apakah kompleksitas efektif tumbuh mengikuti data. SVM kernel dan kNN menyimpan/menggunakan contoh data, jadi nonparametrik. MLP tetap <strong>parametrik</strong> walau kompleks, karena jumlah bobotnya ditentukan arsitektur, bukan oleh banyaknya data.'
+  },
+  {
+    q: 'Apa perbedaan mendasar Random Forest dan Gradient Boosting?',
+    opts: [
+      'RF memakai pohon, GB memakai model linear',
+      'RF membangun pohon paralel dan menurunkan variance; GB membangun pohon berurutan dan menurunkan bias',
+      'RF selalu lebih akurat pada data tabular',
+      'GB tidak memerlukan hyperparameter tuning'
+    ],
+    a: 1,
+    e: 'Perbedaannya ada pada mekanisme ensemble. RF = bagging + subset fitur acak → menurunkan variance, relatif tahan overfitting saat pohon ditambah. GB = penambahan model bertahap yang memperbaiki kesalahan sebelumnya → menurunkan bias, tetapi butuh early stopping atau regularisasi.'
+  },
+  {
+    q: 'Data FNA kanker payudara bersifat observasional dan diambil pada satu titik waktu. Pertanyaan apa yang TIDAK dapat dijawab dengan data ini?',
+    opts: ['Deskriptif', 'Eksploratif', 'Prediktif', 'Kausal'],
+    a: 3,
+    e: 'Klaim kausal menuntut desain dan asumsi identifikasi — intervensi, kontrol confounder, atau setidaknya DAG beserta analisis sensitivitas. Data observasional satu waktu tanpa intervensi tidak memenuhinya. Menyatakan batas data secara eksplisit adalah bagian dari jawaban yang benar.'
+  },
+  {
+    q: 'Menurut Breiman (2001), apa kekeliruan metodologis yang paling fatal di antara dua budaya pemodelan?',
+    opts: [
+      'Memakai machine learning untuk data kecil',
+      'Memakai tujuan satu budaya tetapi cara validasi budaya lain',
+      'Memakai model statistik tanpa uji normalitas',
+      'Mencampur data latih dan data uji'
+    ],
+    a: 1,
+    e: 'Kedua budaya sah pada tempatnya. Yang keliru adalah ketidakcocokan tujuan dan validasi: mengklaim akurasi prediksi tetapi hanya melaporkan goodness-of-fit, atau menafsirkan koefisien model teregularisasi sebagai efek. Shmueli (2010) merangkumnya: menjelaskan ≠ memprediksi.'
+  }
+], { judul: 'Modul 1 — taksonomi' });
+</script>
+</body>
+</html>

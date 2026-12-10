@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 3 — Evaluasi, Metrik &amp; Perbandingan Model</title>
+<link rel="stylesheet" href="assets/sd.css">
+</head>
+<body data-page="m3">
+
+<header class="topbar">
+  <div class="inner">
+    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <nav>
+      <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
+      <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
+      <a href="03-evaluasi-model.html" data-for="m3">3 · Evaluasi</a>
+      <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
+      <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
+      <a href="06-latihan.html" data-for="m6">Latihan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap hero">
+  <span class="badge">Modul 3 · CPMK MIK226405.5</span>
+  <h1>Evaluasi, metrik, dan perbandingan model yang adil</h1>
+  <p class="lede">Angka yang lebih besar belum tentu model yang lebih baik.
+  Modul ini tentang cara membuat angka evaluasi <em>layak dipercaya</em>: metrik yang sesuai biaya kesalahan,
+  kalibrasi, baseline yang bermakna, dan uji statistik yang tepat.</p>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Alur keputusan dalam modeling</h2>
+    <p class="muted narrow">Tujuh langkah, dijalankan secara iteratif. Perhatikan letak “kunci test set”.</p>
+    <div class="steps" style="margin-top:22px">
+      <div class="step"><span class="sn"></span><div><h4>Problem Definition</h4><p>Tentukan task dan metrik keberhasilan — <strong>sebelum</strong> eksperimen dimulai.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Data Assessment</h4><p>Ukuran, tipe fitur, label, imbalance, missing value.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Model Family Selection</h4><p>Baseline dan beberapa keluarga yang representatif.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Preprocessing Pipeline</h4><p>Imputasi, encoding, scaling, feature engineering — semuanya di dalam pipeline.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Model Optimization</h4><p>CV, tuning hyperparameter, regularisasi.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Model Evaluation</h4><p>Generalisasi, kalibrasi, robustness, interpretasi.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Model Selection</h4><p>Kinerja <em>plus</em> batasan penggunaan.</p></div></div>
+    </div>
+    <div class="note key" style="margin-top:18px">
+      <span class="lbl">Dua kunci</span>
+      <p>Lakukan split dan <strong>kunci test set setelah langkah 2, sebelum preprocessing</strong>.
+      Dan mulailah dari baseline trivial (<code>DummyClassifier</code>) serta baseline linear sebelum model kompleks.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Baseline komparatif untuk klasifikasi tabular</h2>
+    <p class="muted narrow">Mencakup beberapa mekanisme pembelajaran yang berbeda — tidak wajib semuanya,
+    tetapi dua baris pertama hampir selalu wajib.</p>
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Keluarga / strategi</th><th>Model representatif</th><th>Tujuan</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>Baseline trivial</strong></td><td>DummyClassifier</td><td>Acuan minimum; mendeteksi metrik yang menyesatkan</td></tr>
+          <tr><td class="nowrap"><strong>Linear</strong></td><td>Logistic Regression</td><td>Baseline linear dan interpretabilitas</td></tr>
+          <tr><td class="nowrap">Tree-based</td><td>Decision Tree</td><td>Aturan keputusan nonlinear</td></tr>
+          <tr><td class="nowrap">Kernel-based</td><td>RBF-SVM</td><td>Hubungan nonlinear berbasis kernel</td></tr>
+          <tr><td class="nowrap">Instance-based</td><td>kNN</td><td>Pendekatan berbasis kedekatan</td></tr>
+          <tr><td class="nowrap">Probabilistic</td><td>Gaussian Naive Bayes</td><td>Baseline probabilistik sederhana</td></tr>
+          <tr><td class="nowrap">Bagging ensemble</td><td>Random Forest</td><td>Ensemble pohon untuk mengurangi variansi</td></tr>
+          <tr><td class="nowrap">Boosting ensemble</td><td>XGBoost / LightGBM / CatBoost</td><td>Ensemble bertahap untuk pola kompleks</td></tr>
+          <tr><td class="nowrap">Neural network</td><td>MLP</td><td>Pembelajaran representasi nonlinear</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.9rem;margin-top:12px">Opsional: EBM bila interpretabilitas wajib; TabPFN untuk dataset kecil.</p>
+
+    <h3 style="margin-top:34px">Menyaring kandidat sebelum tuning</h3>
+    <p class="muted">Tabel karakteristik operasional ini menghemat banyak waktu — dan sering muncul sebagai soal “mengapa model X tidak cocok di sini”.</p>
+    <div class="tablewrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Model</th><th>Scaling</th><th>Missing value</th><th>Data kecil</th><th>Kalibrasi</th><th>Interpretasi</th><th>Skala data</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap">Logistic Regression</td><td>Ya</td><td>Imputasi</td><td>Baik</td><td>Baik</td><td>Tinggi</td><td>Sangat besar</td></tr>
+          <tr><td class="nowrap">Decision Tree</td><td>Tidak</td><td>Sebagian lib</td><td>Tidak stabil</td><td>Kasar</td><td>Tinggi (dangkal)</td><td>Besar</td></tr>
+          <tr><td class="nowrap">RBF-SVM</td><td>Wajib</td><td>Imputasi</td><td>Sangat baik</td><td>Perlu Platt</td><td>Rendah</td><td>Lambat &gt; ~50 rb</td></tr>
+          <tr><td class="nowrap">kNN</td><td>Wajib</td><td>Imputasi</td><td>Cukup</td><td>Kasar</td><td>Sedang</td><td>Prediksi lambat</td></tr>
+          <tr><td class="nowrap">Gaussian NB</td><td>Tidak</td><td>Imputasi</td><td>Baik</td><td>Ekstrem</td><td>Sedang</td><td>Sangat cepat</td></tr>
+          <tr><td class="nowrap">Random Forest</td><td>Tidak</td><td>Tergantung lib</td><td>Baik</td><td>Menjauhi 0/1</td><td>Sedang</td><td>Besar</td></tr>
+          <tr><td class="nowrap">XGBoost / LightGBM</td><td>Tidak</td><td>Bawaan</td><td>Cukup</td><td>Perlu kalibrasi</td><td>Sedang (SHAP)</td><td>Sangat besar</td></tr>
+          <tr><td class="nowrap">MLP</td><td>Wajib</td><td>Imputasi</td><td>Lemah</td><td>Baik–overconfident</td><td>Rendah</td><td>Besar (GPU)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Memilih metrik dari biaya kesalahan</h2>
+    <p class="muted narrow">Kasus klasik: diagnosis medis dengan 95% sehat dan 5% sakit.
+    Model yang selalu memprediksi “sehat” mencapai akurasi 95% tanpa mendeteksi satu pun pasien.</p>
+
+    <figure class="fig figbox">
+      <svg viewBox="0 0 880 300" role="img" aria-label="Perbandingan confusion matrix model selalu sehat dan model B">
+        <g font-family="Inter, sans-serif">
+          <text x="10" y="22" font-size="12" font-weight="700" fill="#8a93a3">1.000 PASIEN · 950 SEHAT, 50 SAKIT</text>
+
+          <!-- model A -->
+          <text x="10" y="56" font-size="15" font-weight="700" fill="#16233a">Model “selalu sehat”</text>
+          <g transform="translate(10,70)">
+            <rect x="80" y="0" width="150" height="34" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <text x="155" y="22" font-size="11.5" fill="#4a5668" text-anchor="middle">prediksi: sehat</text>
+            <rect x="230" y="0" width="150" height="34" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <text x="305" y="22" font-size="11.5" fill="#4a5668" text-anchor="middle">prediksi: sakit</text>
+
+            <rect x="0" y="34" width="80" height="48" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <text x="40" y="63" font-size="11.5" fill="#4a5668" text-anchor="middle">asli: sehat</text>
+            <rect x="80" y="34" width="150" height="48" fill="#e4f2ec" stroke="#c9e4d8"/>
+            <text x="155" y="64" font-size="17" font-weight="700" fill="#1d6147" text-anchor="middle">950</text>
+            <rect x="230" y="34" width="150" height="48" fill="#fafafa" stroke="#ddd8cd"/>
+            <text x="305" y="64" font-size="17" font-weight="700" fill="#8a93a3" text-anchor="middle">0</text>
+
+            <rect x="0" y="82" width="80" height="48" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <text x="40" y="111" font-size="11.5" fill="#4a5668" text-anchor="middle">asli: sakit</text>
+            <rect x="80" y="82" width="150" height="48" fill="#fbe9e5" stroke="#f2d2cb"/>
+            <text x="155" y="112" font-size="17" font-weight="700" fill="#b03f2d" text-anchor="middle">50</text>
+            <text x="155" y="126" font-size="9.5" fill="#8e3123" text-anchor="middle">semuanya terlewat</text>
+            <rect x="230" y="82" width="150" height="48" fill="#fafafa" stroke="#ddd8cd"/>
+            <text x="305" y="112" font-size="17" font-weight="700" fill="#8a93a3" text-anchor="middle">0</text>
+          </g>
+          <text x="10" y="226" font-size="13" fill="#16233a">Akurasi <tspan font-weight="700">0,95</tspan>  ·  Recall <tspan font-weight="700" fill="#b03f2d">0,00</tspan>  ·  F1 <tspan font-weight="700" fill="#b03f2d">0,00</tspan></text>
+          <text x="10" y="248" font-size="12" fill="#8e3123">Akurasi tinggi, kegunaan klinis nol.</text>
+
+          <!-- model B -->
+          <text x="490" y="56" font-size="15" font-weight="700" fill="#16233a">Model B</text>
+          <g transform="translate(490,70)">
+            <rect x="80" y="0" width="150" height="34" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <text x="155" y="22" font-size="11.5" fill="#4a5668" text-anchor="middle">prediksi: sehat</text>
+            <rect x="230" y="0" width="150" height="34" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <text x="305" y="22" font-size="11.5" fill="#4a5668" text-anchor="middle">prediksi: sakit</text>
+
+            <rect x="0" y="34" width="80" height="48" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <text x="40" y="63" font-size="11.5" fill="#4a5668" text-anchor="middle">asli: sehat</text>
+            <rect x="80" y="34" width="150" height="48" fill="#e4f2ec" stroke="#c9e4d8"/>
+            <text x="155" y="64" font-size="17" font-weight="700" fill="#1d6147" text-anchor="middle">890</text>
+            <text x="155" y="78" font-size="9.5" fill="#1d6147" text-anchor="middle">TN</text>
+            <rect x="230" y="34" width="150" height="48" fill="#fdf4dd" stroke="#efdfae"/>
+            <text x="305" y="64" font-size="17" font-weight="700" fill="#7a5a06" text-anchor="middle">60</text>
+            <text x="305" y="78" font-size="9.5" fill="#7a5a06" text-anchor="middle">FP</text>
+
+            <rect x="0" y="82" width="80" height="48" fill="#f3f1ec" stroke="#ddd8cd"/>
+            <text x="40" y="111" font-size="11.5" fill="#4a5668" text-anchor="middle">asli: sakit</text>
+            <rect x="80" y="82" width="150" height="48" fill="#fbe9e5" stroke="#f2d2cb"/>
+            <text x="155" y="112" font-size="17" font-weight="700" fill="#b03f2d" text-anchor="middle">10</text>
+            <text x="155" y="126" font-size="9.5" fill="#8e3123" text-anchor="middle">FN</text>
+            <rect x="230" y="82" width="150" height="48" fill="#e4f2ec" stroke="#c9e4d8"/>
+            <text x="305" y="112" font-size="17" font-weight="700" fill="#1d6147" text-anchor="middle">40</text>
+            <text x="305" y="126" font-size="9.5" fill="#1d6147" text-anchor="middle">TP</text>
+          </g>
+          <text x="490" y="226" font-size="13" fill="#16233a">Akurasi <tspan font-weight="700">0,93</tspan>  ·  Recall <tspan font-weight="700" fill="#1d6147">0,80</tspan>  ·  F1 <tspan font-weight="700">0,53</tspan>  ·  Presisi 0,40</text>
+          <text x="490" y="248" font-size="12" fill="#1d6147">Akurasi lebih rendah, tetapi menemukan 40 dari 50 pasien.</text>
+        </g>
+      </svg>
+      <figcaption>Gunakan recall, precision, F1, balanced accuracy, MCC, dan PR-AUC. Metrik utama ditentukan oleh <strong>biaya nyata setiap jenis kesalahan</strong> — bukan oleh kebiasaan. (Saito &amp; Rehmsmeier, 2015; Chicco &amp; Jurman, 2020)</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card">
+        <h4>Kapan ROC-AUC, kapan PR-AUC</h4>
+        <p class="muted" style="font-size:.92rem">ROC-AUC relatif tidak sensitif terhadap prevalensi, sehingga pada data sangat tidak seimbang bisa tampak bagus padahal presisinya buruk. Pada kondisi itu, kurva precision–recall lebih informatif (Saito &amp; Rehmsmeier, 2015).</p>
+      </div>
+      <div class="card">
+        <h4>Kenapa MCC sering dianjurkan</h4>
+        <p class="muted" style="font-size:.92rem">Matthews correlation coefficient memperhitungkan keempat sel confusion matrix sekaligus, sehingga lebih sulit “ditipu” oleh kelas mayoritas dibanding F1 maupun akurasi (Chicco &amp; Jurman, 2020).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Kalibrasi: ROC-AUC tertinggi belum tentu model terbaik</h2>
+    <p class="muted narrow">Diskriminasi menjawab “apakah urutannya benar”; kalibrasi menjawab
+    “apakah angka 0,8 memang berarti 80% kejadian”. Keputusan berbasis risiko bergantung pada yang kedua.</p>
+
+    <figure class="fig figbox">
+      <svg viewBox="0 0 760 360" role="img" aria-label="Kurva kalibrasi: overconfident, distorsi sigmoid, dan terkalibrasi">
+        <g font-family="Inter, sans-serif">
+          <!-- axes -->
+          <line x1="80" y1="300" x2="620" y2="300" stroke="#c9c4b8" stroke-width="1.5"/>
+          <line x1="80" y1="300" x2="80" y2="40" stroke="#c9c4b8" stroke-width="1.5"/>
+          <line x1="80" y1="300" x2="620" y2="40" stroke="#8a93a3" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <text x="628" y="44" font-size="11.5" fill="#8a93a3">kalibrasi sempurna</text>
+
+          <!-- overconfident: pushes to 0 and 1 (Naive Bayes-like) -->
+          <path d="M80 300 C 180 250, 200 110, 350 90 C 480 72, 540 60, 620 40"
+                fill="none" stroke="#b03f2d" stroke-width="2.6"/>
+          <text x="196" y="132" font-size="11.5" font-weight="650" fill="#b03f2d">Naive Bayes / DNN modern</text>
+          <text x="196" y="148" font-size="10.5" fill="#b03f2d">mendorong probabilitas ke 0 dan 1 · overconfident</text>
+
+          <!-- sigmoid distortion: boosted trees, SVM -->
+          <path d="M80 300 C 190 296, 220 230, 350 170 C 470 116, 520 56, 620 40"
+                fill="none" stroke="#b8860b" stroke-width="2.6"/>
+          <text x="330" y="228" font-size="11.5" font-weight="650" fill="#7a5a06">Boosted trees / SVM</text>
+          <text x="330" y="244" font-size="10.5" fill="#7a5a06">menjauhi 0 dan 1 · distorsi sigmoid</text>
+
+          <!-- well calibrated -->
+          <path d="M80 300 C 200 240, 330 170, 450 118 C 520 88, 570 60, 620 40"
+                fill="none" stroke="#2b7a5b" stroke-width="2.6"/>
+          <text x="432" y="104" font-size="11.5" font-weight="650" fill="#1d6147">Bagged trees / NN kecil</text>
+          <text x="432" y="120" font-size="10.5" fill="#1d6147">relatif terkalibrasi</text>
+
+          <text x="350" y="332" font-size="12" fill="#4a5668" text-anchor="middle">probabilitas yang diprediksi model</text>
+          <text x="26" y="170" font-size="12" fill="#4a5668" transform="rotate(-90 26 170)" text-anchor="middle">frekuensi kejadian nyata</text>
+          <text x="80" y="320" font-size="10.5" fill="#8a93a3" text-anchor="middle">0</text>
+          <text x="620" y="320" font-size="10.5" fill="#8a93a3" text-anchor="middle">1</text>
+        </g>
+      </svg>
+      <figcaption>Pola kalibrasi antar model menurut Niculescu-Mizil &amp; Caruana (2005) dan Guo dkk. (2017). Perbaikannya: <strong>Platt scaling</strong> atau <strong>isotonic regression</strong>, keduanya di-fit pada data validasi, bukan data uji.</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card">
+        <h4>Cara mengukur kalibrasi</h4>
+        <p class="muted" style="font-size:.92rem"><strong>Brier score</strong> (makin kecil makin baik), <strong>calibration plot</strong>, dan <strong>ECE</strong> (expected calibration error).</p>
+      </div>
+      <div class="card">
+        <h4>Kegunaan klinis</h4>
+        <p class="muted" style="font-size:.92rem">Sensitivitas pada ambang yang dipakai harus memenuhi kebutuhan klinis. Probabilitas yang tidak terkalibrasi menyesatkan keputusan berbasis risiko. <strong>Decision Curve Analysis</strong> membandingkan <em>net benefit</em> model pada rentang threshold (Vickers &amp; Elkin, 2006).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Checklist protokol evaluasi</h2>
+    <p class="muted narrow">Standar minimum untuk penelitian tugas akhir dan tesis. Delapan butir ini sangat mungkin jadi kerangka jawaban soal esai “rancang protokol evaluasi”.</p>
+    <ul class="checks" style="margin-top:20px">
+      <li><input type="checkbox" id="p1"><label for="p1"><strong>Split terstratifikasi</strong> — atau berbasis waktu / pasien bila relevan. Test set dikunci.</label></li>
+      <li><input type="checkbox" id="p2"><label for="p2">Seluruh praproses <strong>di dalam Pipeline</strong>, di-fit per fold.</label></li>
+      <li><input type="checkbox" id="p3"><label for="p3"><strong>Nested CV</strong>, atau CV untuk tuning + holdout untuk pelaporan.</label></li>
+      <li><input type="checkbox" id="p4"><label for="p4">Baseline <strong>trivial (Dummy)</strong> dan baseline <strong>linear</strong>.</label></li>
+      <li><input type="checkbox" id="p5"><label for="p5">Metrik utama ditetapkan <strong>sebelum</strong> eksperimen, sesuai kebutuhan domain.</label></li>
+      <li><input type="checkbox" id="p6"><label for="p6">Laporkan <strong>mean ± SD antar fold</strong> dan uji statistik antar model.</label></li>
+      <li><input type="checkbox" id="p7"><label for="p7">Periksa <strong>kalibrasi</strong>; untuk kasus klinis tambahkan <strong>decision curve</strong>.</label></li>
+      <li><input type="checkbox" id="p8"><label for="p8">Model prediksi kesehatan: ikuti pedoman pelaporan <strong>TRIPOD+AI</strong> (Collins dkk., 2024).</label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Membandingkan model secara adil</h2>
+    <p class="muted narrow">Enam jebakan tahap 4 menurut Lones (2024). Bagian ini paling sering muncul sebagai soal hitungan ringan atau penalaran.</p>
+
+    <div style="margin-top:20px">
+      <details class="acc" open>
+        <summary><span class="acc-n">1</span> Jangan anggap angka lebih besar berarti model lebih baik</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> Model A akurasi 95%, Model B 94%, pada satu data uji berisi 1.000 citra.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> selisih satu poin hanya 10 citra, dan bisa berasal dari sampel uji tertentu, random seed, atau upaya penyetelan yang tidak setara.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> pembagian data dan anggaran tuning yang sama, laporkan selang kepercayaan (mis. bootstrap), dan uji apakah perbedaannya signifikan. Pada n = 1.000, IK 95% akurasi A kira-kira 95% ± 1,4% — tumpang-tindih dengan B.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">2</span> Gunakan baseline yang bermakna</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> diusulkan model deep learning baru untuk klasifikasi teks.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> tanpa baseline sederhana, tambahan kompleksitas tidak dapat dijustifikasi — banyak klaim peningkatan menyusut terhadap model sederhana yang disetel baik.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> sertakan baseline trivial (kelas mayoritas), baseline sederhana (TF-IDF + regresi logistik), dan metode kuat terkini — semuanya disetel secara adil. Model baru bermakna bila mengungguli keduanya secara signifikan <em>dan</em> sepadan dengan biaya komputasinya.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">3</span> Gunakan uji statistik saat membandingkan model</summary>
+        <div class="body">
+          <p style="color:#8e3123"><strong>Jebakan:</strong> uji-t berpasangan standar atas fold CV mengabaikan tumpang-tindih data latih antar fold, sehingga terlalu sering menolak hipotesis nol — <strong>galat Tipe I membengkak</strong>.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> pilih uji sesuai situasi (tabel di bawah).</p>
+          <pre class="code"><span class="c">#            B benar   B salah</span>
+<span class="c"># A benar       n11     n10 = 30</span>
+<span class="c"># A salah    n01 = 15     n00</span>
+mcnemar([[n11, 30], [15, n00]], exact=True).pvalue   <span class="c"># p = 0,036</span>
+<span class="c"># McNemar hanya memakai sel yang berbeda: 30 vs 15.</span></pre>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">4</span> Lakukan koreksi untuk perbandingan berganda</summary>
+        <div class="body">
+          <p><strong>Kasus:</strong> sepuluh model deteksi fraud dibandingkan berpasangan — 45 uji pada α = 0,05.</p>
+          <p style="color:#8e3123"><strong>Jebakan:</strong> dengan 45 uji, sekitar dua hasil “signifikan” diharapkan muncul semata-mata karena kebetulan (45 × 0,05 ≈ 2,3).</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> Bonferroni (α/m) atau prosedur Holm yang kurang konservatif; untuk banyak model pada banyak dataset, uji Friedman + post-hoc Nemenyi.</p>
+          <pre class="code">rej, p_adj, _, _ = multipletests(pvals, alpha=0.05, method="holm")
+<span class="c"># p terkecil 0,004 dari 45 uji; Bonferroni: 0,05/45 = 0,0011</span>
+<span class="c"># -> tidak lagi signifikan setelah koreksi</span></pre>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">5</span> Jangan selalu percaya hasil benchmark komunitas</summary>
+        <div class="body">
+          <p style="color:#8e3123"><strong>Jebakan:</strong> data uji yang dipakai berulang oleh seluruh komunitas lambat laun mengalami overfitting; peningkatan di leaderboard belum tentu berlaku pada data baru.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> sikapi peningkatan kecil dengan hati-hati, evaluasi pada dataset tambahan, dan laporkan variasi antar random seed. Kalau <em>gain</em> lebih kecil daripada SD antar-seed, belum meyakinkan. Recht dkk. (2019) menemukan akurasi model ImageNet turun 11–14% pada data uji yang dibuat ulang dengan prosedur yang sama.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">6</span> Gabungkan model dengan hati-hati</summary>
+        <div class="body">
+          <p style="color:#8e3123"><strong>Jebakan:</strong> bila penggabung dilatih pada prediksi model dasar atas data latihnya sendiri, ensemble mengalami kebocoran dan overfitting.</p>
+          <p style="color:#1d6147"><strong>Solusi:</strong> stacking dengan prediksi <strong>out-of-fold</strong>, meta-learner tetap sederhana, dan evaluasi seluruh ensemble pada data yang disisihkan.</p>
+          <pre class="code">stack = StackingClassifier(estimators=[("cf", model_cf), ("cb", model_cb)],
+                           final_estimator=LogisticRegression(), cv=5)
+<span class="c"># cv=5 membuat meta-learner dilatih pada prediksi out-of-fold</span></pre>
+        </div>
+      </details>
+    </div>
+
+    <h3 style="margin-top:34px">Uji statistik mana yang dipakai</h3>
+    <p class="muted">Hafalkan tabel ini utuh. Empat baris pertama adalah inti.</p>
+    <div class="tablewrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Situasi</th><th>Uji yang disarankan</th><th>Referensi</th></tr></thead>
+        <tbody>
+          <tr><td>2 model, satu data uji terpisah</td><td><strong>Uji McNemar</strong></td><td>Dietterich (1998)</td></tr>
+          <tr><td>2 model, k-fold CV pada satu dataset</td><td><strong>Uji-t 5×2cv</strong> atau <strong>corrected resampled t-test</strong></td><td>Dietterich (1998); Nadeau &amp; Bengio (2003)</td></tr>
+          <tr><td>2 model, beberapa dataset</td><td><strong>Uji peringkat bertanda Wilcoxon</strong></td><td>Demšar (2006)</td></tr>
+          <tr><td>3+ model, beberapa dataset</td><td><strong>Uji Friedman + post-hoc Nemenyi</strong></td><td>Demšar (2006)</td></tr>
+          <tr><td>Banyak uji berpasangan</td><td>Koreksi <strong>Holm</strong> (atau Bonferroni)</td><td>Holm (1979)</td></tr>
+          <tr style="background:var(--red-soft)"><td><strong>Hindari</strong></td><td>Uji-t berpasangan standar atas fold CV</td><td>Dietterich (1998)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Melaporkan hasil penelitian</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4>1 · Bersikaplah transparan</h4>
+        <p class="muted" style="font-size:.92rem">Bagikan kode, lingkungan komputasi, random seed, hiperparameter, dan pembagian data; lacak eksperimen (mis. MLflow); terapkan prinsip FAIR pada data.</p>
+        <pre class="code" style="margin-bottom:0">proyek/
+  README.md        <span class="c"># cara reproduksi</span>
+  environment.yml  <span class="c"># versi pustaka</span>
+  data/splits.csv  <span class="c"># indeks latih/uji</span>
+  src/train.py     <span class="c"># seed = 42</span>
+  mlruns/          <span class="c"># log MLflow</span></pre>
+      </div>
+      <div class="card">
+        <h4>2 · Laporkan kinerja dengan berbagai cara</h4>
+        <p class="muted" style="font-size:.92rem">Confusion matrix, precision, recall, F1, ROC-AUC, dan PR-AUC beserta selang kepercayaan — juga per dataset dan per subkelompok. Satu metrik menyembunyikan kompromi.</p>
+      </div>
+      <div class="card">
+        <h4>3 · Jangan menggeneralisasi melampaui data</h4>
+        <p class="muted" style="font-size:.92rem">Nyatakan populasi, rentang waktu, dan keterbatasan; lakukan validasi eksternal sebelum mengklaim keumuman; dokumentasikan tujuan penggunaan dengan <strong>model card</strong> (Mitchell dkk., 2019).</p>
+        <p style="font-size:.9rem;background:var(--gold-soft);border:1px solid #efdfae;border-radius:9px;padding:10px 12px;margin:10px 0 0">“Model dilatih pada rating pengguna platform X periode 2022–2024. Kinerja pada pengguna baru (&lt; 5 rating) dan platform lain belum diuji.”</p>
+      </div>
+      <div class="card">
+        <h4>4 · Berhati-hatilah melaporkan signifikansi</h4>
+        <p class="muted" style="font-size:.92rem">Nilai-p tidak mengukur besar maupun pentingnya efek. Laporkan ukuran efek beserta CI 95% dan bahas relevansi praktisnya.</p>
+        <p style="font-size:.9rem;margin:10px 0 0"><span style="color:#8e3123">Kurang baik:</span> “Model A lebih baik (p = 0,04).”<br>
+        <span style="color:#1d6147">Lebih baik:</span> “ΔAUC = 0,004 (IK 95%: 0,0002–0,008; p = 0,04); signifikan secara statistik, tetapi terlalu kecil untuk berarti secara klinis.”</p>
+      </div>
+      <div class="card">
+        <h4>5 · Periksa dan pahami model Anda</h4>
+        <p class="muted" style="font-size:.92rem">Model bisa memanfaatkan <strong>jalan pintas (shortcut)</strong>. Zech dkk. (2018) menunjukkan CNN dapat mengenali asal rumah sakit sebuah citra rontgen dengan akurasi &gt; 99% — lalu gagal di lokasi baru. Periksa dengan SHAP, LIME, atau saliency map, dan uji pada data dari lokasi lain.</p>
+      </div>
+      <div class="card">
+        <h4>6 · Gunakan daftar periksa</h4>
+        <p class="muted" style="font-size:.92rem">Lengkapi <strong>REFORMS</strong> (32 butir dalam 8 bagian; Kapoor dkk., 2024) dan daftar periksa venue tujuan sebelum pengajuan: sumber &amp; periode data, data dibagi sebelum praproses, pemeriksaan kebocoran, baseline &amp; uji statistik, selang kepercayaan, kode &amp; seed dibagikan.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:20px">
+      <span class="lbl">Fairness — bagian evaluasi, bukan tambahan</span>
+      <p>Akurasi keseluruhan menyembunyikan kerugian pada tingkat kelompok. Laporkan metrik per kelompok dan periksa kriteria
+      keadilan (<em>demographic parity</em>, <em>equalised odds</em>). Kriteria-kriteria ini bisa saling bertentangan,
+      jadi tentukan bersama pemangku kepentingan. Contoh: tingkat persetujuan A 60% vs B 30% → rasio 0,5, jauh di bawah
+      ambang empat-perlima (0,8) yang sering dipakai sebagai acuan awal. (Hardt dkk., 2016; Mehrabi dkk., 2021)</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>Studi kasus: prediksi risiko diabetes</h2>
+    <p class="muted">Contoh jawaban lengkap yang menerapkan delapan dimensi pada satu masalah nyata — pola ini bisa langsung dipakai untuk soal esai serupa.</p>
+    <div class="steps" style="margin-top:20px">
+      <div class="step"><span class="sn"></span><div><h4>Masalah</h4><p>Supervised, klasifikasi biner. Metrik utama: sensitivitas pada threshold klinis, PR-AUC, Brier score.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Data</h4><p>Tabular kecil–menengah, fitur numerik, ada missing value, kelas tidak seimbang.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Kandidat</h4><p>Dummy, Logistic Regression, RBF-SVM, Random Forest, LightGBM, EBM.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Protokol</h4><p>Stratified nested CV; pipeline imputasi + scaling; class weight; kalibrasi; decision curve analysis.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Keputusan</h4><p>Pilih model dengan sensitivitas memadai dan terkalibrasi; bila kinerja setara, utamakan yang interpretabel.</p></div></div>
+    </div>
+
+    <div class="note key" style="margin-top:22px">
+      <span class="lbl">Tiga konsep yang harus dibedakan</span>
+      <p><strong>Taksonomi algoritma</strong> (jenis model apa: family, capacity, ensemble, generative vs discriminative) ·
+      <strong>Strategi pembelajaran</strong> (bagaimana dilatih dan dikendalikan: paradigm, learning strategy, generalization strategy) ·
+      <strong>Protokol evaluasi</strong> (bagaimana kinerjanya dinilai: split, nested CV, metrik, kalibrasi, uji statistik).
+      Ketiganya berkaitan, tetapi menjawab pertanyaan yang berbeda.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <p class="eyebrow">Cek pemahaman</p>
+    <h2>Tujuh soal modul 3</h2>
+    <div id="kuis3" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="pagenav">
+    <a href="02-validasi-kebocoran.html"><span class="dir">Sebelumnya</span><div class="t">2 · Splitting, CV &amp; kebocoran</div></a>
+    <a class="next" href="04-visualisasi-storytelling.html"><span class="dir">Modul berikutnya</span><div class="t">4 · Visualisasi &amp; storytelling</div></a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="ft"><div class="wrap"><p>Modul 3 — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial UGM.</p></div></footer>
+
+<script src="assets/sd.js"></script>
+<script>
+SD.quiz('#kuis3', [
+  {
+    q: 'Dua model dibandingkan pada satu data uji terpisah. Uji statistik apa yang tepat?',
+    opts: ['Uji-t berpasangan atas fold CV', 'Uji McNemar', 'Uji Friedman + Nemenyi', 'Uji peringkat bertanda Wilcoxon'],
+    a: 1,
+    e: 'Satu data uji dan dua model → McNemar, yang hanya memakai sel tempat kedua model berbeda (A benar/B salah dan sebaliknya). Wilcoxon untuk dua model pada <em>beberapa dataset</em>; Friedman + Nemenyi untuk 3+ model pada beberapa dataset.'
+  },
+  {
+    q: 'Dua model punya ROC-AUC 0,86 dan 0,84; model kedua lebih terkalibrasi. Untuk skrining klinis, mana yang dipilih?',
+    opts: [
+      'Selalu yang AUC-nya lebih tinggi',
+      'Model kedua, karena keputusan berbasis risiko dan pemilihan ambang bergantung pada probabilitas yang bermakna',
+      'Keduanya setara, pilih yang paling cepat',
+      'Tidak bisa diputuskan tanpa menghitung akurasi'
+    ],
+    a: 1,
+    e: 'ROC-AUC hanya mengukur kemampuan mengurutkan. Pada skrining klinis, probabilitas dipakai untuk menetapkan ambang rujukan dan menghitung net benefit — probabilitas yang tidak terkalibrasi menyesatkan. Selisih AUC 0,02 kecil, sedangkan kalibrasi yang buruk berdampak langsung pada keputusan.'
+  },
+  {
+    q: 'Sepuluh model dibandingkan berpasangan: 45 uji pada α = 0,05, dan p terkecil adalah 0,004. Kesimpulan yang tepat?',
+    opts: [
+      'Signifikan, karena 0,004 < 0,05',
+      'Tidak signifikan setelah koreksi — ambang Bonferroni di sini 0,05/45 ≈ 0,0011',
+      'Harus diulang dengan α = 0,10',
+      'Perbandingan berganda tidak memerlukan koreksi pada machine learning'
+    ],
+    a: 1,
+    e: 'Dengan 45 uji, sekitar 2,3 hasil “signifikan” diharapkan muncul semata karena kebetulan. Koreksi Bonferroni memberi ambang 0,0011; p = 0,004 tidak lolos. Holm lebih bertenaga daripada Bonferroni dan tetap mengendalikan family-wise error rate.'
+  },
+  {
+    q: 'Sebuah paper melaporkan ΔAUC = 0,004 dengan p = 0,04 pada n = 100.000. Bagaimana sebaiknya ditafsirkan?',
+    opts: [
+      'Peningkatan nyata dan layak diadopsi',
+      'Signifikan secara statistik, tetapi ukuran efeknya mungkin terlalu kecil untuk relevan secara praktis',
+      'Tidak signifikan karena ΔAUC < 0,01',
+      'p-value mengukur besarnya efek, jadi efeknya kecil tapi pasti penting'
+    ],
+    a: 1,
+    e: 'Sampel besar membuat selisih sangat kecil pun menjadi “signifikan”. Nilai-p tidak mengukur besar maupun pentingnya efek (Wasserstein &amp; Lazar, 2016). Laporkan ukuran efek beserta CI 95% dan bahas relevansi praktisnya.'
+  },
+  {
+    q: 'Pada data 95% sehat / 5% sakit, model yang selalu memprediksi “sehat” mencapai akurasi 95%. Kombinasi metrik mana yang paling tepat menggantikan akurasi?',
+    opts: [
+      'Akurasi + ROC-AUC',
+      'Recall, precision, F1, balanced accuracy, MCC, dan PR-AUC — dengan metrik utama ditentukan biaya kesalahan',
+      'Hanya recall, karena yang penting menemukan pasien',
+      'R-squared dan RMSE'
+    ],
+    a: 1,
+    e: 'Tidak ada metrik tunggal yang cukup. PR-AUC lebih informatif daripada ROC pada data sangat tidak seimbang, MCC lebih sulit ditipu kelas mayoritas, dan metrik <em>utama</em> harus dipilih dari biaya nyata false negative versus false positive — lalu ditetapkan sebelum eksperimen.'
+  },
+  {
+    q: 'Model deep learning mendeteksi pneumonia dari rontgen dada di beberapa rumah sakit, lalu gagal di rumah sakit baru. Apa penjelasan paling mungkin dan cara memeriksanya?',
+    opts: [
+      'Model kurang dalam; perdalam arsitekturnya',
+      'Shortcut learning — model memanfaatkan ciri yang mengidentifikasi rumah sakit; periksa dengan saliency map/Grad-CAM dan uji di lokasi lain',
+      'Data uji terlalu kecil; tambahkan augmentasi pada data uji',
+      'Learning rate terlalu besar'
+    ],
+    a: 1,
+    e: 'Zech dkk. (2018): CNN dapat mengenali asal rumah sakit sebuah citra dengan akurasi &gt; 99%, misalnya dari penanda logam atau teks pada citra. Area panas Grad-CAM yang jatuh di penanda, bukan di paru, adalah indikasi shortcut. Solusinya validasi eksternal dan peninjauan kesalahan bersama pakar domain.'
+  },
+  {
+    q: 'Mana yang BUKAN bagian dari checklist protokol evaluasi untuk tesis?',
+    opts: [
+      'Metrik utama ditetapkan sebelum eksperimen',
+      'Baseline trivial (Dummy) dan baseline linear disertakan',
+      'Test set dibuka beberapa kali agar model bisa diperbaiki bertahap',
+      'Laporkan mean ± SD antar fold dan uji statistik antar model'
+    ],
+    a: 2,
+    e: 'Membuka test set berulang kali menyebabkan <em>overfitting sekuensial</em>: setiap penyesuaian membuat model sedikit lebih cocok dengan data uji, sehingga kinerja yang dilaporkan menjadi optimistis. Semua keputusan pemodelan diambil dari data validasi atau CV; test set dipakai tepat sekali.'
+  }
+], { judul: 'Modul 3 — evaluasi' });
+</script>
+</body>
+</html>

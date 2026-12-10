@@ -61,6 +61,19 @@ window.KULIAH = {
       warna: 'merah'
     },
 
+    {
+      folder: 'sains-dan-analisis-data',
+      kode: 'MIK226405',
+      nama: 'Sains dan Analisis Data',
+      bidang: 'Kecerdasan Artifisial',
+      ringkas: 'Taksonomi analisis data, delapan dimensi ML, protokol evaluasi bebas kebocoran, visualisasi dan storytelling, sampai deployment dan drift.',
+      topik: ['Taksonomi Analisis Data', 'Delapan Dimensi ML', 'Data Leakage', 'Nested CV',
+              'Kalibrasi', 'Uji Statistik Model', 'Visualisasi Data', 'Data Storytelling',
+              'MLOps', 'Concept Drift'],
+      statistik: { modul: 5, soal: 61, kartu: 28 },
+      warna: 'jingga'
+    },
+
     /* ---- Materi yang sedang disiapkan. ---- */
 
     {
@@ -70,17 +83,6 @@ window.KULIAH = {
       bidang: 'Kecerdasan Artifisial',
       ringkas: 'Sistem multiagen untuk kebutuhan enterprise.',
       topik: ['Multiagent System', 'Agen Cerdas'],
-      statistik: null,
-      warna: 'jingga'
-    },
-
-    {
-      folder: null,
-      kode: '',
-      nama: 'Sains dan Analisis Data',
-      bidang: 'Kecerdasan Artifisial',
-      ringkas: 'Metode analisis data dan penarikan kesimpulan dari data.',
-      topik: ['Analisis Data', 'Statistika'],
       statistik: null,
       warna: 'jingga'
     },

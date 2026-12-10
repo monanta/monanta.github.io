@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 4 — Visualisasi Data &amp; Data Storytelling</title>
+<link rel="stylesheet" href="assets/sd.css">
+</head>
+<body data-page="m4">
+
+<header class="topbar">
+  <div class="inner">
+    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <nav>
+      <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
+      <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
+      <a href="03-evaluasi-model.html" data-for="m3">3 · Evaluasi</a>
+      <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
+      <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
+      <a href="06-latihan.html" data-for="m6">Latihan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap hero">
+  <span class="badge">Modul 4 · CPMK MIK226405.3 &amp; .5</span>
+  <h1>Visualisasi data dan data storytelling</h1>
+  <p class="lede">Grafik yang benar belum tentu grafik yang dipahami. Modul ini menutup jarak antara
+  <em>hasil evaluasi model</em> dan <em>keputusan yang diambil orang lain</em> — sekaligus materi Case Study 5.</p>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Statistik sama, gambar berbeda</h2>
+    <p class="muted narrow">Kuartet Anscombe (1973). Keempat dataset ini punya rata-rata, varians, korelasi,
+    dan garis regresi yang hampir identik — dan bentuk yang sama sekali berbeda.</p>
+
+    <figure class="fig figbox">
+      <svg viewBox="0 0 740 180" role="img" aria-label="Empat panel kuartet Anscombe dengan garis regresi yang sama">
+        <g font-family="Inter, sans-serif">
+          <g transform="translate(0,14)">
+            <rect x="0" y="0" width="170" height="130" rx="8" fill="#fbfaf7" stroke="#e0dcd3"/>
+            <path d="M21.9 94.8 L148.1 26.8" stroke="#b8860b" stroke-width="1.8"/>
+            <g fill="#1f5b9e"><circle cx="77.1" cy="64.7" r="3.2"/><circle cx="61.3" cy="73.9" r="3.2"/><circle cx="100.8" cy="68.6" r="3.2"/><circle cx="69.2" cy="58.1" r="3.2"/><circle cx="85.0" cy="62.2" r="3.2"/><circle cx="108.7" cy="48.3" r="3.2"/><circle cx="45.6" cy="71.5" r="3.2"/><circle cx="29.8" cy="96.8" r="3.2"/><circle cx="92.9" cy="40.9" r="3.2"/><circle cx="53.4" cy="92.0" r="3.2"/><circle cx="37.7" cy="84.7" r="3.2"/></g>
+            <text x="10" y="18" font-size="12" font-weight="700" fill="#16233a">I</text>
+            <text x="85" y="150" font-size="11" fill="#4a5668" text-anchor="middle">hubungan linear wajar</text>
+          </g>
+          <g transform="translate(190,14)">
+            <rect x="0" y="0" width="170" height="130" rx="8" fill="#fbfaf7" stroke="#e0dcd3"/>
+            <path d="M21.9 94.8 L148.1 26.8" stroke="#b8860b" stroke-width="1.8"/>
+            <g fill="#1f5b9e"><circle cx="77.1" cy="55.3" r="3.2"/><circle cx="61.3" cy="63.8" r="3.2"/><circle cx="100.8" cy="58.7" r="3.2"/><circle cx="69.2" cy="58.5" r="3.2"/><circle cx="85.0" cy="54.3" r="3.2"/><circle cx="108.7" cy="64.2" r="3.2"/><circle cx="45.6" cy="80.9" r="3.2"/><circle cx="29.8" cy="106.7" r="3.2"/><circle cx="92.9" cy="55.4" r="3.2"/><circle cx="53.4" cy="71.3" r="3.2"/><circle cx="37.7" cy="92.7" r="3.2"/></g>
+            <text x="10" y="18" font-size="12" font-weight="700" fill="#16233a">II</text>
+            <text x="85" y="150" font-size="11" fill="#4a5668" text-anchor="middle">jelas melengkung</text>
+          </g>
+          <g transform="translate(380,14)">
+            <rect x="0" y="0" width="170" height="130" rx="8" fill="#fbfaf7" stroke="#e0dcd3"/>
+            <path d="M21.9 94.8 L148.1 26.8" stroke="#b8860b" stroke-width="1.8"/>
+            <g fill="#1f5b9e"><circle cx="77.1" cy="69.6" r="3.2"/><circle cx="61.3" cy="75.5" r="3.2"/><circle cx="100.8" cy="24.7" r="3.2" fill="#b03f2d"/><circle cx="69.2" cy="72.6" r="3.2"/><circle cx="85.0" cy="66.6" r="3.2"/><circle cx="108.7" cy="57.9" r="3.2"/><circle cx="45.6" cy="81.3" r="3.2"/><circle cx="29.8" cy="87.2" r="3.2"/><circle cx="92.9" cy="63.7" r="3.2"/><circle cx="53.4" cy="78.4" r="3.2"/><circle cx="37.7" cy="84.3" r="3.2"/></g>
+            <text x="10" y="18" font-size="12" font-weight="700" fill="#16233a">III</text>
+            <text x="85" y="150" font-size="11" fill="#4a5668" text-anchor="middle">satu pencilan menarik garis</text>
+          </g>
+          <g transform="translate(570,14)">
+            <rect x="0" y="0" width="170" height="130" rx="8" fill="#fbfaf7" stroke="#e0dcd3"/>
+            <path d="M21.9 94.8 L148.1 26.8" stroke="#b8860b" stroke-width="1.8"/>
+            <g fill="#1f5b9e"><circle cx="61.3" cy="77.1" r="3.2"/><circle cx="61.3" cy="84.0" r="3.2"/><circle cx="61.3" cy="67.5" r="3.2"/><circle cx="61.3" cy="57.9" r="3.2"/><circle cx="61.3" cy="61.0" r="3.2"/><circle cx="61.3" cy="73.2" r="3.2"/><circle cx="61.3" cy="88.4" r="3.2"/><circle cx="148.1" cy="26.8" r="3.2" fill="#b03f2d"/><circle cx="61.3" cy="85.7" r="3.2"/><circle cx="61.3" cy="65.8" r="3.2"/><circle cx="61.3" cy="74.4" r="3.2"/></g>
+            <text x="10" y="18" font-size="12" font-weight="700" fill="#16233a">IV</text>
+            <text x="85" y="150" font-size="11" fill="#4a5668" text-anchor="middle">satu titik menentukan segalanya</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Keempatnya: x̄ = 9,0 · ȳ ≈ 7,50 · var(x) = 11 · var(y) ≈ 4,1 · r ≈ 0,816 · ŷ = 3 + 0,5x.
+      Pertanyaan kelas yang layak dijawab di UAS: <strong>mengapa kita masih perlu melihat data kalau sudah punya statistik ringkasan?</strong></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Dua tujuan visualisasi</h2>
+    <p class="muted narrow">Grafik untuk berpikir sendiri berbeda dengan grafik untuk meyakinkan orang lain.</p>
+    <div class="vs" style="margin-top:20px">
+      <div class="good" style="background:var(--blue-soft);border-color:#cfe0f1">
+        <h4 style="color:#17497f">Eksploratori — untuk diri sendiri dan tim</h4>
+        <ul>
+          <li>Pertanyaan: “Apa yang ada di data?”</li>
+          <li>Jumlah: banyak, cepat, kasar</li>
+          <li>Contoh: belasan gambar EDA di notebook</li>
+        </ul>
+      </div>
+      <div class="good" style="background:var(--purple-soft);border-color:#ded1f1">
+        <h4 style="color:#543a7e">Eksplanatori — untuk orang yang memutuskan</h4>
+        <ul>
+          <li>Pertanyaan: “Apa yang harus diketahui pembaca?”</li>
+          <li>Jumlah: sedikit, terkurasi, rapi</li>
+          <li>Contoh: satu gambar untuk komite rumah sakit</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note warn" style="margin-top:18px">
+      <span class="lbl">Kesalahan umum</span>
+      <p>Menyerahkan grafik eksploratori sebagai grafik eksplanatori: <em>“ini semua plot saya, silakan disimpulkan sendiri.”</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Bagian A · Visualisasi yang jujur dan efektif</p>
+    <h2>Atribut pra-atentif</h2>
+    <p class="muted narrow">Mata menangkap beberapa atribut <em>sebelum</em> perhatian sadar bekerja.
+    Coba hitung berapa angka 7 di kiri, lalu di kanan.</p>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4 style="margin-bottom:12px">Berapa angka 7?</h4>
+        <div style="font-family:var(--mono);font-size:1.02rem;line-height:1.9;letter-spacing:.32em;color:var(--ink)">
+          7 5 6 8 3 1 9 2 0 4<br>
+          2 8 3 9 4 7 1 6 5 0<br>
+          6 1 5 8 2 3 0 9 4 7<br>
+          3 9 0 6 5 2 8 1 7 4<br>
+          8 2 4 1 9 5 7 3 0 6
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="margin-bottom:12px">Sekarang?</h4>
+        <div style="font-family:var(--mono);font-size:1.02rem;line-height:1.9;letter-spacing:.32em;color:var(--ink-faint)">
+          <b style="color:var(--red)">7</b> 5 6 8 3 1 9 2 0 4<br>
+          2 8 3 9 4 <b style="color:var(--red)">7</b> 1 6 5 0<br>
+          6 1 5 8 2 3 0 9 4 <b style="color:var(--red)">7</b><br>
+          3 9 0 6 5 2 8 1 <b style="color:var(--red)">7</b> 4<br>
+          8 2 4 1 9 5 <b style="color:var(--red)">7</b> 3 0 6
+        </div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:16px">Atribut pra-atentif: <strong>warna · intensitas · ukuran · orientasi · posisi · bentuk · enclosure</strong>.
+    Inilah dasar dari saran “satu warna penekanan, sisanya abu-abu”.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Ketelitian encoding: Cleveland &amp; McGill (1984)</h2>
+    <p class="muted narrow">Urutan ini sering jadi soal. Posisi pada skala yang sama paling teliti; warna dan saturasi paling tidak teliti.</p>
+
+    <figure class="fig figbox">
+      <svg viewBox="0 0 760 270" role="img" aria-label="Tangga ketelitian encoding visual dari posisi sampai warna">
+        <g font-family="Inter, sans-serif">
+          <text x="10" y="20" font-size="11.5" font-weight="700" fill="#2b7a5b">LEBIH TELITI</text>
+          <text x="10" y="258" font-size="11.5" font-weight="700" fill="#b03f2d">KURANG TELITI</text>
+          <defs>
+            <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2b7a5b"/><stop offset="100%" stop-color="#b03f2d"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="30" width="5" height="212" rx="2.5" fill="url(#gr)"/>
+          <g font-size="14">
+            <text x="30" y="48" fill="#16233a" font-weight="600">1. Posisi pada skala yang sama</text>
+            <text x="30" y="78" fill="#16233a" font-weight="600">2. Posisi pada skala tak sejajar</text>
+            <text x="30" y="108" fill="#16233a" font-weight="600">3. Panjang</text>
+            <text x="30" y="138" fill="#16233a" font-weight="600">4. Sudut / kemiringan</text>
+            <text x="30" y="168" fill="#16233a" font-weight="600">5. Luas</text>
+            <text x="30" y="198" fill="#16233a" font-weight="600">6. Volume</text>
+            <text x="30" y="228" fill="#16233a" font-weight="600">7. Warna / saturasi</text>
+          </g>
+          <g transform="translate(430,30)">
+            <rect x="0" y="0" width="320" height="212" rx="10" fill="#fbfaf7" stroke="#e0dcd3"/>
+            <text x="16" y="26" font-size="12" font-weight="700" fill="#8a93a3">CONTOH: 357 BENIGN · 212 MALIGNANT</text>
+            <!-- pie (angle) -->
+            <g transform="translate(62,110)">
+              <circle r="42" fill="#e0dcd3"/>
+              <path d="M0 0 L0 -42 A42 42 0 0 1 24.6 34.0 Z" fill="#1f5b9e"/>
+              <text y="68" font-size="11" fill="#4a5668" text-anchor="middle">sudut</text>
+            </g>
+            <!-- bars (length) -->
+            <g transform="translate(140,70)">
+              <rect x="0" y="0" width="76" height="18" rx="3" fill="#1f5b9e"/>
+              <rect x="0" y="26" width="45" height="18" rx="3" fill="#b8860b"/>
+              <text x="0" y="68" font-size="11" fill="#4a5668">panjang</text>
+            </g>
+            <!-- single number (position/number) -->
+            <g transform="translate(240,96)">
+              <text font-size="30" font-weight="700" fill="#16233a">37%</text>
+              <text y="22" font-size="11" fill="#4a5668">malignant</text>
+            </g>
+            <text x="16" y="196" font-size="10.5" fill="#8a93a3">Untuk dua kategori, satu angka sering paling jelas.</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Implikasinya langsung: bandingkan nilai dengan <em>dot plot</em> atau <em>bar</em>, bukan dengan pie atau peta warna. Dan untuk dua kategori, kadang satu angka mengalahkan grafik apa pun.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Grammar of graphics</h2>
+    <p class="muted narrow">Berhenti bertanya “chart jenis apa”, mulai bertanya “<strong>variabel apa dipetakan ke channel apa</strong>”.
+    Bar chart dan pie chart hanya berbeda sistem koordinat.</p>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <table style="font-size:.92rem">
+          <tbody>
+            <tr><td class="nowrap"><strong>Data</strong></td><td>data FNA, 569 baris</td></tr>
+            <tr><td class="nowrap"><strong>Estetika</strong></td><td>x = concave_points_mean, warna = diagnosis</td></tr>
+            <tr><td class="nowrap"><strong>Geometri</strong></td><td>titik, garis, batang, kotak</td></tr>
+            <tr><td class="nowrap"><strong>Statistik</strong></td><td>binning, density, regresi</td></tr>
+            <tr><td class="nowrap"><strong>Skala</strong></td><td>linear, log, palet warna</td></tr>
+            <tr><td class="nowrap"><strong>Koordinat</strong></td><td>Kartesius, polar</td></tr>
+            <tr><td class="nowrap"><strong>Faset</strong></td><td>satu panel per kelompok</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h4>plotnine (Python)</h4>
+        <pre class="code" style="margin-bottom:0">(ggplot(df, aes(x='concave_points_mean',
+                fill='diagnosis'))
+ + geom_histogram(bins=30, alpha=0.6)
+ + facet_wrap('~ diagnosis')
+ + theme_minimal())</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Pilih grafik dari tugas pembaca</h2>
+    <p class="muted narrow">Mulai dari apa yang harus <em>dilakukan</em> pembaca dengan grafik itu.</p>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card"><span class="pill b">1</span><h4 style="margin-top:10px">Membandingkan nilai</h4><p class="muted" style="font-size:.9rem;margin:0">Dot plot / bar</p></div>
+      <div class="card"><span class="pill b">2</span><h4 style="margin-top:10px">Melihat distribusi</h4><p class="muted" style="font-size:.9rem;margin:0">Histogram / density</p></div>
+      <div class="card"><span class="pill b">3</span><h4 style="margin-top:10px">Distribusi antarkelompok</h4><p class="muted" style="font-size:.9rem;margin:0">Box / violin berdampingan</p></div>
+      <div class="card"><span class="pill b">4</span><h4 style="margin-top:10px">Hubungan dua variabel</h4><p class="muted" style="font-size:.9rem;margin:0">Scatter</p></div>
+      <div class="card"><span class="pill b">5</span><h4 style="margin-top:10px">Perubahan terhadap waktu</h4><p class="muted" style="font-size:.9rem;margin:0">Line</p></div>
+      <div class="card"><span class="pill b">6</span><h4 style="margin-top:10px">Komposisi</h4><p class="muted" style="font-size:.9rem;margin:0">Stacked bar</p></div>
+      <div class="card"><span class="pill b">7</span><h4 style="margin-top:10px">Matriks hubungan</h4><p class="muted" style="font-size:.9rem;margin:0">Heatmap terklaster</p></div>
+      <div class="card" style="background:var(--red-soft);border-color:#f2d2cb"><span class="pill r">Hindari</span><p class="muted" style="font-size:.9rem;margin:10px 0 0">Pie &gt; 3 kategori · efek 3D · sumbu ganda · palet pelangi</p></div>
+    </div>
+
+    <h3 style="margin-top:34px">Grafik untuk hasil model</h3>
+    <p class="muted">Setiap pertanyaan evaluasi punya grafiknya sendiri — ini jembatan langsung ke modul 3.</p>
+    <div class="tablewrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Pertanyaan evaluasi</th><th>Grafiknya</th></tr></thead>
+        <tbody>
+          <tr><td>Seberapa baik membedakan kelas?</td><td>ROC, Precision–Recall</td></tr>
+          <tr><td>Probabilitasnya bisa dipercaya?</td><td>Kurva kalibrasi + histogram</td></tr>
+          <tr><td>Di ambang berapa memutuskan?</td><td>Metrik vs ambang (out-of-fold)</td></tr>
+          <tr><td>Seberapa pasti hasilnya?</td><td>Estimasi + CI bootstrap</td></tr>
+          <tr><td>Fitur apa yang berpengaruh?</td><td>SHAP beeswarm</td></tr>
+          <tr><td>Kesalahan apa yang dibuat?</td><td>Confusion matrix, hitungan absolut</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Warna: jenis skala ditentukan jenis data, bukan selera</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card">
+        <h4>Sekuensial</h4>
+        <p class="muted" style="font-size:.92rem">Nilai rendah → tinggi. Contoh: viridis, Blues.</p>
+        <div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:10px">
+          <i style="flex:1;background:#440154"></i><i style="flex:1;background:#3b528b"></i><i style="flex:1;background:#21918c"></i><i style="flex:1;background:#5ec962"></i><i style="flex:1;background:#fde725"></i>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Divergen</h4>
+        <p class="muted" style="font-size:.92rem">Ada titik tengah bermakna (0, korelasi). Contoh: RdBu, coolwarm.</p>
+        <div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:10px">
+          <i style="flex:1;background:#b2182b"></i><i style="flex:1;background:#ef8a62"></i><i style="flex:1;background:#f7f7f7"></i><i style="flex:1;background:#67a9cf"></i><i style="flex:1;background:#2166ac"></i>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Kualitatif</h4>
+        <p class="muted" style="font-size:.92rem">Kategori tanpa urutan. Contoh: Okabe–Ito, Set2.</p>
+        <div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:10px;gap:3px">
+          <i style="flex:1;background:#0072B2;border-radius:4px"></i><i style="flex:1;background:#E69F00;border-radius:4px"></i><i style="flex:1;background:#009E73;border-radius:4px"></i><i style="flex:1;background:#CC79A7;border-radius:4px"></i><i style="flex:1;background:#56B4E9;border-radius:4px"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="note warn" style="margin-top:18px">
+      <span class="lbl">Hindari palet pelangi (jet)</span>
+      <p>Menciptakan batas palsu yang tidak ada di data dan tidak terbaca oleh pembaca buta warna (Crameri dkk., 2020).</p>
+    </div>
+
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><h4>1 · Bukan satu-satunya pembeda</h4><p class="muted" style="font-size:.92rem">Merah–hijau sulit dibedakan sebagian pembaca; tambahkan bentuk, label langsung, atau pola.</p></div>
+      <div class="card"><h4>2 · Seragam persepsi</h4><p class="muted" style="font-size:.92rem">viridis dan cividis tetap berurutan saat dicetak hitam-putih.</p></div>
+      <div class="card"><h4>3 · Konsisten</h4><p class="muted" style="font-size:.92rem">Satu kategori, satu warna, di seluruh laporan. Uji cepat dengan simulator buta warna (Coblis atau emulasi di Chrome DevTools).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Decluttering: rasio data-ink</h2>
+    <p class="muted narrow">Ukurannya satu pertanyaan: <strong>apakah elemen ini membantu pembaca menjalankan tugasnya?</strong></p>
+    <div class="vs" style="margin-top:20px">
+      <div class="bad">
+        <h4>✗ Biasanya bisa dihapus</h4>
+        <ul>
+          <li>Border dan latar abu-abu</li>
+          <li>Gridline tebal</li>
+          <li>Efek 3D dan bayangan</li>
+          <li>Legenda jauh dari data</li>
+          <li>Label sumbu miring</li>
+          <li>Desimal berlebih</li>
+          <li>Judul yang mengulang nama sumbu</li>
+        </ul>
+      </div>
+      <div class="good">
+        <h4>✓ Biasanya membantu</h4>
+        <ul>
+          <li>Label langsung di ujung garis</li>
+          <li>Gridline tipis bila nilai perlu dibaca</li>
+          <li>Anotasi pada titik penting</li>
+          <li>Satu warna penekanan, sisanya abu-abu</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">Judul yang menyatakan temuan</h3>
+    <p class="muted">Untuk grafik eksplanatori, judul adalah <em>kesimpulan</em>, bukan label.</p>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card" style="background:var(--red-soft);border-color:#f2d2cb">
+        <span class="pill r">Judul deskriptif</span>
+        <p style="font-family:var(--serif);font-size:1.1rem;margin:12px 0 0">“Pengaruh ambang keputusan terhadap metrik”</p>
+      </div>
+      <div class="card" style="background:var(--green-soft);border-color:#c9e4d8">
+        <span class="pill g">Judul temuan</span>
+        <p style="font-family:var(--serif);font-size:1.1rem;margin:12px 0 0">“Menurunkan ambang ke 0,16 menjaga recall tertinggi dengan presisi yang masih tinggi”</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:.92rem">Presentasi atau laporan: judul temuan + anotasi. Paper ilmiah: temuan diletakkan di <em>caption</em>.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Lima pola yang menyesatkan</h2>
+    <p class="muted narrow">Benar secara angka, salah secara kesan.</p>
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Pola</th><th>Mengapa menyesatkan</th><th>Perbaikan</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>Sumbu y terpotong (bar)</strong></td><td>Panjang batang tak lagi sebanding dengan nilai</td><td>Bar dari 0; selisih kecil → dot plot</td></tr>
+          <tr><td class="nowrap"><strong>Sumbu ganda</strong></td><td>Kemiringan dua garis bisa diatur sesuka hati</td><td>Dua panel atau indeks bersama</td></tr>
+          <tr><td class="nowrap"><strong>Efek 3D, pie berlapis</strong></td><td>Perspektif mendistorsi luas dan sudut</td><td>Bar 2D</td></tr>
+          <tr><td class="nowrap"><strong>Memilih rentang/subset</strong></td><td>Tren hasil cherry picking</td><td>Konteks penuh, sorot bagian yang dibahas</td></tr>
+          <tr><td class="nowrap"><strong>Luas/ikon untuk nilai 1D</strong></td><td>Ikon 2× tinggi tampak 4× luas</td><td>Panjang atau posisi</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:.92rem">Catatan penting: sumbu yang <strong>tidak</strong> dimulai dari nol boleh untuk line chart dan dot plot, asalkan jelas. Yang terlarang adalah bar terpotong.</p>
+
+    <h3 style="margin-top:34px">Coba sendiri: sumbu yang terpotong</h3>
+    <p class="muted">Geser titik awal sumbu y, dan perhatikan bagaimana kesan “B dua kali lebih baik” muncul tanpa satu angka pun berubah.</p>
+    <div class="figbox" style="margin-top:16px">
+      <div style="display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap">
+        <svg id="trunc" viewBox="0 0 320 230" style="flex:1;min-width:260px;max-width:380px" role="img" aria-label="Bar chart dengan titik awal sumbu y yang dapat diubah">
+          <g font-family="Inter, sans-serif">
+            <line x1="46" y1="190" x2="300" y2="190" stroke="#c9c4b8" stroke-width="1.5"/>
+            <line x1="46" y1="20" x2="46" y2="190" stroke="#c9c4b8" stroke-width="1.5"/>
+            <rect id="barA" x="86" y="60" width="64" height="130" rx="4" fill="#c9c4b8"/>
+            <rect id="barB" x="186" y="40" width="64" height="150" rx="4" fill="#1f5b9e"/>
+            <text x="118" y="208" font-size="12" fill="#4a5668" text-anchor="middle">Model A</text>
+            <text x="218" y="208" font-size="12" fill="#4a5668" text-anchor="middle">Model B</text>
+            <text x="118" y="14" id="labA" font-size="12" font-weight="700" fill="#4a5668" text-anchor="middle">0,82</text>
+            <text x="218" y="14" id="labB" font-size="12" font-weight="700" fill="#1f5b9e" text-anchor="middle">0,86</text>
+            <text id="axLo" x="40" y="194" font-size="11" fill="#8a93a3" text-anchor="end">0,00</text>
+            <text x="40" y="26" font-size="11" fill="#8a93a3" text-anchor="end">0,90</text>
+          </g>
+        </svg>
+        <div style="flex:1;min-width:230px">
+          <label for="rng" style="font-size:.86rem;font-weight:650;display:block;margin-bottom:8px">Titik awal sumbu y: <span id="rngval" style="font-family:var(--mono)">0,00</span></label>
+          <input id="rng" type="range" min="0" max="80" value="0" style="width:100%;accent-color:var(--gold)">
+          <p id="verdict" class="muted" style="font-size:.92rem;margin-top:14px">Dari nol: selisih 0,82 vs 0,86 terlihat kecil — dan memang kecil.</p>
+        </div>
+      </div>
+      <p class="faint" style="font-size:.84rem;margin:14px 0 0">Data ilustrasi. Untuk selisih kecil yang tetap penting, pakai <strong>dot plot + interval kepercayaan</strong>, bukan bar terpotong.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Angka tunggal menyembunyikan ketidakpastian</h2>
+    <p class="muted narrow">Recall 0,952 terdengar pasti. Sebenarnya tidak.</p>
+
+    <figure class="fig figbox">
+      <svg viewBox="0 0 760 170" role="img" aria-label="Interval kepercayaan bootstrap untuk recall 0,952">
+        <g font-family="Inter, sans-serif">
+          <text x="10" y="30" font-size="34" font-weight="700" fill="#16233a" font-family="Iowan Old Style, Georgia, serif">0,952</text>
+          <text x="10" y="52" font-size="12" fill="#8a93a3">recall data uji</text>
+
+          <line x1="200" y1="78" x2="730" y2="78" stroke="#c9c4b8" stroke-width="1.5"/>
+          <g font-size="11" fill="#8a93a3">
+            <text x="200" y="98" text-anchor="middle">0,80</text>
+            <text x="332" y="98" text-anchor="middle">0,85</text>
+            <text x="465" y="98" text-anchor="middle">0,90</text>
+            <text x="597" y="98" text-anchor="middle">0,95</text>
+            <text x="730" y="98" text-anchor="middle">1,00</text>
+          </g>
+          <rect x="398" y="62" width="332" height="14" rx="7" fill="#fdf4dd" stroke="#efdfae"/>
+          <line x1="398" y1="56" x2="398" y2="82" stroke="#b8860b" stroke-width="2"/>
+          <line x1="730" y1="56" x2="730" y2="82" stroke="#b8860b" stroke-width="2"/>
+          <circle cx="602" cy="69" r="6" fill="#16233a"/>
+          <text x="398" y="126" font-size="12" fill="#7a5a06">CI bootstrap 95%: 0,875 – 1,000</text>
+          <text x="10" y="126" font-size="12" fill="#8e3123" font-weight="600">Hanya 42 kasus ganas →</text>
+          <text x="10" y="144" font-size="12" fill="#8e3123">satu kasus terlewat menggeser</text>
+          <text x="10" y="162" font-size="12" fill="#8e3123">recall ±2,4 poin persen</text>
+        </g>
+      </svg>
+      <figcaption>Empat cara menampilkan ketidakpastian: <strong>error bar</strong> (sebutkan CI atau SD) · <strong>strip plot</strong> (semua fold terlihat) · <strong>density band</strong> (gradasi keyakinan) · <strong>quantile dot plot</strong> (frekuensi yang bisa dihitung). Hullman (2020): penulis sering menghindarinya karena takut terlihat kurang meyakinkan.</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card" style="background:var(--red-soft);border-color:#f2d2cb">
+        <span class="pill r">Sebelum — tabel tiga desimal</span>
+        <table style="font-size:.88rem;margin-top:12px">
+          <tbody>
+            <tr><td>DNN + RF (paper)</td><td class="nowrap">0,961</td></tr>
+            <tr><td>Logistic Regression</td><td class="nowrap">0,959</td></tr>
+            <tr><td>SVM (RBF)</td><td class="nowrap">0,953</td></tr>
+            <tr><td>DNN (MLP)</td><td class="nowrap">0,949</td></tr>
+            <tr><td>Stacking</td><td class="nowrap">0,947</td></tr>
+            <tr><td>KNN</td><td class="nowrap">0,943</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.9rem;margin:12px 0 0;color:#8e3123">Tiga desimal tanpa variasi memberi kesan ada pemenang.</p>
+      </div>
+      <div class="card" style="background:var(--green-soft);border-color:#c9e4d8">
+        <span class="pill g">Sesudah — rata-rata ± SD 15 fold</span>
+        <p style="font-size:.93rem;margin:12px 0 0">Dot plot dengan error bar: begitu variasi antar-fold ditampilkan, interval keenam model saling tumpang-tindih,
+        dan pertanyaannya berubah dari “siapa menang” menjadi <strong>“apakah perbedaannya cukup besar untuk berarti”</strong>.</p>
+        <p style="font-size:.93rem;margin:12px 0 0">Sambungkan dengan modul 3: lanjutkan dengan uji statistik yang sesuai, bukan sekadar mengurutkan angka.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Gambar untuk paper ilmiah</h2>
+    <p class="muted narrow">Sepuluh aturan Rougier, Droettboom &amp; Bourne (2014).</p>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4>Sepuluh aturan</h4>
+        <p class="muted" style="font-size:.92rem">1 Kenali audiens · 2 Kenali pesan · 3 Sesuaikan dengan medium · 4 Caption yang lengkap ·
+        5 Jangan percaya default · 6 Gunakan warna secara efektif · 7 Jangan menyesatkan pembaca · 8 Hindari chartjunk ·
+        9 Pesan di atas keindahan · 10 Pilih alat yang tepat</p>
+      </div>
+      <div class="card">
+        <h4>Praktis untuk tesis</h4>
+        <p class="muted" style="font-size:.92rem">Ukuran font gambar ≈ font teks setelah diperkecil · vektor (PDF/SVG) untuk grafik garis ·
+        raster ≥ 300 dpi · satu gaya untuk semua gambar · kode gambar disimpan bersama data.</p>
+        <p style="font-size:.92rem;margin:10px 0 0"><strong>Gambar yang bisa dibuat ulang menyelamatkan Anda saat reviewer meminta revisi.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BAGIAN B ================= -->
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Bagian B · Data storytelling</p>
+    <h2>Analisis yang benar, presentasi yang gagal</h2>
+    <div class="card" style="margin-top:20px;background:var(--red-soft);border-color:#f2d2cb">
+      <p style="font-size:.95rem;margin:0 0 10px"><strong>Skenario:</strong> rapat komite rumah sakit. Slide 1 dari 25 — EDA, perbandingan model, ROC, SHAP.</p>
+      <p style="font-family:var(--serif);font-size:1.2rem;margin:0 0 12px">Direktur rumah sakit: “Jadi, kita perlu memakai sistem ini atau tidak?”</p>
+      <p style="font-size:.93rem;margin:0"><strong>Apa yang salah:</strong> tidak ada pesan utama · tidak ada keputusan yang diminta · audiens dibiarkan menyimpulkan sendiri.</p>
+    </div>
+
+    <h3 style="margin-top:34px">Tiga unsur yang tidak cukup sendirian</h3>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><h4>Data</h4><p class="muted" style="font-size:.92rem;margin:0">memberi bukti</p></div>
+      <div class="card"><h4>Visual</h4><p class="muted" style="font-size:.92rem;margin:0">membuat bukti terlihat</p></div>
+      <div class="card"><h4>Narasi</h4><p class="muted" style="font-size:.92rem;margin:0">memberi makna dan arah</p></div>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:.92rem">Dykes (2019). Spektrum <em>narrative visualization</em> (Segel &amp; Heer, 2010) membentang dari
+    <strong>author-driven</strong> (presentasi, laporan) sampai <strong>reader-driven</strong> (dashboard, eksplorasi).</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Mulai dari audiens</h2>
+    <p class="muted narrow">Tiga pertanyaan sebelum membuat satu grafik pun (Knaflic, 2015):
+    <strong>siapa audiensnya dan apa yang sudah mereka ketahui · apa yang harus mereka ketahui atau lakukan setelah ini · bagaimana data membantu menyampaikan itu.</strong></p>
+
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Audiens</th><th>Peduli pada</th><th>Bahasa yang dipakai</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>Ahli patologi</strong></td><td>Kasus yang terlewat; kapan boleh percaya model</td><td>Sensitivitas, kasus FN konkret, zona abu-abu</td></tr>
+          <tr><td class="nowrap"><strong>Manajemen RS</strong></td><td>Biaya, beban kerja, risiko hukum</td><td>Biopsi tambahan per 100 pasien, waktu, risiko</td></tr>
+          <tr><td class="nowrap"><strong>Reviewer jurnal</strong></td><td>Validitas dan kebaruan</td><td>CI, protokol evaluasi, pembanding, keterbatasan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">Big idea: satu kalimat</h3>
+    <div class="card" style="margin-top:14px;background:var(--gold-soft);border-color:#efdfae">
+      <p style="font-family:var(--serif);font-size:1.16rem;line-height:1.5;margin:0 0 16px">“Model ini dapat menjadi second opinion yang menangkap 95 dari 100 kasus ganas dengan sekitar 4 pemeriksaan tidak perlu per 100 pasien jinak, sehingga layak diuji secara <em>silent</em> selama tiga bulan sebelum dipakai.”</p>
+      <div class="grid g4">
+        <div><strong style="font-size:.84rem">Sudut pandang</strong><p class="muted" style="font-size:.88rem;margin:4px 0 0">“layak diuji”</p></div>
+        <div><strong style="font-size:.84rem">Taruhan</strong><p class="muted" style="font-size:.88rem;margin:4px 0 0">95 dari 100 kasus ganas</p></div>
+        <div><strong style="font-size:.84rem">Biaya</strong><p class="muted" style="font-size:.88rem;margin:4px 0 0">4 pemeriksaan tidak perlu per 100</p></div>
+        <div><strong style="font-size:.84rem">Ajakan</strong><p class="muted" style="font-size:.88rem;margin:4px 0 0">silent deployment 3 bulan</p></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:.93rem"><strong>Uji cerita 3 menit:</strong> bisakah disampaikan tanpa slide? Bila tidak, pesannya belum jelas.</p>
+
+    <h3 style="margin-top:34px">Struktur cerita</h3>
+    <div class="steps" style="margin-top:14px">
+      <div class="step"><span class="sn"></span><div><h4>Konteks</h4><p>Hasil FNA terus bertambah; pembacaannya bergantung pada sedikit ahli patologi.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Masalah</h4><p>Beban kerja tinggi; kasus ganas yang terlewat mahal bagi pasien.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Resolusi</h4><p>Model second opinion: 40 dari 42 kasus ganas tertangkap di data uji.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Ajakan bertindak</h4><p>Setujui silent deployment 3 bulan dengan monitoring.</p></div></div>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:.92rem">Padanannya: <strong>Situation–Complication–Resolution</strong> dan prinsip piramida Minto di dunia bisnis (kesimpulan di depan untuk eksekutif); <strong>IMRaD</strong> di paper ilmiah, dengan Figure 1 yang menyampaikan big idea.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Corong grafik: dari eksplorasi ke penjelasan</h2>
+    <figure class="fig figbox">
+      <svg viewBox="0 0 700 220" role="img" aria-label="Corong dari 20 grafik eksploratori menjadi satu grafik utama">
+        <g font-family="Inter, sans-serif">
+          <rect x="60" y="20" width="580" height="38" rx="8" fill="#e8f0f9" stroke="#cfe0f1"/>
+          <text x="350" y="44" font-size="13.5" fill="#17497f" text-anchor="middle" font-weight="600">±20 grafik eksploratori di notebook</text>
+          <rect x="140" y="68" width="420" height="38" rx="8" fill="#e4f2ec" stroke="#c9e4d8"/>
+          <text x="350" y="92" font-size="13.5" fill="#1d6147" text-anchor="middle" font-weight="600">8 relevan untuk pertanyaan</text>
+          <rect x="220" y="116" width="260" height="38" rx="8" fill="#fdf4dd" stroke="#efdfae"/>
+          <text x="350" y="140" font-size="13.5" fill="#7a5a06" text-anchor="middle" font-weight="600">3 mendukung big idea</text>
+          <rect x="285" y="164" width="130" height="40" rx="8" fill="#16233a"/>
+          <text x="350" y="189" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">1 grafik utama</text>
+        </g>
+      </svg>
+      <figcaption>Sebagian besar grafik yang Anda buat tidak masuk ke presentasi — dan itu wajar.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Menerjemahkan metrik ke bahasa keputusan</h2>
+    <p class="muted narrow">114 pasien uji pada ambang 0,16, satu ikon = satu pasien.
+    Gigerenzer &amp; Hoffrage (1995): <strong>frekuensi alami</strong> jauh lebih mudah dipahami daripada probabilitas kondisional.</p>
+
+    <div class="figbox" style="margin-top:20px">
+      <div class="grid g2" style="gap:24px">
+        <div>
+          <div class="icons" id="icons"></div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:.84rem">
+            <span><i style="display:inline-block;width:11px;height:13px;border-radius:3px;background:#2b7a5b;vertical-align:-2px"></i> 40 ganas terdeteksi</span>
+            <span><i style="display:inline-block;width:11px;height:13px;border-radius:3px;background:#b03f2d;vertical-align:-2px"></i> 2 ganas terlewat</span>
+            <span><i style="display:inline-block;width:11px;height:13px;border-radius:3px;background:#b8860b;vertical-align:-2px"></i> 3 pemeriksaan tidak perlu</span>
+            <span><i style="display:inline-block;width:11px;height:13px;border-radius:3px;background:#d8d4ca;vertical-align:-2px"></i> 69 jinak benar</span>
+          </div>
+        </div>
+        <div>
+          <h4>Untuk patolog dan manajemen</h4>
+          <p class="muted" style="font-size:.95rem">Dari 42 pasien kanker, <strong>40 terdeteksi, 2 terlewat</strong>.<br>
+          Dari 72 pasien jinak, <strong>3 menjalani pemeriksaan yang ternyata tidak perlu</strong>.</p>
+          <div class="note warn" style="margin-top:14px">
+            <span class="lbl">Syarat yang wajib disebut</span>
+            <p style="font-size:.92rem">Angka ini berlaku pada prevalensi data uji (37%). Pada populasi skrining, proporsi positif palsu jauh lebih besar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Dashboard vs cerita</h2>
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th></th><th>Dashboard</th><th>Cerita / presentasi</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>Tujuan</strong></td><td>Memantau; pertanyaan berulang</td><td>Satu temuan, satu keputusan</td></tr>
+          <tr><td class="nowrap"><strong>Alur</strong></td><td>Reader-driven</td><td>Author-driven</td></tr>
+          <tr><td class="nowrap"><strong>Dibaca</strong></td><td>Berkala, sekilas</td><td>Sekali, utuh</td></tr>
+          <tr><td class="nowrap"><strong>Contoh kasus kita</strong></td><td>Monitoring model: PSI, recall bulanan</td><td>Presentasi izin silent deployment ke komite</td></tr>
+          <tr><td class="nowrap"><strong>Alat</strong></td><td>Power BI, Tableau, Looker Studio, Metabase</td><td>Slide, one-pager, notebook</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:.92rem">Prinsip dashboard (Few, 2006): <strong>satu layar · indikator utama di kiri atas · setiap angka punya pembanding.</strong></p>
+
+    <div class="note" style="margin-top:20px">
+      <span class="lbl">Etika storytelling</span>
+      <p>Cerita yang kuat memilih apa yang ditampilkan; pemilihan bisa berubah menjadi manipulasi. Tiga pengaman:
+      <strong>tampilkan keterbatasan</strong> (satu institusi, data uji kecil, belum validasi eksternal) ·
+      <strong>sebut kegagalan</strong> (dua kasus ganas yang terlewat disebut) ·
+      <strong>asosiasi ≠ kausalitas</strong> (SHAP bukan efek kausal).
+      Uji terakhir: <em>apakah orang yang tidak setuju dengan kesimpulan Anda akan menganggap grafik Anda adil?</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>Rangkuman modul 4</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4>Bagian A — visualisasi</h4>
+        <p class="muted" style="font-size:.92rem">1 Pilih encoding dari tugas pembaca; posisi pada skala sama paling teliti ·
+        2 Warna adalah anggaran perhatian; skala yang sesuai dan aman buta warna ·
+        3 Hapus yang tidak menambah informasi; judul menyatakan temuan ·
+        4 Perhatikan sumbu, skala, dan konteks ·
+        5 Tampilkan ketidakpastian, bukan hanya angka tunggal.</p>
+      </div>
+      <div class="card">
+        <h4>Bagian B — storytelling</h4>
+        <p class="muted" style="font-size:.92rem">1 Mulai dari audiens dan keputusan, bukan dari grafik ·
+        2 Rumuskan big idea dalam satu kalimat; uji dengan cerita 3 menit ·
+        3 Struktur: konteks → masalah → resolusi → ajakan bertindak ·
+        4 Terjemahkan metrik ke frekuensi alami dan konsekuensi ·
+        5 Cerita yang baik tetap jujur tentang keterbatasan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <p class="eyebrow">Cek pemahaman</p>
+    <h2>Enam soal modul 4</h2>
+    <div id="kuis4" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="pagenav">
+    <a href="03-evaluasi-model.html"><span class="dir">Sebelumnya</span><div class="t">3 · Evaluasi &amp; perbandingan</div></a>
+    <a class="next" href="05-deployment-mlops.html"><span class="dir">Modul berikutnya</span><div class="t">5 · Deployment &amp; monitoring</div></a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="ft"><div class="wrap"><p>Modul 4 — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial UGM.</p></div></footer>
+
+<script src="assets/sd.js"></script>
+<script>
+/* --- ikon array frekuensi alami --- */
+(function () {
+  var box = document.getElementById('icons');
+  if (!box) return;
+  var plan = [[40, '#2b7a5b'], [2, '#b03f2d'], [3, '#b8860b'], [69, '#d8d4ca']];
+  var html = '';
+  plan.forEach(function (p) {
+    for (var i = 0; i < p[0]; i++) html += '<i style="background:' + p[1] + '"></i>';
+  });
+  box.innerHTML = html;
+})();
+
+/* --- demo sumbu terpotong --- */
+(function () {
+  var rng = document.getElementById('rng');
+  if (!rng) return;
+  var A = 0.82, B = 0.86, TOP = 0.90;
+  var barA = document.getElementById('barA'), barB = document.getElementById('barB');
+  var val = document.getElementById('rngval'), verdict = document.getElementById('verdict');
+  var lo0 = document.getElementById('axLo');
+  function draw() {
+    var lo = +rng.value / 100;                 // 0 .. 0.80
+    var y0 = 190, y1 = 20, span = TOP - lo;
+    function h(v) { return Math.max(2, (v - lo) / span * (y0 - y1)); }
+    var hA = h(A), hB = h(B);
+    barA.setAttribute('y', y0 - hA); barA.setAttribute('height', hA);
+    barB.setAttribute('y', y0 - hB); barB.setAttribute('height', hB);
+    val.textContent = lo.toFixed(2).replace('.', ',');
+    lo0.textContent = lo.toFixed(2).replace('.', ',');
+    var ratio = hB / hA;
+    if (lo < 0.2) {
+      verdict.innerHTML = 'Dari nol: selisih 0,82 vs 0,86 terlihat kecil — dan memang kecil.';
+      verdict.style.color = 'var(--ink-soft)';
+    } else if (ratio < 1.6) {
+      verdict.innerHTML = 'Batang B kini tampak <strong>' + ratio.toFixed(1).replace('.', ',') + '×</strong> batang A. Angkanya belum berubah sama sekali.';
+      verdict.style.color = 'var(--ink-soft)';
+    } else {
+      verdict.innerHTML = 'Batang B tampak <strong>' + ratio.toFixed(1).replace('.', ',') + '×</strong> batang A, padahal selisih sebenarnya hanya 0,04. Inilah sumbu terpotong — panjang batang berhenti sebanding dengan nilai.';
+      verdict.style.color = '#8e3123';
+    }
+  }
+  rng.addEventListener('input', draw);
+  draw();
+})();
+
+SD.quiz('#kuis4', [
+  {
+    q: 'Apa pelajaran utama kuartet Anscombe untuk praktik analisis data?',
+    opts: [
+      'Statistik ringkasan selalu lebih akurat daripada grafik',
+      'Dataset dengan statistik ringkasan yang hampir identik bisa punya bentuk yang sama sekali berbeda, jadi data harus dilihat',
+      'Korelasi 0,816 menandakan hubungan yang kuat',
+      'Regresi linear tidak boleh dipakai pada data kecil'
+    ],
+    a: 1,
+    e: 'Keempat dataset punya rata-rata, varians, korelasi, dan garis regresi yang hampir sama, tetapi satu linear wajar, satu melengkung, dan dua lainnya dikendalikan oleh satu pencilan. Statistik ringkasan tidak menggantikan melihat data.'
+  },
+  {
+    q: 'Menurut Cleveland &amp; McGill, encoding mana yang paling teliti dibaca mata?',
+    opts: ['Luas', 'Warna / saturasi', 'Posisi pada skala yang sama', 'Sudut'],
+    a: 2,
+    e: 'Urutannya: posisi pada skala sama → posisi pada skala tak sejajar → panjang → sudut/kemiringan → luas → volume → warna/saturasi. Karena itu dot plot dan bar mengalahkan pie dan heatmap untuk membandingkan nilai secara presisi.'
+  },
+  {
+    q: 'Grafik batang dengan sumbu y dimulai dari 0,80 membuat Model B tampak dua kali lebih baik daripada Model A. Apa perbaikannya?',
+    opts: [
+      'Tambahkan efek 3D agar selisih lebih jelas',
+      'Mulai bar dari nol; bila selisih kecil tetapi penting, gunakan dot plot dengan interval kepercayaan',
+      'Ganti ke pie chart',
+      'Gunakan sumbu ganda'
+    ],
+    a: 1,
+    e: 'Pada bar chart, panjang batang adalah encoding nilainya — memotong sumbu memutus kesebandingan itu. Sumbu tidak dari nol masih boleh untuk line chart dan dot plot asalkan jelas. Untuk selisih kecil, dot plot + CI sekaligus menampilkan ketidakpastiannya.'
+  },
+  {
+    q: 'Mengapa palet pelangi (jet) tidak dianjurkan?',
+    opts: [
+      'Terlalu mencolok untuk presentasi formal',
+      'Menciptakan batas palsu yang tidak ada di data dan tidak terbaca pembaca buta warna',
+      'Hanya tersedia di matplotlib versi lama',
+      'Tidak bisa dicetak berwarna'
+    ],
+    a: 1,
+    e: 'Jet tidak seragam secara persepsi: perubahan nilai yang sama terlihat sebagai lompatan yang berbeda, sehingga memunculkan struktur semu (Crameri dkk., 2020). Gunakan viridis atau cividis yang tetap berurutan bahkan saat dicetak hitam-putih.'
+  },
+  {
+    q: 'Untuk audiens manajemen rumah sakit, bentuk penyajian mana yang paling tepat?',
+    opts: [
+      'Tabel ROC-AUC enam model dengan tiga desimal',
+      'SHAP beeswarm lengkap untuk 30 fitur',
+      '“Dari 72 pasien jinak, 3 menjalani pemeriksaan yang ternyata tidak perlu” — frekuensi alami beserta konsekuensi biaya',
+      'Kurva kalibrasi dengan Brier score'
+    ],
+    a: 2,
+    e: 'Manajemen peduli pada biaya, beban kerja, dan risiko. Frekuensi alami (Gigerenzer &amp; Hoffrage, 1995) menerjemahkan metrik menjadi konsekuensi yang bisa ditindaklanjuti. Kurva kalibrasi dan SHAP tetap penting — tetapi untuk audiens lain.'
+  },
+  {
+    q: 'Judul mana yang sesuai untuk grafik eksplanatori?',
+    opts: [
+      '“Pengaruh ambang keputusan terhadap metrik”',
+      '“Grafik 4.2: metrik vs ambang”',
+      '“Menurunkan ambang ke 0,16 menjaga recall tertinggi dengan presisi yang masih tinggi”',
+      '“Hasil eksperimen”'
+    ],
+    a: 2,
+    e: 'Untuk grafik eksplanatori, judul adalah kesimpulan, bukan label sumbu yang diulang. Di presentasi dan laporan: judul temuan + anotasi pada titik penting. Di paper ilmiah, temuan itu diletakkan di caption.'
+  }
+], { judul: 'Modul 4 — visualisasi &amp; storytelling' });
+</script>
+</body>
+</html>

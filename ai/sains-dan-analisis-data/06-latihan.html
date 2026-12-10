@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Latihan — Persiapan UAS Sains dan Analisis Data</title>
+<link rel="stylesheet" href="assets/sd.css">
+</head>
+<body data-page="m6">
+
+<header class="topbar">
+  <div class="inner">
+    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <nav>
+      <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
+      <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
+      <a href="03-evaluasi-model.html" data-for="m3">3 · Evaluasi</a>
+      <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
+      <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
+      <a href="06-latihan.html" data-for="m6">Latihan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap hero">
+  <span class="badge">Latihan · semua CPMK</span>
+  <h1>Ruang latihan</h1>
+  <p class="lede">Kerjakan setelah kelima modul dibaca, dan sebaiknya <strong>tanpa membuka modul</strong>.
+  Yang salah bukan masalah — catat nomornya, baca ulang bagian itu saja, lalu ulangi kuisnya.</p>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <p class="eyebrow">Bagian 1</p>
+    <h2>Kuis campuran — 30 soal</h2>
+    <p class="muted">Urutan soal diacak setiap kali diulang, jadi mengulang bukan sekadar menghafal posisi jawaban.</p>
+    <div id="kuisbesar" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Bagian 2</p>
+    <h2>Flashcard — 28 kartu</h2>
+    <p class="muted narrow">Klik kartu untuk membalik. Cara memakainya: baca pertanyaannya, <strong>jawab dalam hati sampai selesai</strong>,
+    baru balik. Membalik terlalu cepat membuat kartu terasa mudah padahal belum tersimpan.</p>
+
+    <div class="flipgrid" style="margin-top:24px">
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Enam jenis pertanyaan analitis, urut?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Deskriptif · Eksploratif · Inferensial · Prediktif · Kausal · Preskriptif. <strong>Leek &amp; Peng juga menyebut mekanistik.</strong></div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Ukuran keberhasilan pertanyaan <em>prediktif</em>?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Kinerja di luar sampel dan kalibrasi</strong> — bukan goodness-of-fit, bukan p-value.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Dua budaya pemodelan Breiman (2001)?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Data modeling</strong> (statistik): model stokastik, estimasi parameter, validasi goodness-of-fit.<br><strong>Algorithmic modeling</strong> (ML): kotak hitam, akurasi prediksi, validasi di data baru.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Kalimat Shmueli (2010)?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Menjelaskan ≠ memprediksi.</strong> Variabel signifikan belum tentu prediktor baik (Lo dkk., 2015).</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Delapan dimensi taksonomi ML?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Learning Paradigm · Learning Task · Model Family · Learning Strategy · Model Capacity · Ensemble Strategy · Generalization Strategy · <strong>Prediction Properties</strong></div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Tiga lapisan membaca delapan dimensi?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Masalah</strong> (1, 2) → <strong>Model</strong> (3, 5, 6 + generative/discriminative) → <strong>Proses</strong> (4, 7, 8).</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Random Forest masuk dimensi apa saja?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Supervised · Bagging · Tree-based · <strong>Nonparametrik</strong> · Discriminative (untuk klasifikasi).</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">MLP: parametrik atau nonparametrik?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Parametrik.</strong> Jumlah bobot ditentukan arsitektur, bukan oleh banyaknya data — walau modelnya sangat kompleks.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Generative vs discriminative?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Generative memodelkan <strong>P(x, y)</strong> (Naive Bayes, LDA, GMM, VAE); discriminative memodelkan <strong>P(y | x)</strong> (LR, SVM, RF, boosting, MLP).</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Bagging menurunkan apa, boosting menurunkan apa?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Bagging → <strong>variance</strong> (pohon paralel). Boosting → <strong>bias</strong> (pohon berurutan memperbaiki kesalahan sebelumnya).</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Stacking memakai prediksi apa?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Prediksi <strong>out-of-fold</strong>. Kalau meta-learner dilatih pada prediksi atas data latih model dasar, ensemble bocor dan overfitting.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Lima langkah alur kerja bebas kebocoran?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Data mentah (hapus duplikat) → <strong>pembagian</strong> → praproses di data latih → latih &amp; setel dengan CV → <strong>uji akhir sekali</strong>.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Langkah apa saja yang HARUS di dalam pipeline?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Semua yang <em>belajar</em> dari data: imputasi, scaling, encoding, <strong>seleksi fitur</strong>, resampling (SMOTE). Di-fit ulang per fold.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Kenapa nested CV?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">CV yang dipakai untuk tuning sekaligus pelaporan menghasilkan estimasi <strong>bias</strong> karena overfitting pada tahap seleksi model (Cawley &amp; Talbot, 2010).</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Split untuk data dengan pasien berulang?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Group-aware split</strong> (GroupShuffleSplit / StratifiedGroupKFold) dengan groups = id pasien.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Split untuk data deret waktu?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Kronologis: <strong>rolling-origin</strong> / TimeSeriesSplit, dengan <code>gap</code> agar autokorelasi tidak bocor. Jangan pernah diacak.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Akurasi 95% pada data 95:5 — apa masalahnya?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Model “selalu sehat” mencapainya tanpa mendeteksi satu pun pasien. Pakai recall, precision, F1, balanced accuracy, <strong>MCC</strong>, PR-AUC.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Kapan PR-AUC lebih informatif daripada ROC-AUC?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Pada data <strong>sangat tidak seimbang</strong>. ROC relatif tidak sensitif terhadap prevalensi (Saito &amp; Rehmsmeier, 2015).</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Tiga cara mengukur kalibrasi?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Brier score</strong>, <strong>calibration plot</strong>, <strong>ECE</strong>. Perbaikan: Platt scaling atau isotonic regression.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Pola kalibrasi: Naive Bayes vs boosted trees?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Naive Bayes <strong>mendorong</strong> probabilitas ke 0 dan 1; boosted trees dan SVM <strong>menjauhi</strong> 0 dan 1 (distorsi sigmoid). DNN modern cenderung overconfident.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Uji statistik: 2 model, satu data uji?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Uji McNemar</strong> (Dietterich, 1998) — hanya memakai sel tempat kedua model berbeda.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Uji statistik: 2 model, k-fold CV satu dataset?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>5×2cv</strong> atau <strong>corrected resampled t-test</strong>. Hindari uji-t berpasangan standar atas fold CV — galat Tipe I membengkak.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Uji statistik: 3+ model, beberapa dataset?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Friedman + post-hoc Nemenyi</strong> (Demšar, 2006). Untuk 2 model beberapa dataset: <strong>Wilcoxon</strong>.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">45 uji berpasangan pada α = 0,05 — berapa “signifikan” palsu yang diharapkan?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">≈ <strong>2,3</strong> (45 × 0,05). Koreksi dengan Holm atau Bonferroni (ambang 0,05/45 ≈ 0,0011).</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Urutan ketelitian encoding (Cleveland &amp; McGill)?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Posisi skala sama → posisi skala tak sejajar → panjang → sudut → luas → volume → <strong>warna/saturasi</strong>.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Tiga jenis skala warna dan kapan dipakai?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Sekuensial</strong> (rendah→tinggi, viridis) · <strong>Divergen</strong> (ada titik tengah bermakna, RdBu) · <strong>Kualitatif</strong> (kategori tanpa urutan, Okabe–Ito). Hindari pelangi/jet.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Struktur cerita data?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b"><strong>Konteks → masalah → resolusi → ajakan bertindak.</strong> Padanan bisnis: Situation–Complication–Resolution; paper: IMRaD.</div>
+      </div></div>
+
+      <div class="flip"><div class="in">
+        <div class="f"><div class="q">Data drift vs concept drift?</div><div class="hintx">klik untuk balik</div></div>
+        <div class="b">Data drift: <strong>P(x)</strong> berubah, P(y|x) tetap — terdeteksi tanpa label. Concept drift: <strong>P(y|x)</strong> sendiri bergeser — butuh label.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Bagian 3</p>
+    <h2>Delapan soal esai beserta kerangka jawabannya</h2>
+    <p class="muted narrow">Coba tulis jawaban Anda dulu di kertas, baru buka kerangkanya.
+    Kerangka ini bukan jawaban resmi — ini pola penalaran yang diharapkan dari materi kuliah.</p>
+
+    <div style="margin-top:22px">
+      <details class="acc">
+        <summary><span class="acc-n">1</span> Jelaskan perbedaan pertanyaan inferensial, prediktif, dan kausal menggunakan satu dataset yang sama.</summary>
+        <div class="body">
+          <p><strong>Kerangka:</strong></p>
+          <ol style="font-size:.95rem;padding-left:20px">
+            <li>Nyatakan bahwa metodenya bisa sama (mis. regresi logistik pada data FNA); yang berbeda adalah pertanyaan, pelaporan, dan validasinya.</li>
+            <li><em>Inferensial:</em> apakah fitur berasosiasi dengan keganasan setelah fitur lain dikontrol → laporkan OR, CI 95%, p-value → validasi linearitas logit, multikolinearitas, ukuran sampel.</li>
+            <li><em>Prediktif:</em> seberapa tepat memprediksi pasien baru → laporkan ROC-AUC, recall pada ambang, Brier score → validasi nested CV dan test set terkunci.</li>
+            <li><em>Kausal:</em> bila X diintervensi, apakah risiko turun → laporkan ATE + CI → validasi DAG, kontrol confounder, analisis sensitivitas.</li>
+            <li>Tutup dengan batas data: data FNA observasional satu waktu, sehingga klaim kausal tidak dapat ditopang.</li>
+            <li>Sebut jebakan khas tiap kolom (p-hacking, koefisien model teregularisasi dibaca sebagai efek, SHAP dibaca sebagai efek kausal).</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">2</span> Klasifikasikan XGBoost dan kNN ke dalam delapan dimensi taksonomi ML.</summary>
+        <div class="body">
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Dimensi</th><th>XGBoost</th><th>kNN</th></tr></thead>
+              <tbody>
+                <tr><td>1 Learning Paradigm</td><td>Supervised</td><td>Supervised</td></tr>
+                <tr><td>2 Learning Task</td><td>Classification / regression / ranking</td><td>Classification / regression</td></tr>
+                <tr><td>3 Model Family</td><td>Tree-based (ensemble pohon)</td><td>Distance: instance-based</td></tr>
+                <tr><td>4 Learning Strategy</td><td>Batch (bertahap per pohon)</td><td>Batch — praktis tanpa pelatihan, “lazy learner”</td></tr>
+                <tr><td>5 Model Capacity</td><td>Nonlinear, nonparametrik</td><td>Nonlinear, nonparametrik (menyimpan seluruh data latih)</td></tr>
+                <tr><td>6 Ensemble Strategy</td><td><strong>Boosting</strong> (menurunkan bias)</td><td>Bukan ensemble</td></tr>
+                <tr><td>7 Generalization Strategy</td><td>Regularisasi, kedalaman, learning rate, early stopping, subsampling</td><td>Pemilihan k, pembobotan jarak, <strong>scaling wajib</strong></td></tr>
+                <tr><td>8 Prediction Properties</td><td>Akurasi tinggi di tabular; perlu kalibrasi; interpretasi via SHAP; latih cepat</td><td>Prediksi lambat pada data besar; kalibrasi kasar; rentan dimensi tinggi</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:.92rem;margin-top:12px">Tambahan nilai: sebutkan bahwa keduanya <em>discriminative</em>, dan tekankan bahwa dimensi-dimensi ini tidak saling eksklusif.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">3</span> Rancang protokol evaluasi untuk data tabular 600 pasien, banyak missing value, kelas tidak seimbang, dan model wajib dapat dijelaskan ke klinisi.</summary>
+        <div class="body">
+          <ol style="font-size:.95rem;padding-left:20px">
+            <li><strong>Definisi masalah:</strong> klasifikasi biner; metrik utama ditetapkan di awal — sensitivitas pada ambang klinis dan PR-AUC; Brier score untuk kalibrasi.</li>
+            <li><strong>Pembagian:</strong> stratified split, test set dikunci; group-aware bila ada kunjungan berulang.</li>
+            <li><strong>Kandidat:</strong> DummyClassifier, Logistic Regression teregularisasi, EBM/GAM, pohon dangkal, Random Forest sebagai pembanding kinerja. Interpretabilitas wajib → utamakan model yang interpretabel secara bawaan, bukan penjelasan post-hoc (Rudin, 2019).</li>
+            <li><strong>Praproses:</strong> seluruhnya dalam Pipeline — imputasi median <code>add_indicator</code> (ketiadaan nilai informatif pada data klinis), scaling bila model memerlukannya, class weight. SMOTE hanya di dalam fold, kalau dipakai.</li>
+            <li><strong>Validasi:</strong> stratified <strong>nested CV</strong> (atau CV untuk tuning + holdout untuk pelaporan); anggaran tuning sama untuk semua kandidat.</li>
+            <li><strong>Pelaporan:</strong> mean ± SD antar fold, CI bootstrap, uji statistik yang sesuai, kurva kalibrasi, dan decision curve analysis karena ini kasus klinis.</li>
+            <li><strong>Keterbatasan:</strong> n = 600 tergolong kecil → sebutkan ketidakpastian, hindari klaim keumuman, ikuti TRIPOD+AI.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">4</span> Sebuah tim melaporkan ROC-AUC 0,97 dengan 10-fold CV. Apa saja yang perlu Anda periksa sebelum mempercayainya?</summary>
+        <div class="body">
+          <ol style="font-size:.95rem;padding-left:20px">
+            <li><strong>Urutan kerja:</strong> apakah split dilakukan sebelum praproses? Apakah imputasi/scaling/seleksi fitur/SMOTE berada di dalam pipeline?</li>
+            <li><strong>Kebocoran target:</strong> adakah fitur yang tercatat setelah hasil diketahui? Cek fitur yang sendirian memberi AUC mendekati 1.</li>
+            <li><strong>Duplikat dan kelompok:</strong> apakah ada baris duplikat atau entitas yang sama di kedua sisi split?</li>
+            <li><strong>Struktur data:</strong> kalau ada urutan waktu, apakah fold diacak?</li>
+            <li><strong>Tuning:</strong> apakah CV yang sama dipakai untuk memilih <em>dan</em> melaporkan? Berapa konfigurasi yang dicoba?</li>
+            <li><strong>Baseline:</strong> berapa AUC DummyClassifier dan regresi logistik sederhana? Kalau selisihnya tipis, kompleksitas tidak terjustifikasi.</li>
+            <li><strong>Ketidakpastian:</strong> berapa SD antar fold? Apakah dilaporkan sebagai angka tunggal?</li>
+            <li><strong>Kesesuaian metrik:</strong> pada data tidak seimbang, lengkapi dengan PR-AUC dan confusion matrix absolut.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">5</span> Jelaskan mengapa SMOTE sebelum pembagian data menyebabkan kebocoran, dan tunjukkan cara yang benar.</summary>
+        <div class="body">
+          <p style="font-size:.95rem"><strong>Mekanisme:</strong> SMOTE membangkitkan sampel sintetis dengan menginterpolasi antar tetangga terdekat kelas minoritas. Bila dijalankan sebelum split, sampel sintetis yang dibentuk dari baris yang kemudian masuk data validasi juga ikut berada di data latih. Model lalu dinilai pada baris yang “hampir identik” dengan yang sudah dilihatnya, sehingga skor terlalu optimistis dan tidak bisa direproduksi pada data baru.</p>
+          <p style="font-size:.95rem"><strong>Cara yang benar:</strong> split dan kunci test set lebih dulu, lalu bungkus SMOTE bersama model di dalam <code>ImbPipeline</code>, sehingga resampling hanya berjalan pada fold latih di setiap putaran CV.</p>
+          <p style="font-size:.95rem"><strong>Tambahan yang dihargai:</strong> SMOTE tidak menciptakan informasi baru. Pada kelas minoritas yang sangat kecil, langkah pertama yang lebih tepat adalah menambah data, memakai <code>class_weight</code>, menyetel ambang keputusan, dan mengevaluasi dengan PR-AUC.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">6</span> Anda diminta mempresentasikan hasil evaluasi model ke komite rumah sakit. Bagaimana Anda menyusunnya?</summary>
+        <div class="body">
+          <ol style="font-size:.95rem;padding-left:20px">
+            <li><strong>Mulai dari audiens:</strong> manajemen peduli pada biaya, beban kerja, dan risiko — bukan ROC-AUC.</li>
+            <li><strong>Big idea satu kalimat</strong> yang memuat sudut pandang, taruhan, biaya, dan ajakan: “…menangkap 95 dari 100 kasus ganas dengan sekitar 4 pemeriksaan tidak perlu per 100 pasien jinak, sehingga layak diuji silent selama tiga bulan.”</li>
+            <li><strong>Struktur:</strong> konteks → masalah → resolusi → ajakan bertindak.</li>
+            <li><strong>Terjemahkan metrik ke frekuensi alami:</strong> “dari 42 pasien kanker, 40 terdeteksi, 2 terlewat” — dan sebutkan bahwa angka ini berlaku pada prevalensi data uji, tidak pada populasi skrining.</li>
+            <li><strong>Satu grafik utama</strong> dengan judul temuan dan anotasi, bukan belasan gambar notebook.</li>
+            <li><strong>Etika:</strong> sebut keterbatasan (satu institusi, data uji kecil, belum validasi eksternal) dan kegagalan (dua kasus terlewat); tegaskan SHAP bukan efek kausal.</li>
+            <li><strong>Uji keberhasilan:</strong> apakah pendengar bisa mengulang pesan utama dan menyebut keputusan yang diminta?</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">7</span> Model sudah berjalan enam bulan di produksi dan laporan pengguna mulai mengeluh. Bagaimana Anda mendiagnosisnya?</summary>
+        <div class="body">
+          <ol style="font-size:.95rem;padding-left:20px">
+            <li><strong>Lapis operasional:</strong> cek latensi, error rate, versi model yang sebenarnya dilayani. Kadang masalahnya infrastruktur, bukan model.</li>
+            <li><strong>Lapis kualitas data:</strong> skema berubah? nilai hilang melonjak? kategori baru? satuan berubah? Ini <em>upstream data change</em>, bukan drift alami.</li>
+            <li><strong>Lapis drift:</strong> hitung PSI atau uji KS per fitur dan pada distribusi skor keluaran. Bisa dilakukan tanpa label.</li>
+            <li><strong>Lapis kinerja:</strong> pada data berlabel yang sudah tersedia, bandingkan recall/PR-AUC dan kalibrasi dengan saat rilis; periksa juga per subkelompok.</li>
+            <li><strong>Bedakan jenis drift:</strong> P(x) saja (data drift) atau P(y|x) (concept drift)? Jawabannya menentukan apakah cukup retraining atau perlu rekayasa fitur ulang.</li>
+            <li><strong>Periksa umpan balik tertutup:</strong> apakah prediksi model ikut membentuk data yang kini dipakai melatih?</li>
+            <li><strong>Tindakan:</strong> rollback ke versi sebelumnya bila perlu, lalu siapkan challenger dengan holdout berbasis periode terakhir dan protokol evaluasi yang sama; rilis bertahap lewat shadow atau canary.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="acc-n">8</span> Dua model memiliki akurasi 95% dan 94% pada satu data uji berisi 1.000 sampel. Bolehkah disimpulkan model pertama lebih baik?</summary>
+        <div class="body">
+          <p style="font-size:.95rem"><strong>Jawaban singkat:</strong> belum.</p>
+          <ol style="font-size:.95rem;padding-left:20px">
+            <li>Selisih satu poin pada n = 1.000 hanya 10 sampel — bisa berasal dari komposisi data uji tertentu atau random seed.</li>
+            <li>Hitung selang kepercayaan (mis. bootstrap). IK 95% akurasi sekitar ±1,4 poin persen, jadi interval kedua model tumpang-tindih.</li>
+            <li>Pastikan perbandingannya adil: pembagian data yang sama dan <strong>anggaran tuning yang sama</strong>. Model yang disetel versus yang tidak disetel bukan perbandingan.</li>
+            <li>Lakukan uji yang tepat: untuk satu data uji dan dua model, gunakan <strong>McNemar</strong>.</li>
+            <li>Laporkan ukuran efek dan bahas relevansi praktisnya — signifikansi statistik tidak sama dengan kebermaknaan.</li>
+            <li>Bila metriknya akurasi pada data tidak seimbang, pertanyaan metriknya sendiri perlu ditinjau ulang.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Bagian 4</p>
+    <h2>Glosarium cepat</h2>
+    <p class="muted narrow">Istilah yang sering muncul di soal dan mudah tertukar.</p>
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Istilah</th><th>Arti ringkas</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>Data leakage</strong></td><td>Informasi dari data uji atau dari masa depan ikut masuk ke proses pelatihan, membuat skor terlalu optimistis</td></tr>
+          <tr><td class="nowrap"><strong>Target leakage</strong></td><td>Fitur yang baru tersedia setelah hasil diketahui; gejalanya AUC satu fitur mendekati 1</td></tr>
+          <tr><td class="nowrap"><strong>Nested CV</strong></td><td>Loop dalam memilih hyperparameter, loop luar mengestimasi kinerja</td></tr>
+          <tr><td class="nowrap"><strong>Overfitting sekuensial</strong></td><td>Model diperbaiki berulang kali setelah melihat hasil data uji → bias seleksi</td></tr>
+          <tr><td class="nowrap"><strong>Kalibrasi</strong></td><td>Kesesuaian probabilitas prediksi dengan frekuensi kejadian nyata</td></tr>
+          <tr><td class="nowrap"><strong>Brier score</strong></td><td>Rata-rata kuadrat selisih probabilitas dan hasil; makin kecil makin baik</td></tr>
+          <tr><td class="nowrap"><strong>Decision Curve Analysis</strong></td><td>Membandingkan <em>net benefit</em> model pada rentang ambang keputusan</td></tr>
+          <tr><td class="nowrap"><strong>MCC</strong></td><td>Matthews correlation coefficient; memperhitungkan keempat sel confusion matrix</td></tr>
+          <tr><td class="nowrap"><strong>C-index</strong></td><td>Metrik diskriminasi untuk analisis survival (data bercensoring)</td></tr>
+          <tr><td class="nowrap"><strong>Censoring</strong></td><td>Subjek belum mengalami kejadian saat pengamatan berakhir</td></tr>
+          <tr><td class="nowrap"><strong>Rolling-origin</strong></td><td>Evaluasi deret waktu dengan jendela latih yang terus maju; latih selalu mendahului uji</td></tr>
+          <tr><td class="nowrap"><strong>Double descent</strong></td><td>Kinerja bisa membaik lagi setelah kapasitas model melewati titik interpolasi (Belkin dkk., 2019)</td></tr>
+          <tr><td class="nowrap"><strong>No Free Lunch</strong></td><td>Tidak ada algoritma yang unggul untuk semua masalah (Wolpert, 1996)</td></tr>
+          <tr><td class="nowrap"><strong>Shortcut learning</strong></td><td>Model memakai ciri pintas (mis. penanda rumah sakit) alih-alih sinyal sebenarnya</td></tr>
+          <tr><td class="nowrap"><strong>Atribut pra-atentif</strong></td><td>Warna, intensitas, ukuran, orientasi, posisi, bentuk, enclosure — ditangkap sebelum perhatian sadar</td></tr>
+          <tr><td class="nowrap"><strong>Rasio data-ink</strong></td><td>Proporsi tinta yang benar-benar membawa informasi (Tufte)</td></tr>
+          <tr><td class="nowrap"><strong>Judul temuan</strong></td><td>Judul grafik yang menyatakan kesimpulan, bukan mengulang nama sumbu</td></tr>
+          <tr><td class="nowrap"><strong>Frekuensi alami</strong></td><td>Menyatakan hasil sebagai “40 dari 42” alih-alih probabilitas kondisional (Gigerenzer &amp; Hoffrage, 1995)</td></tr>
+          <tr><td class="nowrap"><strong>Author- / reader-driven</strong></td><td>Spektrum narrative visualization: presentasi vs dashboard (Segel &amp; Heer, 2010)</td></tr>
+          <tr><td class="nowrap"><strong>Training–serving skew</strong></td><td>Perbedaan cara fitur dihitung saat pelatihan dan saat inferensi</td></tr>
+          <tr><td class="nowrap"><strong>PSI</strong></td><td>Population Stability Index; ukuran pergeseran distribusi antar periode</td></tr>
+          <tr><td class="nowrap"><strong>Shadow deployment</strong></td><td>Model berjalan paralel dan mencatat prediksi tanpa memengaruhi keputusan</td></tr>
+          <tr><td class="nowrap"><strong>Champion–challenger</strong></td><td>Model produksi dibandingkan dengan kandidat pengganti sebelum promosi</td></tr>
+          <tr><td class="nowrap"><strong>CACE</strong></td><td><em>Changing Anything Changes Everything</em> — tidak ada input ML yang benar-benar independen</td></tr>
+          <tr><td class="nowrap"><strong>Model card</strong></td><td>Dokumentasi tujuan penggunaan, data, metrik, subkelompok, dan keterbatasan model</td></tr>
+          <tr><td class="nowrap"><strong>REFORMS</strong></td><td>Daftar periksa 32 butir untuk pelaporan penelitian berbasis ML (Kapoor dkk., 2024)</td></tr>
+          <tr><td class="nowrap"><strong>TRIPOD+AI</strong></td><td>Pedoman pelaporan model prediksi klinis (Collins dkk., 2024)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="pagenav">
+    <a href="05-deployment-mlops.html"><span class="dir">Sebelumnya</span><div class="t">5 · Deployment &amp; monitoring</div></a>
+    <a class="next" href="index.html"><span class="dir">Kembali</span><div class="t">Peta UAS</div></a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="ft"><div class="wrap"><p>Ruang latihan — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial UGM.</p></div></footer>
+
+<script src="assets/sd.js"></script>
+<script>
+SD.quiz('#kuisbesar', [
+ {q:'“Berapa rata-rata lama rawat pasien selama 2025?” termasuk pertanyaan analitis jenis apa?',
+  opts:['Deskriptif','Eksploratif','Inferensial','Preskriptif'],a:0,
+  e:'Meringkas apa yang terjadi pada data yang ada. Ukuran keberhasilannya: data representatif dan definisi metrik yang konsisten.'},
+
+ {q:'“Apakah program edukasi menurunkan angka readmisi?” termasuk pertanyaan jenis apa?',
+  opts:['Prediktif','Kausal','Deskriptif','Eksploratif'],a:1,
+  e:'Menanyakan efek bila sesuatu diubah → kausal. Butuh desain (RCT, A/B test) atau metode observasional dengan asumsi identifikasi: propensity score, DiD, IV, RDD, plus analisis sensitivitas.'},
+
+ {q:'“Siapa yang berisiko readmisi dalam 30 hari?” termasuk pertanyaan jenis apa?',
+  opts:['Inferensial','Preskriptif','Prediktif','Kausal'],a:2,
+  e:'Memperkirakan kasus baru → prediktif. Ukuran keberhasilan: kinerja di luar sampel dan kalibrasi. Inilah satu-satunya tujuan yang memakai kedelapan dimensi taksonomi ML secara penuh.'},
+
+ {q:'Mana yang BUKAN ukuran keberhasilan untuk pertanyaan inferensial?',
+  opts:['Asumsi model terpenuhi','Desain sampling yang jelas','Power yang memadai','ROC-AUC pada data uji terkunci'],a:3,
+  e:'ROC-AUC pada data uji adalah ukuran keberhasilan <em>prediktif</em>. Mencampur keduanya persis kekeliruan yang disorot Breiman dan Shmueli: tujuan satu budaya divalidasi dengan cara budaya lain.'},
+
+ {q:'Data spasial dievaluasi dengan split acak biasa. Apa risikonya?',
+  opts:['Tidak ada; split acak selalu aman','Lokasi yang berdekatan bisa masuk ke dua sisi split sehingga kinerja terlalu optimistis','Model jadi underfitting','Stratifikasi menjadi mustahil'],a:1,
+  e:'Autokorelasi spasial berarti titik berdekatan saling mirip. Gunakan <strong>spatial block CV</strong>. Pola yang sama berlaku untuk deret waktu (rolling-origin) dan data berkelompok (group split).'},
+
+ {q:'Dimensi taksonomi ML yang menjawab “bagaimana model diperbarui” adalah…',
+  opts:['Model Family','Learning Strategy','Generalization Strategy','Prediction Properties'],a:1,
+  e:'Learning Strategy mencakup batch, online, incremental, continual, transfer, active, dan federated learning. Generalization Strategy mengurusi pengendalian overfitting; Prediction Properties mengurusi sifat operasional setelah model jadi.'},
+
+ {q:'Self-supervised learning memperoleh sinyal belajar dari mana?',
+  opts:['Label dari anotator ahli','Reward dari lingkungan','Target yang dibentuk dari data itu sendiri','Sedikit label ditambah banyak data tak berlabel'],a:2,
+  e:'Contohnya masked language modeling pada BERT dan IndoBERT (korpus Indo4B ~4 miliar kata). Pilihan terakhir adalah semi-supervised, bukan self-supervised.'},
+
+ {q:'Model mana yang memodelkan P(x, y)?',
+  opts:['Logistic Regression','Random Forest','Naive Bayes','SVM'],a:2,
+  e:'Naive Bayes generatif (bersama LDA, GMM, HMM, VAE, diffusion). Logistic Regression, RF, SVM, boosting, dan MLP discriminative — memodelkan P(y | x) dan fokus pada batas keputusan.'},
+
+ {q:'Analisis survival tidak sah diperlakukan sebagai klasifikasi biasa karena…',
+  opts:['Datanya selalu terlalu kecil','Ada censoring: sebagian subjek belum mengalami kejadian saat pengamatan berakhir','Labelnya selalu bising','Fiturnya terlalu banyak'],a:1,
+  e:'Memaksakan klasifikasi membuang informasi waktu dan salah memperlakukan subjek tersensor. Metode: Kaplan–Meier, Cox PH, Random Survival Forest; metrik: C-index.'},
+
+ {q:'Pernyataan mana yang benar tentang cross-validation?',
+  opts:['CV adalah teknik regularisasi','CV adalah prosedur evaluasi dan seleksi, bukan mekanisme regularisasi langsung','CV menggantikan kebutuhan test set','CV selalu menghilangkan overfitting'],a:1,
+  e:'Regularisasi bekerja pada tingkat model (L1/L2, pruning, dropout, early stopping) atau data. CV adalah prosedur untuk menilai dan memilih. Test set terpisah tetap diperlukan untuk mengevaluasi model final yang dilatih ulang.'},
+
+ {q:'Augmentasi citra dilakukan pada seluruh dataset sebelum split. Akibatnya?',
+  opts:['Model jadi lebih robust','Salinan hasil augmentasi dari citra latih masuk ke data uji — kebocoran data hampir identik','Tidak ada akibat karena augmentasi tidak mengubah label','Akurasi menurun'],a:1,
+  e:'Bagi dulu, lalu augmentasi hanya data latih, idealnya on-the-fly per batch. Data validasi dan uji tidak diaugmentasi, kecuali test-time augmentation yang memang disengaja.'},
+
+ {q:'Seleksi 50 fitur teratas dari 5.000 gen dilakukan pada seluruh data, lalu CV dijalankan. Apa yang terjadi bila labelnya sebenarnya acak?',
+  opts:['Akurasi CV tetap sekitar 50%','Akurasi CV bisa jauh di atas 50% karena seleksi sudah melihat sampel uji','Model gagal konvergen','CV otomatis mengoreksinya'],a:1,
+  e:'Inilah demonstrasi klasik Ambroise &amp; McLachlan (2002). Begitu seleksi dimasukkan ke dalam pipeline dan diulang per fold, akurasinya kembali ke sekitar 50% — sebagaimana mestinya.'},
+
+ {q:'Berapa pembagian yang dihasilkan oleh test_size=0.15 lalu test_size=0.1765 pada sisanya?',
+  opts:['80/10/10','70/15/15','60/20/20','85/10/5'],a:1,
+  e:'0,1765 × 85% ≈ 15%, sehingga hasilnya 70% latih, 15% validasi, 15% uji. Dengan <code>stratify</code>, proporsi kelas dipertahankan di ketiga subset.'},
+
+ {q:'Recall 4 dari 5 kasus positif = 80%. Mengapa angka ini tidak bisa dipercaya?',
+  opts:['Karena recall bukan metrik yang sah','Karena IK 95% Wilson-nya sekitar 38–96% — sangat lebar akibat n yang kecil','Karena seharusnya memakai akurasi','Karena 80% di bawah ambang klinis'],a:1,
+  e:'Dengan 5 kasus positif, satu kasus saja menggeser recall 20 poin persen. Langkah pertama bukan SMOTE, melainkan menambah data; lalu model sederhana teregularisasi, class weight, dan pelaporan interval kepercayaan.'},
+
+ {q:'Pada data 95% sehat / 5% sakit, Model B punya akurasi 0,93 dan recall 0,80, sementara model “selalu sehat” akurasi 0,95. Model mana yang dipilih untuk skrining?',
+  opts:['Model “selalu sehat”, karena akurasinya lebih tinggi','Model B, karena menemukan 40 dari 50 pasien sementara model lain menemukan nol','Keduanya sama saja','Tidak bisa ditentukan tanpa ROC-AUC'],a:1,
+  e:'Metrik utama harus ditentukan dari biaya nyata setiap jenis kesalahan. Pada skrining, false negative jauh lebih mahal daripada false positive, jadi akurasi adalah metrik yang menyesatkan di sini.'},
+
+ {q:'Platt scaling dan isotonic regression dipakai untuk…',
+  opts:['Menyeimbangkan kelas','Memperbaiki kalibrasi probabilitas','Melakukan seleksi fitur','Mempercepat inferensi'],a:1,
+  e:'Keduanya memetakan skor model menjadi probabilitas yang lebih sesuai frekuensi nyata. Di-fit pada data validasi — bukan pada data uji, dan bukan pada data yang sama dengan pelatihan model dasarnya.'},
+
+ {q:'Dua model dibandingkan pada sepuluh dataset berbeda. Uji yang disarankan?',
+  opts:['McNemar','5×2cv t-test','Uji peringkat bertanda Wilcoxon','Uji-t berpasangan atas fold'],a:2,
+  e:'Wilcoxon signed-rank untuk dua model pada beberapa dataset; Friedman + Nemenyi bila modelnya tiga atau lebih (Demšar, 2006). McNemar untuk satu data uji; 5×2cv untuk CV pada satu dataset.'},
+
+ {q:'Mengapa uji-t berpasangan standar atas fold CV tidak dianjurkan?',
+  opts:['Karena jumlah fold terlalu kecil untuk uji-t','Karena fold saling berbagi data latih, sehingga asumsi independensi dilanggar dan galat Tipe I membengkak','Karena distribusinya tidak normal','Karena uji-t hanya untuk regresi'],a:1,
+  e:'Tumpang-tindih data latih antar fold membuat selisih skor berkorelasi. Dietterich (1998) dan Nadeau &amp; Bengio (2003) mengusulkan 5×2cv dan corrected resampled t-test sebagai gantinya.'},
+
+ {q:'Sebuah model NLP menjadi state of the art di benchmark GLUE dengan peningkatan 0,2 poin. Sikap yang tepat?',
+  opts:['Terima sebagai kemajuan nyata','Hati-hati: data uji yang dipakai berulang oleh komunitas lambat laun mengalami overfitting; bandingkan gain dengan SD antar-seed','Tolak karena benchmark selalu tidak valid','Minta akurasi dilaporkan dalam tiga desimal'],a:1,
+  e:'Kalau peningkatan lebih kecil daripada variasi antar random seed, belum meyakinkan. Recht dkk. (2019) menemukan akurasi model ImageNet turun 11–14% pada data uji yang dibuat ulang dengan prosedur yang sama.'},
+
+ {q:'Apa isi minimum pernyataan keterbatasan yang baik?',
+  opts:['Permintaan maaf atas keterbatasan sumber daya','Populasi, rentang waktu, dan kondisi yang belum diuji','Daftar semua hyperparameter','Ucapan terima kasih kepada penyandang dana'],a:1,
+  e:'Contoh: “Model dilatih pada rating pengguna platform X periode 2022–2024. Kinerja pada pengguna baru (&lt; 5 rating) dan platform lain belum diuji.” Dokumentasikan juga tujuan penggunaan lewat model card.'},
+
+ {q:'Berapa butir dalam daftar periksa REFORMS?',
+  opts:['12 butir dalam 4 bagian','32 butir dalam 8 bagian','50 butir dalam 10 bagian','8 butir dalam 2 bagian'],a:1,
+  e:'REFORMS (Kapoor dkk., 2024, <em>Science Advances</em>): 32 butir dalam 8 bagian, rekomendasi berbasis konsensus untuk penelitian berbasis machine learning.'},
+
+ {q:'Mana yang menunjukkan bahwa statistik ringkasan tidak cukup?',
+  opts:['Teorema No Free Lunch','Kuartet Anscombe','Prinsip CACE','Uji McNemar'],a:1,
+  e:'Anscombe (1973): empat dataset dengan rata-rata, varians, korelasi, dan garis regresi hampir identik, tetapi bentuk yang sama sekali berbeda. Matejka &amp; Fitzmaurice (2017) memperluasnya dengan “same stats, different graphs”.'},
+
+ {q:'Untuk membandingkan nilai antar kategori secara presisi, encoding mana yang dipilih?',
+  opts:['Warna pada heatmap','Luas pada bubble chart','Posisi atau panjang (dot plot / bar)','Sudut pada pie chart'],a:2,
+  e:'Mengikuti urutan Cleveland &amp; McGill: posisi pada skala sama paling teliti, lalu panjang. Sudut, luas, dan warna berada di urutan bawah — karena itu pie chart dan heatmap lemah untuk perbandingan presisi.'},
+
+ {q:'Kapan sumbu y yang tidak dimulai dari nol masih dapat diterima?',
+  opts:['Tidak pernah','Pada bar chart, asal diberi keterangan','Pada line chart dan dot plot, asalkan jelas','Hanya pada grafik untuk presentasi'],a:2,
+  e:'Pada bar chart, panjang batang adalah encoding nilainya, sehingga memotong sumbu memutus kesebandingan. Line chart dan dot plot meng-encode posisi, bukan panjang dari nol, jadi pemotongan masih sah selama dinyatakan dengan jelas.'},
+
+ {q:'Apa fungsi “judul temuan” pada grafik eksplanatori?',
+  opts:['Mengulang nama sumbu agar pembaca paham','Menyatakan kesimpulan yang harus dibawa pembaca','Mencantumkan sumber data','Menjelaskan metode statistik'],a:1,
+  e:'Bandingkan “Pengaruh ambang keputusan terhadap metrik” (deskriptif) dengan “Menurunkan ambang ke 0,16 menjaga recall tertinggi dengan presisi yang masih tinggi” (temuan). Di paper ilmiah, temuan diletakkan di caption.'},
+
+ {q:'Elemen mana yang paling tepat dipakai untuk menyampaikan hasil ke audiens non-teknis?',
+  opts:['Tabel metrik enam model dengan tiga desimal','Frekuensi alami: “dari 42 pasien kanker, 40 terdeteksi, 2 terlewat”','Kurva ROC lengkap dengan AUC','SHAP beeswarm 30 fitur'],a:1,
+  e:'Gigerenzer &amp; Hoffrage (1995) menunjukkan format frekuensi alami jauh lebih mudah dipahami daripada probabilitas kondisional. Sebutkan juga prevalensi yang berlaku, karena proporsi positif palsu berubah besar pada populasi skrining.'},
+
+ {q:'Perbedaan utama dashboard dan cerita data?',
+  opts:['Dashboard lebih bagus secara visual','Dashboard reader-driven untuk memantau; cerita author-driven untuk satu keputusan','Cerita hanya untuk audiens internal','Dashboard tidak memerlukan desain'],a:1,
+  e:'Dashboard dibaca berkala dan sekilas untuk pertanyaan berulang (monitoring model: PSI, recall bulanan). Cerita dibaca sekali dan utuh untuk meminta satu keputusan (izin silent deployment ke komite).'},
+
+ {q:'Mana yang dapat dideteksi TANPA label di produksi?',
+  opts:['Concept drift','Penurunan recall','Data drift pada distribusi fitur','Kesalahan kalibrasi'],a:2,
+  e:'Data drift dan prediction drift dihitung dari distribusi input dan skor keluaran, sehingga menjadi sistem peringatan dini. Concept drift, recall, dan kalibrasi menuntut label yang kerap baru tersedia berbulan-bulan kemudian.'},
+
+ {q:'Apa yang dimaksud prinsip CACE (Sculley dkk., 2015)?',
+  opts:['Setiap model harus punya cache prediksi','Changing Anything Changes Everything — tidak ada input ML yang benar-benar independen','Cross-validation And Calibration Evaluation','Continuous Automated Compliance Evaluation'],a:1,
+  e:'Mengubah satu fitur mengubah bobot efektif seluruh fitur lain, sehingga perubahan kecil pun menuntut evaluasi ulang menyeluruh. Ini salah satu sumber utama utang teknis pada sistem machine learning.'},
+
+ {q:'Urutan rilis yang paling menurunkan risiko untuk model klinis baru?',
+  opts:['Langsung produksi penuh, lalu pantau','Shadow (silent) → canary → produksi penuh, dengan rencana rollback','A/B test tanpa evaluasi offline','Blue–green tanpa monitoring'],a:1,
+  e:'Shadow mencatat prediksi tanpa memengaruhi keputusan sehingga risikonya nol, lalu canary melayani porsi kecil trafik sungguhan. Versi lama tetap tersimpan di registry agar rollback mungkin dilakukan kapan saja.'}
+], { judul: 'Kuis campuran — 30 soal' });
+</script>
+</body>
+</html>

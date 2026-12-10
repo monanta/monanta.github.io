@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 5 — Packaging, Deployment, Monitoring &amp; Drift</title>
+<link rel="stylesheet" href="assets/sd.css">
+</head>
+<body data-page="m5">
+
+<header class="topbar">
+  <div class="inner">
+    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <nav>
+      <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
+      <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
+      <a href="03-evaluasi-model.html" data-for="m3">3 · Evaluasi</a>
+      <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
+      <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
+      <a href="06-latihan.html" data-for="m6">Latihan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap hero">
+  <span class="badge">Modul 5 · CPMK MIK226405.6</span>
+  <h1>Packaging, deployment, monitoring, drift, dan retraining</h1>
+  <p class="lede">Tahap terakhir siklus hidup sains data — dan separuh dari bobot UAS kognitif.
+  Intinya satu: <strong>model yang tidak dipantau akan menua diam-diam.</strong> Akurasi offline hanyalah janji;
+  yang menentukan adalah kinerjanya setelah bertemu data dunia nyata.</p>
+  <div class="note" style="margin-top:22px;max-width:62ch">
+    <span class="lbl">Catatan sumber</span>
+    <p style="font-size:.92rem">Bagian ini melengkapi butir RPKPS untuk CPMK .6 yang belum tercakup di slide Taksonomi,
+    Visualisasi, dan Jebakan ML. Disusun dari rujukan matakuliah — <em>ML Ops: Operationalizing Data Science</em>
+    (Sweenor dkk., 2020) — serta Sculley dkk. (2015) dan Paleyes dkk. (2022) yang memang dikutip di slide jebakan ML.
+    Bila dosen memberi kisi-kisi UAS, kisi-kisi itu yang menang.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Siklus MLOps: deployment bukan garis akhir</h2>
+    <figure class="fig figbox">
+      <svg viewBox="0 0 860 300" role="img" aria-label="Siklus MLOps dari packaging ke monitoring dan kembali ke retraining">
+        <defs>
+          <marker id="a5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0 0 L9 4.5 L0 9 z" fill="#8a93a3"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, sans-serif">
+          <g>
+            <rect x="10" y="70" width="150" height="86" rx="12" fill="#e8f0f9" stroke="#cfe0f1"/>
+            <text x="26" y="96" font-size="10.5" font-weight="700" fill="#17497f">TAHAP 1</text>
+            <text x="26" y="118" font-size="14.5" font-weight="650" fill="#16233a">Packaging</text>
+            <text x="26" y="138" font-size="11" fill="#4a5668">model + pipeline +</text>
+            <text x="26" y="152" font-size="11" fill="#4a5668">lingkungan</text>
+          </g>
+          <line x1="166" y1="113" x2="188" y2="113" stroke="#8a93a3" stroke-width="1.6" marker-end="url(#a5)"/>
+          <g>
+            <rect x="194" y="70" width="150" height="86" rx="12" fill="#e4f2ec" stroke="#c9e4d8"/>
+            <text x="210" y="96" font-size="10.5" font-weight="700" fill="#1d6147">TAHAP 2</text>
+            <text x="210" y="118" font-size="14.5" font-weight="650" fill="#16233a">Registry</text>
+            <text x="210" y="138" font-size="11" fill="#4a5668">versioning,</text>
+            <text x="210" y="152" font-size="11" fill="#4a5668">staging, approval</text>
+          </g>
+          <line x1="350" y1="113" x2="372" y2="113" stroke="#8a93a3" stroke-width="1.6" marker-end="url(#a5)"/>
+          <g>
+            <rect x="378" y="70" width="150" height="86" rx="12" fill="#fdf4dd" stroke="#efdfae"/>
+            <text x="394" y="96" font-size="10.5" font-weight="700" fill="#7a5a06">TAHAP 3</text>
+            <text x="394" y="118" font-size="14.5" font-weight="650" fill="#16233a">Deployment</text>
+            <text x="394" y="138" font-size="11" fill="#4a5668">shadow → canary →</text>
+            <text x="394" y="152" font-size="11" fill="#4a5668">produksi penuh</text>
+          </g>
+          <line x1="534" y1="113" x2="556" y2="113" stroke="#8a93a3" stroke-width="1.6" marker-end="url(#a5)"/>
+          <g>
+            <rect x="562" y="70" width="150" height="86" rx="12" fill="#efe9f8" stroke="#ded1f1"/>
+            <text x="578" y="96" font-size="10.5" font-weight="700" fill="#543a7e">TAHAP 4</text>
+            <text x="578" y="118" font-size="14.5" font-weight="650" fill="#16233a">Monitoring</text>
+            <text x="578" y="138" font-size="11" fill="#4a5668">operasional, data,</text>
+            <text x="578" y="152" font-size="11" fill="#4a5668">drift, kinerja</text>
+          </g>
+          <line x1="718" y1="113" x2="740" y2="113" stroke="#8a93a3" stroke-width="1.6" marker-end="url(#a5)"/>
+          <g>
+            <rect x="746" y="70" width="104" height="86" rx="12" fill="#fbe9e5" stroke="#f2d2cb"/>
+            <text x="762" y="96" font-size="10.5" font-weight="700" fill="#8e3123">TAHAP 5</text>
+            <text x="762" y="118" font-size="14.5" font-weight="650" fill="#16233a">Retraining</text>
+            <text x="762" y="138" font-size="11" fill="#4a5668">terjadwal atau</text>
+            <text x="762" y="152" font-size="11" fill="#4a5668">dipicu drift</text>
+          </g>
+
+          <path d="M798 160 L798 230 L85 230 L85 160" fill="none" stroke="#b03f2d" stroke-width="1.8"
+                stroke-dasharray="6 4" marker-end="url(#a5)"/>
+          <text x="440" y="252" font-size="12.5" fill="#8e3123" text-anchor="middle" font-weight="600">model baru masuk kembali ke packaging dan registry — bukan langsung ke produksi</text>
+          <text x="440" y="274" font-size="12" fill="#8a93a3" text-anchor="middle">setiap putaran memakai protokol evaluasi yang sama seperti model pertama (modul 2 dan 3)</text>
+          <text x="10" y="36" font-size="12" font-weight="700" fill="#8a93a3">SIKLUS YANG TIDAK BERHENTI</text>
+        </g>
+      </svg>
+      <figcaption>Pertanyaan khas UAS: “mengapa deployment disebut awal, bukan akhir?” Jawabannya ada pada panah merah — distribusi data berubah, sehingga model harus dipantau dan diperbarui.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Model packaging: apa yang sebenarnya dibungkus</h2>
+    <p class="muted narrow">Kesalahan klasik: menyimpan <em>objek model</em> saja. Yang harus dibungkus adalah
+    <strong>seluruh pipeline inferensi</strong> beserta lingkungannya, supaya praproses di produksi identik dengan saat pelatihan.</p>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4>Isi paket yang benar</h4>
+        <ul style="font-size:.93rem;margin:10px 0 0;padding-left:18px">
+          <li>Pipeline lengkap: imputer, encoder, scaler, model</li>
+          <li>Skema input: nama, tipe, urutan, dan rentang fitur</li>
+          <li>Versi pustaka yang dikunci (<code>environment.yml</code> / <code>requirements.txt</code>)</li>
+          <li>Metadata: versi data latih, seed, hyperparameter, metrik</li>
+          <li>Ambang keputusan dan parameter kalibrasi</li>
+          <li>Model card dan batas penggunaan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Format serialisasi</h4>
+        <table style="font-size:.9rem;margin-top:8px">
+          <tbody>
+            <tr><td class="nowrap"><strong>pickle / joblib</strong></td><td>Native Python; cepat, tetapi terikat versi pustaka dan tidak aman untuk file dari sumber tak tepercaya</td></tr>
+            <tr><td class="nowrap"><strong>ONNX</strong></td><td>Format terbuka lintas framework dan bahasa; cocok untuk serving berperforma tinggi</td></tr>
+            <tr><td class="nowrap"><strong>PMML</strong></td><td>Berbasis XML, lama dipakai di industri untuk model klasik</td></tr>
+            <tr><td class="nowrap"><strong>Container</strong></td><td>Membungkus model <em>plus</em> seluruh lingkungan; paling reprodusibel</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="note warn" style="margin-top:18px">
+      <span class="lbl">Training–serving skew</span>
+      <p>Perbedaan antara cara fitur dihitung saat pelatihan dan saat inferensi. Gejalanya: akurasi offline bagus,
+      kinerja produksi buruk, padahal distribusi data tidak berubah. Pencegahannya persis seperti modul 2 —
+      <strong>satu pipeline yang sama dipakai di kedua sisi</strong>, bukan dua potong kode yang “mirip”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Pola deployment</h2>
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Pola</th><th>Cara kerja</th><th>Cocok untuk</th><th>Pertimbangan</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>Batch</strong></td><td>Prediksi dihitung berkala untuk sekumpulan entitas, hasilnya disimpan</td><td>Skor risiko harian, segmentasi pelanggan</td><td>Paling sederhana; prediksi bisa basi</td></tr>
+          <tr><td class="nowrap"><strong>Real-time (online)</strong></td><td>Model dilayani lewat API, dipanggil saat permintaan datang</td><td>Rekomendasi, deteksi fraud transaksi</td><td>Ada anggaran latensi (mis. ≤ 50 ms) dan kebutuhan skalabilitas</td></tr>
+          <tr><td class="nowrap"><strong>Streaming</strong></td><td>Model menempel pada aliran kejadian</td><td>Pemantauan sensor, telemetri</td><td>Butuh infrastruktur stream processing</td></tr>
+          <tr><td class="nowrap"><strong>Edge / embedded</strong></td><td>Model dijalankan di perangkat pengguna</td><td>Ponsel, alat medis, IoT</td><td>Batasan memori dan daya; pembaruan sulit</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">Strategi merilis: menurunkan risiko secara bertahap</h3>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="card" style="border-top:3px solid var(--purple)">
+        <h4>Shadow / silent</h4>
+        <p class="muted" style="font-size:.9rem;margin:0">Model berjalan paralel dan mencatat prediksi, tetapi <strong>tidak dipakai untuk keputusan</strong>. Inilah yang diusulkan pada kasus FNA: silent deployment 3 bulan.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--blue)">
+        <h4>Canary</h4>
+        <p class="muted" style="font-size:.9rem;margin:0">Hanya sebagian kecil trafik (mis. 5%) dilayani model baru, lalu dinaikkan bertahap bila metrik aman.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--green)">
+        <h4>A/B test</h4>
+        <p class="muted" style="font-size:.9rem;margin:0">Dua model dibandingkan pada pengguna yang dialokasikan acak. Ini pertanyaan <strong>kausal</strong> — lihat modul 1.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gold)">
+        <h4>Blue–green</h4>
+        <p class="muted" style="font-size:.9rem;margin:0">Dua lingkungan identik; trafik dialihkan sekaligus dan bisa dikembalikan seketika bila bermasalah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Versioning: tiga hal yang harus diberi versi</h2>
+    <p class="muted narrow">Reprodusibilitas hanya tercapai kalau ketiganya tercatat bersama. Satu saja hilang, hasilnya tidak bisa dilacak ulang.</p>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card"><span class="pill b">1</span><h4 style="margin-top:10px">Kode</h4><p class="muted" style="font-size:.92rem;margin:0">Git commit untuk kode pelatihan, pipeline fitur, dan konfigurasi. Random seed dicatat.</p></div>
+      <div class="card"><span class="pill g">2</span><h4 style="margin-top:10px">Data</h4><p class="muted" style="font-size:.92rem;margin:0">Snapshot atau hash dataset, definisi fitur, dan <strong>indeks pembagian latih/uji</strong>.</p></div>
+      <div class="card"><span class="pill y">3</span><h4 style="margin-top:10px">Model</h4><p class="muted" style="font-size:.92rem;margin:0">Artefak terserialisasi, hyperparameter, metrik evaluasi, dan tahap di registry.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4>Model registry</h4>
+        <p class="muted" style="font-size:.93rem">Katalog pusat berisi model beserta versinya dan tahapnya — misalnya
+        <em>staging</em> → <em>production</em> → <em>archived</em>. Mencatat siapa menyetujui promosi,
+        dan memungkinkan <strong>rollback</strong> ke versi sebelumnya saat terjadi masalah.</p>
+        <p class="muted" style="font-size:.93rem;margin:10px 0 0">Alat yang lazim: MLflow Model Registry, serta kemampuan serupa di platform cloud.</p>
+      </div>
+      <div class="card">
+        <h4>Jejak yang harus bisa dijawab kapan saja</h4>
+        <ul style="font-size:.93rem;margin:10px 0 0;padding-left:18px">
+          <li>Versi model mana yang melayani permintaan pada tanggal tertentu?</li>
+          <li>Data dan kode apa yang menghasilkan versi itu?</li>
+          <li>Metrik apa yang dilaporkan saat promosi, pada data uji yang mana?</li>
+          <li>Siapa yang menyetujui, dan atas dasar apa?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Monitoring: empat lapis yang berbeda</h2>
+    <p class="muted narrow">Soal sering menukar lapis 3 dan 4. Perbedaannya: lapis 3 bisa dihitung <em>tanpa</em> label,
+    lapis 4 menuntut label yang kadang baru tersedia berbulan-bulan kemudian.</p>
+
+    <div class="steps" style="margin-top:22px">
+      <div class="step"><span class="sn"></span><div><h4>Operasional</h4><p>Latensi, throughput, tingkat error, penggunaan memori, ketersediaan layanan. Lapis paling cepat memberi sinyal, tetapi tidak tahu apa-apa soal kualitas prediksi.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Kualitas data masuk</h4><p>Skema berubah, nilai hilang melonjak, kategori baru muncul, satuan berubah. Banyak “penurunan akurasi” sebenarnya adalah masalah pipeline data.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Drift distribusi</h4><p>Distribusi fitur masuk atau distribusi prediksi bergeser dibanding data latih. <strong>Tidak butuh label</strong> — inilah sistem peringatan dini.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Kinerja model</h4><p>Recall, PR-AUC, kalibrasi pada data produksi berlabel. Paling bermakna, tetapi tertunda oleh <em>label delay</em>.</p></div></div>
+    </div>
+
+    <div class="note key" style="margin-top:20px">
+      <span class="lbl">Jangan lupa fairness</span>
+      <p>Metrik per subkelompok juga dipantau di produksi, bukan hanya saat evaluasi offline — distribusi pengguna berubah,
+      dan kesenjangan antar kelompok bisa muncul belakangan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Jenis-jenis drift</h2>
+    <p class="muted narrow">Yang paling sering ditanyakan: beda <strong>data drift</strong> dan <strong>concept drift</strong>.
+    Kuncinya terletak pada bagian mana dari P(x, y) yang berubah.</p>
+
+    <div class="tablewrap" style="margin-top:20px">
+      <table>
+        <thead><tr><th>Jenis</th><th>Yang berubah</th><th>Contoh</th><th>Perlu label?</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><strong>Data drift</strong><br><small class="faint">covariate shift</small></td><td>P(x) berubah, P(y|x) tetap</td><td>Profil usia pelanggan bergeser setelah kampanye baru</td><td><span class="pill g">Tidak</span></td></tr>
+          <tr><td class="nowrap"><strong>Label / prior shift</strong></td><td>P(y) berubah</td><td>Prevalensi penyakit naik saat wabah</td><td><span class="pill y">Sebagian</span></td></tr>
+          <tr><td class="nowrap"><strong>Concept drift</strong></td><td>P(y|x) berubah — <em>hubungannya</em> sendiri bergeser</td><td>Pola penipuan baru membuat ciri lama tak lagi menandakan fraud</td><td><span class="pill r">Ya</span></td></tr>
+          <tr><td class="nowrap"><strong>Upstream data change</strong></td><td>Bukan drift alami: pipeline atau definisi fitur berubah</td><td>Satuan berganti dari rupiah ke ribuan rupiah</td><td><span class="pill g">Tidak</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="fig figbox">
+      <svg viewBox="0 0 800 200" role="img" aria-label="Empat pola perubahan concept drift: mendadak, bertahap, inkremental, berulang">
+        <g font-family="Inter, sans-serif" fill="none" stroke-width="2.4">
+          <g transform="translate(10,20)">
+            <rect x="0" y="0" width="180" height="110" rx="8" fill="#fbfaf7" stroke="#e0dcd3" stroke-width="1"/>
+            <path d="M14 30 L84 30 L84 86 L166 86" stroke="#b03f2d"/>
+            <text x="14" y="128" font-size="12" font-weight="650" fill="#16233a" stroke="none">Mendadak (sudden)</text>
+            <text x="14" y="146" font-size="11" fill="#4a5668" stroke="none">perubahan kebijakan, pandemi</text>
+          </g>
+          <g transform="translate(206,20)">
+            <rect x="0" y="0" width="180" height="110" rx="8" fill="#fbfaf7" stroke="#e0dcd3" stroke-width="1"/>
+            <path d="M14 30 C 70 30, 80 86, 166 86" stroke="#b8860b"/>
+            <text x="14" y="128" font-size="12" font-weight="650" fill="#16233a" stroke="none">Bertahap (gradual)</text>
+            <text x="14" y="146" font-size="11" fill="#4a5668" stroke="none">konsep lama dan baru bergantian</text>
+          </g>
+          <g transform="translate(402,20)">
+            <rect x="0" y="0" width="180" height="110" rx="8" fill="#fbfaf7" stroke="#e0dcd3" stroke-width="1"/>
+            <path d="M14 34 L166 86" stroke="#1f5b9e"/>
+            <text x="14" y="128" font-size="12" font-weight="650" fill="#16233a" stroke="none">Inkremental</text>
+            <text x="14" y="146" font-size="11" fill="#4a5668" stroke="none">pergeseran pelan dan terus-menerus</text>
+          </g>
+          <g transform="translate(598,20)">
+            <rect x="0" y="0" width="190" height="110" rx="8" fill="#fbfaf7" stroke="#e0dcd3" stroke-width="1"/>
+            <path d="M14 34 L54 34 L54 86 L104 86 L104 34 L148 34 L148 86 L176 86" stroke="#2b7a5b"/>
+            <text x="14" y="128" font-size="12" font-weight="650" fill="#16233a" stroke="none">Berulang (recurring)</text>
+            <text x="14" y="146" font-size="11" fill="#4a5668" stroke="none">musiman: Lebaran, akhir tahun</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Pola yang berbeda menuntut respons yang berbeda: drift mendadak menuntut rollback atau retraining segera; drift berulang sering lebih baik ditangani dengan fitur musiman daripada retraining terus-menerus.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Mendeteksi drift</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4>PSI — Population Stability Index</h4>
+        <p class="muted" style="font-size:.93rem">Membandingkan distribusi fitur (atau skor) saat ini dengan distribusi acuan, per bin:</p>
+        <pre class="code">PSI = Σ (aktual% − acuan%) × ln(aktual% / acuan%)</pre>
+        <p class="muted" style="font-size:.93rem">Ambang yang lazim dipakai di industri (konvensi praktik, bukan uji statistik formal):</p>
+        <table style="font-size:.9rem;margin-top:8px">
+          <tbody>
+            <tr><td class="nowrap"><span class="pill g">&lt; 0,10</span></td><td>Distribusi stabil</td></tr>
+            <tr><td class="nowrap"><span class="pill y">0,10 – 0,25</span></td><td>Pergeseran sedang, perlu diselidiki</td></tr>
+            <tr><td class="nowrap"><span class="pill r">&gt; 0,25</span></td><td>Pergeseran besar, pertimbangkan retraining</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h4>Metode lain</h4>
+        <table style="font-size:.9rem">
+          <tbody>
+            <tr><td class="nowrap"><strong>Uji Kolmogorov–Smirnov</strong></td><td>Fitur numerik: membandingkan dua distribusi empiris</td></tr>
+            <tr><td class="nowrap"><strong>Uji chi-square</strong></td><td>Fitur kategorikal</td></tr>
+            <tr><td class="nowrap"><strong>Jensen–Shannon divergence</strong></td><td>Jarak antar distribusi, simetris dan terbatas</td></tr>
+            <tr><td class="nowrap"><strong>DDM / ADWIN</strong></td><td>Pendeteksi drift pada aliran data berdasarkan laju error</td></tr>
+            <tr><td class="nowrap"><strong>Prediction drift</strong></td><td>Memantau distribusi skor keluaran model — murah dan tanpa label</td></tr>
+          </tbody>
+        </table>
+        <div class="note warn" style="margin-top:14px">
+          <span class="lbl">Hati-hati</span>
+          <p style="font-size:.92rem">Pada data produksi yang besar, uji statistik akan menandai perbedaan sangat kecil sebagai “signifikan”.
+          Sama seperti modul 3: lihat <strong>ukuran efek</strong>, bukan hanya nilai-p.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Retraining: kapan dan bagaimana</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card"><h4>Terjadwal</h4><p class="muted" style="font-size:.92rem;margin:0">Dilatih ulang setiap periode tetap (mingguan, bulanan). Sederhana dan mudah diaudit, tetapi bisa terlambat atau mubazir.</p></div>
+      <div class="card"><h4>Dipicu drift</h4><p class="muted" style="font-size:.92rem;margin:0">Dijalankan saat PSI atau uji distribusi melewati ambang. Cepat bereaksi, tetapi rawan alarm palsu.</p></div>
+      <div class="card"><h4>Dipicu kinerja</h4><p class="muted" style="font-size:.92rem;margin:0">Dijalankan saat metrik pada data berlabel turun di bawah ambang. Paling bermakna, tetapi tertunda oleh label delay.</p></div>
+    </div>
+
+    <div class="note key" style="margin-top:20px">
+      <span class="lbl">Champion–challenger</span>
+      <p>Model baru (<em>challenger</em>) tidak langsung menggantikan model produksi (<em>champion</em>).
+      Ia dievaluasi lebih dulu pada data yang sama dengan protokol yang sama — split bebas leakage, baseline, uji statistik —
+      lalu dijalankan sebagai shadow atau canary. Promosi dilakukan hanya bila unggul secara meyakinkan,
+      dan selalu disertai rencana rollback.</p>
+    </div>
+
+    <div class="vs" style="margin-top:20px">
+      <div class="bad">
+        <h4>✗ Jebakan retraining</h4>
+        <ul>
+          <li>Melatih ulang pada data produksi yang <strong>dipengaruhi prediksi model itu sendiri</strong> (umpan balik tertutup)</li>
+          <li>Memakai label yang dihasilkan model sebagai kebenaran</li>
+          <li>Melewati protokol evaluasi karena “hanya retraining rutin”</li>
+          <li>Tidak menyimpan versi data yang dipakai, sehingga regresi kinerja tak bisa dilacak</li>
+        </ul>
+      </div>
+      <div class="good">
+        <h4>✓ Praktik yang aman</h4>
+        <ul>
+          <li>Pipeline retraining otomatis dengan protokol evaluasi yang identik</li>
+          <li>Holdout berbasis periode waktu terakhir, bukan split acak</li>
+          <li>Label diperoleh dari sumber independen bila memungkinkan</li>
+          <li>Setiap versi tercatat di registry beserta metriknya</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Utang teknis pada sistem machine learning</h2>
+    <p class="muted narrow">Sculley dkk. (2015) — kutipan yang sangat berguna untuk jawaban esai tentang mengapa
+    sistem ML mahal dirawat.</p>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4>CACE: <em>Changing Anything Changes Everything</em></h4>
+        <p class="muted" style="font-size:.92rem;margin:0">Tidak ada input yang benar-benar independen. Mengubah satu fitur mengubah bobot seluruh fitur lain, sehingga perubahan kecil pun menuntut evaluasi ulang menyeluruh.</p>
+      </div>
+      <div class="card">
+        <h4>Entanglement &amp; hidden feedback loop</h4>
+        <p class="muted" style="font-size:.92rem;margin:0">Prediksi model memengaruhi perilaku pengguna, yang menjadi data latih berikutnya. Sistem bisa memperkuat biasnya sendiri tanpa terlihat di metrik offline.</p>
+      </div>
+      <div class="card">
+        <h4>Glue code &amp; pipeline jungles</h4>
+        <p class="muted" style="font-size:.92rem;margin:0">Sebagian besar kode sistem ML bukan kode model, melainkan perekat antar komponen dan rangkaian praproses yang tumbuh tak terkendali.</p>
+      </div>
+      <div class="card">
+        <h4>Tantangan deployment nyata</h4>
+        <p class="muted" style="font-size:.92rem;margin:0">Paleyes dkk. (2022) memetakan kasus kegagalan di sepanjang siklus: ketersediaan data, kesenjangan infrastruktur, kebutuhan pemantauan, hingga kepatuhan dan etika — jarang karena pilihan algoritma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>Model card: dokumentasi yang diminta</h2>
+    <p class="muted">Mitchell dkk. (2019). Isi minimum yang layak disebut kalau soal meminta “apa yang didokumentasikan saat model dirilis”.</p>
+    <ul class="checks" style="margin-top:20px">
+      <li><input type="checkbox" id="mc1"><label for="mc1"><strong>Detail model</strong> — versi, tanggal, arsitektur, pemilik</label></li>
+      <li><input type="checkbox" id="mc2"><label for="mc2"><strong>Tujuan penggunaan</strong> — untuk apa dirancang, dan untuk apa <em>tidak</em> boleh dipakai</label></li>
+      <li><input type="checkbox" id="mc3"><label for="mc3"><strong>Data latih dan evaluasi</strong> — sumber, periode, populasi, cara pembagian</label></li>
+      <li><input type="checkbox" id="mc4"><label for="mc4"><strong>Metrik</strong> — beserta ambang keputusan dan selang kepercayaan</label></li>
+      <li><input type="checkbox" id="mc5"><label for="mc5"><strong>Analisis per subkelompok</strong> — kinerja dan kesenjangan antar kelompok</label></li>
+      <li><input type="checkbox" id="mc6"><label for="mc6"><strong>Keterbatasan dan rekomendasi</strong> — kondisi yang belum diuji, risiko yang diketahui</label></li>
+      <li><input type="checkbox" id="mc7"><label for="mc7"><strong>Rencana pemantauan</strong> — metrik yang dipantau, ambang, dan pemicu retraining</label></li>
+    </ul>
+    <p class="muted" style="margin-top:16px;font-size:.92rem">Untuk model prediksi kesehatan, lengkapi dengan pedoman pelaporan <strong>TRIPOD+AI</strong> (Collins dkk., 2024) — lihat modul 3.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>Rangkuman modul 5</h2>
+    <div class="steps" style="margin-top:20px">
+      <div class="step"><span class="sn"></span><div><h4>Bungkus pipeline, bukan hanya model</h4><p>Satu pipeline yang sama dipakai saat pelatihan dan inferensi — mencegah training–serving skew.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Beri versi pada kode, data, dan model</h4><p>Registry menyimpan tahap, metrik, persetujuan, dan jalan pulang (rollback).</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Rilis bertahap</h4><p>Shadow → canary → produksi, dengan rencana pengembalian yang sudah disiapkan sejak awal.</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Pantau empat lapis</h4><p>Operasional, kualitas data, drift distribusi (tanpa label), kinerja model (dengan label).</p></div></div>
+      <div class="step"><span class="sn"></span><div><h4>Retraining tetap tunduk protokol</h4><p>Champion–challenger, holdout berbasis waktu, dan evaluasi yang sama ketatnya dengan model pertama.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <p class="eyebrow">Cek pemahaman</p>
+    <h2>Enam soal modul 5</h2>
+    <div id="kuis5" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="pagenav">
+    <a href="04-visualisasi-storytelling.html"><span class="dir">Sebelumnya</span><div class="t">4 · Visualisasi &amp; storytelling</div></a>
+    <a class="next" href="06-latihan.html"><span class="dir">Terakhir</span><div class="t">Ruang latihan</div></a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="ft"><div class="wrap"><p>Modul 5 — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial UGM.</p></div></footer>
+
+<script src="assets/sd.js"></script>
+<script>
+SD.quiz('#kuis5', [
+  {
+    q: 'Distribusi usia pelanggan bergeser setelah kampanye baru, tetapi hubungan antara fitur dan target tidak berubah. Ini jenis drift apa?',
+    opts: ['Concept drift', 'Data drift (covariate shift)', 'Label shift', 'Training–serving skew'],
+    a: 1,
+    e: 'P(x) berubah sementara P(y|x) tetap → data drift / covariate shift. Bisa dideteksi <strong>tanpa label</strong> dengan PSI, uji KS, atau memantau distribusi skor. Concept drift berarti hubungan P(y|x) itu sendiri yang bergeser — misalnya pola penipuan baru.'
+  },
+  {
+    q: 'Nilai PSI sebuah fitur penting berubah dari 0,06 menjadi 0,31. Apa artinya menurut konvensi praktik?',
+    opts: [
+      'Masih stabil, tidak perlu tindakan',
+      'Pergeseran sedang, cukup dicatat',
+      'Pergeseran besar — selidiki penyebabnya dan pertimbangkan retraining',
+      'PSI tidak bisa ditafsirkan tanpa label'
+    ],
+    a: 2,
+    e: 'Ambang yang lazim: &lt; 0,10 stabil, 0,10–0,25 sedang, &gt; 0,25 besar. Tetapi langkah pertama bukan langsung retraining — periksa dulu apakah ini drift alami atau <em>upstream data change</em>, misalnya perubahan satuan atau definisi fitur di pipeline hulu.'
+  },
+  {
+    q: 'Akurasi offline bagus, tetapi kinerja produksi buruk padahal distribusi data masuk tidak berubah. Dugaan paling kuat?',
+    opts: [
+      'Concept drift mendadak',
+      'Training–serving skew: praproses saat inferensi berbeda dengan saat pelatihan',
+      'Model terlalu sederhana',
+      'Test set terlalu besar'
+    ],
+    a: 1,
+    e: 'Kalau distribusi input tidak bergeser, penyebab tersering adalah perbedaan perhitungan fitur antara pelatihan dan inferensi. Pencegahannya sama seperti modul 2: satu pipeline yang sama dipakai di kedua sisi, bukan dua potong kode yang “mirip”.'
+  },
+  {
+    q: 'Apa yang membedakan shadow (silent) deployment dari canary release?',
+    opts: [
+      'Shadow memakai model lama, canary memakai model baru',
+      'Shadow menjalankan model paralel tanpa memengaruhi keputusan; canary melayani sebagian kecil trafik sungguhan',
+      'Keduanya identik, hanya beda istilah vendor',
+      'Canary hanya untuk model batch'
+    ],
+    a: 1,
+    e: 'Pada shadow, prediksi dicatat tetapi tidak dipakai — risikonya nol dan cocok untuk mengumpulkan bukti sebelum meminta izin, seperti usulan silent deployment 3 bulan pada kasus FNA. Canary sudah melayani pengguna sungguhan, meski porsinya kecil.'
+  },
+  {
+    q: 'Mengapa melatih ulang model pada data produksi bisa berbahaya?',
+    opts: [
+      'Karena data produksi selalu lebih kotor',
+      'Karena prediksi model memengaruhi perilaku yang kemudian menjadi data latih — umpan balik tertutup yang memperkuat bias model itu sendiri',
+      'Karena data produksi tidak punya label sama sekali',
+      'Karena retraining selalu menurunkan akurasi'
+    ],
+    a: 1,
+    e: 'Sculley dkk. (2015) menyebutnya <em>hidden feedback loop</em>. Contoh: model menolak sebagian pengajuan, sehingga hasil sebenarnya untuk kelompok itu tidak pernah terlihat, dan model berikutnya belajar dari dunia yang sudah dibentuk model sebelumnya. Prinsip CACE memperburuknya: mengubah satu input mengubah seluruh sistem.'
+  },
+  {
+    q: 'Model challenger menunjukkan metrik lebih baik daripada champion. Langkah berikutnya yang paling tepat?',
+    opts: [
+      'Langsung ganti model produksi karena metriknya lebih tinggi',
+      'Evaluasi pada protokol yang sama (holdout berbasis waktu, baseline, uji statistik), lalu jalankan sebagai shadow atau canary dengan rencana rollback',
+      'Gabungkan keduanya menjadi ensemble tanpa evaluasi tambahan',
+      'Tunggu sampai PSI melewati 0,25'
+    ],
+    a: 1,
+    e: 'Angka yang lebih besar belum tentu lebih baik — prinsip modul 3 tetap berlaku setelah deployment. Promosi dilakukan hanya setelah perbandingan yang adil dan rilis bertahap, dan versi lama tetap tersimpan di registry supaya rollback mungkin dilakukan.'
+  }
+], { judul: 'Modul 5 — deployment &amp; monitoring' });
+</script>
+</body>
+</html>
