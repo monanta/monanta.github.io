@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#ffd1dc"/>
+  <!-- bahu & ujung hijab -->
+  <path d="M28 200c0-46 32-70 72-70s72 24 72 70z" fill="#c4577b"/>
+  <!-- hijab -->
+  <ellipse cx="100" cy="94" rx="58" ry="64" fill="#de7398"/>
+  <path d="M42 100c0 52 28 74 58 76 30-2 58-24 58-76z" fill="#de7398"/>
+  <!-- wajah -->
+  <ellipse cx="100" cy="100" rx="36" ry="42" fill="#f6cfae"/>
+  <!-- ciput -->
+  <path d="M64 84c6-28 66-28 72 0" fill="none" stroke="#fbe4ec" stroke-width="7" stroke-linecap="round"/>
+  <!-- mata, pipi, senyum -->
+  <circle cx="86" cy="100" r="4.5" fill="#3a2a2a"/>
+  <circle cx="114" cy="100" r="4.5" fill="#3a2a2a"/>
+  <ellipse cx="77" cy="114" rx="7" ry="4" fill="#f08ea4" opacity=".55"/>
+  <ellipse cx="123" cy="114" rx="7" ry="4" fill="#f08ea4" opacity=".55"/>
+  <path d="M89 119q11 11 22 0" fill="none" stroke="#8a3b3b" stroke-width="4" stroke-linecap="round"/>
+</svg>

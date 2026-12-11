@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#bde4ff"/>
+  <!-- baju koko -->
+  <path d="M28 200c0-44 32-66 72-66s72 22 72 66z" fill="#2f5d8a"/>
+  <path d="M86 136l14 18 14-18" fill="none" stroke="#e9f2fb" stroke-width="5" stroke-linejoin="round"/>
+  <!-- leher, telinga, wajah -->
+  <rect x="88" y="116" width="24" height="22" fill="#e6b38e"/>
+  <circle cx="62" cy="102" r="9" fill="#e6b38e"/>
+  <circle cx="138" cy="102" r="9" fill="#e6b38e"/>
+  <ellipse cx="100" cy="100" rx="38" ry="44" fill="#f0c3a0"/>
+  <!-- rambut -->
+  <path d="M62 96q0-34 38-38 38 4 38 38l-6-14q-32-10-64 0z" fill="#2b2220"/>
+  <!-- peci -->
+  <path d="M63 74l5-34q32-9 64 0l5 34q-37-8-74 0z" fill="#1d1d24"/>
+  <path d="M68 42q32-8 64 0" fill="none" stroke="#3b3b48" stroke-width="3"/>
+  <!-- alis, mata, senyum -->
+  <path d="M78 90h14M108 90h14" stroke="#2b2220" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="86" cy="102" r="4.5" fill="#2b2220"/>
+  <circle cx="114" cy="102" r="4.5" fill="#2b2220"/>
+  <path d="M88 121q12 11 24 0" fill="none" stroke="#7a3a2e" stroke-width="4" stroke-linecap="round"/>
+</svg>

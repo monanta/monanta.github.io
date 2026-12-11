@@ -4,12 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Wedding Quest · Andine &amp; Monanta</title>
-  <meta name="description" content="Undangan pernikahan Andine &amp; Monanta · Selasa, 12 Januari 2027 · Dira Rustic Kencong">
+  <meta name="description" content="Kabar bahagia pernikahan Andine &amp; Monanta · Selasa, 12 Januari 2027 · Dira Rustic Kencong">
   <meta name="theme-color" content="#0b1026">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.iconify.design" crossorigin>
-  <link rel="preconnect" href="https://api.dicebear.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@600;700;900&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
   <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -244,12 +243,12 @@
     .hero .ortu { margin: 12px 0 0; font-size: 15px; line-height: 1.5; }
     .hero .ortu b { color: var(--c); }
     .hero .from { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--muted); font-size: 14px; font-weight: 600; }
-    .stats { display: grid; gap: 8px; margin-top: 12px; }
-    .stat { display: grid; grid-template-columns: 118px 1fr 34px; gap: 10px; align-items: center; font-size: 14px; font-weight: 700; }
-    .stat .bar { height: 8px; }
-    .stat .bar > i { background: var(--c); }
-    .stat .bar > i::after { display: none; }
-    .stat b { text-align: right; }
+    .skills { display: grid; gap: 8px; margin-top: 12px; }
+    .skill { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: start; padding: 10px; border-radius: 14px; background: rgba(255,255,255,.05); }
+    .skill .s-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); background: rgba(0,0,0,.18); }
+    .skill small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+    .skill strong { display: block; font-size: 15px; line-height: 1.25; }
+    .skill span { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
     .synergy { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0; font-weight: 800; color: var(--gold); }
 
     /* quiz */
@@ -367,7 +366,6 @@
       @keyframes pop { from { transform: translate(-50%, calc(-50% + 30px)); opacity: 0; } }
     }
     @media (max-width: 360px) {
-      .stat { grid-template-columns: 100px 1fr 30px; font-size: 13px; }
       .portrait { width: 112px; height: 112px; }
       .quest { grid-template-columns: 52px 1fr auto; gap: 10px; }
       .q-ic { width: 52px; height: 52px; font-size: 28px; }
@@ -396,14 +394,14 @@
       <div>
         <span class="mode"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Mode: Duo Seumur Hidup</span>
         <h1 class="game-logo">The Wedding Quest</h1>
-        <p class="game-sub">Undangan Pernikahan</p>
+        <p class="game-sub">Kabar Bahagia Pernikahan</p>
       </div>
 
       <div>
         <div class="duo">
-          <div class="portrait a"><img alt="Avatar Andine" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Andine2&amp;hair=variant30&amp;mouth=happy10&amp;backgroundColor=ffd1dc"></div>
+          <div class="portrait a"><img alt="Avatar Andine" src="avatar-andine.svg"></div>
           <div class="medal"><iconify-icon icon="game-icons:heart-tower"></iconify-icon></div>
-          <div class="portrait m"><img alt="Avatar Monanta" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Monanta2&amp;hair=variant12&amp;beardProbability=0&amp;mouth=happy10&amp;backgroundColor=bde4ff"></div>
+          <div class="portrait m"><img alt="Avatar Monanta" src="avatar-monanta.svg"></div>
         </div>
         <div class="names">Andine <span>&amp;</span> Monanta</div>
         <div class="date-chip"><iconify-icon icon="lucide:calendar-heart"></iconify-icon>Selasa, 12 Januari 2027</div>
@@ -493,27 +491,27 @@
     const MAPS = 'https://maps.app.goo.gl/qiW3UHXPAJ51TYar6?g_st=ac';
     const CAL = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan%20Andine%20%26%20Monanta&dates=20270112T030000Z/20270112T070000Z&location=Dira%20Rustic%20Kencong&details=Akad%20Nikah%20%26%20Resepsi%20Andine%20%26%20Monanta';
     const EVENT = new Date('2027-01-12T10:00:00+07:00').getTime();
-    const AV_A = 'https://api.dicebear.com/9.x/lorelei/svg?seed=Andine2&hair=variant30&mouth=happy10&backgroundColor=ffd1dc';
-    const AV_M = 'https://api.dicebear.com/9.x/lorelei/svg?seed=Monanta2&hair=variant12&beardProbability=0&mouth=happy10&backgroundColor=bde4ff';
+    const AV_A = 'avatar-andine.svg';
+    const AV_M = 'avatar-monanta.svg';
 
     const QUESTS = [
       { id: 'prolog',   title: 'Prolog',                sub: 'Salam pembuka dari mempelai',        icon: 'game-icons:scroll-unfurled', xp: 50,  rarity: 'common',    badge: 'Pembuka Jalan',      badgeIcon: 'game-icons:scroll-unfurled' },
       { id: 'hero',     title: 'Pilih Hero',            sub: 'Kenali duo mempelai',                icon: 'game-icons:crossed-swords',  xp: 100, rarity: 'rare',      badge: 'Kenal Mempelai',     badgeIcon: 'game-icons:crossed-swords' },
       { id: 'sensus',   title: 'Sensus Cinta',          sub: 'Kuis singkat ala BPS',               icon: 'game-icons:chart',           xp: 150, rarity: 'epic',      badge: 'Enumerator Teladan', badgeIcon: 'game-icons:checked-shield' },
-      { id: 'mancing',  title: 'Mancing Mania',         sub: 'Tangkap ikan, dapatkan tiket acara', icon: 'game-icons:fishing-pole',    xp: 200, rarity: 'epic',      badge: 'Strike!',            badgeIcon: 'game-icons:angler-fish' },
-      { id: 'strategi', title: 'Atur Strategi',         sub: 'Simpan tanggal & cek rute',          icon: 'game-icons:treasure-map',    xp: 100, rarity: 'rare',      badge: 'Anti-AFK',           badgeIcon: 'game-icons:stopwatch' },
+      { id: 'mancing',  title: 'Mancing Mania',         sub: 'Tangkap ikan, temukan kabar bahagia', icon: 'game-icons:fishing-pole',    xp: 200, rarity: 'epic',      badge: 'Strike!',            badgeIcon: 'game-icons:angler-fish' },
+      { id: 'strategi', title: 'Tandai Tanggal',        sub: 'Ingat hari bahagia kami',            icon: 'game-icons:treasure-map',    xp: 100, rarity: 'rare',      badge: 'Pengingat Setia',           badgeIcon: 'game-icons:stopwatch' },
       { id: 'final',    title: 'Final Boss: Doa Restu', sub: 'Terbuka setelah 3 quest selesai',    icon: 'game-icons:laurel-crown',    xp: 200, rarity: 'legendary', badge: 'Saksi Bahagia',      badgeIcon: 'game-icons:laurel-crown' }
     ];
     const RARITY = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
     const LEVELS = [
-      { xp: 0, name: 'Tamu Baru' }, { xp: 150, name: 'Tamu Setia' }, { xp: 350, name: 'Sahabat Mempelai' },
+      { xp: 0, name: 'Pemain Baru' }, { xp: 150, name: 'Pemain Setia' }, { xp: 350, name: 'Sahabat Mempelai' },
       { xp: 550, name: 'Saksi Bahagia' }, { xp: 800, name: 'Legenda Keluarga' }
     ];
     const TIPS = [
-      'Tips: simpan tanggal <b>12.01.2027</b> supaya tidak AFK di hari H.',
+      'Tips: ingat tanggal <b>12.01.2027</b>, hari bahagia kami.',
       'Tips: duo <b>Support + Tank</b> adalah kombinasi paling stabil.',
       'Tips: angka di rilis ini <b>angka tetap</b>, bukan angka sementara.',
-      'Tips: pemancing yang sabar selalu dapat <b>Strike!</b>',
+      'Tips: pemancing yang sabar selalu dapat <b>Strike!</b> Santai saja.',
       'Lore: kisah ini dimulai di <b>Mamuju, Sulawesi Barat</b>.'
     ];
 
@@ -706,7 +704,7 @@
         const lines = [
           { who: 'Narator', html: '<div class="arab">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><p style="text-align:center">Assalamu\'alaikum Warahmatullahi Wabarakatuh.</p>' },
           { who: 'QS. Ar-Rum · 21', html: '<p>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>' },
-          { who: 'Mempelai', html: `<p>Halo, <b>${esc(guest)}</b>! Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Anda ke pernikahan kami. Kisah kami dimulai di Mamuju, dan kini berlanjut ke pelaminan.</p><p>Selesaikan quest untuk mengenal kami, dapatkan tiket acara, dan kumpulkan badge. Info acara juga bisa dibuka kapan saja lewat ikon kalender di pojok kanan atas.</p>` }
+          { who: 'Mempelai', html: `<p>Halo, <b>${esc(guest)}</b>! Dengan memohon rahmat dan ridha Allah SWT, kami ingin berbagi kabar bahagia: insyaAllah kami akan melangsungkan pernikahan. Kisah kami dimulai di Mamuju, dan kini berlanjut ke pelaminan.</p><p>Selesaikan quest untuk mengenal kami dan kumpulkan badge. Info acara bisa dibuka kapan saja lewat ikon kalender di pojok kanan atas.</p>` }
         ];
         let i = 0;
         const render = () => {
@@ -732,15 +730,23 @@
             </div>
             <p class="ortu">${ortu}</p>
             <div class="from"><iconify-icon icon="lucide:map-pin"></iconify-icon>${from}</div>
-            <div class="stats">${stats.map(([n, v]) => `<div class="stat">${n}<span class="bar"><i style="width:${v}%"></i></span><b>${v}</b></div>`).join('')}</div>
+            <div class="skills">${stats.map(([slot, ic, name, desc]) => `<div class="skill"><span class="s-ic"><iconify-icon icon="${ic}"></iconify-icon></span><div><small>${slot}</small><strong>${name}</strong><span>${desc}</span></div></div>`).join('')}</div>
           </div>`;
         body.innerHTML = `
           <p class="stage-lead">Duo ini sudah <b>match</b>. Kenali hero-nya sebelum masuk arena.</p>
           <div class="brs-band" style="background:rgba(255,209,102,.12);color:#ffe7b0"><span><iconify-icon icon="game-icons:treasure-map"></iconify-icon> Lore: dua hero dari Jember dan Wonogiri, dipertemukan di Mamuju, Sulawesi Barat.</span></div>
           <div class="heroes">
-            ${hero('a', AV_A, 'Support', 'game-icons:heart-tower', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember · berkarya di Mamuju', [['Kesabaran', 98], ['Senyuman', 100], ['Heal hati', 100]])}
+            ${hero('a', AV_A, 'Support', 'game-icons:heart-tower', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember · berkarya di Mamuju', [
+              ['Pasif', 'game-icons:sunrise', 'Senyum Anti-Tilt', 'Suasana yang tegang otomatis jadi adem kembali.'],
+              ['Skill 1', 'game-icons:healing', 'Heal Hati', 'Memulihkan semangat duo-nya setelah hari kerja yang panjang di Mamuju.'],
+              ['Ultimate', 'game-icons:linked-rings', 'Jawaban “Bersedia”', 'Membuka mode Duo Seumur Hidup. Tanpa cooldown.']
+            ])}
             <div class="synergy"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Duo synergy +100%</div>
-            ${hero('m', AV_M, 'Tank', 'game-icons:shield', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri · berkarya di Mamuju', [['Kesetiaan', 100], ['Skill mancing', 88], ['Tanggung jawab', 100]])}
+            ${hero('m', AV_M, 'Tank', 'game-icons:shield', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri · berkarya di Mamuju', [
+              ['Pasif', 'game-icons:fishing-hook', 'Sabar Menunggu Strike', 'Betah menunggu lama di tepi laut demi satu tarikan yang tepat.'],
+              ['Skill 1', 'game-icons:magnifying-glass', 'Validasi Data Hati', 'Cek konsistensi berulang kali sampai yakin: dialah orangnya.'],
+              ['Ultimate', 'game-icons:shield-reflect', 'Perisai Seumur Hidup', 'Menjaga duo-nya di setiap lane, tanpa batas waktu.']
+            ])}
           </div>
           ${claimBtn('hero', 'Duo terbentuk · +100 XP')}`;
         wireClaim(body, 'hero');
@@ -794,7 +800,7 @@
       mancing(body) {
         if (state.done.mancing) { body.innerHTML = ticketHtml() + claimBtn('mancing', ''); return; }
         body.innerHTML = `
-          <p class="stage-lead">Ketuk <b>TARIK!</b> saat penanda putih berada di <b>zona hijau</b>. Tiga kali tepat, ikannya tertangkap.</p>
+          <p class="stage-lead">Ketuk <b>TARIK!</b> saat penanda putih berada di <b>zona hijau</b>. Tidak perlu buru-buru, tiga kali tepat dan ikannya tertangkap.</p>
           <div class="pond" id="pond">
             <div class="sun"></div>
             <iconify-icon class="rod" icon="game-icons:fishing-pole"></iconify-icon>
@@ -811,10 +817,10 @@
         const zone = $('#zone', body), marker = $('#marker', body), fb = $('#fb', body), track = $('#track', body), pond = $('#pond', body);
         const pips = body.querySelectorAll('#pips i');
         let pos = 0, dir = 1, hits = 0, zl = 0, zw = 0, raf = 0, last = performance.now(), over = false;
-        const newZone = () => { zw = 28 - hits * 6; zl = 8 + Math.random() * (84 - zw); zone.style.left = zl + '%'; zone.style.width = zw + '%'; };
+        const newZone = () => { zw = 36 - hits * 3; zl = 8 + Math.random() * (84 - zw); zone.style.left = zl + '%'; zone.style.width = zw + '%'; };
         const loop = (now) => {
           const dt = Math.min(0.05, (now - last) / 1000); last = now;
-          pos += dir * (62 + hits * 22) * dt;
+          pos += dir * (30 + hits * 6) * dt;
           if (pos >= 100) { pos = 100; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; }
           marker.style.left = pos + '%';
           raf = requestAnimationFrame(loop);
@@ -823,10 +829,10 @@
         const win = () => {
           over = true; cancelAnimationFrame(raf);
           pond.classList.add('caught');
-          fb.className = 'feedback ok'; fb.textContent = 'Ikan tertangkap! Ada tiket di mulutnya…';
+          fb.className = 'feedback ok'; fb.textContent = 'Ikan tertangkap! Ada pesan di mulutnya…';
           boom({ particleCount: 60, origin: { y: 0.4 } });
           const t = setTimeout(() => {
-            body.innerHTML = `<p class="stage-lead" style="text-align:center"><b>Tiket undangan</b> berhasil didapat!</p>${ticketHtml()}${claimBtn('mancing', 'Simpan tiket · +200 XP')}`;
+            body.innerHTML = `<p class="stage-lead" style="text-align:center"><b>Kabar bahagia</b> berhasil ditemukan!</p>${ticketHtml()}${claimBtn('mancing', 'Simpan kabar · +200 XP')}`;
             wireClaim(body, 'mancing');
           }, 1400);
           cleanup = () => clearTimeout(t);
@@ -842,7 +848,7 @@
             fb.className = 'feedback ok'; fb.textContent = ['Mantap! Terus tarik!', 'Hampir dapat!'][hits - 1];
             newZone();
           } else {
-            fb.className = 'feedback no'; fb.textContent = 'Lepas! Tunggu penanda masuk zona hijau.';
+            fb.className = 'feedback no'; fb.textContent = 'Lepas! Tidak apa-apa, tunggu penanda masuk zona hijau lalu tarik lagi.';
             track.classList.remove('miss'); void track.offsetWidth; track.classList.add('miss');
           }
         };
@@ -856,7 +862,7 @@
         const render = () => {
           const ready = did.cal || did.map;
           body.innerHTML = `
-            <p class="stage-lead">Pemain pro tidak pernah telat. Selesaikan <b>minimal satu</b> misi di bawah.</p>
+            <p class="stage-lead">Tandai hari bahagia kami, dan titipkan doa di hari itu. Selesaikan <b>minimal satu</b> misi di bawah.</p>
             <div class="task ${did.cal ? 'done' : ''}">
               <div class="q-ic"><iconify-icon icon="${did.cal ? 'lucide:circle-check' : 'game-icons:stopwatch'}"></iconify-icon></div>
               <div><strong>Simpan tanggal</strong><span>Selasa, 12 Januari 2027 · 10.00 WIB</span></div>
@@ -864,11 +870,11 @@
             </div>
             <div class="task ${did.map ? 'done' : ''}">
               <div class="q-ic"><iconify-icon icon="${did.map ? 'lucide:circle-check' : 'game-icons:treasure-map'}"></iconify-icon></div>
-              <div><strong>Cek rute</strong><span>Dira Rustic Kencong, Jember</span></div>
-              <a class="btn cyan" data-t="map" href="${MAPS}" target="_blank" rel="noopener">Rute</a>
+              <div><strong>Lihat lokasi</strong><span>Dira Rustic Kencong, Jember</span></div>
+              <a class="btn cyan" data-t="map" href="${MAPS}" target="_blank" rel="noopener">Lokasi</a>
             </div>
             <div class="info-strip" style="margin-top:6px"><h3>Hitung mundur</h3><div class="cd" data-cd></div></div>
-            ${state.done.strategi ? claimBtn('strategi', '') : `<button class="btn gold block" data-claim="strategi" style="margin-top:16px" ${ready ? '' : 'disabled'}>${ready ? 'Strategi siap · +100 XP' : 'Selesaikan satu misi dulu'}</button>`}`;
+            ${state.done.strategi ? claimBtn('strategi', '') : `<button class="btn gold block" data-claim="strategi" style="margin-top:16px" ${ready ? '' : 'disabled'}>${ready ? 'Tanggal tersimpan · +100 XP' : 'Selesaikan satu misi dulu'}</button>`}`;
           body.querySelectorAll('[data-t]').forEach((a) => a.addEventListener('click', () => {
             did[a.dataset.t] = true; save(); setTimeout(render, 300);
           }));
@@ -881,7 +887,7 @@
       final(body) {
         body.innerHTML = `
           <div class="scroll">
-            <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+            <p>Merupakan suatu kebahagiaan bagi kami dapat berbagi kabar ini. Kami mohon doa restu Bapak/Ibu/Saudara/i agar pernikahan kami menjadi keluarga yang sakinah, mawaddah, wa rahmah.</p>
             <p style="margin:0">Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
             <div class="fam">
               <div><small>Keluarga mempelai wanita</small>Bapak Setyo Wahyudi &amp; Ibu Nuryanti</div>
@@ -899,13 +905,13 @@
 
     function ticketHtml() {
       return `<div class="ticket">
-        <div class="t-head"><span>Tiket Undangan · VIP</span><span>Duo Queue</span></div>
+        <div class="t-head"><span>Kabar Bahagia</span><span>Duo Queue</span></div>
         <div class="t-date"><b>12</b><span>Selasa<br>Januari 2027</span></div>
         <div class="t-row"><iconify-icon icon="lucide:clock"></iconify-icon>10.00 WIB – selesai</div>
         <div class="t-row"><iconify-icon icon="lucide:map-pin"></iconify-icon>Dira Rustic Kencong, Jember</div>
         <div class="t-row"><iconify-icon icon="lucide:sparkles"></iconify-icon>Akad nikah &amp; resepsi</div>
         <div class="t-actions">
-          <a class="btn gold" href="${MAPS}" target="_blank" rel="noopener"><iconify-icon icon="lucide:navigation"></iconify-icon>Rute</a>
+          <a class="btn gold" href="${MAPS}" target="_blank" rel="noopener"><iconify-icon icon="lucide:map-pin"></iconify-icon>Lokasi</a>
           <a class="btn ghost" href="${CAL}" target="_blank" rel="noopener"><iconify-icon icon="lucide:calendar-plus"></iconify-icon>Simpan</a>
         </div>
       </div>`;
@@ -921,7 +927,7 @@
           <p style="margin:0 0 10px"><b>Andine Wahyu Agustin</b><br><span style="color:var(--muted)">Putri dari Bapak Setyo Wahyudi &amp; Ibu Nuryanti · Jember</span></p>
           <p style="margin:0"><b>Monanta Alfiareza</b><br><span style="color:var(--muted)">Putra dari Bapak Karman &amp; Ibu Sri Endang Lestari · Wonogiri</span></p>
         </div>
-        <p class="credits">Ikon: game-icons.net (CC BY 3.0) &amp; Lucide via Iconify · Avatar: DiceBear Lorelei (CC0) · Efek: canvas-confetti, tsParticles.</p>`;
+        <p class="credits">Ikon: game-icons.net (CC BY 3.0) &amp; Lucide via Iconify · Efek: canvas-confetti, tsParticles.</p>`;
       tickAll();
       openSheet($('#info'));
     }
@@ -937,10 +943,10 @@
           <div><b>Lv ${li + 1}</b><small>${LEVELS[li].name}</small></div>
           <div><b>${doneCount()}/6</b><small>Badge</small></div>
         </div>
-        <p class="stage-lead">Terima kasih, <b>${esc(guest)}</b>. Sampai jumpa di pertandingan sesungguhnya!</p>
+        <p class="stage-lead">Terima kasih, <b>${esc(guest)}</b>. Terima kasih atas doa restunya.</p>
         <div class="cd" data-cd></div>
         <div class="t-actions" style="margin-top:16px">
-          <a class="btn gold" href="${MAPS}" target="_blank" rel="noopener"><iconify-icon icon="lucide:navigation"></iconify-icon>Rute</a>
+          <a class="btn gold" href="${MAPS}" target="_blank" rel="noopener"><iconify-icon icon="lucide:map-pin"></iconify-icon>Lokasi</a>
           <a class="btn ghost" href="${CAL}" target="_blank" rel="noopener"><iconify-icon icon="lucide:calendar-plus"></iconify-icon>Simpan</a>
         </div>
         <button class="btn ghost block" data-close style="margin-top:12px">Kembali ke daftar quest</button>`;
