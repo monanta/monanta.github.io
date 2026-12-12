@@ -243,12 +243,6 @@
     .hero .ortu { margin: 12px 0 0; font-size: 15px; line-height: 1.5; }
     .hero .ortu b { color: var(--c); }
     .hero .from { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--muted); font-size: 14px; font-weight: 600; }
-    .skills { display: grid; gap: 8px; margin-top: 12px; }
-    .skill { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: start; padding: 10px; border-radius: 14px; background: rgba(255,255,255,.05); }
-    .skill .s-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); background: rgba(0,0,0,.18); }
-    .skill small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-    .skill strong { display: block; font-size: 15px; line-height: 1.25; }
-    .skill span { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
     .synergy { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0; font-weight: 800; color: var(--gold); }
 
     /* quiz */
@@ -722,31 +716,21 @@
       },
 
       hero(body) {
-        const hero = (k, av, role, roleIcon, nick, full, ortu, from, stats) => `
+        const hero = (k, av, role, roleIcon, nick, full, ortu, from) => `
           <div class="hero ${k}">
             <div class="hero-top">
               <div class="portrait"><img alt="Avatar ${nick}" src="${av}"></div>
               <div><span class="role"><iconify-icon icon="${roleIcon}"></iconify-icon>${role}</span><h3>${nick}</h3><div class="full">${full}</div></div>
             </div>
             <p class="ortu">${ortu}</p>
-            <div class="from"><iconify-icon icon="lucide:map-pin"></iconify-icon>${from}</div>
-            <div class="skills">${stats.map(([slot, ic, name, desc]) => `<div class="skill"><span class="s-ic"><iconify-icon icon="${ic}"></iconify-icon></span><div><small>${slot}</small><strong>${name}</strong><span>${desc}</span></div></div>`).join('')}</div>
-          </div>`;
+            <div class="from"><iconify-icon icon="lucide:map-pin"></iconify-icon>${from}</div>          </div>`;
         body.innerHTML = `
           <p class="stage-lead">Duo ini sudah <b>match</b>. Kenali hero-nya sebelum masuk arena.</p>
           <div class="brs-band" style="background:rgba(255,209,102,.12);color:#ffe7b0"><span><iconify-icon icon="game-icons:treasure-map"></iconify-icon> Lore: dua hero dari Jember dan Wonogiri, dipertemukan di Mamuju, Sulawesi Barat.</span></div>
           <div class="heroes">
-            ${hero('a', AV_A, 'Support', 'game-icons:heart-tower', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember · berkarya di Mamuju', [
-              ['Pasif', 'game-icons:sunrise', 'Senyum Anti-Tilt', 'Suasana yang tegang otomatis jadi adem kembali.'],
-              ['Skill 1', 'game-icons:healing', 'Heal Hati', 'Memulihkan semangat duo-nya setelah hari kerja yang panjang di Mamuju.'],
-              ['Ultimate', 'game-icons:linked-rings', 'Jawaban “Bersedia”', 'Membuka mode Duo Seumur Hidup. Tanpa cooldown.']
-            ])}
+            ${hero('a', AV_A, 'Support', 'game-icons:heart-tower', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember · berkarya di Mamuju')}
             <div class="synergy"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Duo synergy +100%</div>
-            ${hero('m', AV_M, 'Tank', 'game-icons:shield', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri · berkarya di Mamuju', [
-              ['Pasif', 'game-icons:fishing-hook', 'Sabar Menunggu Strike', 'Betah menunggu lama di tepi laut demi satu tarikan yang tepat.'],
-              ['Skill 1', 'game-icons:magnifying-glass', 'Validasi Data Hati', 'Cek konsistensi berulang kali sampai yakin: dialah orangnya.'],
-              ['Ultimate', 'game-icons:shield-reflect', 'Perisai Seumur Hidup', 'Menjaga duo-nya di setiap lane, tanpa batas waktu.']
-            ])}
+            ${hero('m', AV_M, 'Tank', 'game-icons:shield', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri · berkarya di Mamuju')}
           </div>
           ${claimBtn('hero', 'Duo terbentuk · +100 XP')}`;
         wireClaim(body, 'hero');
