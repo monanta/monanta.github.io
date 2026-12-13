@@ -401,6 +401,14 @@
     .hero-card .ri { position: absolute; right: 6px; top: 6px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgba(10,25,55,.75); box-shadow: inset 0 0 0 1px var(--edge); }
     .hero-card .ri .mi { width: 18px; height: 18px; border-radius: 0; }
     .hero-card .nm { padding: 7px 4px; text-align: center; font-weight: 700; font-size: 16px; background: linear-gradient(180deg, rgba(35,66,118,.96), rgba(22,42,80,.96)); border-top: 1px solid var(--edge); }
+    .hero-card .nm small { display: block; margin-top: 1px; font-size: 11px; font-weight: 700; color: var(--tc, #c3d3ec); }
+    .t-normal { --tc: #a9bad3; } .t-elite { --tc: #6cc6ff; } .t-epic { --tc: #c59bff; } .t-legend { --tc: #ffbf5e; } .t-collector { --tc: #ff6b7d; }
+    .hero-card.t-legend { border-color: rgba(255,191,94,.8); box-shadow: 0 0 26px -6px rgba(255,191,94,.8); }
+    .skins { display: flex; gap: 6px; margin-top: 8px; }
+    .skin { appearance: none; border: 0; padding: 0; cursor: pointer; width: 46px; height: 46px; border-radius: 3px; overflow: hidden; background: var(--steel-2); box-shadow: inset 0 0 0 2px var(--tc); opacity: .55; transition: opacity .2s, box-shadow .2s; }
+    .skin img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+    .skin.on { opacity: 1; box-shadow: 0 0 0 2px var(--tc), 0 0 14px var(--tc); }
+    .skin:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
     .hc-info { margin-top: 8px; font-size: 14px; line-height: 1.45; }
     .hc-info b.full { display: block; font-size: 15px; }
     .hc-info p { margin: 4px 0 0; color: #c3d3ec; }
@@ -612,8 +620,15 @@
     const MAPS = 'https://maps.app.goo.gl/qiW3UHXPAJ51TYar6?g_st=ac';
     const CAL = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan%20Andine%20%26%20Monanta&dates=20270112T030000Z/20270112T070000Z&location=Dira%20Rustic%20Kencong&details=Akad%20Nikah%20%26%20Resepsi%20Andine%20%26%20Monanta';
     const EVENT = new Date('2027-01-12T10:00:00+07:00').getTime();
-    const AV_A = 'avatar-andine.webp';
-    const AV_M = 'avatar-monanta.webp';
+    // Skin hero. Skin pertama adalah tampilan bawaan.
+    const SKINS = {
+      a: [{ id: 'default', name: 'Default', tier: 'Normal', src: 'avatar-andine.webp' },
+          { id: 'celestial', name: 'Celestial Vow', tier: 'Legend', src: 'skin-andine-celestial.webp' }],
+      m: [{ id: 'default', name: 'Default', tier: 'Normal', src: 'avatar-monanta.webp' },
+          { id: 'celestial', name: 'Celestial Vow', tier: 'Legend', src: 'skin-monanta-celestial.webp' }]
+    };
+    const skinOf = (k) => SKINS[k].find((x) => x.id === (state.skin || {})[k]) || SKINS[k][0];
+    const av = (k) => skinOf(k).src;
     // 'mlbb:<item>' memakai ikon item dari assets/mlbb/, selain itu ikon Iconify.
     const ic = (name) => name.startsWith('mlbb:')
       ? `<img class="mi" src="assets/mlbb/${name.slice(5)}${name.includes('.') ? '' : '.png'}" alt="" width="40" height="40">`
@@ -648,6 +663,8 @@
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
     $('#pName').textContent = guest;
+    function applySkins() { $('#lobby .portrait.a img').src = av('a'); $('#lobby .portrait.m img').src = av('m'); }
+    applySkins();
     $('#hudName').textContent = guest;
     $('#pAv').textContent = (guest.replace(/^(bapak|ibu|bpk|sdr|saudara)[./\s]*/i, '').trim()[0] || 'T').toUpperCase();
 
@@ -733,7 +750,7 @@
     function loadingScreen() {
       const l = $('#loading');
       const card = (k, av, nm, role, roleIc) => `<div class="ld-card ${k}"><img class="av" src="${av}" alt="${nm}"><div class="nm">${nm}</div><div class="rl">${ic(roleIc)}${role}</div><div class="pb"><i></i></div><div class="pc">0%</div></div>`;
-      $('#ldCards').innerHTML = card('a', AV_A, 'Andine', 'Support', 'mlbb:role_support.webp') + '<div class="ld-vs">&amp;</div>' + card('m', AV_M, 'Monanta', 'Tank', 'mlbb:role_tank.webp');
+      $('#ldCards').innerHTML = card('a', av('a'), 'Andine', 'Support', 'mlbb:role_support.webp') + '<div class="ld-vs">&amp;</div>' + card('m', av('m'), 'Monanta', 'Tank', 'mlbb:role_tank.webp');
       $('#ldTip').innerHTML = TIPS[Math.floor(Math.random() * TIPS.length)];
       l.classList.add('on');
       const bars = [...l.querySelectorAll('.pb i')], pcs = [...l.querySelectorAll('.pc')], p = [0, 0];
@@ -793,7 +810,7 @@
     function announce(big, sub, icon) {
       const t = document.createElement('div');
       t.className = 'toast big';
-      t.innerHTML = `<div class="t-ic">${ic(icon)}</div><div><strong>${big}</strong><small>${sub}</small></div><div class="t-duo"><img src="${AV_A}" alt=""><img src="${AV_M}" alt=""></div>`;
+      t.innerHTML = `<div class="t-ic">${ic(icon)}</div><div><strong>${big}</strong><small>${sub}</small></div><div class="t-duo"><img src="${av('a')}" alt=""><img src="${av('m')}" alt=""></div>`;
       $('#toasts').appendChild(t);
       setTimeout(() => t.remove(), 3800);
     }
@@ -896,25 +913,38 @@
       },
 
       hero(body) {
-        const hero = (k, av, role, roleIcon, nick, full, ortu, from) => `
+        const hero = (k, role, roleIcon, nick, full, ortu, from) => {
+          const cur = skinOf(k);
+          return `
           <div class="hc-col ${k}">
-            <div class="hero-card ${k}">
-              <img alt="Avatar ${nick}" src="${av}">
+            <div class="hero-card ${k} t-${cur.tier.toLowerCase()}">
+              <img alt="${nick}, skin ${cur.name}" src="${cur.src}">
               <span class="rb">${role}</span>
               <span class="ri">${ic(roleIcon)}</span>
-              <div class="nm">${nick}</div>
+              <div class="nm">${nick}<small>${cur.name} · ${cur.tier}</small></div>
             </div>
+            <div class="skins" role="group" aria-label="Skin ${nick}">${SKINS[k].map((sk) => `<button class="skin t-${sk.tier.toLowerCase()}${sk.id === cur.id ? ' on' : ''}" data-k="${k}" data-skin="${sk.id}" aria-pressed="${sk.id === cur.id}" aria-label="Skin ${sk.name} (${sk.tier})"><img src="${sk.src}" alt=""></button>`).join('')}</div>
             <div class="hc-info"><b class="full">${full}</b><p>${ortu}</p><p>${from}</p></div>
           </div>`;
+        };
         body.innerHTML = `
           <p class="stage-lead"><b>Bab 1.</b> Kisah ini berawal dari dua kota yang berjauhan. Andine dari Jember, Monanta dari Wonogiri. Keduanya merantau dan sama-sama bertugas di Mamuju, Sulawesi Barat.</p>
+          <p class="stage-lead">Ketuk gambar kecil di bawah kartu untuk mengganti skin.</p>
           <div class="heroes">
-            ${hero('a', AV_A, 'Support', 'mlbb:role_support.webp', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember')}
+            ${hero('a', 'Support', 'mlbb:role_support.webp', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember')}
             <div class="synergy"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Saling melengkapi</div>
-            ${hero('m', AV_M, 'Tank', 'mlbb:role_tank.webp', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri')}
+            ${hero('m', 'Tank', 'mlbb:role_tank.webp', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri')}
           </div>
           ${claimBtn('hero', 'Kenalan selesai · +100 XP')}`;
         wireClaim(body, 'hero');
+        body.querySelectorAll('.skin').forEach((b) => b.addEventListener('click', () => {
+          const { k, skin } = b.dataset;
+          state.skin = Object.assign({}, state.skin, { [k]: skin });
+          save(); applySkins();
+          STAGES.hero(body);
+          const again = body.querySelector(`.skin[data-k="${k}"][data-skin="${skin}"]`);
+          if (again) again.focus({ preventScroll: true });
+        }));
       },
 
       sensus(body) {
