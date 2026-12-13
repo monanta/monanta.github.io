@@ -397,7 +397,7 @@
     .hero-card { --c: var(--pink); position: relative; overflow: hidden; border-radius: 3px; border: 1px solid var(--edge); background: var(--steel-2); box-shadow: 0 0 22px -8px var(--c); }
     .hero-card.m { --c: var(--cyan); }
     .hero-card img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 22%; }
-    .hero-card .rb { position: absolute; top: 14px; left: -30px; width: 110px; transform: rotate(-45deg); text-align: center; font: 800 10px/18px "Exo 2", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #0b1026; background: var(--c); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+    .hero-card .rb { position: absolute; top: 32px; left: -42px; width: 160px; transform: rotate(-45deg); text-align: center; font: 800 9px/18px "Exo 2", sans-serif; letter-spacing: .05em; white-space: nowrap; text-transform: uppercase; color: #0b1026; background: var(--c); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
     .hero-card .ri { position: absolute; right: 6px; top: 6px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgba(10,25,55,.75); box-shadow: inset 0 0 0 1px var(--edge); }
     .hero-card .ri .mi { width: 18px; height: 18px; border-radius: 0; }
     .hero-card .nm { padding: 7px 4px; text-align: center; font-weight: 700; font-size: 16px; background: linear-gradient(180deg, rgba(35,66,118,.96), rgba(22,42,80,.96)); border-top: 1px solid var(--edge); }
@@ -934,9 +934,9 @@
           <p class="stage-lead"><b>Bab 1.</b> Kisah ini berawal dari dua kota yang berjauhan. Andine dari Jember, Monanta dari Wonogiri. Keduanya merantau dan sama-sama bertugas di Mamuju, Sulawesi Barat.</p>
           <p class="stage-lead">Ketuk gambar kecil di bawah kartu untuk mengganti skin.</p>
           <div class="heroes">
-            ${hero('a', 'Istri', 'mlbb:role_support.webp', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember')}
+            ${hero('a', 'Mempelai Wanita', 'mlbb:role_support.webp', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember')}
             <div class="synergy"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Saling melengkapi</div>
-            ${hero('m', 'Suami', 'mlbb:role_tank.webp', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri')}
+            ${hero('m', 'Mempelai Pria', 'mlbb:role_tank.webp', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri')}
           </div>
           ${claimBtn('hero', 'Kenalan selesai · +100 XP')}`;
         wireClaim(body, 'hero');
