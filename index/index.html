@@ -403,6 +403,7 @@
     .hero-card .nm { padding: 7px 4px; text-align: center; font-weight: 700; font-size: 16px; background: linear-gradient(180deg, rgba(35,66,118,.96), rgba(22,42,80,.96)); border-top: 1px solid var(--edge); }
     .hero-card .nm small { display: block; margin-top: 1px; font-size: 11px; font-weight: 700; color: var(--tc, #c3d3ec); }
     .t-normal { --tc: #a9bad3; } .t-elite { --tc: #6cc6ff; } .t-epic { --tc: #c59bff; } .t-legend { --tc: #ffbf5e; } .t-collector { --tc: #ff6b7d; }
+    .hero-card.t-epic { border-color: rgba(197,155,255,.8); box-shadow: 0 0 26px -6px rgba(197,155,255,.8); }
     .hero-card.t-legend { border-color: rgba(255,191,94,.8); box-shadow: 0 0 26px -6px rgba(255,191,94,.8); }
     .skins { display: flex; gap: 6px; margin-top: 8px; }
     .skin { appearance: none; border: 0; padding: 0; cursor: pointer; width: 46px; height: 46px; border-radius: 3px; overflow: hidden; background: var(--steel-2); box-shadow: inset 0 0 0 2px var(--tc); opacity: .55; transition: opacity .2s, box-shadow .2s; }
@@ -623,8 +624,10 @@
     // Skin hero. Skin pertama adalah tampilan bawaan.
     const SKINS = {
       a: [{ id: 'default', name: 'Default', tier: 'Normal', src: 'avatar-andine.webp' },
+          { id: 'ocean', name: 'Ocean Lord', tier: 'Epic', src: 'skin-andine-ocean.webp' },
           { id: 'celestial', name: 'Celestial Vow', tier: 'Legend', src: 'skin-andine-celestial.webp' }],
       m: [{ id: 'default', name: 'Default', tier: 'Normal', src: 'avatar-monanta.webp' },
+          { id: 'ocean', name: 'Ocean Lord', tier: 'Epic', src: 'skin-monanta-ocean.webp' },
           { id: 'celestial', name: 'Celestial Vow', tier: 'Legend', src: 'skin-monanta-celestial.webp' }]
     };
     const skinOf = (k) => SKINS[k].find((x) => x.id === (state.skin || {})[k]) || SKINS[k][0];
