@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Wedding Quest · Andine &amp; Monanta</title>
+  <title>Legends of Love: Berita Resmi Bahagia · Andine &amp; Monanta</title>
   <meta name="description" content="Kabar bahagia pernikahan Andine &amp; Monanta · Selasa, 12 Januari 2027 · Dira Rustic Kencong">
   <meta name="theme-color" content="#1e3961">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,7 +112,7 @@
     #lobby.on { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; text-align: center; }
     .mode { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--line); font: 700 13px "Exo 2", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
     .game-logo { font: 900 clamp(30px, 9vw, 40px)/1.05 Cinzel, serif; letter-spacing: .04em; margin: 14px 0 0; background: linear-gradient(180deg, #fff6d6, var(--gold) 55%, var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 18px rgba(255,180,80,.35)); }
-    .game-sub { margin: 4px 0 0; color: var(--muted); font-weight: 600; }
+    .game-logo span { display: block; margin-top: 8px; font: 700 15px/1.2 "Exo 2", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); -webkit-text-fill-color: var(--gold); }
     .duo { position: relative; display: flex; justify-content: center; align-items: center; margin: 8px 0 0; }
     .portrait {
       width: 132px; height: 132px; border-radius: 50%; overflow: hidden; position: relative; flex: none;
@@ -490,7 +490,7 @@
     <section class="screen on" id="boot" aria-label="Memuat">
       <div>
         <div class="crest"><iconify-icon icon="game-icons:diamond-ring"></iconify-icon></div>
-        <div class="boot-title">THE WEDDING QUEST</div>
+        <div class="boot-title">LEGENDS OF LOVE</div>
         <div class="bar boot-bar"><i id="bootBar"></i></div>
         <p class="tip" id="tip"></p>
       </div>
@@ -499,9 +499,8 @@
     <!-- ================================================= LOBBY -->
     <section class="screen" id="lobby" aria-label="Lobby">
       <div>
-        <span class="mode"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Mode: Duo Seumur Hidup</span>
-        <h1 class="game-logo">The Wedding Quest</h1>
-        <p class="game-sub">Kabar Bahagia Pernikahan</p>
+        <span class="mode"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Mode: Seumur Hidup</span>
+        <h1 class="game-logo">Legends of Love<span>Berita Resmi Bahagia</span></h1>
       </div>
 
       <div>
@@ -520,13 +519,13 @@
           <div><small>Player · Kepada Yth.</small><strong id="pName">Bapak/Ibu/Saudara/i</strong></div>
           <div class="rank"><iconify-icon icon="game-icons:laurel-crown"></iconify-icon><small>VIP</small></div>
         </div>
-        <button class="btn gold big block" id="startBtn" style="margin-top:16px"><iconify-icon icon="lucide:play"></iconify-icon>Mulai Quest</button>
+        <button class="btn gold big block" id="startBtn" style="margin-top:16px"><iconify-icon icon="lucide:play"></iconify-icon>Mulai Misi</button>
         <button class="link-btn" id="lobbyInfo">Lewati game, langsung lihat info acara</button>
       </div>
     </section>
 
     <!-- ================================================= GAME -->
-    <section class="screen" id="game" aria-label="Daftar quest">
+    <section class="screen" id="game" aria-label="Daftar misi">
       <div class="hud">
         <div class="hud-row">
           <div class="lv" aria-label="Level"><b id="lvNum">1</b><span class="stars" id="lvStars" aria-hidden="true"></span></div>
@@ -539,12 +538,12 @@
         </div>
       </div>
 
-      <div class="sec-h"><h2>Daftar Quest</h2><span id="qCount">0/6</span></div>
+      <div class="sec-h"><h2>Daftar Misi</h2><span id="qCount">0/6</span></div>
       <div class="quests" id="questList"></div>
 
       <div class="sec-h"><h2>Koleksi Badge</h2><span id="bCount">0/6</span></div>
       <div class="badges" id="badgeList"></div>
-      <div class="badge-names" id="badgeNames">Selesaikan quest untuk membuka badge.</div>
+      <div class="badge-names" id="badgeNames">Selesaikan misi untuk membuka badge.</div>
 
       <div class="info-strip">
         <h3>Menuju Hari H</h3>
@@ -587,7 +586,7 @@
     <div class="mf">
       <div class="mf-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"/><circle class="prog" id="mfProg" cx="60" cy="60" r="54"/></svg><b id="mfNum">10</b></div>
       <h2 id="matchTitle">Match Found</h2>
-      <p>Mode: Duo Seumur Hidup</p>
+      <p>Pasangan ditemukan</p>
       <button class="btn gold big block" id="mfAccept"><iconify-icon icon="lucide:check"></iconify-icon>Terima</button>
     </div>
   </div>
@@ -634,7 +633,7 @@
     ];
     const TIPS = [
       'Tips: ingat tanggal <b>12.01.2027</b>, hari bahagia kami.',
-      'Tips: duo <b>Support + Tank</b> adalah kombinasi paling stabil.',
+      'Tips: pasangan <b>Support + Tank</b> adalah kombinasi paling stabil.',
       'Tips: info acara bisa dibuka kapan saja lewat <b>ikon kalender</b>.',
       'Tips: tarik pancing tepat di zona hijau untuk dapat <b>Strike!</b>',
       'Lore: dua hero ini bertemu di <b>Mamuju, Sulawesi Barat</b>.'
@@ -776,7 +775,7 @@
         const st = done ? '<iconify-icon class="st" icon="lucide:circle-check" style="color:var(--green)"></iconify-icon>'
           : locked ? '<iconify-icon class="st" icon="lucide:lock" style="color:var(--muted)"></iconify-icon>'
           : '<iconify-icon class="st" icon="lucide:circle-play" style="color:var(--gold)"></iconify-icon>';
-        const sub = done ? 'Selesai · ketuk untuk lihat lagi' : locked ? 'Selesaikan ' + (3 - sideDone()) + ' quest lagi untuk membuka' : q.sub;
+        const sub = done ? 'Selesai · ketuk untuk lihat lagi' : locked ? 'Selesaikan ' + (3 - sideDone()) + ' misi lagi untuk membuka' : q.sub;
         return `<button class="quest ${q.rarity}${done ? ' done' : ''}${locked ? ' locked' : ''}" data-q="${q.id}">
           <span class="q-ic">${ic(q.icon)}</span>
           <span class="q-meta"><small>${q.rank}</small><strong>${q.title}</strong><span>${sub}</span></span>
@@ -787,10 +786,10 @@
       const got = QUESTS.filter((q) => state.done[q.id]);
       $('#bCount').textContent = got.length + '/' + QUESTS.length;
       $('#badgeList').innerHTML = QUESTS.map((q) => `<div class="badge${state.done[q.id] ? ' got' : ''}" title="${q.badge}">${ic(state.done[q.id] ? q.badgeIcon : 'lucide:lock')}</div>`).join('');
-      $('#badgeNames').textContent = got.length ? got.map((q) => q.badge).join(' · ') : 'Selesaikan quest untuk membuka badge.';
+      $('#badgeNames').textContent = got.length ? got.map((q) => q.badge).join(' · ') : 'Selesaikan misi untuk membuka badge.';
     }
 
-    const STREAK = ['First Quest', 'Double Quest', 'Triple Quest', 'Maniac', 'Savage', 'Legendary'];
+    const STREAK = ['Misi Pertama', 'Dua Misi', 'Tiga Misi', 'Maniac', 'Savage', 'Legendary'];
     function announce(big, sub, icon) {
       const t = document.createElement('div');
       t.className = 'toast big';
@@ -814,10 +813,10 @@
       state.done[id] = true;
       state.xp += q.xp;
       save();
-      announce(STREAK[doneCount() - 1] || 'Quest!', q.badge + ' · +' + q.xp + ' XP', q.badgeIcon);
+      announce(STREAK[doneCount() - 1] || 'Misi Selesai', q.badge + ' · +' + q.xp + ' XP', q.badgeIcon);
       const after = levelOf(state.xp);
       if (after > before) setTimeout(() => toast('Level up!', 'Lv ' + (after + 1) + ' · ' + LEVELS[after].name, 'game-icons:podium'), 700);
-      if (id !== 'final' && finalOpen() && !state.done.final && sideDone() === 3) setTimeout(() => toast('Quest terbuka', 'Final Boss: Doa Restu', 'mlbb:lord.webp'), 1400);
+      if (id !== 'final' && finalOpen() && !state.done.final && sideDone() === 3) setTimeout(() => toast('Misi terbuka', 'Final Boss: Doa Restu', 'mlbb:lord.webp'), 1400);
       else {
         const nx = QUESTS.slice(QUESTS.indexOf(q) + 1).concat(QUESTS).find((x) => !state.done[x.id] && (x.id !== 'final' || finalOpen()));
         if (nx) setTimeout(() => toast('Lanjut · ' + nx.sub.split(' · ')[0], nx.title, nx.icon), 1400);
@@ -856,7 +855,7 @@
       if (id === 'final' && !finalOpen() && !state.done.final) {
         body.innerHTML = `<div class="locked-msg"><iconify-icon icon="lucide:lock"></iconify-icon>
           <p style="font-size:19px;font-weight:800;margin:10px 0 4px">Final Boss masih terkunci</p>
-          <p class="stage-lead">Selesaikan minimal 3 quest lain untuk membukanya. Sudah selesai: <b>${sideDone()}</b>.</p>
+          <p class="stage-lead">Selesaikan minimal 3 misi lain untuk membukanya. Sudah selesai: <b>${sideDone()}</b>.</p>
           <button class="btn ghost" data-close>Kembali</button></div>`;
       } else {
         STAGES[id](body, q);
@@ -879,7 +878,7 @@
         const lines = [
           { who: 'Narator', html: '<div class="arab">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><p style="text-align:center">Assalamu\'alaikum Warahmatullahi Wabarakatuh.</p>' },
           { who: 'QS. Ar-Rum · 21', html: '<p>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>' },
-          { who: 'Mempelai', html: `<p>Halo, <b>${esc(guest)}</b>! Dengan memohon rahmat dan ridha Allah SWT, kami ingin berbagi kabar bahagia: insyaAllah kami akan melangsungkan pernikahan. </p><p>Kisah singkat kami ada di quest berikutnya, bab demi bab. Info acara bisa dibuka kapan saja lewat ikon kalender di pojok kanan atas.</p>` }
+          { who: 'Mempelai', html: `<p>Halo, <b>${esc(guest)}</b>! Dengan memohon rahmat dan ridha Allah SWT, kami ingin berbagi kabar bahagia: insyaAllah kami akan melangsungkan pernikahan. </p><p>Kisah singkat kami ada di misi berikutnya, bab demi bab. Info acara bisa dibuka kapan saja lewat ikon kalender di pojok kanan atas.</p>` }
         ];
         let i = 0;
         const render = () => {
@@ -911,19 +910,19 @@
           <p class="stage-lead"><b>Bab 1.</b> Kisah ini berawal dari dua kota yang berjauhan. Andine dari Jember, Monanta dari Wonogiri. Keduanya merantau dan sama-sama bertugas di Mamuju, Sulawesi Barat.</p>
           <div class="heroes">
             ${hero('a', AV_A, 'Support', 'mlbb:role_support.webp', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember')}
-            <div class="synergy"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Duo synergy +100%</div>
+            <div class="synergy"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Saling melengkapi</div>
             ${hero('m', AV_M, 'Tank', 'mlbb:role_tank.webp', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri')}
           </div>
-          ${claimBtn('hero', 'Duo terbentuk · +100 XP')}`;
+          ${claimBtn('hero', 'Kenalan selesai · +100 XP')}`;
         wireClaim(body, 'hero');
       },
 
       sensus(body) {
         const Q = [
-          { q: 'Di mana Andine dan Monanta bertemu?', o: ['Jember', 'Mamuju', 'Wonogiri'], a: 1, e: 'Benar! Keduanya bertemu saat sama-sama bertugas di Mamuju.' },
           { q: 'Setelah akad nikah, status perkawinan Andine dan Monanta tercatat sebagai…', o: ['Belum kawin', 'Kawin', 'Cerai hidup'], a: 1, e: 'Betul. Setelah akad, status keduanya menjadi kawin.' },
           { q: 'Jika Monanta kepala keluarga, hubungan Andine dengan kepala keluarga dicatat sebagai…', o: ['Anak', 'Istri', 'Famili lain'], a: 1, e: 'Tepat. Andine tercatat sebagai istri.' },
           { q: 'Laju pertumbuhan cinta mereka dari tahun ke tahun…', o: ['Negatif', 'Nol', 'Positif'], a: 2, e: 'Betul, positif dan terus tumbuh.' },
+          { q: 'Kalau rindu tidak segera dibayar dengan bertemu, harganya akan mengalami…', o: ['Deflasi', 'Stabil', 'Inflasi'], a: 2, e: 'Betul, inflasi. Makanya harus sering bertemu.' },
           { q: 'Indeks Kebahagiaan rumah tangga Andine dan Monanta sejak 12 Januari 2027 diperkirakan…', o: ['Turun', 'Stagnan', 'Naik'], a: 2, e: 'Betul, naik. Mohon doanya supaya terus begitu.' }
         ];
         let i = 0, wrong = 0;
@@ -943,7 +942,7 @@
           }
           const it = Q[i];
           body.innerHTML = `
-            ${i === 0 ? '<p class="stage-lead"><b>Bab 2.</b> Dari dua kota yang berjauhan, jalan keduanya akhirnya bertemu. Kisah ini kami catat dengan cara yang kami kenal: sensus kecil ala BPS. Jawab lima pertanyaan berikut.</p>' : ''}
+            ${i === 0 ? '<p class="stage-lead"><b>Bab 2.</b> Di Mamuju, jalan keduanya bertemu. Kisah ini kami catat dengan cara yang kami kenal: sensus kecil ala BPS. Jawab lima pertanyaan berikut.</p>' : ''}
             <div class="brs-band"><span>Berita Resmi Statistik</span><span>Sensus Cinta 2027</span></div>
             <div class="q-count"><span>Pertanyaan ${i + 1} dari ${Q.length}</span><span>${wrong ? 'Salah: ' + wrong : ''}</span></div>
             <div class="q-text">${it.q}</div>
@@ -1074,7 +1073,7 @@
 
     function ticketHtml() {
       return `<div class="ticket">
-        <div class="t-head"><span>Kabar Bahagia</span><span>Duo Queue</span></div>
+        <div class="t-head"><span>Kabar Bahagia</span></div>
         <div class="t-date"><b>12</b><span>Selasa<br>Januari 2027</span></div>
         <div class="t-row"><iconify-icon icon="lucide:clock"></iconify-icon>10.00 WIB – selesai</div>
         <div class="t-row"><iconify-icon icon="lucide:map-pin"></iconify-icon>Dira Rustic Kencong, Jember</div>
@@ -1111,7 +1110,7 @@
         <span class="mvp"><iconify-icon icon="game-icons:trophy-cup"></iconify-icon>MVP: Andine &amp; Monanta</span>
         <div class="rating"><span class="medal-ic ${medal[0]}"><iconify-icon icon="game-icons:medal"></iconify-icon></span><div><b>${rating}</b><small>Rating · ${medal[1]}</small></div></div>
         <p class="stage-lead">Terima kasih atas doa restunya, <b>${esc(guest)}</b>.</p>
-        <button class="btn ghost block" data-close style="margin-top:12px">Kembali ke daftar quest</button>`;
+        <button class="btn ghost block" data-close style="margin-top:12px">Kembali ke daftar misi</button>`;
       tickAll();
       openSheet($('#victory'));
       boom({ particleCount: 160, spread: 100 });
