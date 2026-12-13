@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Wedding Quest · Andine &amp; Monanta</title>
   <meta name="description" content="Kabar bahagia pernikahan Andine &amp; Monanta · Selasa, 12 Januari 2027 · Dira Rustic Kencong">
-  <meta name="theme-color" content="#0b1026">
+  <meta name="theme-color" content="#1e3961">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.iconify.design" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@600;700;900&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Rajdhani:wght@600;700&family=Cinzel:wght@600;700;900&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
   <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3.5.0/tsparticles.slim.bundle.min.js"></script>
@@ -357,6 +357,135 @@
 
     .credits { margin-top: 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
+    /* ================================================= MLBB skin (mengikuti menu Heroes MLBB) */
+    :root { --edge: rgba(150,200,255,.45); --edge-hi: #8fd0ff; --steel: #2f5288; --steel-2: #1c355d; }
+    body {
+      background:
+        radial-gradient(900px 420px at 50% 108%, rgba(200,222,245,.3), transparent 70%),
+        radial-gradient(700px 400px at 12% -5%, rgba(130,180,235,.3), transparent 70%),
+        linear-gradient(180deg, #2c4d80 0%, #1e3961 42%, #142847 100%);
+      background-attachment: fixed;
+    }
+    .quest, .player, .info-strip, .task, .dialog, .scroll, .opt, .ld-card, .cd div, .v-stats div, .fam div,
+    .badge, .q-ic, .icon-btn, .p-av, .explain, .brs-band, .track, .pips i, .opt .k, .btn, .mode, .date-chip { border-radius: 3px; }
+    .player, .info-strip, .task, .dialog, .scroll, .quest {
+      background: linear-gradient(180deg, rgba(55,92,150,.8), rgba(30,54,96,.88));
+      border: 1px solid var(--edge);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 24px -14px rgba(0,0,0,.6);
+    }
+    .quest { border-top: 2px solid var(--r); overflow: hidden; }
+    .quest.done .xp-chip { display: none; }
+    .quest.done::after {
+      content: "Selesai"; position: absolute; top: 12px; left: -30px; width: 104px; transform: rotate(-45deg);
+      text-align: center; font: 800 10px/18px "Exo 2", sans-serif; letter-spacing: .08em; text-transform: uppercase;
+      color: #fff; background: #1f9d63; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+    }
+    .q-ic { background: rgba(10,25,55,.55); box-shadow: inset 0 0 0 1px var(--r); }
+    .badge { background: rgba(10,25,55,.45); box-shadow: inset 0 0 0 1px var(--edge); }
+    .cd div, .v-stats div, .fam div { background: rgba(10,25,55,.4); box-shadow: inset 0 0 0 1px rgba(150,200,255,.25); }
+    .mode, .date-chip { background: rgba(30,60,110,.75); box-shadow: inset 0 0 0 1px var(--edge); }
+    .xp-chip, .role, .speaker, .mvp { border-radius: 0; clip-path: polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%); padding-left: 14px; padding-right: 14px; }
+    .icon-btn { background: rgba(30,60,110,.75); box-shadow: inset 0 0 0 1px var(--edge); }
+    .opt { background: rgba(30,60,110,.6); box-shadow: inset 0 0 0 1px var(--edge); }
+    .btn.ghost { background: rgba(40,75,130,.6); box-shadow: inset 0 0 0 1px var(--edge); }
+    .btn.gold { box-shadow: inset 0 -3px 0 rgba(150,80,10,.4), inset 0 1px 0 rgba(255,255,255,.7), 0 6px 18px -6px rgba(255,180,80,.5); }
+    .btn.cyan { color: #fff; background: linear-gradient(180deg, #6cc6ff, #2b7fd6); box-shadow: inset 0 -3px 0 rgba(10,50,110,.45), inset 0 1px 0 rgba(255,255,255,.5); }
+    .hud { background: linear-gradient(180deg, rgba(30,54,96,.97), rgba(30,54,96,.88)); border-bottom: 1px solid var(--edge); }
+    .sheet-bg { background: rgba(10,22,45,.6); }
+    .sheet-panel { border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--steel), var(--steel-2)); border: 1px solid var(--edge); border-bottom: 0; }
+    .sheet-head { background: linear-gradient(180deg, var(--steel) 82%, rgba(47,82,136,0)); }
+    #victory .sheet-panel { background: radial-gradient(600px 300px at 50% 0%, rgba(255,209,102,.28), transparent 70%), linear-gradient(180deg, var(--steel), var(--steel-2)); }
+
+    /* judul serif tegak seperti "HEROES"; tab terpilih bercahaya seperti "All" */
+    .sec-h h2 {
+      font: 700 18px/1 Cinzel, serif; letter-spacing: .1em; text-transform: uppercase; color: #fff;
+      padding: 9px 30px 9px 14px; background: linear-gradient(90deg, rgba(70,150,255,.12), rgba(80,175,255,.6));
+      clip-path: polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);
+      box-shadow: inset 0 0 0 1px var(--edge-hi); text-shadow: 0 0 10px rgba(140,210,255,.7);
+    }
+    .sec-h { align-items: center; }
+    .sheet-head h2 { font: 700 19px/1.2 Cinzel, serif; letter-spacing: .06em; text-transform: uppercase; color: #dce8f8; }
+    .info-strip h3 { color: #dce8f8; }
+    .cd b, .v-stats b { font-family: Rajdhani, "Exo 2", sans-serif; font-weight: 700; font-size: 28px; }
+    .cd small, .v-stats small, .hud-title, .stage-lead, .q-meta span, .badge-names { color: #c3d3ec; }
+
+    /* kartu hero seperti daftar hero MLBB */
+    .heroes { grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+    .heroes .synergy { grid-column: 1 / -1; order: 3; }
+    .hero-card { --c: var(--pink); position: relative; overflow: hidden; border-radius: 3px; border: 1px solid var(--edge); background: var(--steel-2); box-shadow: 0 0 22px -8px var(--c); }
+    .hero-card.m { --c: var(--cyan); }
+    .hero-card img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 22%; }
+    .hero-card .rb { position: absolute; top: 14px; left: -30px; width: 110px; transform: rotate(-45deg); text-align: center; font: 800 10px/18px "Exo 2", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #0b1026; background: var(--c); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+    .hero-card .ri { position: absolute; right: 6px; top: 6px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgba(10,25,55,.75); box-shadow: inset 0 0 0 1px var(--edge); }
+    .hero-card .ri .mi { width: 18px; height: 18px; border-radius: 0; }
+    .hero-card .nm { padding: 7px 4px; text-align: center; font-weight: 700; font-size: 16px; background: linear-gradient(180deg, rgba(35,66,118,.96), rgba(22,42,80,.96)); border-top: 1px solid var(--edge); }
+    .hc-info { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+    .hc-info b.full { display: block; font-size: 15px; }
+    .hc-info p { margin: 4px 0 0; color: #c3d3ec; }
+    .hc-info p b { color: var(--c); }
+    .hc-col.a { --c: var(--pink); } .hc-col.m { --c: var(--cyan); }
+
+    /* HUD rank emblem with stars */
+    .lv::before { inset: 2px 4px 6px; border-radius: 0; transform: none; clip-path: polygon(50% 0,100% 16%,100% 64%,50% 100%,0 64%,0 16%); background: linear-gradient(180deg, #ffe9a8, var(--gold) 45%, #b8741f); box-shadow: none; }
+    .lv b { font: italic 700 20px Rajdhani, sans-serif; color: #3a2200; margin-top: -4px; }
+    .lv .stars { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); font-size: 10px; line-height: 1; letter-spacing: -1px; color: rgba(255,255,255,.25); white-space: nowrap; text-shadow: 0 0 6px rgba(0,0,0,.8); }
+    .lv .stars i { font-style: normal; } .lv .stars i.on { color: var(--gold); }
+
+    /* announcement banners */
+    #toasts { top: calc(64px + env(safe-area-inset-top)); width: min(460px, 100%); gap: 6px; }
+    .toast {
+      justify-content: center; border-radius: 0; padding: 9px 34px; gap: 12px; text-align: center;
+      clip-path: polygon(0 50%,26px 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,26px 100%);
+      background: linear-gradient(90deg, rgba(18,52,130,.2), rgba(18,52,130,.97) 16%, rgba(28,40,110,.97) 84%, rgba(18,52,130,.2));
+      box-shadow: inset 0 2px 0 rgba(247,210,122,.85), inset 0 -2px 0 rgba(247,210,122,.85);
+      animation: bannerIn .45s var(--ease), toastOut .4s ease 3.2s forwards;
+    }
+    @keyframes bannerIn { from { transform: scaleX(.15); opacity: 0; } }
+    .toast .t-ic { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; }
+    .toast .t-ic .mi { width: 100%; height: 100%; }
+    .toast.big { padding: 9px 28px; gap: 10px; }
+    .toast.big > div:nth-child(2) { flex: 1; min-width: 0; }
+    .toast.big strong { display: block; white-space: nowrap; font: italic 700 27px/1 Rajdhani, sans-serif; text-transform: uppercase; letter-spacing: .06em; background: linear-gradient(180deg, #fff6d6, var(--gold) 55%, var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .toast.big small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #dfe6ff; letter-spacing: .04em; text-transform: none; font-size: 13px; }
+    .t-duo { display: flex; flex: none; }
+    .t-duo img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--gold); }
+    .t-duo img + img { margin-left: -12px; }
+
+    /* match found + loading */
+    .overlay { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 16px; background: radial-gradient(circle at 50% 40%, #3a64a8, #12233f 75%); }
+    .overlay.on { display: grid; animation: fade .3s; }
+    .mf { width: min(360px, 100%); text-align: center; }
+    .mf-ring { position: relative; width: 132px; height: 132px; margin: 0 auto 16px; }
+    .mf-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .mf-ring circle { fill: none; stroke-width: 8; }
+    .mf-ring .trk { stroke: rgba(255,255,255,.12); }
+    .mf-ring .prog { stroke: var(--gold); transition: stroke-dashoffset 1s linear; }
+    .mf-ring b { position: absolute; inset: 0; display: grid; place-items: center; font: italic 700 48px Rajdhani, sans-serif; }
+    .mf h2 { margin: 0; font: italic 700 44px/1 Rajdhani, sans-serif; text-transform: uppercase; letter-spacing: .06em; background: linear-gradient(180deg, #fff6d6, var(--gold) 55%, var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .mf p, .ld-mode { margin: 6px 0 22px; color: var(--muted); font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    .ld { width: min(440px, 100%); text-align: center; }
+    .ld-mode { color: var(--gold); margin: 0; }
+    .ld-cards { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin: 18px 0 14px; }
+    .ld-card { --c: var(--pink); padding-bottom: 12px; background: linear-gradient(180deg, var(--steel), var(--steel-2)); box-shadow: inset 0 3px 0 var(--c), inset 0 0 0 1px var(--edge); animation: enter .6s var(--ease) both; }
+    .ld-card.m { --c: var(--cyan); animation-delay: .15s; }
+    .ld-card img.av { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 25%; }
+    .ld-card .nm { font: italic 700 22px/1 Rajdhani, sans-serif; text-transform: uppercase; margin-top: 8px; }
+    .ld-card .rl { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+    .ld-card .rl .mi { width: 16px; height: 16px; border-radius: 0; }
+    .ld-card .pb { height: 4px; margin: 8px 12px 0; background: rgba(255,255,255,.12); }
+    .ld-card .pb i { display: block; height: 100%; width: 0; background: var(--c); transition: width .15s linear; }
+    .ld-card .pc { font: 700 15px Rajdhani, sans-serif; color: var(--gold); margin-top: 4px; }
+    .ld-vs { font: italic 700 30px Rajdhani, sans-serif; color: var(--gold); }
+
+    /* victory rating + medal */
+    .rating { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 16px 0 2px; text-align: left; }
+    .rating b { display: block; font: italic 700 48px/1 Rajdhani, sans-serif; background: linear-gradient(180deg, #fff6d6, var(--gold) 55%, var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .rating small { display: block; color: var(--muted); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .medal-ic { width: 58px; height: 64px; display: grid; place-items: center; font-size: 34px; clip-path: polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%); }
+    .medal-ic.gold { background: linear-gradient(180deg, #fff1b8, #e0a82e); color: #5a3a00; }
+    .medal-ic.silver { background: linear-gradient(180deg, #f4f6fb, #9aa3b5); color: #2d3340; }
+    .medal-ic.bronze { background: linear-gradient(180deg, #f3c49a, #a8612c); color: #3d1d05; }
+
     @media (min-width: 560px) {
       .sheet-panel { bottom: auto; top: 50%; transform: translate(-50%, -50%); border-radius: 26px; max-height: 90vh; animation: pop .4s var(--ease); }
       @keyframes pop { from { transform: translate(-50%, calc(-50% + 30px)); opacity: 0; } }
@@ -418,7 +547,7 @@
     <section class="screen" id="game" aria-label="Daftar quest">
       <div class="hud">
         <div class="hud-row">
-          <div class="lv" aria-label="Level"><b id="lvNum">1</b></div>
+          <div class="lv" aria-label="Level"><b id="lvNum">1</b><span class="stars" id="lvStars" aria-hidden="true"></span></div>
           <div class="hud-mid">
             <div class="hud-name"><span id="hudName">Tamu</span><span id="xpText">0 XP</span></div>
             <div class="bar"><i id="xpBar"></i></div>
@@ -474,6 +603,23 @@
     <div class="sheet-panel" id="victoryBody"></div>
   </div>
 
+  <div class="overlay" id="match" role="dialog" aria-modal="true" aria-labelledby="matchTitle">
+    <div class="mf">
+      <div class="mf-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"/><circle class="prog" id="mfProg" cx="60" cy="60" r="54"/></svg><b id="mfNum">10</b></div>
+      <h2 id="matchTitle">Match Found</h2>
+      <p>Mode: Duo Seumur Hidup</p>
+      <button class="btn gold big block" id="mfAccept"><iconify-icon icon="lucide:check"></iconify-icon>Terima</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="loading" role="dialog" aria-modal="true" aria-label="Memuat">
+    <div class="ld">
+      <div class="ld-mode">Duo Seumur Hidup · Mamuju → Jember</div>
+      <div class="ld-cards" id="ldCards"></div>
+      <p class="tip" id="ldTip"></p>
+    </div>
+  </div>
+
   <div id="toasts" aria-live="polite"></div>
 
   <script>
@@ -498,7 +644,7 @@
       { id: 'prolog', rank: 'Warrior',   title: 'Prolog',                sub: 'Salam pembuka dari kami',            icon: 'mlbb:book_of_sages', xp: 50,  rarity: 'common',    badge: 'Pembuka Jalan',      badgeIcon: 'mlbb:book_of_sages' },
       { id: 'hero', rank: 'Elite',     title: 'Pilih Hero',            sub: 'Bab 1 · Dua hero, dua kota asal',    icon: 'mlbb:heros_ring',  xp: 100, rarity: 'rare',      badge: 'Kenal Mempelai',     badgeIcon: 'mlbb:heros_ring' },
       { id: 'sensus', rank: 'Grandmaster',   title: 'Sensus Cinta',          sub: 'Bab 2 · Bertemu di Mamuju',          icon: 'mlbb:mystery_codex',         xp: 150, rarity: 'epic',      badge: 'Data Lengkap', badgeIcon: 'mlbb:oracle' },
-      { id: 'mancing', rank: 'Epic',  title: 'Mancing Mania',         sub: 'Bab 3 · Sabar menunggu kabar baik',  icon: 'mlbb:sea_halberd',           xp: 200, rarity: 'epic',      badge: 'Strike!',            badgeIcon: 'mlbb:blade_of_the_heptaseas' },
+      { id: 'mancing', rank: 'Epic',  title: 'Mancing Mania',         sub: 'Bab 3 · Berawal dari memancing',  icon: 'mlbb:sea_halberd',           xp: 200, rarity: 'epic',      badge: 'Strike!',            badgeIcon: 'mlbb:blade_of_the_heptaseas' },
       { id: 'strategi', rank: 'Legend', title: 'Tandai Tanggal',        sub: 'Bab 4 · Menuju 12 Januari 2027',     icon: 'mlbb:clock_of_destiny',    xp: 100, rarity: 'rare',      badge: 'Pengingat Setia',           badgeIcon: 'mlbb:clock_of_destiny' },
       { id: 'final', rank: 'Mythic',    title: 'Final Boss: Doa Restu', sub: 'Bab terakhir · Doa restu',           icon: 'mlbb:lord.webp',    xp: 200, rarity: 'legendary', badge: 'Saksi Bahagia',      badgeIcon: 'mlbb:lantern_of_hope' }
     ];
@@ -510,7 +656,7 @@
       'Tips: ingat tanggal <b>12.01.2027</b>, hari bahagia kami.',
       'Tips: duo <b>Support + Tank</b> adalah kombinasi paling stabil.',
       'Tips: angka di rilis ini <b>angka tetap</b>, bukan angka sementara.',
-      'Tips: pemancing yang sabar selalu dapat <b>Strike!</b> Santai saja.',
+      'Tips: tarik pancing tepat di zona hijau untuk dapat <b>Strike!</b>',
       'Lore: kisah ini dimulai di <b>Mamuju, Sulawesi Barat</b>.'
     ];
 
@@ -583,10 +729,47 @@
     })();
 
     $('#startBtn').addEventListener('click', () => {
-      show('game');
-      renderGame();
-      if (!state.done.prolog) setTimeout(() => openQuest('prolog'), 450);
+      if (state.done.prolog) { show('game'); renderGame(); return; }
+      matchFound();
     });
+
+    /* --------------------------------------------------------- match found + loading */
+    function matchFound() {
+      const m = $('#match'), prog = $('#mfProg'), num = $('#mfNum'), C = 2 * Math.PI * 54;
+      let n = 10, done = false;
+      prog.style.strokeDasharray = C;
+      const draw = () => { num.textContent = n; prog.style.strokeDashoffset = C * (1 - n / 10); };
+      draw();
+      m.classList.add('on'); document.body.classList.add('lock');
+      $('#mfAccept').focus({ preventScroll: true });
+      const t = setInterval(() => { n--; draw(); if (n <= 0) accept(); }, 1000);
+      function accept() {
+        if (done) return; done = true; clearInterval(t);
+        m.classList.remove('on');
+        loadingScreen();
+      }
+      $('#mfAccept').onclick = accept;
+    }
+
+    function loadingScreen() {
+      const l = $('#loading');
+      const card = (k, av, nm, role, roleIc) => `<div class="ld-card ${k}"><img class="av" src="${av}" alt="${nm}"><div class="nm">${nm}</div><div class="rl">${ic(roleIc)}${role}</div><div class="pb"><i></i></div><div class="pc">0%</div></div>`;
+      $('#ldCards').innerHTML = card('a', AV_A, 'Andine', 'Support', 'mlbb:role_support.webp') + '<div class="ld-vs">&amp;</div>' + card('m', AV_M, 'Monanta', 'Tank', 'mlbb:role_tank.webp');
+      $('#ldTip').innerHTML = TIPS[Math.floor(Math.random() * TIPS.length)];
+      l.classList.add('on');
+      const bars = [...l.querySelectorAll('.pb i')], pcs = [...l.querySelectorAll('.pc')], p = [0, 0];
+      const t = setInterval(() => {
+        p.forEach((v, i) => { p[i] = Math.min(100, v + 3 + Math.random() * (i ? 7 : 10)); bars[i].style.width = p[i] + '%'; pcs[i].textContent = Math.floor(p[i]) + '%'; });
+        if (p[0] >= 100 && p[1] >= 100) {
+          clearInterval(t);
+          setTimeout(() => {
+            l.classList.remove('on'); document.body.classList.remove('lock');
+            show('game'); renderGame();
+            setTimeout(() => openQuest('prolog'), 350);
+          }, 500);
+        }
+      }, 110);
+    }
     $('#lobbyInfo').addEventListener('click', openInfo);
     $('#infoBtn').addEventListener('click', openInfo);
     $('#infoBtn2').addEventListener('click', openInfo);
@@ -600,6 +783,7 @@
     function renderHud() {
       const li = levelOf(state.xp), cur = LEVELS[li], next = LEVELS[li + 1];
       $('#lvNum').textContent = li + 1;
+      $('#lvStars').innerHTML = LEVELS.map((_, k) => `<i class="${k <= li ? 'on' : ''}">★</i>`).join('');
       $('#lvTitle').textContent = next ? cur.name + ' · ' + (next.xp - state.xp) + ' XP lagi ke ' + next.name : cur.name + ' · level maksimal';
       $('#xpText').textContent = state.xp + ' XP';
       $('#xpBar').style.width = (next ? ((state.xp - cur.xp) / (next.xp - cur.xp)) * 100 : 100) + '%';
@@ -627,6 +811,15 @@
       $('#badgeNames').textContent = got.length ? got.map((q) => q.badge).join(' · ') : 'Selesaikan quest untuk membuka badge.';
     }
 
+    const STREAK = ['First Quest', 'Double Quest', 'Triple Quest', 'Maniac', 'Savage', 'Legendary'];
+    function announce(big, sub, icon) {
+      const t = document.createElement('div');
+      t.className = 'toast big';
+      t.innerHTML = `<div class="t-ic">${ic(icon)}</div><div><strong>${big}</strong><small>${sub}</small></div><div class="t-duo"><img src="${AV_A}" alt=""><img src="${AV_M}" alt=""></div>`;
+      $('#toasts').appendChild(t);
+      setTimeout(() => t.remove(), 3800);
+    }
+
     function toast(label, title, icon) {
       const t = document.createElement('div');
       t.className = 'toast';
@@ -642,7 +835,7 @@
       state.done[id] = true;
       state.xp += q.xp;
       save();
-      toast('Achievement unlocked · +' + q.xp + ' XP', q.badge, q.badgeIcon);
+      announce(STREAK[doneCount() - 1] || 'Quest!', q.badge + ' · +' + q.xp + ' XP', q.badgeIcon);
       const after = levelOf(state.xp);
       if (after > before) setTimeout(() => toast('Level up!', 'Lv ' + (after + 1) + ' · ' + LEVELS[after].name, 'game-icons:podium'), 700);
       if (id !== 'final' && finalOpen() && !state.done.final && sideDone() === 3) setTimeout(() => toast('Quest terbuka', 'Final Boss: Doa Restu', 'mlbb:lord.webp'), 1400);
@@ -726,13 +919,15 @@
 
       hero(body) {
         const hero = (k, av, role, roleIcon, nick, full, ortu, from) => `
-          <div class="hero ${k}">
-            <div class="hero-top">
-              <div class="portrait"><img alt="Avatar ${nick}" src="${av}"></div>
-              <div><span class="role">${ic(roleIcon)}${role}</span><h3>${nick}</h3><div class="full">${full}</div></div>
+          <div class="hc-col ${k}">
+            <div class="hero-card ${k}">
+              <img alt="Avatar ${nick}" src="${av}">
+              <span class="rb">${role}</span>
+              <span class="ri">${ic(roleIcon)}</span>
+              <div class="nm">${nick}</div>
             </div>
-            <p class="ortu">${ortu}</p>
-            <div class="from"><iconify-icon icon="lucide:map-pin"></iconify-icon>${from}</div>          </div>`;
+            <div class="hc-info"><b class="full">${full}</b><p>${ortu}</p><p>${from}</p></div>
+          </div>`;
         body.innerHTML = `
           <p class="stage-lead"><b>Bab 1.</b> Kisah ini berawal dari dua kota yang berjauhan. Andine dari Jember, Monanta dari Wonogiri. Keduanya merantau dan sama-sama bertugas di Mamuju, Sulawesi Barat.</p>
           <div class="heroes">
@@ -759,7 +954,7 @@
                 <img src="assets/mlbb/oracle.png" alt="" width="40" height="40" style="width:64px;height:64px;border-radius:50%;display:block;margin:0 auto">
                 <p style="font:800 22px 'Exo 2';margin:8px 0 4px">${wrong === 0 ? 'Perfect! 3/3' : 'Kuis selesai'}</p>
                 <p class="stage-lead">Rumah tangga baru: <b>1</b>. Tingkat respons “saya bersedia”: <b>100%</b>. Sumber: hati kedua mempelai, data diolah di Mamuju.</p>
-                <p class="stage-lead" style="margin-top:8px">Datanya sudah lengkap. Tinggal satu yang ditunggu: kabar baiknya.</p>
+                <p class="stage-lead" style="margin-top:8px">Datanya sudah tercatat. Cerita berikutnya ada di tepi laut Mamuju.</p>
               </div>
               ${claimBtn('sensus', 'Kirim hasil pencacahan · +150 XP')}`;
             wireClaim(body, 'sensus');
@@ -794,7 +989,8 @@
       mancing(body) {
         if (state.done.mancing) { body.innerHTML = ticketHtml() + claimBtn('mancing', ''); return; }
         body.innerHTML = `
-          <p class="stage-lead"><b>Bab 3.</b> Di tepi laut Mamuju, memancing butuh sabar. Menunggu kabar baik juga begitu. Ketuk <b>TARIK!</b> saat penanda putih berada di <b>zona hijau</b>, tiga kali tepat dan ikannya tertangkap. Meleset sekali, satu tarikan hilang.</p>
+          <p class="stage-lead"><b>Bab 3.</b> Di tepi laut itulah Monanta dan Andine mulai dekat. Niatnya memancing ikan, ternyata perasaan yang ikut terpancing. Ceritanya tumbuh pelan-pelan, tanpa direncanakan.</p>
+          <p class="stage-lead">Ketuk <b>TARIK!</b> saat penanda masuk <b>zona hijau</b>. Tiga tarikan tepat, ikan tertangkap. Kalau meleset, satu tarikan hilang.</p>
           <div class="pond" id="pond">
             <div class="sun"></div>
             <iconify-icon class="rod" icon="game-icons:fishing-pole"></iconify-icon>
@@ -929,11 +1125,14 @@
     }
 
     function openVictory() {
-      const li = levelOf(state.xp);
+      const li = levelOf(state.xp), dc = doneCount();
+      const rating = (6 + state.xp / 80).toFixed(1);
+      const medal = dc === QUESTS.length ? ['gold', 'Medali Emas'] : dc >= 4 ? ['silver', 'Medali Perak'] : ['bronze', 'Medali Perunggu'];
       $('#victoryBody').innerHTML = `
         <img class="mvp-badge" src="assets/mlbb/mvp.webp" alt="" width="220" height="200">
         <div class="victory-title">VICTORY</div>
         <span class="mvp"><iconify-icon icon="game-icons:trophy-cup"></iconify-icon>MVP: Andine &amp; Monanta</span>
+        <div class="rating"><span class="medal-ic ${medal[0]}"><iconify-icon icon="game-icons:medal"></iconify-icon></span><div><b>${rating}</b><small>Rating · ${medal[1]}</small></div></div>
         <div class="v-stats">
           <div><b>${state.xp}</b><small>Total XP</small></div>
           <div><b>Lv ${li + 1}</b><small>${LEVELS[li].name}</small></div>
