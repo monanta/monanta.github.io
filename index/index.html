@@ -119,7 +119,7 @@
       box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--c), 0 18px 50px -10px var(--c);
       background: var(--bg-2);
     }
-    .portrait img { width: 100%; height: 100%; display: block; }
+    .portrait img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .portrait.a { --c: var(--pink); margin-right: -18px; }
     .portrait.m { --c: var(--cyan); margin-left: -18px; }
     .medal {
@@ -188,6 +188,8 @@
     .quest.locked { filter: saturate(.35); }
     .quest.locked .xp-chip { background: rgba(255,255,255,.15); color: var(--muted); }
 
+    .mi { display: block; width: 1.25em; height: 1.25em; border-radius: 50%; object-fit: cover; }
+    .role .mi { width: 1.5em; height: 1.5em; margin: -3px 0; border-radius: 0; filter: brightness(0); opacity: .8; }
     .badges { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
     .badge { aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; font-size: 26px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px var(--line); color: rgba(255,255,255,.25); }
     .badge.got { color: var(--gold); background: radial-gradient(circle at 30% 25%, rgba(255,209,102,.3), rgba(255,209,102,.06)); box-shadow: inset 0 0 0 1.5px rgba(255,209,102,.6), 0 0 20px -6px var(--gold); }
@@ -333,7 +335,7 @@
     /* victory */
     #victory .sheet-panel { text-align: center; background: radial-gradient(600px 300px at 50% 0%, rgba(255,209,102,.25), transparent 70%), linear-gradient(180deg, #1b2250, #121733); padding-top: 26px; }
     .victory-title { font: 900 clamp(46px, 14vw, 64px)/1 Cinzel, serif; letter-spacing: .06em; background: linear-gradient(180deg, #fff6d6, var(--gold) 50%, var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 24px rgba(255,180,80,.5)); margin: 6px 0 10px; }
-    .laurel { font-size: 64px; color: var(--gold); }
+    .mvp-badge { display: block; width: 132px; height: auto; margin: 0 auto; filter: drop-shadow(0 8px 24px rgba(255,180,80,.45)); }
     .mvp { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px; background: var(--gold); color: #2a1600; font-weight: 900; letter-spacing: .04em; }
     .v-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
     .v-stats div { padding: 12px 6px; border-radius: 14px; background: rgba(255,255,255,.06); }
@@ -393,9 +395,9 @@
 
       <div>
         <div class="duo">
-          <div class="portrait a"><img alt="Avatar Andine" src="avatar-andine.svg"></div>
+          <div class="portrait a"><img alt="Avatar Andine" src="avatar-andine.webp"></div>
           <div class="medal"><iconify-icon icon="game-icons:heart-tower"></iconify-icon></div>
-          <div class="portrait m"><img alt="Avatar Monanta" src="avatar-monanta.svg"></div>
+          <div class="portrait m"><img alt="Avatar Monanta" src="avatar-monanta.webp"></div>
         </div>
         <div class="names">Andine <span>&amp;</span> Monanta</div>
         <div class="date-chip"><iconify-icon icon="lucide:calendar-heart"></iconify-icon>Selasa, 12 Januari 2027</div>
@@ -485,18 +487,21 @@
     const MAPS = 'https://maps.app.goo.gl/qiW3UHXPAJ51TYar6?g_st=ac';
     const CAL = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan%20Andine%20%26%20Monanta&dates=20270112T030000Z/20270112T070000Z&location=Dira%20Rustic%20Kencong&details=Akad%20Nikah%20%26%20Resepsi%20Andine%20%26%20Monanta';
     const EVENT = new Date('2027-01-12T10:00:00+07:00').getTime();
-    const AV_A = 'avatar-andine.svg';
-    const AV_M = 'avatar-monanta.svg';
+    const AV_A = 'avatar-andine.webp';
+    const AV_M = 'avatar-monanta.webp';
+    // 'mlbb:<item>' memakai ikon item dari assets/mlbb/, selain itu ikon Iconify.
+    const ic = (name) => name.startsWith('mlbb:')
+      ? `<img class="mi" src="assets/mlbb/${name.slice(5)}${name.includes('.') ? '' : '.png'}" alt="" width="40" height="40">`
+      : `<iconify-icon icon="${name}"></iconify-icon>`;
 
     const QUESTS = [
-      { id: 'prolog',   title: 'Prolog',                sub: 'Salam pembuka dari mempelai',        icon: 'game-icons:scroll-unfurled', xp: 50,  rarity: 'common',    badge: 'Pembuka Jalan',      badgeIcon: 'game-icons:scroll-unfurled' },
-      { id: 'hero',     title: 'Pilih Hero',            sub: 'Kenali duo mempelai',                icon: 'game-icons:crossed-swords',  xp: 100, rarity: 'rare',      badge: 'Kenal Mempelai',     badgeIcon: 'game-icons:crossed-swords' },
-      { id: 'sensus',   title: 'Sensus Cinta',          sub: 'Kuis singkat ala BPS',               icon: 'game-icons:chart',           xp: 150, rarity: 'epic',      badge: 'Enumerator Teladan', badgeIcon: 'game-icons:checked-shield' },
-      { id: 'mancing',  title: 'Mancing Mania',         sub: 'Tangkap ikan, temukan kabar bahagia', icon: 'game-icons:fishing-pole',    xp: 200, rarity: 'epic',      badge: 'Strike!',            badgeIcon: 'game-icons:angler-fish' },
-      { id: 'strategi', title: 'Tandai Tanggal',        sub: 'Ingat hari bahagia kami',            icon: 'game-icons:treasure-map',    xp: 100, rarity: 'rare',      badge: 'Pengingat Setia',           badgeIcon: 'game-icons:stopwatch' },
-      { id: 'final',    title: 'Final Boss: Doa Restu', sub: 'Terbuka setelah 3 quest selesai',    icon: 'game-icons:laurel-crown',    xp: 200, rarity: 'legendary', badge: 'Saksi Bahagia',      badgeIcon: 'game-icons:laurel-crown' }
+      { id: 'prolog', rank: 'Warrior',   title: 'Prolog',                sub: 'Salam pembuka dari kami',            icon: 'mlbb:book_of_sages', xp: 50,  rarity: 'common',    badge: 'Pembuka Jalan',      badgeIcon: 'mlbb:book_of_sages' },
+      { id: 'hero', rank: 'Elite',     title: 'Pilih Hero',            sub: 'Bab 1 · Dua hero, dua kota asal',    icon: 'mlbb:heros_ring',  xp: 100, rarity: 'rare',      badge: 'Kenal Mempelai',     badgeIcon: 'mlbb:heros_ring' },
+      { id: 'sensus', rank: 'Grandmaster',   title: 'Sensus Cinta',          sub: 'Bab 2 · Bertemu di Mamuju',          icon: 'mlbb:mystery_codex',         xp: 150, rarity: 'epic',      badge: 'Data Lengkap', badgeIcon: 'mlbb:oracle' },
+      { id: 'mancing', rank: 'Epic',  title: 'Mancing Mania',         sub: 'Bab 3 · Sabar menunggu kabar baik',  icon: 'mlbb:sea_halberd',           xp: 200, rarity: 'epic',      badge: 'Strike!',            badgeIcon: 'mlbb:blade_of_the_heptaseas' },
+      { id: 'strategi', rank: 'Legend', title: 'Tandai Tanggal',        sub: 'Bab 4 · Menuju 12 Januari 2027',     icon: 'mlbb:clock_of_destiny',    xp: 100, rarity: 'rare',      badge: 'Pengingat Setia',           badgeIcon: 'mlbb:clock_of_destiny' },
+      { id: 'final', rank: 'Mythic',    title: 'Final Boss: Doa Restu', sub: 'Bab terakhir · Doa restu',           icon: 'mlbb:lord.webp',    xp: 200, rarity: 'legendary', badge: 'Saksi Bahagia',      badgeIcon: 'mlbb:lantern_of_hope' }
     ];
-    const RARITY = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
     const LEVELS = [
       { xp: 0, name: 'Pemain Baru' }, { xp: 150, name: 'Pemain Setia' }, { xp: 350, name: 'Sahabat Mempelai' },
       { xp: 550, name: 'Saksi Bahagia' }, { xp: 800, name: 'Legenda Keluarga' }
@@ -610,22 +615,22 @@
           : '<iconify-icon class="st" icon="lucide:circle-play" style="color:var(--gold)"></iconify-icon>';
         const sub = done ? 'Selesai · ketuk untuk lihat lagi' : locked ? 'Selesaikan ' + (3 - sideDone()) + ' quest lagi untuk membuka' : q.sub;
         return `<button class="quest ${q.rarity}${done ? ' done' : ''}${locked ? ' locked' : ''}" data-q="${q.id}">
-          <span class="q-ic"><iconify-icon icon="${q.icon}"></iconify-icon></span>
-          <span class="q-meta"><small>${RARITY[q.rarity]}</small><strong>${q.title}</strong><span>${sub}</span></span>
+          <span class="q-ic">${ic(q.icon)}</span>
+          <span class="q-meta"><small>${q.rank}</small><strong>${q.title}</strong><span>${sub}</span></span>
           <span class="q-st"><span class="xp-chip">${done ? 'Selesai' : '+' + q.xp + ' XP'}</span>${st}</span>
         </button>`;
       }).join('');
       document.querySelectorAll('.quest').forEach((b) => b.addEventListener('click', () => openQuest(b.dataset.q)));
       const got = QUESTS.filter((q) => state.done[q.id]);
       $('#bCount').textContent = got.length + '/' + QUESTS.length;
-      $('#badgeList').innerHTML = QUESTS.map((q) => `<div class="badge${state.done[q.id] ? ' got' : ''}" title="${q.badge}"><iconify-icon icon="${state.done[q.id] ? q.badgeIcon : 'lucide:lock'}"></iconify-icon></div>`).join('');
+      $('#badgeList').innerHTML = QUESTS.map((q) => `<div class="badge${state.done[q.id] ? ' got' : ''}" title="${q.badge}">${ic(state.done[q.id] ? q.badgeIcon : 'lucide:lock')}</div>`).join('');
       $('#badgeNames').textContent = got.length ? got.map((q) => q.badge).join(' · ') : 'Selesaikan quest untuk membuka badge.';
     }
 
     function toast(label, title, icon) {
       const t = document.createElement('div');
       t.className = 'toast';
-      t.innerHTML = `<div class="t-ic"><iconify-icon icon="${icon}"></iconify-icon></div><div><small>${label}</small><strong>${title}</strong></div>`;
+      t.innerHTML = `<div class="t-ic">${ic(icon)}</div><div><small>${label}</small><strong>${title}</strong></div>`;
       $('#toasts').appendChild(t);
       setTimeout(() => t.remove(), 3800);
     }
@@ -640,7 +645,11 @@
       toast('Achievement unlocked · +' + q.xp + ' XP', q.badge, q.badgeIcon);
       const after = levelOf(state.xp);
       if (after > before) setTimeout(() => toast('Level up!', 'Lv ' + (after + 1) + ' · ' + LEVELS[after].name, 'game-icons:podium'), 700);
-      if (id !== 'final' && finalOpen() && !state.done.final && sideDone() === 3) setTimeout(() => toast('Quest terbuka', 'Final Boss: Doa Restu', 'game-icons:laurel-crown'), 1400);
+      if (id !== 'final' && finalOpen() && !state.done.final && sideDone() === 3) setTimeout(() => toast('Quest terbuka', 'Final Boss: Doa Restu', 'mlbb:lord.webp'), 1400);
+      else {
+        const nx = QUESTS.slice(QUESTS.indexOf(q) + 1).concat(QUESTS).find((x) => !state.done[x.id] && (x.id !== 'final' || finalOpen()));
+        if (nx) setTimeout(() => toast('Lanjut · ' + nx.sub.split(' · ')[0], nx.title, nx.icon), 1400);
+      }
       boom({ particleCount: 70 });
       renderGame();
     }
@@ -667,8 +676,8 @@
       const q = QUESTS.find((x) => x.id === id);
       const st = $('#stage');
       st.querySelector('.sheet-panel').style.setProperty('--r', `var(--${q.rarity})`);
-      $('#stageIc').innerHTML = `<iconify-icon icon="${q.icon}"></iconify-icon>`;
-      $('#stageRarity').textContent = RARITY[q.rarity] + ' · +' + q.xp + ' XP';
+      $('#stageIc').innerHTML = ic(q.icon);
+      $('#stageRarity').textContent = q.rank + ' · +' + q.xp + ' XP';
       $('#stageTitle').textContent = q.title;
       const body = $('#stageBody');
       if (cleanup) { cleanup(); cleanup = null; }
@@ -698,7 +707,7 @@
         const lines = [
           { who: 'Narator', html: '<div class="arab">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><p style="text-align:center">Assalamu\'alaikum Warahmatullahi Wabarakatuh.</p>' },
           { who: 'QS. Ar-Rum · 21', html: '<p>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>' },
-          { who: 'Mempelai', html: `<p>Halo, <b>${esc(guest)}</b>! Dengan memohon rahmat dan ridha Allah SWT, kami ingin berbagi kabar bahagia: insyaAllah kami akan melangsungkan pernikahan. Kisah kami dimulai di Mamuju, dan kini berlanjut ke pelaminan.</p><p>Selesaikan quest untuk mengenal kami dan kumpulkan badge. Info acara bisa dibuka kapan saja lewat ikon kalender di pojok kanan atas.</p>` }
+          { who: 'Mempelai', html: `<p>Halo, <b>${esc(guest)}</b>! Dengan memohon rahmat dan ridha Allah SWT, kami ingin berbagi kabar bahagia: insyaAllah kami akan melangsungkan pernikahan. </p><p>Kisah singkat kami ada di quest berikutnya, bab demi bab. Info acara bisa dibuka kapan saja lewat ikon kalender di pojok kanan atas.</p>` }
         ];
         let i = 0;
         const render = () => {
@@ -720,17 +729,16 @@
           <div class="hero ${k}">
             <div class="hero-top">
               <div class="portrait"><img alt="Avatar ${nick}" src="${av}"></div>
-              <div><span class="role"><iconify-icon icon="${roleIcon}"></iconify-icon>${role}</span><h3>${nick}</h3><div class="full">${full}</div></div>
+              <div><span class="role">${ic(roleIcon)}${role}</span><h3>${nick}</h3><div class="full">${full}</div></div>
             </div>
             <p class="ortu">${ortu}</p>
             <div class="from"><iconify-icon icon="lucide:map-pin"></iconify-icon>${from}</div>          </div>`;
         body.innerHTML = `
-          <p class="stage-lead">Duo ini sudah <b>match</b>. Kenali hero-nya sebelum masuk arena.</p>
-          <div class="brs-band" style="background:rgba(255,209,102,.12);color:#ffe7b0"><span><iconify-icon icon="game-icons:treasure-map"></iconify-icon> Lore: dua hero dari Jember dan Wonogiri, dipertemukan di Mamuju, Sulawesi Barat.</span></div>
+          <p class="stage-lead"><b>Bab 1.</b> Kisah ini berawal dari dua kota yang berjauhan. Andine dari Jember, Monanta dari Wonogiri. Keduanya merantau dan sama-sama bertugas di Mamuju, Sulawesi Barat.</p>
           <div class="heroes">
-            ${hero('a', AV_A, 'Support', 'game-icons:heart-tower', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember · berkarya di Mamuju')}
+            ${hero('a', AV_A, 'Support', 'mlbb:role_support.webp', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember · berkarya di Mamuju')}
             <div class="synergy"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Duo synergy +100%</div>
-            ${hero('m', AV_M, 'Tank', 'game-icons:shield', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri · berkarya di Mamuju')}
+            ${hero('m', AV_M, 'Tank', 'mlbb:role_tank.webp', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri · berkarya di Mamuju')}
           </div>
           ${claimBtn('hero', 'Duo terbentuk · +100 XP')}`;
         wireClaim(body, 'hero');
@@ -748,9 +756,10 @@
             body.innerHTML = `
               <div class="brs-band"><span>Berita Resmi Statistik</span><span>No. 01/01/Th. I · 2027</span></div>
               <div style="text-align:center;padding:8px 0">
-                <iconify-icon icon="game-icons:checked-shield" style="font-size:64px;color:var(--epic)"></iconify-icon>
+                <img src="assets/mlbb/oracle.png" alt="" width="40" height="40" style="width:64px;height:64px;border-radius:50%;display:block;margin:0 auto">
                 <p style="font:800 22px 'Exo 2';margin:8px 0 4px">${wrong === 0 ? 'Perfect! 3/3' : 'Kuis selesai'}</p>
                 <p class="stage-lead">Rumah tangga baru: <b>1</b>. Tingkat respons “saya bersedia”: <b>100%</b>. Sumber: hati kedua mempelai, data diolah di Mamuju.</p>
+                <p class="stage-lead" style="margin-top:8px">Datanya sudah lengkap. Tinggal satu yang ditunggu: kabar baiknya.</p>
               </div>
               ${claimBtn('sensus', 'Kirim hasil pencacahan · +150 XP')}`;
             wireClaim(body, 'sensus');
@@ -758,6 +767,7 @@
           }
           const it = Q[i];
           body.innerHTML = `
+            ${i === 0 ? '<p class="stage-lead"><b>Bab 2.</b> Di Mamuju, jalan keduanya bertemu. Kisah ini kami catat dengan cara yang kami kenal: sensus kecil ala BPS. Jawab tiga pertanyaan berikut.</p>' : ''}
             <div class="brs-band"><span>Berita Resmi Statistik</span><span>Sensus Cinta 2027</span></div>
             <div class="q-count"><span>Pertanyaan ${i + 1} dari ${Q.length}</span><span>${wrong ? 'Salah: ' + wrong : ''}</span></div>
             <div class="q-text">${it.q}</div>
@@ -784,7 +794,7 @@
       mancing(body) {
         if (state.done.mancing) { body.innerHTML = ticketHtml() + claimBtn('mancing', ''); return; }
         body.innerHTML = `
-          <p class="stage-lead">Ketuk <b>TARIK!</b> saat penanda putih berada di <b>zona hijau</b>. Tidak perlu buru-buru, tiga kali tepat dan ikannya tertangkap.</p>
+          <p class="stage-lead"><b>Bab 3.</b> Di tepi laut Mamuju, memancing butuh sabar. Menunggu kabar baik juga begitu. Ketuk <b>TARIK!</b> saat penanda putih berada di <b>zona hijau</b>, tiga kali tepat dan ikannya tertangkap. Meleset sekali, satu tarikan hilang.</p>
           <div class="pond" id="pond">
             <div class="sun"></div>
             <iconify-icon class="rod" icon="game-icons:fishing-pole"></iconify-icon>
@@ -801,10 +811,10 @@
         const zone = $('#zone', body), marker = $('#marker', body), fb = $('#fb', body), track = $('#track', body), pond = $('#pond', body);
         const pips = body.querySelectorAll('#pips i');
         let pos = 0, dir = 1, hits = 0, zl = 0, zw = 0, raf = 0, last = performance.now(), over = false;
-        const newZone = () => { zw = 36 - hits * 3; zl = 8 + Math.random() * (84 - zw); zone.style.left = zl + '%'; zone.style.width = zw + '%'; };
+        const newZone = () => { zw = 24 - hits * 4; zl = 8 + Math.random() * (84 - zw); zone.style.left = zl + '%'; zone.style.width = zw + '%'; };
         const loop = (now) => {
           const dt = Math.min(0.05, (now - last) / 1000); last = now;
-          pos += dir * (30 + hits * 6) * dt;
+          pos += dir * (42 + hits * 14) * dt;
           if (pos >= 100) { pos = 100; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; }
           marker.style.left = pos + '%';
           raf = requestAnimationFrame(loop);
@@ -832,7 +842,8 @@
             fb.className = 'feedback ok'; fb.textContent = ['Mantap! Terus tarik!', 'Hampir dapat!'][hits - 1];
             newZone();
           } else {
-            fb.className = 'feedback no'; fb.textContent = 'Lepas! Tidak apa-apa, tunggu penanda masuk zona hijau lalu tarik lagi.';
+            if (hits > 0) { hits--; pips[hits].classList.remove('on'); newZone(); }
+            fb.className = 'feedback no'; fb.textContent = 'Lepas! Ikannya kabur sedikit. Tunggu penanda masuk zona hijau lalu tarik lagi.';
             track.classList.remove('miss'); void track.offsetWidth; track.classList.add('miss');
           }
         };
@@ -846,9 +857,9 @@
         const render = () => {
           const ready = did.cal || did.map;
           body.innerHTML = `
-            <p class="stage-lead">Tandai hari bahagia kami, dan titipkan doa di hari itu. Selesaikan <b>minimal satu</b> misi di bawah.</p>
+            <p class="stage-lead"><b>Bab 4.</b> Kabarnya sudah sampai: kami akan menikah di Jember, kampung halaman Andine. Tandai tanggalnya, dan titipkan doa di hari itu. Selesaikan <b>minimal satu</b> misi di bawah.</p>
             <div class="task ${did.cal ? 'done' : ''}">
-              <div class="q-ic"><iconify-icon icon="${did.cal ? 'lucide:circle-check' : 'game-icons:stopwatch'}"></iconify-icon></div>
+              <div class="q-ic">${ic(did.cal ? 'lucide:circle-check' : 'mlbb:clock_of_destiny')}</div>
               <div><strong>Simpan tanggal</strong><span>Selasa, 12 Januari 2027 · 10.00 WIB</span></div>
               <a class="btn cyan" data-t="cal" href="${CAL}" target="_blank" rel="noopener">Simpan</a>
             </div>
@@ -870,6 +881,7 @@
 
       final(body) {
         body.innerHTML = `
+          <p class="stage-lead"><b>Bab terakhir.</b> Dari Jember dan Wonogiri, bertemu di Mamuju, dan kini menuju pelaminan. Perjalanan ini belum lengkap tanpa doa dari Bapak/Ibu/Saudara/i.</p>
           <div class="scroll">
             <p>Merupakan suatu kebahagiaan bagi kami dapat berbagi kabar ini. Kami mohon doa restu Bapak/Ibu/Saudara/i agar pernikahan kami menjadi keluarga yang sakinah, mawaddah, wa rahmah.</p>
             <p style="margin:0">Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
@@ -919,7 +931,7 @@
     function openVictory() {
       const li = levelOf(state.xp);
       $('#victoryBody').innerHTML = `
-        <iconify-icon class="laurel" icon="game-icons:laurel-crown"></iconify-icon>
+        <img class="mvp-badge" src="assets/mlbb/mvp.webp" alt="" width="220" height="200">
         <div class="victory-title">VICTORY</div>
         <span class="mvp"><iconify-icon icon="game-icons:trophy-cup"></iconify-icon>MVP: Andine &amp; Monanta</span>
         <div class="v-stats">
