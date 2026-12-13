@@ -962,7 +962,7 @@
         const render = () => {
           if (i >= Q.length) {
             body.innerHTML = `
-              <div class="brs-band"><span>Berita Resmi Statistik</span><span>No. 01/01/Th. I · 2027</span></div>
+              <div class="brs-band"><span>Berita Resmi Bahagia</span><span>Edisi 12 Januari 2027</span></div>
               <div style="text-align:center;padding:8px 0">
                 <img src="assets/mlbb/oracle.png" alt="" width="40" height="40" style="width:64px;height:64px;border-radius:50%;display:block;margin:0 auto">
                 <p style="font:800 22px 'Exo 2';margin:8px 0 4px">${wrong === 0 ? 'Perfect! ' + Q.length + '/' + Q.length : 'Kuis selesai'}</p>
@@ -976,7 +976,7 @@
           const it = Q[i];
           body.innerHTML = `
             ${i === 0 ? '<p class="stage-lead"><b>Bab 2.</b> Di Mamuju, jalan keduanya bertemu. Kisah ini kami catat dengan cara yang kami kenal: sensus kecil ala BPS. Jawab lima pertanyaan berikut.</p>' : ''}
-            <div class="brs-band"><span>Berita Resmi Statistik</span><span>Sensus Cinta 2027</span></div>
+            <div class="brs-band"><span>Berita Resmi Bahagia</span><span>Sensus Cinta 2027</span></div>
             <div class="q-count"><span>Pertanyaan ${i + 1} dari ${Q.length}</span><span>${wrong ? 'Salah: ' + wrong : ''}</span></div>
             <div class="q-text">${it.q}</div>
             <div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${'ABC'[k]}</span>${o}</button>`).join('')}</div>
