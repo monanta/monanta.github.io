@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arena Latihan · Agen Cerdas Enterprise</title>
-<meta name="description" content="Boss battle soal campuran, flashcard, soal uraian, kisi-kisi ujian akhir (diagram arsitektur, Random Forest, skenario multi-perusahaan, menanggapi tim lain), dan simulasi ujian uraian bergaya kasus dengan kerangka jawaban untuk seluruh misi Agen Cerdas Enterprise.">
+<meta name="description" content="Boss battle soal campuran, flashcard, soal uraian, kisi-kisi ujian akhir (diagram arsitektur, model AI, skenario multi-perusahaan, menanggapi tim lain), dan simulasi ujian uraian bergaya kasus dengan kerangka jawaban untuk seluruh misi Agen Cerdas Enterprise.">
 <link rel="stylesheet" href="assets/ace.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
 <style>
@@ -105,7 +105,7 @@
     <p class="muted narrow">Bocoran pola ujian akhir: tiga soal, masing-masing dua opsi. Yang diminta berputar di empat hal: <b>diagram arsitektur</b>, <b>model AI yang dipakai</b> (gambar, alasan, rumus, misalnya Random Forest), <b>skenario mengapa melibatkan beberapa perusahaan</b>, dan <b>sikap setuju atau tidak setuju terhadap rancangan tim lain</b>. Semuanya disertai rumus matematika. Tiga bagian di bawah melatih keempatnya, lalu simulasi ujian di bagian akhir menggabungkannya.</p>
     <div class="pola">
       <div><b>🗺️</b>Diagram arsitektur sistem</div>
-      <div><b>🌲</b>Model AI: gambar, alasan, rumus</div>
+      <div><b>🤖</b>Model AI: gambar, alasan, rumus</div>
       <div><b>🏢</b>Kenapa beberapa perusahaan</div>
       <div><b>⚖️</b>Setuju atau tidak dengan tim lain</div>
       <div><b>∑</b>Rumus matematika di setiap jawaban</div>
@@ -129,45 +129,15 @@
 <section class="blk">
   <div class="wrap">
     <p class="eyebrow">Kisi-kisi 1 · Model AI</p>
-    <h2>Random Forest: gambar, alasan, rumus</h2>
-    <p class="muted narrow">Random Forest adalah kumpulan banyak pohon keputusan. Setiap pohon dilatih dengan sampel data acak (bootstrap) dan hanya melihat sebagian fitur di setiap percabangan. Untuk data baru, setiap pohon memberi suara, lalu suara terbanyak menjadi jawaban (klasifikasi) atau rata-ratanya menjadi jawaban (regresi).</p>
-    <figure class="fig"><div class="sc"><svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Cara kerja Random Forest">
-      <g font-family="Inter,system-ui,sans-serif" font-size="12.5" text-anchor="middle" id="rfFig"></g></svg></div>
-      <figcaption>Cara menggambarnya di kertas: kotak data → beberapa sampel bootstrap → satu pohon per sampel → setiap pohon memilih → kotak voting. Tulis rumus voting di bawahnya.</figcaption></figure>
-    <div class="grid g2">
-      <div class="card"><h4>Rumus</h4>
-        <div class="formula">ŷ = mode{ h₁(x), h₂(x), …, h<sub>B</sub>(x) }</div>
-        <div class="formula">p̂(kelas) = (1/B) · Σ<sub>b</sub> 1[ h<sub>b</sub>(x) = kelas ]</div>
-        <div class="formula">regresi: ŷ = (1/B) · Σ<sub>b</sub> h<sub>b</sub>(x)</div>
-        <div class="formula">Gini(t) = 1 − Σ<sub>k</sub> p<sub>k</sub>²</div>
-        <p class="small muted">B jumlah pohon, h<sub>b</sub>(x) prediksi pohon ke-b, p<sub>k</sub> proporsi kelas k di simpul t. Pohon memilih percabangan yang paling menurunkan Gini.</p></div>
-      <div class="card"><h4>Alasan memilih Random Forest</h4><ul class="small">
-        <li>Cocok untuk <b>data tabular</b> perusahaan (lead time, harga, kualitas, cuaca) yang campuran angka dan kategori.</li>
-        <li><b>Tahan overfitting</b>: banyak pohon yang berbeda saling meratakan kesalahan.</li>
-        <li>Memberi <b>feature importance</b>, jadi keputusan agen bisa dijelaskan ke manajer.</li>
-        <li>Tidak butuh data sebesar deep learning dan cepat dilatih.</li>
-        <li>Kelemahan yang perlu disebut: kurang baik untuk ekstrapolasi tren dan pola waktu tanpa fitur lag.</li></ul>
-        <h4>Contoh hitung Gini</h4><p class="small">Simpul: 6 telat, 4 tepat waktu → Gini = 1 − (0,6² + 0,4²) = <b>0,48</b>. Dipecah dengan "curah hujan &gt; 200 mm": kiri (5 telat, 1 tepat) Gini 0,278; kanan (1, 3) Gini 0,375. Tertimbang 0,6·0,278 + 0,4·0,375 = <b>0,317</b>. Penurunan 0,163, jadi percabangan ini dipakai.</p></div>
+    <h2>Model AI di proyekmu: gambar, alasan, rumus</h2>
+    <p class="muted narrow">Soal akan menanyakan model yang <b>dipakai proyekmu</b>. Random Forest hanya contoh yang disebut dosen. Model apa pun yang kamu pakai dijelaskan dengan pola yang sama: <b>gambar cara kerjanya → alasan memilihnya dan kenapa bukan model lain → rumus dengan arti variabel → contoh hitung → kelemahan</b>. Pilih model di bawah untuk melihat kerangkanya.</p>
+    <div class="choice" id="mPick" style="margin:14px 0"></div>
+    <div class="card" id="mDetail"></div>
+    <div class="note"><span class="lbl">Satu agen, satu model yang cocok</span>Proyek yang baik biasanya memakai beberapa model, satu per agen. Prinsip yang aman disebut saat ujian: <b>model ML memprediksi, optimasi memutuskan, LLM berkomunikasi dan merencanakan</b>.</div>
+    <div class="lab" data-id="boss-rumus" data-xp="40">
+      <div class="lab-h"><span class="kind">Game</span><h3>Rumus ini milik model apa?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="rumusGame"></div></div>
     </div>
-    <div class="lab" data-id="boss-rf" data-xp="40">
-      <div class="lab-h"><span class="kind">Simulator</span><h3>Hutan mini menilai risiko pemasok</h3><span class="rew"></span></div>
-      <div class="lab-b">
-        <p class="small">Agen pengadaan memakai 5 pohon. Geser data pemasok dan lihat jalur setiap pohon serta hasil votingnya. Tantangan: buat hutan berubah dari <b>Aman</b> menjadi <b>Berisiko</b>, lalu cari kondisi dengan suara tipis 3 lawan 2.</p>
-        <div class="grid g2 ctrl">
-          <div><label for="fTel">Rata-rata telat (hari) <output for="fTel"></output></label><input type="range" id="fTel" min="0" max="10" value="3"></div>
-          <div><label for="fKua">Skor kualitas <output for="fKua"></output></label><input type="range" id="fKua" min="50" max="100" value="80"></div>
-          <div><label for="fJar">Jarak (km) <output for="fJar"></output></label><input type="range" id="fJar" min="10" max="500" step="10" value="200"></div>
-          <div><label for="fGag">Pesanan gagal (%) <output for="fGag"></output></label><input type="range" id="fGag" min="0" max="20" value="5"></div>
-        </div>
-        <div class="log" id="rfLog"></div>
-        <div class="out" id="rfOut" style="margin-top:10px"></div>
-        <div class="verdict" id="rfV"></div>
-      </div>
-    </div>
-
-    <h3 style="margin-top:30px">Model lain yang sering dipakai agen</h3>
-    <p class="muted narrow">Satu agen satu tugas, dan satu tugas punya model yang cocok. Prinsip yang aman disebut saat ujian: <b>model ML memprediksi, optimasi memutuskan, LLM berkomunikasi dan merencanakan</b>.</p>
-    <div class="grid g3" id="models" style="margin-top:12px"></div>
     <div class="lab" data-id="boss-model" data-xp="40">
       <div class="lab-h"><span class="kind">Game</span><h3>Model mana untuk tugas agen ini?</h3><span class="rew"></span></div>
       <div class="lab-b"><div id="modelGame"></div></div>
@@ -228,7 +198,7 @@
   <div class="wrap narrow">
     <p class="eyebrow">Simulasi ujian</p>
     <h2>Uraian gaya ujian: kasus, lalu beberapa tuntutan</h2>
-    <p class="muted">Soal ujian uraian mata kuliah seperti ini biasanya berpola sama: satu kasus perusahaan, lalu pertanyaan yang meminta beberapa hal sekaligus. Ada dua paket: <b>paket kisi-kisi</b> (tiga soal, masing-masing dua opsi, sesuai pola ujian akhir) dan <b>paket per topik CO</b> (tiga topik, masing-masing tiga opsi). Pilih satu opsi per soal. Nilai biasanya hilang bukan karena salah konsep, tetapi karena ada tuntutan yang lupa dijawab.</p>
+    <p class="muted">Soal ujian uraian mata kuliah seperti ini biasanya berpola sama: satu kasus perusahaan, lalu pertanyaan yang meminta beberapa hal sekaligus. Ada dua paket: <b>paket kisi-kisi</b> (tiga soal sesuai pola ujian akhir; di ujian hanya dua opsi, di sini empat sampai lima opsi per soal supaya latihannya lebih banyak) dan <b>paket per topik CO</b> (tiga topik, masing-masing tiga opsi). Pilih satu opsi per soal. Nilai biasanya hilang bukan karena salah konsep, tetapi karena ada tuntutan yang lupa dijawab.</p>
     <div class="pola">
       <div><b>📖</b>Jelaskan dan bandingkan konsepnya</div>
       <div><b>∑</b>Tuliskan notasi matematis dan arti variabelnya</div>
@@ -434,84 +404,57 @@
     $('cols').innerHTML = g;
   })();
 
-  /* ===== Gambar Random Forest ===== */
-  (function () {
-    var g = '';
-    function box(x, y, w, h, fill, t1, t2) { g += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '"/><text class="w" x="' + (x + w / 2) + '" y="' + (y + (t2 ? h / 2 - 2 : h / 2 + 5)) + '" font-weight="700">' + t1 + '</text>' + (t2 ? '<text class="w" x="' + (x + w / 2) + '" y="' + (y + h / 2 + 14) + '" font-size="11">' + t2 + '</text>' : ''); }
-    function arr(x1, y1, x2, y2) { g += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#7d889c" stroke-width="1.6" marker-end="url(#rfA)"/>'; }
-    g += '<defs><marker id="rfA" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9z" fill="#7d889c"/></marker></defs>';
-    box(10, 95, 110, 56, '#5c6b84', 'Data pemasok', 'x = (telat, kualitas, …)');
-    var vote = ['Berisiko', 'Aman', 'Berisiko'], col = ['#c2413a', '#2f8a3e', '#c2413a'];
-    [40, 120, 200].forEach(function (y, i) {
-      arr(120, 123, 160, y + 4);
-      box(162, y - 18, 96, 40, '#7048c8', 'Sampel ' + (i + 1), 'bootstrap');
-      arr(258, y + 2, 290, y + 2);
-      var cx = 340, cy = y - 22;
-      [[cx, cy, cx - 26, cy + 22], [cx, cy, cx + 26, cy + 22], [cx - 26, cy + 22, cx - 40, cy + 44], [cx - 26, cy + 22, cx - 12, cy + 44], [cx + 26, cy + 22, cx + 12, cy + 44], [cx + 26, cy + 22, cx + 40, cy + 44]].forEach(function (l) { g += '<line x1="' + l[0] + '" y1="' + l[1] + '" x2="' + l[2] + '" y2="' + l[3] + '" stroke="#0c8a7d" stroke-width="2"/>'; });
-      [[cx, cy], [cx - 26, cy + 22], [cx + 26, cy + 22], [cx - 40, cy + 44], [cx - 12, cy + 44], [cx + 12, cy + 44], [cx + 40, cy + 44]].forEach(function (p) { g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#0c8a7d"/>'; });
-      g += '<text x="' + cx + '" y="' + (cy + 62) + '" font-size="11" class="mt">Pohon ' + (i + 1) + ' (fitur acak)</text>';
-      arr(392, y + 2, 440, y + 2);
-      box(442, y - 16, 112, 36, col[i], 'h' + (i + 1) + '(x) = ' + vote[i]);
-    });
-    [40, 120, 200].forEach(function (y) { arr(554, y + 2, 598, 123); });
-    box(600, 88, 150, 70, '#b7791f', 'Voting mayoritas', 'Berisiko (2 dari 3)');
-    $('rfFig').innerHTML = g;
-  })();
-
-  /* ===== Simulator Random Forest ===== */
-  var TREES = [
-    { n: 'Pohon 1', f: function (x) { return x.tel > 4 ? (x.gag > 8 ? ['telat ' + x.tel + ' > 4', 'gagal ' + x.gag + '% > 8', 1] : ['telat ' + x.tel + ' > 4', 'gagal ' + x.gag + '% ≤ 8', 0]) : (x.kua < 70 ? ['telat ' + x.tel + ' ≤ 4', 'kualitas ' + x.kua + ' < 70', 1] : ['telat ' + x.tel + ' ≤ 4', 'kualitas ' + x.kua + ' ≥ 70', 0]); } },
-    { n: 'Pohon 2', f: function (x) { return x.kua < 75 ? ['kualitas ' + x.kua + ' < 75', '', 1] : (x.jar > 300 ? ['kualitas ' + x.kua + ' ≥ 75', 'jarak ' + x.jar + ' > 300', 1] : ['kualitas ' + x.kua + ' ≥ 75', 'jarak ' + x.jar + ' ≤ 300', 0]); } },
-    { n: 'Pohon 3', f: function (x) { return x.gag > 10 ? ['gagal ' + x.gag + '% > 10', '', 1] : (x.tel > 6 ? ['gagal ' + x.gag + '% ≤ 10', 'telat ' + x.tel + ' > 6', 1] : ['gagal ' + x.gag + '% ≤ 10', 'telat ' + x.tel + ' ≤ 6', 0]); } },
-    { n: 'Pohon 4', f: function (x) { return x.jar > 250 ? (x.tel > 3 ? ['jarak ' + x.jar + ' > 250', 'telat ' + x.tel + ' > 3', 1] : ['jarak ' + x.jar + ' > 250', 'telat ' + x.tel + ' ≤ 3', 0]) : (x.gag > 12 ? ['jarak ' + x.jar + ' ≤ 250', 'gagal ' + x.gag + '% > 12', 1] : ['jarak ' + x.jar + ' ≤ 250', 'gagal ' + x.gag + '% ≤ 12', 0]); } },
-    { n: 'Pohon 5', f: function (x) { return x.tel > 5 ? ['telat ' + x.tel + ' > 5', '', 1] : (x.kua < 65 ? ['telat ' + x.tel + ' ≤ 5', 'kualitas ' + x.kua + ' < 65', 1] : ['telat ' + x.tel + ' ≤ 5', 'kualitas ' + x.kua + ' ≥ 65', 0]); } }
-  ], rfSeen = {};
-  function rf() {
-    var x = { tel: +$('fTel').value, kua: +$('fKua').value, jar: +$('fJar').value, gag: +$('fGag').value }, v = 0, L = $('rfLog');
-    L.innerHTML = '';
-    TREES.forEach(function (t) {
-      var r = t.f(x); v += r[2];
-      var d = document.createElement('div'); d.className = r[2] ? 'r' : 'g';
-      d.textContent = t.n + ': ' + r[0] + (r[1] ? ' → ' + r[1] : '') + ' → ' + (r[2] ? 'BERISIKO' : 'AMAN'); L.appendChild(d);
-    });
-    var p = v / 5, risk = v >= 3;
-    $('rfOut').innerHTML = 'Suara: <b>' + v + ' Berisiko</b>, <b>' + (5 - v) + ' Aman</b>. p̂(berisiko) = ' + v + '/5 = <b>' + ACE.fmt(p, 1) + '</b> → keputusan hutan: <b style="color:' + (risk ? 'var(--red)' : 'var(--green)') + '">' + (risk ? 'BERISIKO' : 'AMAN') + '</b>' + (risk ? '. Agen pengadaan menyiapkan pemasok cadangan dan memberi tahu manajer.' : '. Agen pengadaan melanjutkan pesanan seperti biasa.');
-    rfSeen[risk ? 'r' : 'a'] = 1; if (v === 3 || v === 2) rfSeen.tipis = 1;
-    if (rfSeen.r && rfSeen.a && rfSeen.tipis) {
-      $('rfV').className = 'verdict show ok';
-      $('rfV').innerHTML = 'Perhatikan: tidak ada satu pohon pun yang melihat keempat fitur, dan pohon-pohon bisa saling berbeda pendapat. Justru keragaman itu yang membuat hutan lebih stabil daripada satu pohon. Saat suara tipis (3 lawan 2), p̂ = 0,6 atau 0,4: di sinilah agen sebaiknya menurunkan keyakinan dan mempertimbangkan eskalasi ke manusia.';
-      ACE.done('boss-rf', 'Random Forest dipahami');
-    }
-  }
-  ACE.bindRange(['fTel', 'fKua', 'fJar', 'fGag'], rf);
-
-  /* ===== Kartu model AI ===== */
+  /* ===== Penjelajah model AI ===== */
   var MODELS = [
-    { n: 'Random Forest', i: '🌲', u: 'Agen risiko pemasok, prediksi telat kirim, skor kredit', w: 'Data tabular, tahan overfitting, ada feature importance', f: 'ŷ = mode{h<sub>b</sub>(x)} · Gini = 1 − Σp<sub>k</sub>²', g: 'data → bootstrap → B pohon → voting', x: 'Lemah untuk ekstrapolasi tren' },
-    { n: 'Gradient Boosting (XGBoost)', i: '🚀', u: 'Prediksi permintaan, churn, harga (tabular)', w: 'Biasanya paling akurat untuk tabular; pohon baru memperbaiki galat pohon lama', f: 'F<sub>m</sub>(x) = F<sub>m−1</sub>(x) + η·h<sub>m</sub>(x)', g: 'pohon 1 → residual → pohon 2 → … → jumlahkan', x: 'Sensitif hyperparameter, rawan overfit' },
-    { n: 'Time series (exponential smoothing, ARIMA)', i: '📈', u: 'Agen forecast penjualan harian atau mingguan', w: 'Memanfaatkan tren dan musiman, ringan, mudah dijelaskan', f: 'ŷ<sub>t+1</sub> = α·y<sub>t</sub> + (1 − α)·ŷ<sub>t</sub>', g: 'data historis → tren + musiman → ramalan', x: 'Sulit memasukkan banyak faktor eksternal' },
-    { n: 'LSTM (deep learning)', i: '🧠', u: 'Sensor IoT, pola waktu panjang dan kompleks', w: 'Mengingat ketergantungan jangka panjang', f: 'f<sub>t</sub> = σ(W<sub>f</sub>[h<sub>t−1</sub>, x<sub>t</sub>] + b<sub>f</sub>)', g: 'x₁ → sel → x₂ → sel → … → ŷ (memori c<sub>t</sub>)', x: 'Butuh data banyak, sulit dijelaskan' },
-    { n: 'K-Means', i: '🎯', u: 'Segmentasi pelanggan, pemasok, atau wilayah', w: 'Tanpa label; mengelompokkan yang mirip', f: 'min Σ<sub>k</sub> Σ<sub>x∈C<sub>k</sub></sub> ‖x − μ<sub>k</sub>‖²', g: 'pilih k pusat → tetapkan anggota → geser pusat → ulangi', x: 'Harus menentukan k; bukan untuk prediksi angka' },
-    { n: 'LLM (Transformer)', i: '💬', u: 'Agen percakapan, perencana tugas, pemanggil tool', w: 'Memahami bahasa alami dan instruksi, fleksibel', f: 'Attention = softmax(QKᵀ/√d<sub>k</sub>)·V', g: 'teks → token → lapisan attention → token berikutnya', x: 'Bisa berhalusinasi; hitungan serahkan ke tool' },
-    { n: 'RAG (embedding + retrieval)', i: '📚', u: 'Agen kebijakan, kontrak, layanan mitra', w: 'Jawaban berdasar dokumen perusahaan dan bisa disitasi', f: 'cos(q, d) = q·d / (‖q‖‖d‖)', g: 'pertanyaan → embedding → cari top-k → LLM + sitasi', x: 'Kualitas bergantung dokumen dan potongannya' },
-    { n: 'Q-learning (reinforcement learning)', i: '🎮', u: 'Harga dinamis, replenishment, rute, migrasi agen', w: 'Belajar keputusan berurutan dari reward jangka panjang', f: 'Q ← Q + α[r + γ·max Q(s′,a′) − Q]', g: 'state → aksi → reward → update Q → ulangi', x: 'Butuh simulator; eksplorasi di dunia nyata berisiko' },
-    { n: 'Optimasi LP/MILP', i: '⚙️', u: 'Agen alokasi, penjadwalan, orkestrator', w: 'Keputusan optimal dengan kendala eksplisit (kapasitas, anggaran)', f: 'min cᵀx s.t. Ax ≤ b, x ≥ 0', g: 'prediksi ML → parameter → solver → rencana', x: 'Bukan pembelajaran; butuh input dari model lain' }
+    { n: 'Random Forest', i: '🌲', use: 'Agen risiko pemasok, prediksi telat kirim, deteksi klaim janggal', why: ['Cocok untuk data tabular campuran angka dan kategori', 'Tahan overfitting karena banyak pohon saling meratakan kesalahan', 'Ada feature importance untuk menjelaskan keputusan', 'Cukup dengan ratusan sampai ribuan baris data'], not: 'Dibanding satu pohon keputusan: lebih stabil. Dibanding deep learning: butuh data lebih sedikit dan lebih mudah dijelaskan.', draw: 'Data x\n ├→ Pohon 1 (sampel bootstrap 1) → kelas A\n ├→ Pohon 2 (sampel bootstrap 2) → kelas B\n └→ Pohon 3 (sampel bootstrap 3) → kelas A\n        ↓\n   Voting mayoritas → ŷ = A', f: ['ŷ = mode{h_1(x), …, h_B(x)}', 'p̂(k) = (1/B)·Σ 1[h_b(x) = k]', 'Gini(t) = 1 − Σ p_k²'], v: 'B jumlah pohon, h_b prediksi pohon ke-b, p_k proporsi kelas k di simpul t.', calc: 'Lima pohon: 3 memilih "berisiko", 2 "aman" → p̂ = 3/5 = 0,6 → berisiko. Gini simpul berisi 6 telat dan 4 tepat waktu = 1 − (0,36 + 0,16) = 0,48.', weak: 'Kurang baik untuk ekstrapolasi tren; model besar lebih lambat saat dipakai.' },
+    { n: 'Regresi logistik', i: '📐', use: 'Skor kredit, peluang pelanggan berhenti, peluang pesanan batal', why: ['Sederhana dan sangat mudah dijelaskan: tiap koefisien punya arti', 'Disukai di sektor teregulasi seperti perbankan', 'Cepat dan stabil walau datanya sedikit'], not: 'Dibanding Random Forest: kurang menangkap pola nonlinier, tetapi lebih transparan.', draw: 'x_1, x_2, …, x_n\n   ↓  kalikan bobot w, jumlahkan, tambah b\n   z = b + Σ w_i·x_i\n   ↓  fungsi sigmoid σ\n   p = peluang kelas 1 → bandingkan dengan ambang', f: ['z = b + Σ w_i·x_i', 'p = σ(z) = 1 / (1 + e^(−z))', 'Loss = −Σ [y·log p + (1 − y)·log(1 − p)]'], v: 'w bobot fitur, b bias, p peluang kelas positif, y label sebenarnya.', calc: 'b = −2, w = (0,8; 1,5), x = (2; 1) → z = −2 + 1,6 + 1,5 = 1,1 → p = 1/(1 + e^(−1,1)) ≈ 0,75 ≥ 0,5 → berisiko.', weak: 'Hubungan nonlinier harus dibuat manual lewat fitur.' },
+    { n: 'Gradient Boosting (XGBoost)', i: '🚀', use: 'Prediksi permintaan, harga, atau churn dari data tabular', why: ['Sering paling akurat untuk data tabular', 'Pohon baru fokus memperbaiki galat pohon sebelumnya', 'Menangani nilai kosong dengan baik'], not: 'Dibanding Random Forest: pohon dibangun berurutan, bukan sendiri-sendiri; lebih akurat tetapi lebih sensitif terhadap setelan.', draw: 'Tebakan awal F_0\n  → hitung residual (galat)\n  → Pohon 1 mempelajari residual → F_1 = F_0 + η·h_1\n  → residual baru → Pohon 2 → F_2 = F_1 + η·h_2\n  → … → prediksi akhir', f: ['F_m(x) = F_{m−1}(x) + η·h_m(x)', 'r_i = y_i − F_{m−1}(x_i)'], v: 'η learning rate, h_m pohon ke-m yang mempelajari residual r.', calc: 'F_0 = 100, aktual 120 → residual 20. Pohon 1 memprediksi 18, η = 0,1 → F_1 = 100 + 1,8 = 101,8. Pohon berikutnya terus mengecilkan galat.', weak: 'Rawan overfit bila pohonnya terlalu banyak; perlu tuning.' },
+    { n: 'Time series (exponential smoothing, ARIMA)', i: '📈', use: 'Agen peramalan penjualan atau permintaan harian dan mingguan', why: ['Langsung memakai tren dan pola musiman', 'Ringan, cepat, dan mudah dijelaskan', 'Baseline yang sebaiknya selalu ada sebelum model rumit'], not: 'Dibanding LSTM: butuh data jauh lebih sedikit. Dibanding model pohon: tidak perlu membuat fitur lag sendiri.', draw: 'Data historis y_1 … y_t\n  → pisahkan level, tren, musiman\n  → gabungkan → ramalan ŷ_{t+1}, ŷ_{t+2}, …', f: ['ŷ_{t+1} = α·y_t + (1 − α)·ŷ_t', 'MAPE = (100%/n)·Σ |y − ŷ| / y'], v: 'α ∈ [0, 1] bobot data terbaru; makin besar, makin cepat bereaksi terhadap perubahan.', calc: 'α = 0,3, aktual hari ini 120, ramalan hari ini 100 → ramalan besok = 0,3·120 + 0,7·100 = 106.', weak: 'Sulit memasukkan banyak faktor luar seperti promo dan cuaca.' },
+    { n: 'LSTM (deep learning)', i: '🧠', use: 'Data sensor IoT, pola waktu panjang dan kompleks, prediksi panen dari sensor', why: ['Mengingat ketergantungan jangka panjang lewat sel memori', 'Menangani banyak deret sekaligus', 'Cocok bila datanya sangat banyak'], not: 'Dibanding time series klasik: lebih kuat untuk pola rumit, tetapi butuh data jauh lebih banyak dan sulit dijelaskan.', draw: 'x_1 → [sel] → x_2 → [sel] → … → x_t → [sel] → ŷ\n        memori c dan keadaan h diteruskan antar-langkah\nDi dalam sel: forget gate, input gate, output gate', f: ['f_t = σ(W_f·[h_{t−1}, x_t] + b_f)', 'c_t = f_t ⊙ c_{t−1} + i_t ⊙ c̃_t', 'h_t = o_t ⊙ tanh(c_t)'], v: 'f, i, o gerbang lupa, masuk, dan keluar; c memori sel; h keluaran tersembunyi.', calc: 'f_t = σ(0,8) ≈ 0,69, c_{t−1} = 2, i_t = 0,5, c̃_t = 1 → c_t = 0,69·2 + 0,5·1 = 1,88.', weak: 'Butuh data dan komputasi besar; sulit dijelaskan ke manajer.' },
+    { n: 'K-Means', i: '🎯', use: 'Segmentasi pelanggan, pemasok, atau wilayah distribusi', why: ['Tidak butuh label', 'Sederhana dan cepat untuk data besar', 'Hasil segmen bisa dipakai agen untuk strategi berbeda per kelompok'], not: 'Bukan untuk meramal angka; dipakai sebelum model prediksi atau untuk strategi per segmen.', draw: 'Pilih k titik pusat\n  → tiap data masuk ke pusat terdekat\n  → geser pusat ke rata-rata anggotanya\n  → ulangi sampai pusat tidak bergerak', f: ['min Σ_k Σ_{x∈C_k} ‖x − μ_k‖²', 'μ_k = (1/|C_k|)·Σ_{x∈C_k} x'], v: 'k jumlah klaster, μ_k pusat klaster k, C_k anggota klaster k.', calc: 'μ_1 = (2, 3), μ_2 = (8, 8), data x = (4, 4). Jarak² ke μ_1 = 4 + 1 = 5, ke μ_2 = 16 + 16 = 32 → x masuk klaster 1.', weak: 'Harus menentukan k; sensitif terhadap titik awal dan skala fitur.' },
+    { n: 'LLM (Transformer)', i: '💬', use: 'Agen percakapan, perencana tugas, perangkum dokumen, pemanggil tool', why: ['Memahami instruksi dalam bahasa sehari-hari', 'Bisa merencanakan langkah dan memilih tool', 'Satu model untuk banyak tugas teks'], not: 'Bukan pengganti model angka: hitungan dan prediksi numerik diserahkan ke tool atau model ML.', draw: 'Teks → token → embedding\n  → [self-attention + feed-forward] × N lapisan\n  → peluang token berikutnya → jawaban atau panggilan tool', f: ['Attention(Q, K, V) = softmax(QKᵀ / √d_k)·V', 'P(token_t | token_{<t})'], v: 'Q, K, V matriks query, key, value; d_k dimensi key.', calc: 'Skor q·k untuk tiga token = (2, 1, 0) dan √d_k = 1 → softmax: e² = 7,39, e¹ = 2,72, e⁰ = 1, jumlah 11,11 → bobot 0,665; 0,245; 0,09.', weak: 'Bisa berhalusinasi dan mahal; butuh guardrail dan persetujuan untuk aksi berisiko.' },
+    { n: 'RAG (embedding + retrieval)', i: '📚', use: 'Agen kebijakan, kontrak, SOP, layanan mitra', why: ['Jawaban berdasar dokumen perusahaan yang terbaru', 'Bisa menyertakan sitasi sehingga bisa diaudit', 'Tidak perlu melatih ulang LLM saat dokumen berubah'], not: 'Dibanding fine-tuning: lebih murah dan lebih mudah diperbarui.', draw: 'Dokumen → dipotong → embedding → vector DB\nPertanyaan → embedding → cari top-k yang mirip\n  → LLM menyusun jawaban + sitasi', f: ['cos(q, d) = q·d / (‖q‖·‖d‖)', 'RRF(d) = Σ_r 1 / (k_0 + rank_r(d))'], v: 'q vektor pertanyaan, d vektor dokumen, k_0 konstanta (umumnya 60).', calc: 'q = (1, 0, 1), d = (1, 1, 1) → q·d = 2, ‖q‖ = √2, ‖d‖ = √3 → cos = 2/√6 ≈ 0,816.', weak: 'Kualitas bergantung pada dokumen dan cara memotongnya.' },
+    { n: 'Q-learning (reinforcement learning)', i: '🎮', use: 'Harga dinamis, replenishment, pemilihan rute, migrasi agen', why: ['Belajar keputusan berurutan dari reward jangka panjang', 'Tidak perlu label jawaban benar', 'Beradaptasi saat lingkungan berubah'], not: 'Dibanding optimasi: tidak perlu model lingkungan yang lengkap, tetapi butuh banyak percobaan.', draw: 'Agen melihat state s → memilih aksi a\n  → lingkungan memberi reward r dan state baru s′\n  → perbarui Q(s, a) → ulangi', f: ['Q(s,a) ← Q(s,a) + α[r + γ·max_{a′} Q(s′,a′) − Q(s,a)]', 'π(s) = argmax_a Q(s,a)'], v: 'α laju belajar, γ faktor diskon, r reward, π kebijakan.', calc: 'Q = 10, r = −3, γ = 0,9, max Q′ = 12, α = 0,1 → Q ← 10 + 0,1(−3 + 10,8 − 10) = 9,78.', weak: 'Butuh simulator; eksplorasi langsung di dunia nyata berisiko.' },
+    { n: 'Optimasi LP/MILP', i: '⚙️', use: 'Agen alokasi, penjadwalan, orkestrator ekosistem', why: ['Memberi keputusan optimal dengan kendala eksplisit (kapasitas, anggaran)', 'Hasilnya bisa dibuktikan dan diaudit', 'Pasangan alami bagi model prediksi'], not: 'Bukan pembelajaran: menerima prediksi dari model ML sebagai input.', draw: 'Prediksi permintaan (model ML)\n  → parameter: biaya, kapasitas, anggaran\n  → solver LP\n  → rencana alokasi → persetujuan → eksekusi', f: ['min cᵀx  s.t.  Ax ≤ b, x ≥ 0'], v: 'x variabel keputusan, c biaya per unit, A dan b kendala.', calc: 'Butuh 900 unit: S1 Rp100 ribu/unit (kapasitas 500), S2 Rp105 ribu/unit → x_1 = 500, x_2 = 400 → biaya 50 + 42 = Rp92 juta.', weak: 'Butuh input yang akurat; tidak belajar dari data sendiri.' }
   ];
-  $('models').innerHTML = MODELS.map(function (m) {
-    return '<div class="card mdl"><h4>' + m.i + ' ' + m.n + '</h4><p class="small"><b>Dipakai:</b> ' + m.u + '</p><p class="small"><b>Alasan:</b> ' + m.w + '</p><div class="formula">' + m.f + '</div><div class="flow">' + m.g + '</div><p class="small muted"><b>Kelemahan:</b> ' + m.x + '</p></div>';
-  }).join('');
+  function sub(s) { return s.replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/_([A-Za-z0-9′]+)/g, '<sub>$1</sub>').replace(/\^\(([^)]*)\)/g, '<sup>$1</sup>'); }
+  var mCur = 0;
+  function mShow() {
+    var m = MODELS[mCur];
+    $('mPick').innerHTML = MODELS.map(function (x, k) { return '<button class="chip' + (k === mCur ? ' on' : '') + '" data-m="' + k + '">' + x.i + ' ' + x.n + '</button>'; }).join('');
+    $('mPick').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { mCur = +c.getAttribute('data-m'); mShow(); }; });
+    $('mDetail').innerHTML = '<h3 style="margin-top:0">' + m.i + ' ' + m.n + '</h3><p class="small"><b>Dipakai agen untuk:</b> ' + m.use + '</p>' +
+      '<div class="grid g2"><div><h4>1. Gambar cara kerja</h4><div class="flow">' + sub(m.draw) + '</div>' +
+      '<h4>2. Alasan memilih</h4><ul class="small">' + m.why.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul><p class="small"><b>Kenapa bukan yang lain:</b> ' + m.not + '</p></div>' +
+      '<div><h4>3. Rumus</h4>' + m.f.map(function (f) { return '<div class="formula">' + sub(f) + '</div>'; }).join('') + '<p class="small muted">' + sub(m.v) + '</p>' +
+      '<h4>4. Contoh hitung</h4><p class="small">' + sub(m.calc) + '</p><h4>5. Kelemahan</h4><p class="small">' + m.weak + '</p></div></div>';
+  }
+  mShow();
+  ACE.classify($('rumusGame'), {
+    id: 'boss-rumus', need: 6, options: ['Random Forest', 'Regresi logistik', 'Time series', 'LSTM', 'K-Means', 'LLM', 'RAG', 'Q-learning'],
+    items: [
+      { q: 'ŷ = mode{h₁(x), …, h<sub>B</sub>(x)}', a: 0, why: 'Voting mayoritas banyak pohon.' },
+      { q: 'p = 1 / (1 + e^(−z)), z = b + Σ wᵢxᵢ', a: 1, why: 'Fungsi sigmoid atas kombinasi linier.' },
+      { q: 'ŷ(t+1) = α·y(t) + (1 − α)·ŷ(t)', a: 2, why: 'Exponential smoothing.' },
+      { q: 'c(t) = f(t) ⊙ c(t−1) + i(t) ⊙ c̃(t)', a: 3, why: 'Pembaruan sel memori LSTM.' },
+      { q: 'min Σ ‖x − μₖ‖²', a: 4, why: 'Meminimalkan jarak ke pusat klaster.' },
+      { q: 'softmax(QKᵀ/√dₖ)·V', a: 5, why: 'Self-attention pada Transformer.' },
+      { q: 'cos(q, d) = q·d / (‖q‖·‖d‖)', a: 6, why: 'Kemiripan vektor untuk mencari dokumen.' },
+      { q: 'Q(s,a) ← Q(s,a) + α[r + γ·max Q(s′,a′) − Q(s,a)]', a: 7, why: 'Pembaruan nilai aksi dari reward.' }
+    ]
+  });
   var MO = ['Random Forest', 'Time series', 'K-Means', 'LLM', 'RAG', 'Q-learning', 'Optimasi LP'];
   ACE.classify($('modelGame'), {
     id: 'boss-model', need: 6, options: MO,
     items: [
-      { q: 'Memprediksi apakah pemasok akan telat dari data historis tabular (lead time, kualitas, jarak).', a: 0, why: 'Klasifikasi tabular: Random Forest.' },
+      { q: 'Memprediksi apakah pemasok akan telat dari data historis tabular (lead time, kualitas, jarak).', a: 0, why: 'Klasifikasi data tabular: model pohon seperti Random Forest (regresi logistik juga bisa).' },
       { q: 'Meramal penjualan tomat harian minggu depan dari data dua tahun yang jelas musiman.', a: 1, why: 'Deret waktu dengan tren dan musiman.' },
       { q: 'Mengelompokkan 5.000 pelanggan ke beberapa segmen tanpa label.', a: 2, why: 'Clustering tanpa label: K-Means.' },
       { q: 'Menjawab pertanyaan mitra tentang pasal kontrak, lengkap dengan sitasi dokumennya.', a: 4, why: 'Pengetahuan dari dokumen: RAG.' },
       { q: 'Memecah permintaan "siapkan laporan stok lalu kirim ke manajer" menjadi langkah dan memanggil tool.', a: 3, why: 'Perencanaan bahasa alami dan pemanggilan tool: LLM.' },
       { q: 'Belajar menentukan diskon harian yang memaksimalkan untung jangka panjang lewat simulasi.', a: 5, why: 'Keputusan berurutan dengan reward: Q-learning.' },
       { q: 'Membagi 1.200 unit pesanan ke tiga pemasok berkapasitas terbatas dengan biaya minimum.', a: 6, why: 'Keputusan dengan kendala: optimasi LP.' },
-      { q: 'Menilai risiko gagal bayar dari 20 fitur transaksi dan harus menunjukkan fitur yang paling berpengaruh.', a: 0, why: 'Tabular + feature importance: Random Forest.' }
+      { q: 'Meramal permintaan per jam dari data sensor dan transaksi tiga tahun dengan pola musiman yang sederhana dan jelas.', a: 1, why: 'Pola musiman jelas: mulai dari time series sebagai baseline; LSTM baru dipertimbangkan bila pola sangat rumit.' }
     ]
   });
 
@@ -525,7 +468,7 @@
       { q: 'Tim C: agen pembayaran otomatis mentransfer dana ke pemasok berapa pun nilainya begitu sensor gudang mencatat barang diterima.', a: 2, why: '"Saya setuju otomasi untuk nilai kecil, tetapi transfer besar harus human-in-the-loop: eskalasi bila nilai > W atau (1 − c)·E > R + eₕ·E."' },
       { q: 'Tim D: agen rumah sakit mengirim seluruh rekam medis pasien ke agen asuransi agar klaim cepat diproses.', a: 3, why: '"Kurang setuju: melanggar prinsip data minimum. Cukup kirim kode tindakan dan biaya, dengan persetujuan pasien dan identitas yang disamarkan."' },
       { q: 'Tim E: sistem multi-agen logistik empat perusahaan; mereka yakin lebih efisien karena memakai LLM terbaru.', a: 4, why: '"Klaim efisiensi perlu bukti: bandingkan dengan baseline memakai GCR, biaya per kiriman, dan waktu kirim pada skenario yang sama."' },
-      { q: 'Tim F: ekosistem paylater (marketplace, bank, kurir). Random Forest menilai risiko gagal bayar dari data transaksi, limit di atas Rp10 juta disetujui analis, akses API per mitra dengan token, diukur dengan rasio kredit macet dan waktu persetujuan.', a: 5, why: '"Saya setuju: alasan multi-perusahaan jelas, model cocok untuk tabular, ada HITL, data dibatasi, dan ada metrik. Catatan kecil: tambahkan uji keadilan model kredit."' },
+      { q: 'Tim F: ekosistem paylater (marketplace, bank, kurir). Regresi logistik menilai risiko gagal bayar dari data transaksi, limit di atas Rp10 juta disetujui analis, akses API per mitra dengan token, diukur dengan rasio kredit macet dan waktu persetujuan.', a: 5, why: '"Saya setuju: alasan multi-perusahaan jelas, model cocok untuk tabular, ada HITL, data dibatasi, dan ada metrik. Catatan kecil: tambahkan uji keadilan model kredit."' },
       { q: 'Tim G: Random Forest dipakai agen chatbot untuk memahami dan menjawab pertanyaan pelanggan dalam bahasa bebas.', a: 1, why: '"Random Forest butuh fitur tabular, bukan teks bebas. Sebaiknya LLM + RAG untuk menjawab; Random Forest bisa dipakai di belakang untuk skor prioritas tiket."' },
       { q: 'Tim H: koperasi, pabrik, dan ritel menulis ke satu database pusat; atribut stok masing-masing dibaca apa adanya tanpa pemetaan.', a: 3, why: '"Kurang setuju: satuan dan arti stok berbeda (karton vs kg, stok bebas vs total). Perlu model data kanonik f<sub>i</sub>: D<sub>i</sub> → C dan validasi semantik."' }
     ]
@@ -536,27 +479,50 @@
     { t: 'Diagram arsitektur dan model AI', dem: ['Diagram arsitektur', 'Model AI tiap agen', 'Gambar cara kerja model', 'Alasan memilih model', 'Rumus + perhitungan'], qs: [
       { id: 'k11', h: 'Arsitektur proyekmu dan model AI di dalamnya',
         k: 'Timmu merancang sistem agentic untuk ekosistem bisnis yang melibatkan beberapa perusahaan. Bila belum punya proyek, pakai Ekosistem Tomat Nusantara: koperasi tani, pabrik saus, gudang dingin, dan supermarket.',
-        p: '<b>Gambarkan diagram arsitektur</b> sistem tersebut: perusahaan, agen, model AI, aplikasi, dan titik persetujuan manusia. Sebutkan <b>model AI yang dipakai setiap agen</b>. Pilih satu model, misalnya <b>Random Forest</b>, lalu <b>gambarkan cara kerjanya, jelaskan alasan memilihnya, dan tuliskan rumusnya</b> beserta ilustrasi perhitungan.',
+        p: '<b>Gambarkan diagram arsitektur</b> sistem tersebut: perusahaan, agen, model AI, aplikasi, dan titik persetujuan manusia. Sebutkan <b>model AI yang dipakai setiap agen</b>. Pilih <b>satu model yang paling penting di proyekmu</b> (dosen mencontohkan Random Forest, tetapi bisa juga LSTM, LLM, Q-learning, atau lainnya), lalu <b>gambarkan cara kerjanya, jelaskan alasan memilihnya, dan tuliskan rumusnya</b> beserta ilustrasi perhitungan.',
         a: '<h4>Diagram arsitektur</h4><div class="flow">[Manusia] ketua koperasi · manajer pabrik · manajer toko (persetujuan)\n[Orkestrator] tujuan bersama + policy engine + optimasi alokasi\n[A2A] pesan antar-agen dengan identitas\n[Koperasi]  Agen Panen       — Random Forest      — ERP koperasi, sensor\n[Pabrik]    Agen Produksi    — Optimasi LP        — ERP pabrik, WMS\n[Toko]      Agen Permintaan  — Time series / RF   — POS\n[Pengetahuan] RAG kontrak + knowledge graph\n[Observability] trace · metrik · log</div>' +
           '<h4>Model tiap agen</h4><ul><li><b>Agen Panen:</b> Random Forest, memprediksi risiko gagal panen atau telat kirim dari data tabular (curah hujan, luas, umur tanam).</li><li><b>Agen Permintaan:</b> time series atau RF regresi untuk penjualan harian.</li><li><b>Orkestrator:</b> optimasi LP untuk membagi panen ke ritel, gudang, dan pabrik.</li><li><b>Agen Layanan Mitra:</b> LLM + RAG untuk menjawab soal kontrak dengan sitasi.</li></ul>' +
-          '<h4>Gambar Random Forest</h4><div class="flow">Data latih → sampel bootstrap 1..B → satu pohon per sampel (fitur acak di tiap cabang)\nData baru x → masuk ke semua pohon → tiap pohon memilih → voting mayoritas</div>' +
+          '<p class="small muted">Contoh rinci di bawah memakai Random Forest pada Agen Panen. Bila proyekmu memakai model lain, pakai pola yang sama; kerangka sepuluh model ada di bagian Kisi-kisi 1.</p><h4>Gambar Random Forest</h4><div class="flow">Data latih → sampel bootstrap 1..B → satu pohon per sampel (fitur acak di tiap cabang)\nData baru x → masuk ke semua pohon → tiap pohon memilih → voting mayoritas</div>' +
           '<h4>Alasan</h4><p>Data koperasi berbentuk tabel campuran angka dan kategori, jumlahnya ratusan sampai ribuan baris (cukup untuk RF, kurang untuk deep learning). RF tahan overfitting, cepat, dan feature importance-nya bisa dijelaskan ke ketua koperasi ("curah hujan paling berpengaruh").</p>' +
           '<h4>Rumus</h4><div class="formula">ŷ = mode{h<sub>b</sub>(x)} &nbsp; p̂ = (1/B)Σ<sub>b</sub> 1[h<sub>b</sub>(x) = risiko] &nbsp; Gini = 1 − Σ p<sub>k</sub>²</div>' +
           '<h4>Perhitungan</h4><p>Lima pohon: 3 memilih "risiko", 2 "aman" → p̂ = 0,6 ≥ 0,5 → risiko. Agen Panen mengirim peringatan ke orkestrator, yang menyiapkan pasokan cadangan. Karena p̂ dekat ambang, keputusan membeli pasokan cadangan dieskalasikan ke ketua koperasi.</p><p>Gini simpul (6 telat, 4 tepat) = 0,48; setelah dipecah "hujan &gt; 200 mm" menjadi (5,1) dan (1,3): 0,6·0,278 + 0,4·0,375 = 0,317, turun 0,163.</p>' },
-      { id: 'k12', h: 'Memilih model untuk agen peramalan',
-        k: 'Supermarket dalam ekosistem ingin agen yang meramal penjualan harian 200 produk, agar agen pengadaan bisa memesan ke pemasok tepat waktu. Tersedia data penjualan dua tahun, harga, promo, hari libur, dan cuaca.',
-        p: '<b>Gambarkan diagram arsitektur</b> agen peramalan dan hubungannya dengan agen pengadaan dan agen pemasok. Bandingkan <b>Random Forest regresi</b> dengan model deret waktu, pilih salah satu dengan <b>alasannya</b>, <b>gambarkan cara kerjanya</b>, tuliskan <b>rumusnya</b>, dan berikan <b>ilustrasi perhitungan</b> sampai keputusan pesan.',
-        a: '<h4>Diagram arsitektur</h4><div class="flow">POS + kalender promo + cuaca\n  → Agen Peramalan (RF regresi) → ŷ per produk per hari\n  → Agen Pengadaan (ROP, anggaran) → draft PO\n  → (A2A) Agen Pemasok → ERP pemasok\n  → manajer toko menyetujui PO di atas batas</div>' +
-          '<h4>Perbandingan dan pilihan</h4><p><b>Deret waktu</b> (exponential smoothing, ARIMA): ringan dan bagus untuk tren dan musiman satu deret, tetapi sulit memasukkan promo, libur, dan cuaca. <b>RF regresi</b>: memakai banyak fitur sekaligus dan menangkap interaksi nonlinier (promo saat libur), tetapi perlu fitur lag untuk pola waktu dan tidak bisa mengekstrapolasi tren di luar data latih. Pilihan: <b>RF regresi</b> dengan fitur y<sub>t−1</sub>, y<sub>t−7</sub>, promo, libur, suhu, sementara deret waktu dipakai sebagai baseline pembanding.</p>' +
-          '<h4>Gambar</h4><div class="flow">x = (y_t−1, y_t−7, promo, libur, suhu)\n  → pohon 1: 120 · pohon 2: 130 · pohon 3: 110 · pohon 4: 125 · pohon 5: 115\n  → rata-rata = 120 unit</div>' +
-          '<h4>Rumus</h4><div class="formula">ŷ = (1/B)·Σ<sub>b</sub> h<sub>b</sub>(x) &nbsp; MAPE = (100%/n)·Σ|y − ŷ|/y &nbsp; ROP = ŷ·L + SS &nbsp; Q = target − stok</div>' +
-          '<h4>Perhitungan</h4><p>ŷ = (120 + 130 + 110 + 125 + 115)/5 = 120 unit/hari. Lead time 2 hari, SS 40 → ROP = 120·2 + 40 = 280. Stok 250 &lt; 280 → pesan. Target 500 → Q = 250 unit. Evaluasi: aktual 100 dan 120, prediksi 110 dan 114 → MAPE = (10% + 5%)/2 = 7,5%.</p>' }
+      { id: 'k12', h: 'Agen layanan mitra: LLM + RAG',
+        k: 'Pemasok dan toko mitra dalam ekosistem sering bertanya soal isi kontrak, jadwal pembayaran, dan status pesanan. Pertanyaannya dalam bahasa sehari-hari, sedangkan jawabannya tersebar di dokumen kontrak dan database pesanan.',
+        p: '<b>Gambarkan diagram arsitektur</b> agen layanan mitra dan hubungannya dengan sistem perusahaan dan agen lain. Tentukan <b>model AI yang tepat</b> dengan membandingkan minimal dua pilihan, <b>gambarkan cara kerjanya</b>, jelaskan <b>alasannya</b>, tuliskan <b>rumusnya</b>, dan berikan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Diagram arsitektur</h4><div class="flow">Mitra → (chat / A2A) → Agen Layanan Mitra [LLM]\n  ├→ tool: RAG kontrak (vector DB dokumen)\n  ├→ tool: API status pesanan (ERP)\n  └→ jawaban + sitasi\nPermintaan ubah kontrak → eskalasi ke staf legal (HITL)</div>' +
+          '<h4>Perbandingan dan pilihan</h4><ul><li><b>Klasifikasi intent</b> (misalnya regresi logistik atas fitur teks) + jawaban template: murah, tetapi kaku dan tidak bisa menjawab isi pasal.</li><li><b>LLM saja:</b> fasih, tetapi bisa mengarang isi kontrak.</li><li><b>LLM + RAG + tool (dipilih):</b> bahasa dari LLM, fakta dari dokumen (RAG), data pesanan dari API, dan setiap jawaban bisa disitasi.</li></ul>' +
+          '<h4>Gambar</h4><div class="flow">Pertanyaan → embedding q\n  → cari dokumen paling mirip (cosine) → top-k potongan\n  → LLM (self-attention) menyusun jawaban dari potongan itu + sitasi</div>' +
+          '<h4>Rumus</h4><div class="formula">cos(q, d) = q·d / (‖q‖·‖d‖) &nbsp; Attention = softmax(QKᵀ/√d<sub>k</sub>)·V &nbsp; jawab bila max cos ≥ θ</div>' +
+          '<h4>Perhitungan</h4><p>q = (1, 0, 1). Dokumen A = (1, 1, 1): cos = 2/(√2·√3) ≈ 0,816. Dokumen B = (0, 1, 0): cos = 0. Agen memakai dokumen A. Dengan θ = 0,7, agen menjawab dan menyertakan pasal dari A. Bila semua skor &lt; 0,7, agen menjawab "tidak ditemukan di kontrak" dan meneruskan ke staf.</p>' },
+      { id: 'k13', h: 'Agen harga dinamis: Q-learning',
+        k: 'Marketplace dan para penjual produk segar di dalamnya ingin agen yang menentukan diskon harian. Diskon terlalu besar menggerus untung, terlalu kecil membuat barang busuk sebelum terjual.',
+        p: '<b>Gambarkan diagram arsitektur</b> agen harga beserta agen stok dan sistem marketplace. Jelaskan mengapa <b>Q-learning</b> cocok dan bukan sekadar model regresi, <b>gambarkan siklus belajarnya</b>, definisikan <b>state, aksi, dan reward</b>, tuliskan <b>rumusnya</b>, dan berikan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Diagram arsitektur</h4><div class="flow">Agen Stok (sisa umur simpan, jumlah stok)\n  → Agen Harga [Q-learning, dilatih dulu di simulator]\n  → usulan diskon → policy engine (diskon maks 50%, margin minimum)\n  → API marketplace → penjualan → reward → perbarui Q\nDiskon &gt; 30% → persetujuan manajer kategori</div>' +
+          '<h4>Alasan</h4><p>Keputusan berulang setiap hari dan saling berkaitan: diskon hari ini menentukan stok besok. Tidak ada label "diskon yang benar", tetapi hasilnya bisa diukur sebagai reward. Model regresi hanya meramal permintaan dan tidak memilih aksi jangka panjang. Alternatifnya optimasi dengan model permintaan, tetapi butuh model elastisitas yang akurat.</p>' +
+          '<h4>Definisi</h4><p>State s = (sisa umur: 1/2/3 hari, stok: rendah/tinggi). Aksi a ∈ {0%, 20%, 40%}. Reward r = untung − kerugian barang busuk.</p>' +
+          '<h4>Rumus</h4><div class="formula">Q(s,a) ← Q(s,a) + α[r + γ·max<sub>a′</sub> Q(s′,a′) − Q(s,a)] &nbsp;&nbsp; π(s) = argmax<sub>a</sub> Q(s,a)</div>' +
+          '<h4>Perhitungan</h4><p>s = (1 hari, stok tinggi), Q(s, 20%) = 5. Diskon 20%: untung 8, busuk 2 → r = 6. Barang habis sehingga max Q′ = 0. α = 0,5, γ = 0,9 → Q = 5 + 0,5(6 + 0 − 5) = <b>5,5</b>. Karena Q(s, 40%) = 7 lebih besar, kebijakan memilih diskon 40% untuk barang yang tinggal 1 hari.</p>' },
+      { id: 'k14', h: 'Agen pemantau gudang dingin: LSTM',
+        k: 'Gudang dingin menyimpan tomat milik beberapa koperasi. Sensor suhu dan kelembapan mengirim data setiap menit. Pemilik gudang ingin agen yang meramal kapan suhu akan melewati batas aman, supaya bisa bertindak sebelum barang rusak, lalu memberi tahu koperasi pemilik barang.',
+        p: '<b>Gambarkan diagram arsitektur</b> dari sensor sampai notifikasi ke koperasi. Tentukan <b>model AI</b> untuk peramalan dengan membandingkan minimal dua pilihan, <b>gambarkan cara kerjanya</b>, jelaskan <b>alasannya</b>, tuliskan <b>rumusnya</b>, dan berikan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Diagram arsitektur</h4><div class="flow">Sensor IoT → antrean event → Agen Pemantau [LSTM]\n  → ramalan suhu 30 menit ke depan\n  → bila &gt; 12°C: Agen Pemeliharaan membuka tiket teknisi (otomatis)\n               + A2A ke Agen Koperasi pemilik lot\n  → memindahkan barang: disetujui manajer gudang</div>' +
+          '<h4>Perbandingan dan pilihan</h4><p><b>Exponential smoothing:</b> ringan, tetapi hanya memakai satu deret dan lambat menangkap lonjakan. <b>LSTM (dipilih):</b> memakai banyak sinyal sekaligus (suhu, kelembapan, pintu dibuka, beban kompresor) dan pola waktu panjang. Data per menit sangat banyak sehingga cukup untuk melatih LSTM. Exponential smoothing tetap dipakai sebagai baseline.</p>' +
+          '<h4>Gambar</h4><div class="flow">x_t = (suhu, lembap, pintu, kompresor) tiap menit\n  → [sel LSTM] → [sel LSTM] → … → h_t → lapisan output → ŷ suhu +30 menit</div>' +
+          '<h4>Rumus</h4><div class="formula">f<sub>t</sub> = σ(W<sub>f</sub>[h<sub>t−1</sub>, x<sub>t</sub>] + b<sub>f</sub>) &nbsp; c<sub>t</sub> = f<sub>t</sub>⊙c<sub>t−1</sub> + i<sub>t</sub>⊙c̃<sub>t</sub> &nbsp; h<sub>t</sub> = o<sub>t</sub>⊙tanh(c<sub>t</sub>) &nbsp; ŷ = W<sub>y</sub>h<sub>t</sub> + b<sub>y</sub></div>' +
+          '<h4>Perhitungan</h4><p>f<sub>t</sub> = σ(0,8) ≈ 0,69, c<sub>t−1</sub> = 2, i<sub>t</sub> = 0,5, c̃<sub>t</sub> = 1 → c<sub>t</sub> = 1,88. o<sub>t</sub> = 0,9 → h<sub>t</sub> = 0,9·tanh(1,88) ≈ 0,86. Dengan W<sub>y</sub> = 6, b<sub>y</sub> = 7 → ŷ = 6·0,86 + 7 ≈ <b>12,2°C</b> &gt; 12 → peringatan dikirim 30 menit sebelum batas terlewati.</p>' },
+      { id: 'k15', h: 'Segmentasi toko dan alokasi truk: K-Means + LP',
+        k: 'Distributor minuman melayani 2.000 toko milik banyak pemilik. Sebagian toko laku keras, sebagian jarang memesan. Jumlah truk terbatas sehingga tidak semua toko bisa dikunjungi setiap hari.',
+        p: '<b>Gambarkan diagram arsitektur</b> agen distributor, agen toko, dan sistem armada. Pilih <b>model AI untuk mengelompokkan toko</b> dan <b>model untuk memutuskan alokasi truk</b>, <b>gambarkan cara kerjanya</b>, jelaskan <b>alasannya</b>, tuliskan <b>rumusnya</b>, dan berikan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Diagram arsitektur</h4><div class="flow">Agen Toko (POS tiap toko, kirim penjualan agregat)\n  → A2A → Agen Distributor: [K-Means] segmen toko → [LP] alokasi truk\n  → Agen Armada (API GPS / sistem transportasi) → rute harian\nPerubahan jadwal kunjungan → disetujui supervisor penjualan</div>' +
+          '<h4>Alasan</h4><p>Tidak ada label "jenis toko", jadi pengelompokan memakai <b>K-Means</b> dengan fitur omzet mingguan, frekuensi pesan, dan jarak. Keputusan alokasi punya kendala keras (jumlah truk), jadi memakai <b>optimasi LP</b>. Prinsipnya: model ML mengelompokkan atau memprediksi, optimasi yang memutuskan.</p>' +
+          '<h4>Rumus</h4><div class="formula">min Σ<sub>k</sub> Σ<sub>x∈C<sub>k</sub></sub> ‖x − μ<sub>k</sub>‖² &nbsp;&nbsp; max Σ<sub>k</sub> v<sub>k</sub>x<sub>k</sub> s.t. Σ x<sub>k</sub> ≤ T, 0 ≤ x<sub>k</sub> ≤ n<sub>k</sub></div><p class="small">v<sub>k</sub> nilai penjualan per truk di segmen k, x<sub>k</sub> truk untuk segmen k, T total truk, n<sub>k</sub> kebutuhan truk segmen k.</p>' +
+          '<h4>Perhitungan</h4><p>Toko x = (omzet Rp4 juta, 3 pesanan/minggu). μ<sub>1</sub> = (2, 1): jarak² = 4 + 4 = 8. μ<sub>2</sub> = (6, 4): jarak² = 4 + 1 = 5 → masuk segmen 2 (laku). Alokasi 10 truk: segmen laku butuh 6 truk (Rp5 juta/truk), segmen sedang 8 truk (Rp3 juta/truk), segmen jarang 4 truk (Rp1 juta/truk). Isi yang bernilai tertinggi dulu: 6 + 4 truk → Rp30 + 12 = <b>Rp42 juta/hari</b>. Segmen jarang dikunjungi dua hari sekali.</p>' },
     ]},
     { t: 'Skenario sistem multi-perusahaan', dem: ['Skenario sistem', 'Alasan beberapa perusahaan', 'Peran perusahaan dan agen', 'Rumus matematika', 'Ilustrasi perhitungan'], qs: [
       { id: 'k21', h: 'Mengapa sistemmu melibatkan beberapa perusahaan',
         k: 'Penguji bertanya: "Mengapa sistem kalian harus melibatkan beberapa perusahaan? Bukankah lebih sederhana bila satu perusahaan membangun semuanya sendiri?"',
         p: 'Jelaskan <b>skenario sistem</b> proyekmu dari awal sampai akhir. Berikan <b>alasan mengapa melibatkan beberapa perusahaan</b>, <b>peran tiap perusahaan dan agennya</b>, tuliskan <b>rumus</b> yang menunjukkan kapan kolaborasi layak bagi semua pihak, dan <b>ilustrasi perhitungannya</b>.',
-        a: '<h4>Skenario</h4><div class="flow">1. Agen Panen koperasi (RF + sensor) memprediksi panen 10 ton minggu depan\n2. Agen Permintaan supermarket meramal kebutuhan 3 ton\n3. Agen Gudang melapor kapasitas 4 ton, Agen Pabrik siap 2 ton\n4. Orkestrator mengoptimasi alokasi (LP)\n5. Agen bernegosiasi harga lewat A2A\n6. Ketua koperasi dan manajer pabrik menyetujui\n7. Tiap agen menulis ke ERP perusahaannya\n8. Pemantauan; bila hujan deras, rencana diulang</div>' +
+        a: '<h4>Skenario</h4><div class="flow">1. Agen Panen koperasi (LSTM dari data sensor) memprediksi panen 10 ton minggu depan\n2. Agen Permintaan supermarket meramal kebutuhan 3 ton\n3. Agen Gudang melapor kapasitas 4 ton, Agen Pabrik siap 2 ton\n4. Orkestrator mengoptimasi alokasi (LP)\n5. Agen bernegosiasi harga lewat A2A\n6. Ketua koperasi dan manajer pabrik menyetujui\n7. Tiap agen menulis ke ERP perusahaannya\n8. Pemantauan; bila hujan deras, rencana diulang</div>' +
           '<h4>Alasan beberapa perusahaan</h4><ul><li>Data dan aset dipegang pemilik berbeda: panen di koperasi, kapasitas di gudang, penjualan di supermarket.</li><li>Tidak ada satu perusahaan yang memiliki seluruh rantai nilai.</li><li>Kedaulatan data: tidak ada yang mau menyerahkan semua datanya ke satu database, jadi tiap perusahaan punya agen sendiri.</li><li>Optimum lokal ≠ optimum ekosistem: tanpa koordinasi, tomat busuk saat panen raya.</li><li>Ketahanan: bila satu mitra gagal, ada pengganti.</li></ul>' +
           '<h4>Rumus</h4><div class="formula">Σ<sub>i</sub> U<sub>i</sub>(a*) &gt; Σ<sub>i</sub> U<sub>i</sub>(a<sub>i</sub><sup>solo</sup>), &nbsp; U<sub>i</sub>(a*) + t<sub>i</sub> ≥ U<sub>i</sub>(a<sub>i</sub><sup>solo</sup>) ∀i, &nbsp; Σ t<sub>i</sub> = 0</div>' +
           '<h4>Perhitungan</h4><p>Untung sendiri-sendiri: koperasi 10, pabrik 8, supermarket 12 (total 30, Rp juta). Dalam ekosistem: 14, 10, 11 (total 35). Surplus 5, tetapi supermarket turun 1 sehingga tidak mau bergabung. Transfer 2 dari koperasi ke supermarket → 12, 10, 13: semua ≥ kondisi sendiri, total tetap 35. Susut panen juga turun dari 50% menjadi 10% (10 ton: ritel 3, gudang 4, pabrik 2, terbuang 1).</p>' },
@@ -566,26 +532,62 @@
         a: '<h4>Skenario dan peran</h4><div class="flow">Agen Toko: kirim penjualan harian agregat (bukan data pelanggan)\n  → A2A → Agen Distributor: gabungkan dengan stok gudangnya\n  → A2A → Agen Pabrik: forecast dari permintaan konsumen asli\n  → Orkestrator: rencana produksi + pengiriman bersama\n  → manajer tiap perusahaan menyetujui perubahan kontrak</div>' +
           '<h4>Mengapa tiga perusahaan</h4><p>Masalahnya muncul karena informasi permintaan asli hanya ada di toko, sedangkan keputusan produksi ada di pabrik. Pabrik sendirian tidak bisa melihat permintaan konsumen, jadi solusi satu perusahaan tidak menyentuh akar masalah. Setiap perusahaan tetap memegang datanya dan hanya membagikan yang disepakati dalam kontrak.</p>' +
           '<h4>Rumus</h4><div class="formula">BW<sub>k</sub> = Var(pesanan<sub>k</sub>) / Var(permintaan konsumen) &nbsp;&nbsp; SS = z·σ<sub>L</sub></div>' +
-          '<h4>Perhitungan</h4><p>Var permintaan = 100. Sebelum: toko 180 (BW 1,8), distributor 320 (3,2), pabrik 600 (<b>6</b>). Sesudah berbagi data: pesanan pabrik Var 150 (BW <b>1,5</b>). Safety stock pabrik dengan z = 1,65, L = 1: dari 1,65·√600 ≈ 40 menjadi 1,65·√150 ≈ 20 unit, hemat sekitar 50%.</p>' }
+          '<h4>Perhitungan</h4><p>Var permintaan = 100. Sebelum: toko 180 (BW 1,8), distributor 320 (3,2), pabrik 600 (<b>6</b>). Sesudah berbagi data: pesanan pabrik Var 150 (BW <b>1,5</b>). Safety stock pabrik dengan z = 1,65, L = 1: dari 1,65·√600 ≈ 40 menjadi 1,65·√150 ≈ 20 unit, hemat sekitar 50%.</p>' },
+      { id: 'k23', h: 'Rumah sakit, asuransi, dan apotek',
+        k: 'Pasien sering menunggu berjam-jam karena rumah sakit harus menelepon asuransi untuk persetujuan tindakan, lalu apotek menunggu konfirmasi lagi sebelum menyerahkan obat.',
+        p: 'Jelaskan <b>skenario sistem agentic</b> yang melibatkan rumah sakit, asuransi, dan apotek, <b>mengapa harus beberapa organisasi</b> dan bukan satu sistem rumah sakit, <b>peran agen di tiap pihak</b>, <b>rumus</b> yang relevan, dan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Skenario dan peran</h4><div class="flow">Agen RS: kirim kode tindakan + estimasi biaya (bukan rekam medis lengkap)\n  → A2A → Agen Asuransi: cek polis dan aturan\n      dalam plafon dan aturan baku → setuju otomatis\n      di luar itu → verifikator asuransi (HITL)\n  → Agen Apotek: terima resep + status jaminan → siapkan obat\n  → klaim ditagihkan otomatis</div>' +
+          '<h4>Mengapa beberapa organisasi</h4><ul><li>Polis ada di asuransi, data medis di rumah sakit, stok obat di apotek.</li><li>Aturan privasi kesehatan melarang menyatukan data ke satu sistem; hanya data minimum yang dibagi.</li><li>Kewenangan berbeda: rumah sakit tidak boleh memutuskan jaminan atas nama asuransi.</li><li>Kepentingan berbeda: asuransi mengendalikan biaya, rumah sakit mengutamakan layanan.</li></ul>' +
+          '<h4>Rumus</h4><div class="formula">E[T] = q·T<sub>otomatis</sub> + (1 − q)·T<sub>manual</sub></div><p class="small">q porsi kasus yang memenuhi aturan baku dan disetujui otomatis.</p>' +
+          '<h4>Perhitungan</h4><p>Sekarang: menunggu asuransi 90 menit + apotek 30 menit = 120 menit. Dengan agen: 80% kasus otomatis 5 menit, 20% ke verifikator 60 menit → E[T] = 0,8·5 + 0,2·60 = <b>16 menit</b>; apotek menyiapkan obat paralel. Waktu tunggu turun sekitar 87%.</p>' },
+      { id: 'k24', h: 'Pelabuhan, pelayaran, dan bea cukai',
+        k: 'Kontainer menumpuk di pelabuhan rata-rata 6 hari. Jadwal kapal dikelola perusahaan pelayaran, dokumen kepabeanan oleh bea cukai, bongkar-muat oleh operator terminal, dan pengambilan oleh perusahaan truk. Masing-masing bekerja dengan sistemnya sendiri.',
+        p: 'Jelaskan <b>skenario sistem agentic multi-organisasi</b> untuk menurunkan waktu tinggal kontainer, <b>mengapa harus melibatkan semua pihak</b>, <b>peran agennya</b>, <b>rumus</b>, dan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Skenario dan peran</h4><div class="flow">Agen Pelayaran: kirim manifest 48 jam sebelum kapal sandar\n  → Agen Bea Cukai: pra-penilaian risiko → jalur hijau / merah\n  → Agen Terminal: jadwalkan crane dan lapangan\n  → Agen Perusahaan Truk: pesan slot ambil\nJalur merah tetap diperiksa petugas bea cukai (HITL)</div>' +
+          '<h4>Mengapa semua pihak</h4><p>Setiap tahap dipegang organisasi berbeda dengan kewenangan hukum sendiri. Waktu tinggal adalah jumlah antrean di semua pihak, jadi mempercepat satu pihak hanya memindahkan antrean ke pihak lain. Hanya bila informasi mengalir lebih awal ke semua pihak, tahapan bisa berjalan paralel.</p>' +
+          '<h4>Rumus</h4><div class="formula">Dwell = t<sub>bongkar</sub> + t<sub>dokumen</sub> + t<sub>tunggu ambil</sub> &nbsp;&nbsp; Little: L = λ·W</div><p class="small">L jumlah kontainer di lapangan, λ laju kedatangan per hari, W waktu tinggal rata-rata.</p>' +
+          '<h4>Perhitungan</h4><p>Sekarang 2 + 3 + 1 = 6 hari. Dokumen diproses sebelum sandar sehingga t<sub>dokumen</sub> = 0,5 hari, dan slot ambil terjadwal sehingga t<sub>tunggu</sub> = 0,5 hari → Dwell = <b>3 hari</b>. Dengan λ = 1.000 kontainer/hari: L turun dari 6.000 menjadi 3.000 kontainer, separuh lapangan bebas.</p>' },
     ]},
     { t: 'Menanggapi rancangan tim lain', dem: ['Ringkasan proyek tim lain', 'Bagian yang disetujui + alasan', 'Bagian yang tidak disetujui + alasan', 'Usulan perbaikan', 'Rumus matematika'], qs: [
       { id: 'k31', h: 'Menanggapi proyek penyaluran pupuk bersubsidi',
         k: 'Tim lain mempresentasikan sistem penyaluran pupuk bersubsidi dengan agen dinas pertanian, agen distributor, agen kios, dan agen kelompok tani. Mereka memakai LLM untuk memprediksi kebutuhan pupuk per desa, penyaluran berjalan otomatis tanpa persetujuan petugas, dan data NIK petani dibagikan ke semua agen supaya verifikasi cepat.',
         p: 'Ringkas rancangan tim tersebut, lalu nyatakan <b>bagian mana yang kamu setujui dan mana yang tidak</b>, masing-masing dengan alasan. Berikan <b>usulan perbaikan</b>, termasuk model AI yang lebih tepat, dan tuliskan <b>rumus matematika</b> pendukungnya.',
         a: '<h4>Setuju</h4><p>Melibatkan banyak pihak itu tepat: kebutuhan ada di kelompok tani, stok di distributor dan kios, kuota di dinas. Tidak ada satu pihak yang memegang semuanya, jadi satu agen per pihak masuk akal.</p>' +
-          '<h4>Tidak setuju 1: LLM untuk prediksi angka</h4><p>LLM bukan model regresi; angkanya tidak presisi dan sulit diaudit. Usul: <b>Random Forest regresi</b> dengan fitur luas lahan, komoditas, musim tanam, dan realisasi tahun lalu, dievaluasi dengan MAPE. LLM cukup untuk antarmuka percakapan dengan petani.</p><div class="formula">ŷ = (1/B)·Σ<sub>b</sub> h<sub>b</sub>(x) &nbsp;&nbsp; MAPE = (100%/n)·Σ|y − ŷ|/y</div>' +
+          '<h4>Tidak setuju 1: LLM untuk prediksi angka</h4><p>LLM bukan model regresi; angkanya tidak presisi dan sulit diaudit. Usul: model regresi untuk data tabular, misalnya <b>regresi linear berganda</b> (paling mudah dijelaskan ke dinas) atau model pohon bila hubungannya nonlinier, dengan fitur luas lahan, komoditas, musim tanam, dan realisasi tahun lalu, dievaluasi dengan MAPE. LLM cukup untuk antarmuka percakapan dengan petani.</p><div class="formula">ŷ = β<sub>0</sub> + β<sub>1</sub>·luas + β<sub>2</sub>·musim + β<sub>3</sub>·realisasi &nbsp;&nbsp; MAPE = (100%/n)·Σ|y − ŷ|/y</div>' +
           '<h4>Tidak setuju 2: tanpa persetujuan</h4><p>Pupuk bersubsidi menyangkut uang negara dan hak petani. Penetapan kuota harus human-in-the-loop; pengiriman rutin cukup human-on-the-loop.</p><div class="formula">eskalasi bila (1 − c)·E &gt; R + eₕ·E atau E &gt; W</div>' +
           '<h4>Tidak setuju 3: NIK ke semua agen</h4><p>Melanggar prinsip data minimum. Usul: NIK disamarkan (hash), dan hanya agen kios yang bertanya ke API dinas "apakah petani ini berhak?" lalu menerima jawaban ya/tidak.</p>' +
-          '<h4>Usulan metrik dan perhitungan</h4><p>Ketepatan sasaran = tersalur tepat / total tersalur. Contoh: lima pohon memprediksi kebutuhan desa 12, 14, 13, 15, 11 ton → ŷ = 13 ton. Kuota 12 ton → kurang 1 ton → agen mengusulkan tambahan kuota ke petugas dinas, bukan menambah sendiri.</p><p><b>Sikap akhir:</b> setuju dengan arsitektur multi-pihaknya, tidak setuju pada pilihan model, otomasi penuh, dan cara berbagi data.</p>' },
+          '<h4>Usulan metrik dan perhitungan</h4><p>Ketepatan sasaran = tersalur tepat / total tersalur. Contoh: β<sub>0</sub> = 0,5, β<sub>1</sub> = 0,25 ton/ha, luas 48 ha, faktor lain 0 → ŷ = 0,5 + 12 = 12,5 ton. Kuota 12 ton → kurang 0,5 ton → agen mengusulkan tambahan kuota ke petugas dinas, bukan menambah sendiri.</p><p><b>Sikap akhir:</b> setuju dengan arsitektur multi-pihaknya, tidak setuju pada pilihan model, otomasi penuh, dan cara berbagi data.</p>' },
       { id: 'k32', h: 'Menanggapi proyek paylater e-commerce',
-        k: 'Tim lain merancang ekosistem paylater: agen marketplace, agen bank, agen kurir, dan agen penjual. Agen bank memakai Random Forest untuk menilai risiko gagal bayar pembeli dari riwayat transaksi. Agen kurir memakai Q-learning untuk memilih rute. Limit di atas Rp10 juta disetujui analis bank. Kinerja diukur dengan rasio kredit macet dan waktu kirim.',
+        k: 'Tim lain merancang ekosistem paylater: agen marketplace, agen bank, agen kurir, dan agen penjual. Agen bank memakai regresi logistik untuk menilai risiko gagal bayar pembeli dari riwayat transaksi. Agen kurir memakai Q-learning untuk memilih rute. Limit di atas Rp10 juta disetujui analis bank. Kinerja diukur dengan rasio kredit macet dan waktu kirim.',
         p: 'Ringkas rancangan tim tersebut, lalu nyatakan <b>apakah kamu setuju atau tidak</b> dengan alasan per bagian. Berikan <b>usulan perbaikan</b> dan tuliskan <b>rumus matematika</b> yang mendukung argumenmu.',
-        a: '<h4>Setuju</h4><ul><li>Alasan multi-perusahaan kuat: riwayat transaksi di marketplace, dana di bank, pengiriman di kurir.</li><li>Random Forest cocok untuk data transaksi tabular dan feature importance-nya membantu menjelaskan penolakan kredit.</li><li>Ada human-in-the-loop untuk limit besar dan ada metrik.</li></ul>' +
+        a: '<h4>Setuju</h4><ul><li>Alasan multi-perusahaan kuat: riwayat transaksi di marketplace, dana di bank, pengiriman di kurir.</li><li>Regresi logistik cocok untuk skor kredit: koefisiennya mudah dijelaskan ke nasabah dan regulator.</li><li>Ada human-in-the-loop untuk limit besar dan ada metrik.</li></ul>' +
           '<h4>Catatan dan kurang setuju</h4><ul><li><b>Q-learning untuk rute langsung di jalan nyata berisiko:</b> eksplorasi menyebabkan paket telat. Latih dulu di simulator, atau pakai algoritma rute (A*, VRP) dan biarkan RL hanya menyetel parameternya.</li><li><b>Model kredit</b> perlu penjelasan per keputusan dan uji keadilan antar-kelompok.</li><li><b>Data pembeli ke bank</b> hanya fitur yang disetujui pembeli (consent).</li><li>Tambah metrik approval rate dan penolakan keliru (false rejection).</li></ul>' +
-          '<h4>Rumus dan perhitungan</h4><div class="formula">Q(s,a) ← Q(s,a) + α[r + γ·max<sub>a′</sub> Q(s′,a′) − Q(s,a)] &nbsp;&nbsp; p̂ = (1/B)·Σ 1[h<sub>b</sub>(x) = macet]</div><p>Q = 10, rute telat sehingga r = −3, γ = 0,9, max Q′ = 12, α = 0,1: Q ← 10 + 0,1(−3 + 10,8 − 10) = <b>9,78</b>. Nilai rute itu turun, tetapi butuh banyak percobaan (artinya banyak paket telat) sebelum stabil: alasan memakai simulator.</p><p>Random Forest 100 pohon, 18 memilih "macet" → p̂ = 0,18 &lt; ambang 0,2 → layak. Tetapi limit Rp12 juta &gt; Rp10 juta → tetap ke analis.</p><p><b>Sikap akhir:</b> setuju dengan catatan.</p>' }
+          '<h4>Rumus dan perhitungan</h4><div class="formula">Q(s,a) ← Q(s,a) + α[r + γ·max<sub>a′</sub> Q(s′,a′) − Q(s,a)] &nbsp;&nbsp; p = σ(b + Σ w<sub>i</sub>x<sub>i</sub>)</div><p>Q = 10, rute telat sehingga r = −3, γ = 0,9, max Q′ = 12, α = 0,1: Q ← 10 + 0,1(−3 + 10,8 − 10) = <b>9,78</b>. Nilai rute itu turun, tetapi butuh banyak percobaan (artinya banyak paket telat) sebelum stabil: alasan memakai simulator.</p><p>Skor pembeli z = −1,5 → p = 1/(1 + e<sup>1,5</sup>) ≈ 0,18 &lt; ambang 0,2 → layak. Tetapi limit Rp12 juta &gt; Rp10 juta → tetap ke analis.</p><p><b>Sikap akhir:</b> setuju dengan catatan.</p>' },
+      { id: 'k33', h: 'Menanggapi proyek perencana produksi dengan LSTM',
+        k: 'Tim lain membangun agen perencana produksi untuk pabrik roti dan tiga distributornya. Mereka memakai LSTM berlapis banyak untuk meramal permintaan dari data penjualan 3 bulan, lalu agen langsung mengubah jadwal produksi. Akurasinya diklaim 99% pada data latih.',
+        p: 'Ringkas rancangan tim tersebut, nyatakan <b>bagian yang kamu setujui dan tidak</b> beserta alasannya, berikan <b>usulan perbaikan</b>, dan tuliskan <b>rumus</b> yang mendukung.',
+        a: '<h4>Setuju</h4><p>Melibatkan distributor itu tepat, karena data penjualan ke konsumen ada di mereka, bukan di pabrik. Ada agen perencana produksi yang terpisah dari agen distributor.</p>' +
+          '<h4>Tidak setuju 1: model dan cara evaluasinya</h4><p>Data 3 bulan hanya sekitar 90 titik harian, terlalu sedikit untuk LSTM berlapis banyak sehingga mudah overfit. Akurasi 99% di data latih bukan bukti; yang dinilai adalah data uji yang tidak ikut dilatih. Usul: mulai dari exponential smoothing atau regresi dengan fitur hari dalam minggu, lalu bandingkan MAPE di data uji.</p>' +
+          '<h4>Tidak setuju 2: otomasi tanpa batas</h4><p>Mengubah jadwal produksi berdampak ke bahan baku dan tenaga kerja. Usul: human-on-the-loop untuk perubahan ≤ 10%, persetujuan kepala produksi di atasnya.</p>' +
+          '<h4>Rumus</h4><div class="formula">MAPE = (100%/n)·Σ|y − ŷ|/y (dihitung di data uji) &nbsp;&nbsp; ŷ<sub>t+1</sub> = α·y<sub>t</sub> + (1 − α)·ŷ<sub>t</sub></div>' +
+          '<h4>Perhitungan</h4><p>LSTM: MAPE data latih 1%, data uji 25% → overfit. Exponential smoothing: MAPE data uji 9% → lebih baik dan lebih sederhana. Contoh ES: α = 0,4, penjualan kemarin 500, ramalan kemarin 450 → ramalan hari ini 0,4·500 + 0,6·450 = 470.</p><p><b>Sikap akhir:</b> setuju dengan arsitekturnya, tidak setuju dengan pilihan model, cara evaluasi, dan otomasi penuhnya.</p>' },
+      { id: 'k34', h: 'Menanggapi proyek agen harga otomatis',
+        k: 'Tim lain membuat agen LLM yang membaca harga kompetitor di internet, lalu langsung mengubah harga ratusan produk milik beberapa penjual di marketplace. Tidak ada batas perubahan harga dan keputusan tidak dicatat.',
+        p: 'Ringkas rancangan tim tersebut, nyatakan <b>bagian yang kamu setujui dan tidak</b> beserta alasannya, berikan <b>usulan perbaikan</b>, dan tuliskan <b>rumus</b> yang mendukung.',
+        a: '<h4>Setuju</h4><p>Memantau harga kompetitor secara otomatis berguna, dan LLM cocok untuk mengekstrak harga dari halaman web yang tidak terstruktur.</p>' +
+          '<h4>Tidak setuju</h4><ul><li><b>LLM yang menetapkan angka harga.</b> Harga sebaiknya dihitung model permintaan (elastisitas) dan optimasi; LLM cukup untuk ekstraksi data.</li><li><b>Konten web luar memicu transaksi.</b> Halaman web bisa berisi prompt injection; konten eksternal tidak boleh langsung mengubah harga.</li><li><b>Tanpa batas dan tanpa log.</b> Usul: |Δp| ≤ 10% per hari, persetujuan penjual di atas itu, dan jejak audit.</li><li><b>Beberapa penjual sekaligus.</b> Agen tidak boleh menyamakan harga antar-penjual karena berisiko melanggar aturan persaingan usaha.</li></ul>' +
+          '<h4>Rumus</h4><div class="formula">Q = Q<sub>0</sub>·(1 + ε·Δp/p) &nbsp;&nbsp; π = (p − c)·Q</div><p class="small">ε elastisitas harga, c biaya per unit, π laba.</p>' +
+          '<h4>Perhitungan</h4><p>p = Rp100 ribu, c = Rp70 ribu, Q<sub>0</sub> = 100, ε = −2. Awal: π = 30 ribu·100 = Rp3 juta. Ikut kompetitor turun 10%: p = 90 ribu, Q = 100·(1 + 0,2) = 120 → π = 20 ribu·120 = <b>Rp2,4 juta</b>. Mengikuti kompetitor justru menurunkan laba, padahal agen LLM tanpa model permintaan akan langsung menurunkan harga.</p><p><b>Sikap akhir:</b> setuju dengan tujuannya, tidak setuju dengan cara keputusannya diambil.</p>' },
+      { id: 'k35', h: 'Menanggapi proyek logistik yang sudah baik',
+        k: 'Tim lain merancang ekosistem logistik: agen pengirim, agen gudang, agen perusahaan truk, dan agen pelanggan korporat. Permintaan diramal dengan time series, penugasan truk diputuskan dengan optimasi LP, perubahan kontrak di atas Rp50 juta butuh persetujuan manajer, dan kinerja diukur dengan ketepatan waktu dan biaya per kiriman.',
+        p: 'Ringkas rancangan tim tersebut, nyatakan <b>apakah kamu setuju atau tidak</b> per bagian beserta alasannya, berikan <b>usulan perbaikan</b>, dan tuliskan <b>rumus</b> yang mendukung.',
+        a: '<h4>Setuju</h4><ul><li>Alasan multi-perusahaan jelas: barang, gudang, armada, dan permintaan dimiliki pihak berbeda.</li><li>Pembagian model tepat: time series memprediksi, LP memutuskan.</li><li>Ada titik persetujuan manusia dan metrik.</li></ul>' +
+          '<h4>Catatan perbaikan</h4><ul><li>Belum ada skenario gangguan (truk rusak, jalan ditutup): tambahkan replanning dan metrik recovery rate.</li><li>Belum ada trace lintas perusahaan untuk menelusuri keterlambatan.</li><li>Belum ada baseline pembanding, jadi klaim "lebih efisien" belum terbukti.</li><li>Identitas dan izin agen tiap perusahaan perlu dijelaskan.</li></ul>' +
+          '<h4>Rumus</h4><div class="formula">min Σ<sub>i,j</sub> c<sub>ij</sub>x<sub>ij</sub> s.t. Σ<sub>j</sub> x<sub>ij</sub> ≤ 1, Σ<sub>i</sub> x<sub>ij</sub> = 1, x<sub>ij</sub> ∈ {0,1} &nbsp;&nbsp; RR = gangguan pulih / gangguan</div>' +
+          '<h4>Perhitungan</h4><p>Dua truk, dua order. Biaya T1→O1 = 3, T1→O2 = 5, T2→O1 = 4, T2→O2 = 2. Pasangan lurus 3 + 2 = <b>5</b>, pasangan silang 5 + 4 = 9 → pilih T1→O1, T2→O2. Uji gangguan: 8 gangguan, 6 pulih → RR = 75%.</p><p><b>Sikap akhir:</b> setuju dengan catatan. Ini juga contoh bahwa "setuju" tetap harus diberi alasan dan usulan.</p>' },
     ]}
   ];
-  var PK = [{ n: 'Paket kisi-kisi · 3 soal × 2 opsi', top: KISI }, { n: 'Paket per topik CO · 9 soal', top: TOP, dem: DEM }], cur = 0;
+  var PK = [{ n: 'Paket kisi-kisi · 3 soal, 14 opsi latihan', top: KISI }, { n: 'Paket per topik CO · 9 soal', top: TOP, dem: DEM }], cur = 0;
   var pick = [], doneQ = {};
   function resetPick() { pick = PK[cur].top.map(function () { return 0; }); }
   resetPick();
