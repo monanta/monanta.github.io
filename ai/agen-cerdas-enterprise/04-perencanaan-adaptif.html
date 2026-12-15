@@ -194,7 +194,7 @@
 </main>
 <footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif dan ilustratif.</div></footer>
 
-<script src="assets/ace.js"></script>
+<script src="assets/ace.js?v=20261216"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -401,14 +401,14 @@
   ACE.bindRange(['rdem'], raTable); $('raOut').onchange = raTable;
 
   ACE.quiz($('quiz'), [
-    { q: 'Apa pembeda utama adaptive agentic system dari workflow automation?', o: ['Memakai LLM', 'Mengevaluasi ulang rencana dan mengubah keputusan secara terukur saat lingkungan berubah', 'Punya dashboard', 'Berjalan di cloud'], a: 1, e: 'Workflow automation menjalankan urutan yang relatif tetap.' },
+    { q: 'Apa pembeda utama adaptive agentic system dari workflow automation?', o: ['Memakai LLM, sehingga bisa memahami perintah dalam bahasa sehari-hari', 'Bisa menilai ulang rencana dan mengubah keputusan saat kondisi berubah', 'Punya dashboard yang menampilkan semua langkah kerja secara real-time', 'Berjalan di cloud, sehingga bisa diperbesar saat beban kerja naik'], a: 1, e: 'Workflow automation menjalankan urutan yang relatif tetap.' },
     { q: 'Dengan C = p + 2.000·t + 500·f, pemasok S2 (Rp52.000; 2 hari; 1%) punya biaya efektif…', o: ['Rp52.000', 'Rp56.500', 'Rp62.000', 'Rp68.000'], a: 1, e: '52.000 + 4.000 + 500 = Rp56.500.' },
-    { q: 'Dalam MDP, γ yang kecil berarti agen…', o: ['Lebih mementingkan imbalan jangka panjang', 'Lebih mementingkan imbalan dekat', 'Tidak peduli imbalan', 'Selalu memilih aksi acak'], a: 1, e: 'Imbalan masa depan didiskon lebih berat.' },
+    { q: 'Dalam MDP, γ yang kecil berarti agen…', o: ['Lebih mementingkan imbalan jangka panjang', 'Lebih mementingkan imbalan dekat', 'Tidak memedulikan imbalan sama sekali', 'Selalu memilih aksi secara acak'], a: 1, e: 'Imbalan masa depan didiskon lebih berat.' },
     { q: 'Toko R1: prediksi 200, safety stock 30, stok 100. Kebutuhan replenishment?', o: ['100', '130', '230', '70'], a: 1, e: 'Q = max(0, 200 + 30 − 100) = 130.' },
     { q: 'Rute dengan biaya Rp25 jt, 5 hari, risiko 5%, λ = Rp2 jt/hari, μ = Rp0,1 jt per %. Skornya?', o: ['Rp30 jt', 'Rp35,5 jt', 'Rp37 jt', 'Rp25,5 jt'], a: 1, e: '25 + 10 + 0,5 = 35,5.' },
-    { q: 'Mengapa max Σ wᵢUᵢ tidak bisa langsung dipaksakan di ekosistem multi-perusahaan?', o: ['Karena rumitnya hitungan', 'Karena tiap perusahaan punya kepentingan sendiri; bobot dan hasilnya harus disepakati lewat negosiasi, kontrak, dan tata kelola', 'Karena tidak ada solver', 'Karena perusahaan tidak punya utilitas'], a: 1, e: 'Solusi harus layak dan diterima para pihak.' },
-    { q: 'Stok 35, permintaan 9 unit/hari, lead time 3 hari, safety stock minimal 15. Apakah pemasok ini layak?', o: ['Layak, sisa 17', 'Tidak layak, sisa 8 di bawah 15', 'Layak, sisa 26', 'Tidak bisa dihitung'], a: 1, e: '35 − 9 × 3 = 8 < 15.' },
-    { q: 'Dalam loop ReAct produksi, mana yang BUKAN pagar wajib?', o: ['Kondisi berhenti dan timeout', 'Anggaran panggilan tool', 'Batas izin dan persetujuan manusia', 'Memakai model bahasa terbesar yang tersedia'], a: 3, e: 'Ukuran model bukan pagar; pagar adalah batas yang mengendalikan perilaku agen.' }
+    { q: 'Mengapa max Σ wᵢUᵢ tidak bisa langsung dipaksakan di ekosistem multi-perusahaan?', o: ['Karena hitungannya terlalu rumit untuk diselesaikan komputer biasa', 'Karena tiap perusahaan punya kepentingan sendiri; bobotnya harus disepakati', 'Karena belum ada solver yang bisa menghitung penjumlahan berbobot', 'Karena perusahaan tidak punya ukuran keuntungan (utilitas) yang jelas'], a: 1, e: 'Solusi harus layak dan diterima para pihak.' },
+    { q: 'Stok 35, permintaan 9 unit/hari, lead time 3 hari, safety stock minimal 15. Apakah pemasok ini layak?', o: ['Layak, sisa 17 di atas 15', 'Tidak layak, sisa 8 di bawah 15', 'Layak, sisa 26 di atas 15', 'Tidak bisa dihitung dari data ini'], a: 1, e: '35 − 9 × 3 = 8 < 15.' },
+    { q: 'Dalam loop ReAct produksi, mana yang BUKAN pagar wajib?', o: ['Kondisi berhenti dan batas waktu (timeout)', 'Batas anggaran jumlah panggilan tool', 'Batas izin dan titik persetujuan manusia', 'Memakai model bahasa terbesar yang ada'], a: 3, e: 'Ukuran model bukan pagar; pagar adalah batas yang mengendalikan perilaku agen.' }
   ], { id: 'm5-quiz', title: 'Kuis Misi 4' });
 })();
 </script>

@@ -216,7 +216,7 @@
 </main>
 <footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif.</div></footer>
 
-<script src="assets/ace.js"></script>
+<script src="assets/ace.js?v=20261216"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -316,14 +316,14 @@
   });
 
   ACE.quiz($('quiz'), [
-    { q: 'Perbedaan inti human-in-the-loop dan human-on-the-loop adalah…', o: ['In-the-loop memakai manusia lebih banyak', 'In-the-loop: persetujuan sebelum tindakan; on-the-loop: manusia memantau dan bisa membatalkan setelah agen bertindak', 'On-the-loop tidak memerlukan manusia sama sekali', 'Keduanya sama'], a: 1, e: 'Letak manusia relatif terhadap tindakan: sebelum (in) atau mengawasi saat/sesudah (on).' },
-    { q: 'Keputusan mana yang paling layak dijalankan otonom?', o: ['Menolak klaim asuransi', 'Mengurutkan ulang antrean sortir setiap 10 menit', 'Menghapus data historis', 'Menandatangani kontrak tahunan'], a: 1, e: 'Dampak kecil, sangat sering, dan mudah dikoreksi.' },
+    { q: 'Perbedaan inti human-in-the-loop dan human-on-the-loop adalah…', o: ['In-the-loop: manusia ikut mengerjakan; on-the-loop: manusia cukup membaca laporan akhir bulan', 'In-the-loop: manusia setuju dulu sebelum agen bertindak; on-the-loop: manusia memantau dan bisa membatalkan', 'In-the-loop: manusia memantau dari dasbor; on-the-loop: manusia wajib menyetujui tiap langkah lebih dulu', 'Keduanya sama: manusia selalu menyetujui setiap tindakan agen, hanya beda istilah antar-vendor'], a: 1, e: 'Letak manusia relatif terhadap tindakan: sebelum (in) atau mengawasi saat/sesudah (on).' },
+    { q: 'Keputusan mana yang paling layak dijalankan otonom?', o: ['Menolak klaim asuransi seorang petani', 'Mengurutkan ulang antrean sortir', 'Menghapus data historis transaksi pelanggan', 'Menandatangani kontrak pasokan tahunan'], a: 1, e: 'Dampak kecil, sangat sering, dan mudah dikoreksi.' },
     { q: 'Biaya keputusan salah Rp2 juta, biaya tinjauan Rp100 ribu, salah manusia 2%. Keyakinan terkalibrasi. Kira-kira ambang eskalasinya?', o: ['50%', '93%', '98%', '75%'], a: 1, e: 'τ = 1 − R/E − e_h = 1 − 0,05 − 0,02 = 0,93.' },
-    { q: 'Apa risiko bila hampir semua keputusan dieskalasikan ke manusia?', o: ['Tidak ada risiko, makin aman', 'Automation bias: manusia menyetujui tanpa membaca, sehingga kontrol hanya formalitas', 'Agen menjadi lebih akurat', 'Biaya turun'], a: 1, e: 'Beban tinjauan yang berlebihan mengubah manusia menjadi stempel karet.' },
-    { q: 'Kecerdasan ekosistem lintas enterprise sebaiknya…', o: ['Membaca seluruh database tiap perusahaan', 'Memakai informasi yang dibagikan lewat API sesuai izin, sementara tiap perusahaan memegang data dan wewenangnya', 'Menggantikan sistem internal tiap perusahaan', 'Hanya bekerja bila semua perusahaan memakai cloud yang sama'], a: 1, e: 'Kolaborasi lintas organisasi menjaga kedaulatan data tiap pihak.' },
-    { q: 'Skor manusia 70, AI 88, manusia + AI 80. Kesimpulan yang tepat?', o: ['Sinergi positif', 'Ada augmentasi (+10 vs manusia) tetapi tidak ada sinergi (−8 vs AI)', 'Kolaborasi merugikan', 'Tidak bisa disimpulkan'], a: 1, e: 'Augmentasi dibanding manusia, sinergi dibanding pihak terbaik.' },
+    { q: 'Apa risiko bila hampir semua keputusan dieskalasikan ke manusia?', o: ['Tidak ada risiko; makin banyak yang diperiksa manusia, makin aman hasilnya', 'Manusia kewalahan lalu asal setuju, sehingga kontrol hanya formalitas', 'Agen jadi lebih akurat karena setiap keputusannya selalu dikoreksi manusia', 'Biaya turun karena pekerjaan peninjau manusia lebih murah daripada agen'], a: 1, e: 'Beban tinjauan yang berlebihan mengubah manusia menjadi stempel karet.' },
+    { q: 'Kecerdasan ekosistem lintas enterprise sebaiknya…', o: ['Membaca langsung seluruh database tiap perusahaan agar datanya paling lengkap', 'Memakai data yang dibagikan lewat API sesuai izin; data tetap di pemiliknya', 'Mengganti semua sistem internal perusahaan dengan satu sistem pusat bersama', 'Menyalin semua data perusahaan setiap malam ke satu gudang data milik bersama'], a: 1, e: 'Kolaborasi lintas organisasi menjaga kedaulatan data tiap pihak.' },
+    { q: 'Skor manusia 70, AI 88, manusia + AI 80. Kesimpulan yang tepat?', o: ['Ada sinergi positif, karena hasil kerja bersama lebih tinggi daripada manusia', 'Ada augmentasi (+10 vs manusia) tetapi tidak ada sinergi (−8 vs AI)', 'Kolaborasi merugikan, karena hasil bersama lebih rendah daripada AI dan manusia', 'Ada sinergi (+10) dan augmentasi (+18), karena skor bersama di atas rata-rata'], a: 1, e: 'Augmentasi dibanding manusia, sinergi dibanding pihak terbaik.' },
     { q: 'Manajer memberi tujuan dan batas anggaran; agen mencari pemasok, menawar, dan menerbitkan PO. Jenis kolaborasinya…', o: ['Assistive', 'Advisory', 'Delegative', 'Physical'], a: 2, e: 'Manusia memberi tujuan, agen merencanakan dan mengeksekusi dalam batas wewenang.' },
-    { q: 'Agen menemukan cara menghemat biaya dengan mengubah kontrak yang sudah ditandatangani. Tindakan yang benar?', o: ['Langsung ubah karena hemat', 'Kirim proposal perubahan ke pihak mitra dan minta persetujuan manusia yang berwenang', 'Abaikan', 'Ubah lalu beri tahu mitra'], a: 1, e: 'Perubahan kontrak butuh persetujuan kedua pihak; agen cukup mengusulkan.' }
+    { q: 'Agen menemukan cara menghemat biaya dengan mengubah kontrak yang sudah ditandatangani. Tindakan yang benar?', o: ['Langsung ubah kontraknya, karena penghematan biaya pasti menguntungkan semua pihak', 'Kirim usulan perubahan ke mitra dan minta persetujuan manusia yang berwenang', 'Ubah dulu kontraknya, lalu beri tahu mitra setelah perubahan mulai berlaku', 'Abaikan temuan itu, karena agen sama sekali tidak boleh membahas kontrak'], a: 1, e: 'Perubahan kontrak butuh persetujuan kedua pihak; agen cukup mengusulkan.' }
   ], { id: 'm2-quiz', title: 'Kuis Misi 1' });
 })();
 </script>

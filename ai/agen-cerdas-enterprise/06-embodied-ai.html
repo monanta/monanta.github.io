@@ -208,7 +208,7 @@
 </main>
 <footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif.</div></footer>
 
-<script src="assets/ace.js"></script>
+<script src="assets/ace.js?v=20261216"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, D = Math.PI / 180;
@@ -319,12 +319,12 @@
   });
 
   ACE.quiz($('quiz'), [
-    { q: 'Mana yang BUKAN embodied AI?', o: ['Robot gudang yang menavigasi dengan LiDAR', 'Agen di simulator yang belajar berjalan', 'Model yang menjawab pertanyaan tentang foto tanpa aksi fisik', 'Lengan robot VLA yang mengambil objek dari instruksi'], a: 2, e: 'Multimodal tidak otomatis embodied.' },
+    { q: 'Mana yang BUKAN embodied AI?', o: ['Robot gudang yang menavigasi dengan LiDAR', 'Agen di simulator yang belajar berjalan', 'Model penjawab pertanyaan foto tanpa aksi fisik', 'Lengan robot VLA yang mengambil objek'], a: 2, e: 'Multimodal tidak otomatis embodied.' },
     { q: 'L₁ = 1, L₂ = 0,7, θ₁ = 30°, θ₂ = 45°. Nilai x ujung lengan kira-kira…', o: ['0,866', '1,047', '1,176', '1,7'], a: 1, e: 'cos 30° + 0,7 cos 75° = 0,866 + 0,181 ≈ 1,047.' },
     { q: 'P⁻ = 0,25 dan R = 0,09. Kalman gain K?', o: ['0,265', '0,735', '0,36', '0,09'], a: 1, e: '0,25 / 0,34 ≈ 0,735.' },
-    { q: 'Mengapa A* memeriksa lebih sedikit sel dibanding Dijkstra?', o: ['Karena memakai GPU', 'Karena heuristik h(n) mengarahkan pencarian ke tujuan', 'Karena jalurnya lebih pendek', 'Karena mengabaikan rintangan'], a: 1, e: 'Dijkstra = A* dengan h = 0.' },
+    { q: 'Mengapa A* memeriksa lebih sedikit sel dibanding Dijkstra?', o: ['Karena A* dijalankan di GPU, sehingga lebih cepat memeriksa sel', 'Karena heuristik h(n) mengarahkan pencarian ke arah tujuan', 'Karena jalur yang dicari A* selalu lebih pendek dari Dijkstra', 'Karena A* boleh mengabaikan rintangan yang jauh dari robot'], a: 1, e: 'Dijkstra = A* dengan h = 0.' },
     { q: 'vL = 0,4 m/s, vR = 0,6 m/s, b = 0,5 m. Nilai v dan ω?', o: ['v = 0,5; ω = 0,4', 'v = 1,0; ω = 0,2', 'v = 0,1; ω = 0,4', 'v = 0,5; ω = 0,1'], a: 0, e: 'v = (0,6 + 0,4)/2 = 0,5; ω = (0,6 − 0,4)/0,5 = 0,4.' },
-    { q: 'Robot RL diberi penalti besar untuk tabrakan. Apakah itu menjamin robot tidak menabrak?', o: ['Ya', 'Tidak; aksi terlarang harus dicegah oleh constraint atau safety filter', 'Ya, bila penaltinya cukup besar', 'Hanya di simulator'], a: 1, e: 'Penalti hanya mendorong; filter keselamatan yang mencegah.' },
+    { q: 'Robot RL diberi penalti besar untuk tabrakan. Apakah itu menjamin robot tidak menabrak?', o: ['Ya, karena robot pasti belajar menghindari semua tabrakan', 'Tidak; aksi terlarang harus dicegah oleh safety filter', 'Ya, asalkan nilai penaltinya dibuat cukup besar', 'Hanya menjamin di simulator, tidak di dunia nyata'], a: 1, e: 'Penalti hanya mendorong; filter keselamatan yang mencegah.' },
     { q: 'Jalur referensi 12 m, jalur aktual 15 m. Path efficiency?', o: ['1,25', '0,8', '0,2', '3'], a: 1, e: '12/15 = 0,8.' }
   ], { id: 'm7-quiz', title: 'Kuis Misi 6' });
 })();

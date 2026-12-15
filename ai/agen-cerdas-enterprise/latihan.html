@@ -246,7 +246,7 @@
 </main>
 <footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka.</div></footer>
 
-<script src="assets/ace.js"></script>
+<script src="assets/ace.js?v=20261216"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
@@ -274,19 +274,19 @@
 
   var BANK = [
     { q: 'Agen bertindak sendiri, petugas memantau dasbor dan bisa membatalkan. Ini…', o: ['Human-in-the-loop', 'Human-on-the-loop', 'Human-out-of-the-loop', 'Assistive'], a: 1, e: 'Manusia mengawasi, bukan menyetujui di depan.' },
-    { q: 'Mengapa tiap agen sebaiknya punya identitas sendiri?', o: ['Agar login cepat', 'Agar setiap aksi bisa ditelusuri dan izinnya dibatasi terpisah', 'Agar lolos audit', 'Agar bisa memakai akun admin'], a: 1, e: 'Akuntabilitas dan least privilege.' },
+    { q: 'Mengapa tiap agen sebaiknya punya identitas sendiri?', o: ['Agar agen bisa login lebih cepat tanpa kata sandi', 'Agar tiap aksi bisa dilacak dan izinnya dibatasi sendiri', 'Agar semua aksi agen otomatis lolos pemeriksaan audit', 'Agar agen bisa memakai akun admin bersama dengan aman'], a: 1, e: 'Akuntabilitas dan least privilege.' },
     { q: 'Dengan 6 perusahaan, berapa penerjemah satu arah tanpa model kanonik?', o: ['12', '30', '36', '6'], a: 1, e: 'n(n−1) = 30, dibanding 2n = 12 dengan model kanonik.' },
     { q: 'Pemicu → perencana → eksekutor → validator → persetujuan manusia. Level kematangannya?', o: ['Lv 2', 'Lv 3', 'Lv 5', 'Lv 6'], a: 2, e: 'Alur kerja otonom.' },
     { q: 'Menolak klaim asuransi seorang petani sebaiknya…', o: ['Otonom', 'Human-on-the-loop', 'Human-in-the-loop', 'Tidak dicatat'], a: 2, e: 'Berdampak langsung pada orang.' },
     { q: 'E = Rp2 juta, R = Rp100 ribu, eₕ = 2%. Ambang eskalasi τ?', o: ['93%', '98%', '50%', '75%'], a: 0, e: '1 − 0,05 − 0,02 = 0,93.' },
     { q: 'P_H = 70, P_A = 90, P_HA = 85. Ada sinergi?', o: ['Ya, +15', 'Tidak, −5', 'Ya, +5', 'Tidak bisa dihitung'], a: 1, e: '85 − max(70, 90) = −5.' },
     { q: 'Manajer memberi tujuan dan batas anggaran, agen merencanakan dan mengeksekusi. Jenis kolaborasi?', o: ['Assistive', 'Advisory', 'Delegative', 'Interactive'], a: 2, e: 'Goal → Agent → Action.' },
-    { q: 'Semantic interoperability berarti…', o: ['Server saling terhubung', 'Makna bisnis data dipahami konsisten antar-sistem', 'Data terenkripsi', 'Satu vendor'], a: 1, e: 'Koneksi teknis belum cukup.' },
+    { q: 'Semantic interoperability berarti…', o: ['Server antarperusahaan bisa saling terhubung', 'Makna bisnis data dipahami sama antar-sistem', 'Semua data dikirim dalam bentuk terenkripsi', 'Semua perusahaan memakai satu vendor yang sama'], a: 1, e: 'Koneksi teknis belum cukup.' },
     { q: 'Harga 0,21 USD/lb, kurs 16.000. Harga per kg?', o: ['Rp3.360', 'Rp7.407', 'Rp1.524', 'Rp5.000'], a: 1, e: '3.360 / 0,4536 ≈ 7.407.' },
-    { q: 'Risiko khas ekosistem homogen?', o: ['Semantic mismatch', 'Common-mode failure dan ketergantungan standar', 'Terlalu banyak adapter', 'Protokol berbeda'], a: 1, e: 'Seragam = titik rawan yang sama.' },
-    { q: 'Agen harus memanggil fungsi cek_stok di sistem gudang secara standar. Protokol yang relevan?', o: ['A2A', 'MCP / function calling', 'SMTP', 'FTP'], a: 1, e: 'Agen ke tool.' },
-    { q: 'Policy enforcement yang benar berlangsung…', o: ['Setelah aksi', 'Sebelum tool dieksekusi', 'Sebulan sekali', 'Hanya saat audit'], a: 1, e: 'Gerbang, bukan sekadar log.' },
-    { q: 'Error muncul di span terakhir trace. Akar masalahnya…', o: ['Pasti di span terakhir', 'Ditelusuri mundur ke span yang pertama kali membuat data salah', 'Di orkestrator', 'Tidak bisa dicari'], a: 1, e: 'Gejala ≠ akar.' },
+    { q: 'Risiko khas ekosistem homogen?', o: ['Salah paham arti data (semantic mismatch)', 'Satu cacat standar menjatuhkan semua anggota', 'Terlalu banyak adapter penerjemah antar-sistem', 'Tiap perusahaan memakai protokol yang berbeda'], a: 1, e: 'Seragam = titik rawan yang sama.' },
+    { q: 'Agen harus memanggil fungsi cek_stok di sistem gudang secara standar. Protokol yang relevan?', o: ['A2A (pesan antar-agen)', 'MCP / function calling', 'SMTP (pengiriman email)', 'FTP (transfer berkas)'], a: 1, e: 'Agen ke tool.' },
+    { q: 'Policy enforcement yang benar berlangsung…', o: ['Setelah aksi dijalankan', 'Sebelum tool dijalankan', 'Sebulan sekali saat rapat', 'Hanya saat ada audit'], a: 1, e: 'Gerbang, bukan sekadar log.' },
+    { q: 'Error muncul di span terakhir trace. Akar masalahnya…', o: ['Pasti di span terakhir, tempat error muncul', 'Di span pertama yang membuat data salah', 'Pasti di orkestrator yang mengatur semua', 'Tidak bisa dicari tanpa mengulang proses'], a: 1, e: 'Gejala ≠ akar.' },
     { q: 'C = p + 2.000t + 500f. S1: Rp50.000, 5 hari, 4%. Biaya efektif?', o: ['Rp56.500', 'Rp62.000', 'Rp68.000', 'Rp50.000'], a: 1, e: '50.000 + 10.000 + 2.000.' },
     { q: 'Demand 1.200; S1 500 @100rb, S2 400 @105rb, S3 600 @110rb. Total biaya minimum?', o: ['Rp120 juta', 'Rp125 juta', 'Rp132 juta', 'Rp126 juta'], a: 1, e: '50 + 42 + 33 juta.' },
     { q: 'Rute B: Rp25 jt, 5 hari, 5%; λ = 2 jt/hari, μ = 0,1 jt/%. Skornya?', o: ['Rp35,5 jt', 'Rp37 jt', 'Rp30 jt', 'Rp43,5 jt'], a: 0, e: '25 + 10 + 0,5.' },
@@ -294,9 +294,9 @@
     { q: 'Agen berhenti karena anggaran habis. Statusnya…', o: ['ANSWERED', 'BUDGET_EXHAUSTED', 'SUPPORTED', 'REFUTED'], a: 1, e: 'Bukan bukti cukup.' },
     { q: 'Klaim tidak ditemukan di dokumen mana pun (open-world). Status?', o: ['REFUTED', 'UNVERIFIED', 'SUPPORTED', 'CONFLICTING'], a: 1, e: 'Ketiadaan bukti ≠ bukti negasi.' },
     { q: 'P⁻ = 0,25, R = 0,09. Kalman gain?', o: ['0,265', '0,735', '0,5', '0,09'], a: 1, e: '0,25 / 0,34.' },
-    { q: 'Model menjawab pertanyaan tentang foto rak tanpa aksi fisik. Ini…', o: ['Embodied AI', 'Multimodal, bukan embodied', 'Robotika', 'Physical AI'], a: 1, e: 'Tanpa tubuh dan aksi fisik.' },
-    { q: 'Gudang dingin tinggal 1.000 kg. Prioritas penyimpanan?', o: ['Lot umur simpan terpendek', 'Lot paling awet; yang cepat rusak dikirim duluan', 'Lot termahal', 'Acak'], a: 1, e: 'Kirim yang cepat rusak lebih dulu.' },
-    { q: 'Ciri utama proyek agentic adaptif yang meyakinkan?', o: ['Dashboard cantik', 'Keputusan berubah secara terukur saat kondisi berubah', 'Memakai LLM terbesar', 'Banyak halaman'], a: 1, e: 'Adaptasi yang bisa diukur.' }
+    { q: 'Model menjawab pertanyaan tentang foto rak tanpa aksi fisik. Ini…', o: ['Embodied AI, karena melihat dunia nyata', 'Multimodal, tetapi bukan embodied', 'Robotika, karena memakai kamera', 'Physical AI, karena objeknya fisik'], a: 1, e: 'Tanpa tubuh dan aksi fisik.' },
+    { q: 'Gudang dingin tinggal 1.000 kg. Prioritas penyimpanan?', o: ['Lot paling cepat rusak, agar tetap dingin', 'Lot paling awet; yang cepat rusak dikirim dulu', 'Lot yang harganya paling mahal di gudang', 'Lot yang paling dulu datang ke gudang'], a: 1, e: 'Kirim yang cepat rusak lebih dulu.' },
+    { q: 'Ciri utama proyek agentic adaptif yang meyakinkan?', o: ['Dashboard cantik dengan banyak grafik berwarna', 'Keputusan berubah terukur saat kondisi berubah', 'Memakai LLM terbesar untuk semua keputusan', 'Punya banyak halaman, menu, dan fitur login'], a: 1, e: 'Adaptasi yang bisa diukur.' }
   ];
   var bossHP = 100, me = 5, dmg = 100 / 17;
   function paint() {

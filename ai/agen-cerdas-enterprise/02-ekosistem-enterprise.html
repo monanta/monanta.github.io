@@ -168,7 +168,7 @@ TGL=20261205</pre></div>
 </main>
 <footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif.</div></footer>
 
-<script src="assets/ace.js"></script>
+<script src="assets/ace.js?v=20261216"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -236,12 +236,12 @@ TGL=20261205</pre></div>
   });
 
   ACE.quiz($('quiz'), [
-    { q: 'Mengapa perusahaan dengan platform cloud yang sama belum tentu membentuk ekosistem homogen?', o: ['Karena tagihan cloud-nya berbeda', 'Karena keseragaman dinilai per lapisan; skema data, arti atribut, proses, dan kebijakannya bisa tetap berbeda', 'Karena cloud selalu heterogen', 'Sebenarnya pasti homogen'], a: 1, e: 'Cloud hanyalah lapisan infrastruktur.' },
-    { q: 'Apa itu common-mode failure dalam ekosistem homogen?', o: ['Kegagalan satu agen', 'Satu cacat pada standar bersama yang menjatuhkan semua anggota sekaligus', 'Kegagalan jaringan biasa', 'Agen yang gagal bernegosiasi'], a: 1, e: 'Keseragaman mempermudah koordinasi tetapi menyatukan titik rawan.' },
+    { q: 'Mengapa perusahaan dengan platform cloud yang sama belum tentu membentuk ekosistem homogen?', o: ['Karena tagihan cloud tiap perusahaan berbeda, sehingga biayanya tidak seragam', 'Karena keseragaman dinilai per lapisan; skema data, proses, dan aturannya bisa beda', 'Karena platform cloud selalu dianggap heterogen, siapa pun penyedianya', 'Sebenarnya pasti homogen, karena cloud adalah lapisan yang paling menentukan'], a: 1, e: 'Cloud hanyalah lapisan infrastruktur.' },
+    { q: 'Apa itu common-mode failure dalam ekosistem homogen?', o: ['Satu agen gagal, lalu tugasnya diambil alih agen cadangan di perusahaan lain', 'Satu cacat pada standar bersama yang menjatuhkan semua anggota sekaligus', 'Gangguan jaringan biasa yang hanya memutus satu perusahaan untuk sementara', 'Dua agen gagal mencapai kesepakatan harga dalam negosiasi berdua'], a: 1, e: 'Keseragaman mempermudah koordinasi tetapi menyatukan titik rawan.' },
     { q: 'Dengan 8 perusahaan, berapa penerjemah satu arah yang dibutuhkan bila memakai model kanonik?', o: ['56', '16', '8', '64'], a: 1, e: '2n = 16, dibanding n(n−1) = 56 untuk titik-ke-titik.' },
-    { q: 'Semantic interoperability berarti…', o: ['Server bisa saling ping', 'Sistem berbeda memahami informasi dengan makna bisnis yang konsisten', 'Semua memakai bahasa pemrograman sama', 'Data dienkripsi'], a: 1, e: 'Koneksi teknis hanya syarat awal.' },
+    { q: 'Semantic interoperability berarti…', o: ['Server di semua perusahaan bisa saling terhubung dan saling ping', 'Sistem yang berbeda memahami data dengan makna bisnis yang sama', 'Semua perusahaan memakai bahasa pemrograman dan database yang sama', 'Semua data yang dikirim antarperusahaan selalu dienkripsi lebih dulu'], a: 1, e: 'Koneksi teknis hanya syarat awal.' },
     { q: 'Harga USD 0,21 per pound, kurs Rp16.000. Harga per kg dalam rupiah sekitar…', o: ['Rp1.524', 'Rp3.360', 'Rp7.407', 'Rp16.000'], a: 2, e: '0,21 × 16.000 = Rp3.360 per lb; dibagi 0,4536 menjadi sekitar Rp7.407 per kg.' },
-    { q: 'Atribut <code>available_stock</code> (stok fisik) dan <code>inventory_available</code> (setelah reservasi) dianggap sama oleh agen. Akibatnya?', o: ['Tidak ada akibat', 'Agen menjanjikan stok yang sudah dipesan pelanggan lain', 'Agen menolak semua pesanan', 'Harga menjadi salah'], a: 1, e: 'Nama mirip, makna berbeda. Itulah kenapa validasi semantik diperlukan.' }
+    { q: 'Atribut <code>available_stock</code> (stok fisik) dan <code>inventory_available</code> (setelah reservasi) dianggap sama oleh agen. Akibatnya?', o: ['Tidak ada akibat, karena kedua atribut itu berisi angka stok yang sama', 'Agen menjanjikan stok yang sebenarnya sudah dipesan pelanggan lain', 'Agen menolak semua pesanan karena menganggap stok gudang selalu kosong', 'Harga barang jadi salah karena atribut stok ikut dipakai menghitung harga'], a: 1, e: 'Nama mirip, makna berbeda. Itulah kenapa validasi semantik diperlukan.' }
   ], { id: 'm3-quiz', title: 'Kuis Misi 2' });
 })();
 </script>

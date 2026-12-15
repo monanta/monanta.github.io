@@ -204,7 +204,7 @@
 </main>
 <footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam contoh bersifat fiktif.</div></footer>
 
-<script src="assets/ace.js"></script>
+<script src="assets/ace.js?v=20261216"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
@@ -576,12 +576,12 @@
     ]
   });
   ACE.quiz($('quiz'), [
-    { q: 'Kenapa tiap perusahaan punya agennya sendiri?', o: ['Supaya terlihat canggih', 'Karena data dan keputusan tiap perusahaan milik perusahaan itu sendiri', 'Karena satu agen tidak bisa memakai internet', 'Supaya biayanya lebih mahal'], a: 1, e: 'Agen bekerja atas nama perusahaannya dan hanya membagikan data seperlunya.' },
-    { q: 'Bagian gambar yang wajib ada supaya keputusan besar tidak diambil mesin sendirian adalah…', o: ['Pemantauan', 'Pengetahuan bersama', 'Manusia yang menyetujui', 'Jalur pesan'], a: 2, e: 'Titik persetujuan manusia (human-in-the-loop).' },
-    { q: 'Agen pabrik ingin tahu stok di gudang milik perusahaan lain. Cara yang benar?', o: ['Masuk langsung ke database gudang itu', 'Menebak saja', 'Menyalin semua data gudang', 'Bertanya ke agen gudang lewat jalur pesan antar-agen'], a: 3, e: 'Data dibaca lewat agen pemiliknya, bukan masuk langsung ke sistem orang lain.' },
-    { q: 'Kasir, gudang, dan pabrik semuanya milik satu perusahaan. Sistem agennya termasuk…', o: ['Sistem multi-agen dalam satu perusahaan', 'Ekosistem multi-perusahaan', 'Pasar energi', 'Tidak bisa ditentukan'], a: 0, e: 'Multi-perusahaan berarti melibatkan beberapa organisasi yang berbeda pemilik.' },
-    { q: 'Fungsi pengatur bersama (orkestrator) adalah…', o: ['Menggantikan semua agen', 'Menyusun rencana bersama dan mengecek aturan', 'Menyimpan semua data perusahaan', 'Membuat tampilan aplikasi'], a: 1, e: 'Ia mengatur, bukan mengambil alih data atau pekerjaan agen lain.' },
-    { q: 'Kenapa semua langkah agen perlu dicatat?', o: ['Supaya server penuh', 'Supaya agen otomatis lebih pintar', 'Supaya kalau ada masalah, penyebabnya bisa ditelusuri', 'Tidak perlu dicatat'], a: 2, e: 'Itulah gunanya pemantauan (observability) dan audit.' }
+    { q: 'Kenapa tiap perusahaan punya agennya sendiri?', o: ['Supaya sistemnya terlihat canggih saat dipresentasikan', 'Karena data dan keputusan tiap perusahaan milik sendiri', 'Karena satu agen tidak bisa terhubung ke internet sendiri', 'Supaya setiap perusahaan memakai model AI yang sama'], a: 1, e: 'Agen bekerja atas nama perusahaannya dan hanya membagikan data seperlunya.' },
+    { q: 'Bagian gambar yang wajib ada supaya keputusan besar tidak diambil mesin sendirian adalah…', o: ['Pemantauan (CCTV)', 'Pengetahuan bersama', 'Manusia yang menyetujui', 'Jalur pesan antar-agen'], a: 2, e: 'Titik persetujuan manusia (human-in-the-loop).' },
+    { q: 'Agen pabrik ingin tahu stok di gudang milik perusahaan lain. Cara yang benar?', o: ['Masuk langsung ke database gudang itu memakai akun admin', 'Menyalin semua data gudang ke server pabrik setiap malam', 'Menebak dari data penjualan pabrik sendiri bulan lalu', 'Bertanya ke agen gudang lewat jalur pesan antar-agen'], a: 3, e: 'Data dibaca lewat agen pemiliknya, bukan masuk langsung ke sistem orang lain.' },
+    { q: 'Kasir, gudang, dan pabrik semuanya milik satu perusahaan. Sistem agennya termasuk…', o: ['Sistem multi-agen dalam satu perusahaan', 'Ekosistem multi-perusahaan yang heterogen', 'Pasar energi antar-perusahaan', 'Belum bisa ditentukan dari informasi ini'], a: 0, e: 'Multi-perusahaan berarti melibatkan beberapa organisasi yang berbeda pemilik.' },
+    { q: 'Fungsi pengatur bersama (orkestrator) adalah…', o: ['Menggantikan semua agen dengan satu agen pusat', 'Menyusun rencana bersama dan mengecek aturan', 'Menyimpan semua data milik perusahaan anggota', 'Membuat tampilan aplikasi untuk para pengguna'], a: 1, e: 'Ia mengatur, bukan mengambil alih data atau pekerjaan agen lain.' },
+    { q: 'Kenapa semua langkah agen perlu dicatat?', o: ['Supaya server penuh dan terlihat sibuk', 'Supaya agen otomatis jadi lebih pintar dari catatannya', 'Supaya kalau ada masalah, penyebabnya bisa dilacak', 'Supaya perusahaan lain bisa membaca semua data kita'], a: 2, e: 'Itulah gunanya pemantauan (observability) dan audit.' }
   ], { id: 'arsi-quiz', title: 'Kuis arsitektur', xp: 8, doneXp: 25 });
 })();
 </script>

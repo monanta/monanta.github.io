@@ -225,7 +225,7 @@
 </main>
 <footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan, dokumen, dan angka dalam simulasi bersifat fiktif.</div></footer>
 
-<script src="assets/ace.js"></script>
+<script src="assets/ace.js?v=20261216"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -369,11 +369,11 @@
 
   ACE.quiz($('quiz'), [
     { q: 'e_q = (1,2) dan e₁ = (2,1). Kemiripan kosinusnya?', o: ['0,5', '0,8', '0,99', '1'], a: 1, e: '(1·2 + 2·1) / (√5 · √5) = 4/5 = 0,8.' },
-    { q: 'Mengapa RRF dipakai untuk menggabungkan BM25 dan dense retrieval?', o: ['Karena lebih cepat', 'Karena memakai posisi peringkat, sehingga skor dengan skala berbeda tidak perlu disetarakan', 'Karena selalu lebih akurat', 'Karena menghapus dokumen duplikat'], a: 1, e: 'Skor BM25 dan kosinus punya skala berbeda; peringkat tidak.' },
+    { q: 'Mengapa RRF dipakai untuk menggabungkan BM25 dan dense retrieval?', o: ['Karena RRF lebih cepat dihitung daripada menjumlahkan skor mentahnya', 'Karena memakai urutan peringkat, jadi skala skor yang berbeda tak perlu disamakan', 'Karena RRF menjamin hasil gabungan selalu lebih akurat dari keduanya', 'Karena RRF otomatis menghapus dokumen duplikat dari kedua daftar'], a: 1, e: 'Skor BM25 dan kosinus punya skala berbeda; peringkat tidak.' },
     { q: 'Agen berhenti karena anggaran habis. Status yang jujur?', o: ['ANSWERED', 'BUDGET_EXHAUSTED', 'SUPPORTED', 'REFUTED'], a: 1, e: 'Berhenti karena sumber daya ≠ bukti cukup.' },
-    { q: 'Dalam open-world assumption, fakta yang tidak ada di KG…', o: ['Dianggap salah', 'Tidak membuktikan negasinya; statusnya belum terverifikasi', 'Dianggap benar', 'Dihapus dari KG'], a: 1, e: 'KG ⊭ φ tidak berarti KG ⊨ ¬φ.' },
+    { q: 'Dalam open-world assumption, fakta yang tidak ada di KG…', o: ['Dianggap salah, karena semua fakta yang benar pasti ada di KG', 'Belum tentu salah; statusnya masih belum terverifikasi', 'Dianggap benar sampai ada fakta lain yang membantahnya', 'Dihapus dari KG agar tidak membingungkan agen lain'], a: 1, e: 'KG ⊭ φ tidak berarti KG ⊨ ¬φ.' },
     { q: 'Precision@5 bila 4 dari 5 dokumen teratas relevan?', o: ['0,4', '0,8', '0,625', '1,25'], a: 1, e: '4/5 = 0,8.' },
-    { q: 'Mengapa logic-regularized loss tidak cukup untuk aturan yang tidak boleh dilanggar?', o: ['Karena terlalu lambat', 'Karena penalti lunak hanya mendorong, tidak menjamin; aturan keras perlu mekanisme yang menolak solusi invalid', 'Karena tidak bisa dihitung', 'Karena λ harus nol'], a: 1, e: 'Soft regularization ≠ hard assurance.' },
+    { q: 'Mengapa logic-regularized loss tidak cukup untuk aturan yang tidak boleh dilanggar?', o: ['Karena loss itu terlalu lambat dihitung saat model sedang dilatih', 'Karena penalti hanya mendorong, tidak menjamin; aturan keras perlu penolak', 'Karena nilai λ harus nol agar model tetap bisa belajar dengan baik', 'Karena aturan logika sama sekali tidak bisa diubah menjadi angka'], a: 1, e: 'Soft regularization ≠ hard assurance.' },
     { q: 'Constraint x ≥ 90, y ≥ 20, x + y ≤ 100. Hasil solver?', o: ['(90, 10)', '(90, 20)', 'UNSAT', '(80, 20)'], a: 2, e: 'Jumlah minimum 110 > 100.' }
   ], { id: 'm6-quiz', title: 'Kuis Misi 5' });
 })();

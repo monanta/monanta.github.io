@@ -175,7 +175,7 @@
 </main>
 <footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif.</div></footer>
 
-<script src="assets/ace.js"></script>
+<script src="assets/ace.js?v=20261216"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -313,12 +313,12 @@
   bpPaint();
 
   ACE.quiz($('quiz'), [
-    { q: 'Apa yang membedakan simulasi sistem agentic adaptif dari dashboard perusahaan biasa?', o: ['Tampilannya lebih menarik', 'Ada keputusan yang berubah secara terukur ketika lingkungan berubah', 'Memakai LLM', 'Datanya lebih banyak'], a: 1, e: 'Dashboard hanya menampilkan; sistem adaptif memutuskan ulang.' },
-    { q: 'Global Control Center sebaiknya mengakses data perusahaan…', o: ['Langsung ke semua database', 'Hanya lewat informasi yang dibagikan melalui API sesuai izin', 'Lewat salinan harian semua tabel', 'Tidak perlu data'], a: 1, e: 'Kedaulatan data tiap perusahaan tetap terjaga.' },
-    { q: 'Gudang dingin tinggal 1.000 kg. Lot mana yang sebaiknya disimpan?', o: ['Lot dengan umur simpan terpendek', 'Lot dengan umur simpan terpanjang yang belum terkirim, sementara lot paling cepat rusak dikirim lebih dulu', 'Lot termahal', 'Acak'], a: 1, e: 'Prioritaskan pengiriman untuk umur simpan terpendek.' },
-    { q: 'Sistem dengan trigger, planner, executor, validator, dan titik persetujuan manusia berada di level…', o: ['Lv 2 RAG', 'Lv 3 agen tunggal', 'Lv 5 alur kerja otonom', 'Lv 1 chatbot'], a: 2, e: 'Ciri khas autonomous workflow.' },
+    { q: 'Apa yang membedakan simulasi sistem agentic adaptif dari dashboard perusahaan biasa?', o: ['Tampilannya lebih menarik dan grafiknya lebih banyak', 'Keputusannya berubah secara terukur saat kondisi berubah', 'Memakai LLM untuk menjawab semua pertanyaan pengguna', 'Datanya lebih banyak dan diperbarui setiap hari'], a: 1, e: 'Dashboard hanya menampilkan; sistem adaptif memutuskan ulang.' },
+    { q: 'Global Control Center sebaiknya mengakses data perusahaan…', o: ['Langsung ke semua database perusahaan dengan akun admin', 'Hanya lewat data yang dibagikan melalui API sesuai izin', 'Lewat salinan harian semua tabel dari tiap perusahaan', 'Tidak perlu data, cukup memakai hasil rapat mingguan'], a: 1, e: 'Kedaulatan data tiap perusahaan tetap terjaga.' },
+    { q: 'Gudang dingin tinggal 1.000 kg. Lot mana yang sebaiknya disimpan?', o: ['Lot dengan umur simpan terpendek, karena paling butuh suhu dingin', 'Lot paling awet yang belum terkirim; yang cepat rusak dikirim duluan', 'Lot dengan harga termahal, karena kerugiannya paling besar bila rusak', 'Lot yang paling dulu datang, sesuai urutan masuk ke gudang'], a: 1, e: 'Prioritaskan pengiriman untuk umur simpan terpendek.' },
+    { q: 'Sistem dengan trigger, planner, executor, validator, dan titik persetujuan manusia berada di level…', o: ['Lv 2 RAG dengan dokumen', 'Lv 3 agen tunggal ber-tool', 'Lv 5 alur kerja otonom', 'Lv 1 chatbot tanya-jawab'], a: 2, e: 'Ciri khas autonomous workflow.' },
     { q: 'Food loss rate bila 225 kg dari 4.500 kg terbuang?', o: ['2,25%', '5%', '0,5%', '20%'], a: 1, e: '225 / 4.500 = 5%.' },
-    { q: 'Agar ekosistem layak disebut heterogen dalam proyek, minimal…', o: ['Satu perbedaan apa saja', 'Perbedaan di minimal dua dimensi, misalnya model data dan platform cloud', 'Semua perusahaan memakai cloud berbeda', 'Tidak ada syarat'], a: 1, e: 'Heterogenitas perlu nyata di lebih dari satu lapisan.' }
+    { q: 'Agar ekosistem layak disebut heterogen dalam proyek, minimal…', o: ['Cukup satu perbedaan apa saja di antara perusahaan', 'Beda di minimal dua dimensi, misalnya model data dan cloud', 'Semua perusahaan wajib memakai penyedia cloud berbeda', 'Tidak ada syarat, semua ekosistem otomatis heterogen'], a: 1, e: 'Heterogenitas perlu nyata di lebih dari satu lapisan.' }
   ], { id: 'm8-quiz', title: 'Kuis Misi 7' });
 })();
 </script>

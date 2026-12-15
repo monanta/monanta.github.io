@@ -140,17 +140,25 @@
 
   /* ---------- Kuis ---------- */
   function esc(s) { return String(s); }
+  /* Fisher–Yates: urutan acak yang adil */
+  function shuffled(n) {
+    var a = []; for (var k = 0; k < n; k++) a.push(k);
+    for (var j = n - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = a[j]; a[j] = a[r]; a[r] = t; }
+    return a;
+  }
   function quiz(el, items, opt) {
     opt = opt || {}; var id = opt.id || el.getAttribute('data-quiz') || 'quiz', xpEach = opt.xp || 10;
     el.classList.add('quiz'); el.setAttribute('data-quiz', id);
-    var i = 0, score = 0, answered = false, order = items.map(function (_, k) { return k; });
-    if (opt.shuffle) order.sort(function () { return Math.random() - .5; });
+    var i = 0, score = 0, answered = false, order;
+    function reorder() { order = opt.shuffle === false ? items.map(function (_, k) { return k; }) : shuffled(items.length); }
+    reorder();
     function render() {
       if (i >= order.length) return end();
       var it = items[order[i]]; answered = false;
+      /* pilihan jawaban diacak tiap kali soal tampil; data-k tetap indeks asli */
       el.innerHTML = '<div class="qh"><strong>' + (opt.title || 'Kuis cepat') + '</strong><span class="cnt">' + (i + 1) + ' / ' + order.length + '</span></div>' +
         '<div class="qb"><div class="qt">' + esc(it.q) + '</div><div class="opts">' +
-        it.o.map(function (o, k) { return '<button class="opt" data-k="' + k + '"><span class="k">' + 'ABCDE'[k] + '</span><span>' + o + '</span></button>'; }).join('') +
+        shuffled(it.o.length).map(function (k, p) { return '<button class="opt" data-k="' + k + '"><span class="k">' + 'ABCDE'[p] + '</span><span>' + it.o[k] + '</span></button>'; }).join('') +
         '</div><div class="fb"></div></div><div class="qf"><div class="meter"><b style="width:' + (i / order.length * 100) + '%"></b></div>' +
         '<button class="btn" disabled>Berikutnya</button></div>';
       var nx = el.querySelector('.qf .btn');
@@ -175,7 +183,7 @@
       el.innerHTML = '<div class="qend"><div class="eyebrow">Hasil</div><div class="score">' + score + '/' + order.length + '</div>' +
         '<p class="muted">' + (pct >= 80 ? 'Mantap. Konsepnya sudah nempel.' : pct >= 50 ? 'Lumayan. Baca ulang bagian yang meleset, lalu coba lagi.' : 'Belum apa-apa. Ulangi setelah membaca sekali lagi — XP soal yang sudah benar tetap tersimpan.') +
         '</p><button class="btn ghost">Ulangi kuis</button></div>';
-      el.querySelector('button').onclick = function () { i = 0; score = 0; render(); };
+      el.querySelector('button').onclick = function () { i = 0; score = 0; reorder(); render(); };
       award(id + ':done', opt.doneXp || 20, 'Kuis selesai');
       if (opt.onEnd) opt.onEnd(score, order.length);
     }
@@ -198,7 +206,9 @@
   /* ---------- Game klasifikasi ---------- */
   function classify(el, cfg) {
     var right = 0, n = 0;
-    el.innerHTML = cfg.items.map(function (it, k) {
+    /* urutan soal diacak supaya jawabannya tidak berurutan */
+    el.innerHTML = shuffled(cfg.items.length).map(function (k) {
+      var it = cfg.items[k];
       return '<div class="scn" data-k="' + k + '"><div class="q">' + it.q + '</div><div class="choice">' +
         cfg.options.map(function (o, j) { return '<button class="chip" data-j="' + j + '">' + o + '</button>'; }).join('') +
         '</div><div class="why">' + (it.why || '') + '</div></div>';
