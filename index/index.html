@@ -128,6 +128,9 @@
       box-shadow: 0 0 0 4px var(--bg), 0 8px 30px rgba(255,180,80,.6); color: #7a2b10; font-size: 32px;
       animation: pulse 1.8s var(--ease) infinite;
     }
+    .medal.love { background: none; box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px #1e3961, 0 8px 30px rgba(255,107,154,.6); }
+    .medal.love img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+    .synergy .mi { width: 1.6em; height: 1.6em; }
     @keyframes pulse { 50% { transform: scale(1.08); } }
     .names { font: 700 clamp(30px, 8.6vw, 38px)/1.1 Cinzel, serif; margin: 16px 0 8px; }
     .names span { color: var(--gold); }
@@ -515,7 +518,7 @@
       <div>
         <div class="duo">
           <div class="portrait a"><img alt="Avatar Andine" src="avatar-andine.webp"></div>
-          <div class="medal"><iconify-icon icon="game-icons:heart-tower"></iconify-icon></div>
+          <div class="medal love"><img src="assets/mlbb/love_waves.webp" alt="" width="100" height="100"></div>
           <div class="portrait m"><img alt="Avatar Monanta" src="avatar-monanta.webp"></div>
         </div>
         <div class="names">Andine <span>&amp;</span> Monanta</div>
@@ -835,7 +838,7 @@
       save();
       announce(STREAK[doneCount() - 1] || 'Misi Selesai', q.badge + ' · +' + q.xp + ' XP', q.badgeIcon);
       const after = levelOf(state.xp);
-      if (after > before) setTimeout(() => toast('Level up!', 'Lv ' + (after + 1) + ' · ' + LEVELS[after].name, 'game-icons:podium'), 700);
+      if (after > before) setTimeout(() => toast('Level up!', 'Lv ' + (after + 1) + ' · ' + LEVELS[after].name, 'mlbb:heart_generosity.webp'), 700);
       if (id !== 'final' && finalOpen() && !state.done.final && sideDone() === 3) setTimeout(() => toast('Misi terbuka', 'Final Boss: Doa Restu', 'mlbb:lord.webp'), 1400);
       else {
         const nx = QUESTS.slice(QUESTS.indexOf(q) + 1).concat(QUESTS).find((x) => !state.done[x.id] && (x.id !== 'final' || finalOpen()));
@@ -935,7 +938,7 @@
           <p class="stage-lead">Ketuk gambar kecil di bawah kartu untuk mengganti skin.</p>
           <div class="heroes">
             ${hero('a', 'Mempelai Wanita', 'mlbb:role_support.webp', 'Andine', 'Andine Wahyu Agustin', 'Putri dari <b>Bapak Setyo Wahyudi</b> &amp; <b>Ibu Nuryanti</b>', 'Kabupaten Jember')}
-            <div class="synergy"><iconify-icon icon="game-icons:crossed-swords"></iconify-icon>Saling melengkapi</div>
+            <div class="synergy">${ic('mlbb:love_waves.webp')}Saling melengkapi</div>
             ${hero('m', 'Mempelai Pria', 'mlbb:role_tank.webp', 'Monanta', 'Monanta Alfiareza', 'Putra dari <b>Bapak Karman</b> &amp; <b>Ibu Sri Endang Lestari</b>', 'Kabupaten Wonogiri')}
           </div>
           ${claimBtn('hero', 'Kenalan selesai · +100 XP')}`;
@@ -1128,7 +1131,7 @@
           <p style="margin:0 0 10px"><b>Andine Wahyu Agustin</b><br><span style="color:var(--muted)">Putri dari Bapak Setyo Wahyudi &amp; Ibu Nuryanti · Jember</span></p>
           <p style="margin:0"><b>Monanta Alfiareza</b><br><span style="color:var(--muted)">Putra dari Bapak Karman &amp; Ibu Sri Endang Lestari · Wonogiri</span></p>
         </div>
-        <p class="credits">Ikon item, role, Lord &amp; MVP: Mobile Legends: Bang Bang © Moonton · Ikon lain: game-icons.net (CC BY 3.0) &amp; Lucide via Iconify · Efek: canvas-confetti, tsParticles.</p>`;
+        <p class="credits">Ikon item, role, Lord, MVP &amp; hati: Mobile Legends: Bang Bang © Moonton · Ikon lain: game-icons.net (CC BY 3.0) &amp; Lucide via Iconify · Efek: canvas-confetti, tsParticles.</p>`;
       tickAll();
       openSheet($('#info'));
     }
