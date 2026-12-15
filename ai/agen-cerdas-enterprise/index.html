@@ -60,7 +60,7 @@
 <section class="blk">
   <div class="wrap">
     <p class="eyebrow">Peta misi</p>
-    <h2>Tujuh misi dan satu boss</h2>
+    <h2>Tujuh misi, satu panduan, dan satu boss</h2>
     <p class="muted narrow">Urutannya bertingkat, tetapi setiap misi berdiri sendiri. Setiap misi punya lab interaktif yang memberi XP, kuis, dan satu lencana.</p>
     <div class="map" id="map" style="margin-top:16px"></div>
   </div>
@@ -113,6 +113,7 @@
     m6: 'RAG, fusi retriever, agentic retrieval, knowledge graph, logika, CSP.',
     m7: 'Kinematika lengan, Kalman filter, A*, differential drive, keselamatan.',
     m8: 'Tangga kematangan, simulator ekosistem tomat, cetak biru proyek.',
+    arsi: 'Penjelasan bahasa sehari-hari dan gambar: perumpamaan kantor, enam lapis, 10 studi kasus dengan alur yang bisa diputar.',
     boss: '24 soal campuran, flashcard, kisi-kisi ujian akhir, dan simulasi ujian bergaya kasus.'
   };
   $('pLv').textContent = L.n; $('pTitle').textContent = L.title; $('pBar').style.width = L.pct + '%';
@@ -123,7 +124,7 @@
     var req = S.req[m.id] || [], got = req.filter(function (r) { return S.got[r]; }).length, isDone = !!S.done[m.id];
     if (isDone) done++; else if (!first) first = m;
     var st = isDone ? '✓ Selesai · lencana ' + m.bname : req.length ? got + ' dari ' + req.length + ' tantangan' : 'Belum dimulai';
-    return '<a class="mcard' + (isDone ? ' done' : '') + (m.id === 'boss' ? ' boss' : '') + '" href="' + m.file + '"><span class="n">' + (m.id === 'boss' ? 'BOSS' : 'MISI ' + (k + 1)) + '</span><div class="bd">' + m.badge + '</div><h3>' + m.title + '</h3><p>' + DESC[m.id] + '</p>' +
+    return '<a class="mcard' + (isDone ? ' done' : '') + (m.id === 'boss' ? ' boss' : '') + '" href="' + m.file + '"><span class="n">' + (m.id === 'boss' ? 'BOSS' : m.id === 'arsi' ? 'PANDUAN' : 'MISI ' + (k + 1)) + '</span><div class="bd">' + m.badge + '</div><h3>' + m.title + '</h3><p>' + DESC[m.id] + '</p>' +
       '<div class="meter"><b style="width:' + (isDone ? 100 : req.length ? got / req.length * 100 : 0) + '%"></b></div><div class="st">' + st + '</div></a>';
   }).join('');
   $('pDone').textContent = done + '/' + ACE.MODS.length;

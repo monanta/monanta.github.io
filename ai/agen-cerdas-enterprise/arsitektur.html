@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsitektur Multi-Perusahaan · Agen Cerdas Enterprise</title>
+<meta name="description" content="Penjelasan arsitektur sistem agentic multi-perusahaan dengan bahasa sehari-hari dan gambar: analogi kawasan perkantoran, enam lapis arsitektur, dan sepuluh studi kasus dengan alur yang bisa diputar langkah demi langkah.">
+<link rel="stylesheet" href="assets/ace.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+<style>
+  svg .w { fill: #fff; }
+  svg .dk { fill: #1b2440; }
+  .pic { max-width: 560px; margin: 14px auto 0; }
+  .pic svg { width: 100%; height: auto; display: block; }
+  .tw table td:first-child { white-space: nowrap; }
+  .lapis { display: grid; gap: 10px; margin-top: 14px; }
+  .lapis > div { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; }
+  .lapis .no { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.35rem; color: #fff; }
+  .lapis h4 { margin: 0 0 2px; font-size: .98rem; }
+  .lapis p { margin: 0; font-size: .9rem; }
+  .lapis .ist { font-size: .78rem; color: var(--ink-3); margin-top: 4px; }
+  .cs-head { margin: 14px 0 6px; }
+  .cs-head h3 { margin: 0 0 4px; }
+  .lvl { display: inline-block; font-size: .72rem; font-weight: 800; padding: 3px 10px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
+  .lvl.m { background: var(--amber-2); color: var(--amber); }
+  .lvl.t { background: var(--red-2); color: var(--red); }
+  .lvl.st { background: var(--red); color: #fff; }
+  .masalah { background: var(--bg-3); border-radius: var(--r-sm); padding: 10px 14px; font-size: .92rem; margin: 8px 0 12px; }
+  #dg { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; }
+  #dg svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+  @media (max-width: 520px) { #dg { padding: 4px; } }
+  .player { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 6px; }
+  .player .cnt { font: 800 .85rem var(--mono); color: var(--ink-3); }
+  .stepbox { background: #0f1726; color: #e8f0ff; border-radius: var(--r-sm); padding: 12px 14px; font-size: .95rem; min-height: 3.2em; }
+  .stepbox b { color: #ffd43b; }
+  .flowline { stroke-dasharray: 9 6; animation: run 0.9s linear infinite; }
+  @keyframes run { to { stroke-dashoffset: -30; } }
+  @media (prefers-reduced-motion: reduce) { .flowline { animation: none; } }
+  .formula { white-space: normal; font-family: inherit; font-size: .95rem; padding: 4px 14px; }
+  .formula .katex-display { margin: .5em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  .arti { font-size: .9rem; margin: -4px 0 12px; padding: 8px 12px; border-left: 3px solid var(--pri); background: var(--bg-2); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+  @media (max-width: 520px) { .formula { font-size: .82rem; padding: 2px 8px; } }
+  .siap { background: var(--green-2); border-left: 3px solid var(--green); border-radius: 0 var(--r-sm) var(--r-sm) 0; padding: 12px 14px; font-size: .92rem; }
+  .langkah { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 8px; }
+  .langkah li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; font-size: .93rem; }
+  .langkah li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--pri); color: #fff; font-weight: 800; }
+</style>
+</head>
+<body data-mod="arsi">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Panduan · Arsitektur multi-perusahaan</span>
+  <h1>Arsitektur multi-perusahaan, dijelaskan dengan bahasa sehari-hari.</h1>
+  <p class="lede">"Arsitektur" di sini artinya <b>gambar besar</b>: siapa saja yang terlibat, siapa bicara dengan siapa, dan siapa yang memutuskan. Halaman ini menjelaskannya dengan perumpamaan, gambar, dan sepuluh contoh kasus yang alurnya bisa kamu putar langkah demi langkah.</p>
+  <div class="brief">
+    <div class="who">Yang akan kamu kuasai</div>
+    <p>Setelah halaman ini, kamu bisa menggambar arsitektur sistem agen yang melibatkan beberapa perusahaan dan menjelaskannya dengan kalimatmu sendiri.</p>
+    <ul class="objectives">
+      <li data-obj="arsi-kasus">Putar alur sampai selesai di tiga studi kasus</li>
+      <li data-obj="arsi-lapis">Tebak lapisan dari contoh kejadian</li>
+      <li data-obj="arsi-istilah">Cocokkan perumpamaan dengan istilah teknisnya</li>
+      <li data-obj="arsi-quiz:done">Selesaikan kuis singkat</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Perumpamaan</p>
+    <h2>Bayangkan sebuah kawasan perkantoran</h2>
+    <p class="muted narrow">Ada beberapa kantor milik perusahaan yang berbeda. Tiap kantor punya <b>pegawai digital</b> (agen) dan <b>lemari datanya sendiri</b>. Mereka tidak saling masuk ke kantor orang lain. Kalau perlu sesuatu, mereka <b>mengirim surat lewat kurir resmi</b>. Ada <b>ketua panitia</b> yang menyusun rencana bersama, ada <b>pimpinan</b> yang tanda tangan untuk urusan besar, ada <b>perpustakaan bersama</b>, dan ada <b>CCTV</b> yang mencatat semuanya.</p>
+    <figure class="fig pic"><svg viewBox="0 0 400 470" role="img" aria-label="Gambar perumpamaan kawasan perkantoran: pimpinan, ketua panitia, kurir, empat kantor, perpustakaan, dan CCTV">
+      <g font-family="Inter,system-ui,sans-serif" text-anchor="middle">
+        <rect x="8" y="6" width="384" height="56" rx="12" fill="#b7791f"/>
+        <text x="40" y="44" font-size="26">👩‍💼</text>
+        <text class="w" x="215" y="29" font-size="13" font-weight="800">Pimpinan tiap kantor</text>
+        <text class="w" x="215" y="47" font-size="11.5">tanda tangan untuk keputusan besar</text>
+        <rect x="8" y="74" width="384" height="56" rx="12" fill="#6741d9"/>
+        <text x="40" y="112" font-size="26">📋</text>
+        <text class="w" x="215" y="97" font-size="13" font-weight="800">Ketua panitia bersama</text>
+        <text class="w" x="215" y="115" font-size="11.5">menyusun rencana untuk semua kantor</text>
+        <rect x="8" y="144" width="384" height="40" rx="10" fill="#0c8a7d"/>
+        <rect x="8" y="162" width="384" height="3" fill="rgba(255,255,255,.55)"/>
+        <text class="w" x="200" y="158" font-size="12" font-weight="800">Jalan kurir resmi antar-kantor</text>
+        <text font-size="18" y="180" x="20">📨<animateTransform attributeName="transform" type="translate" values="0 0; 340 0; 0 0" dur="7s" repeatCount="indefinite"/></text>
+        <g id="kantor"></g>
+        <rect x="8" y="368" width="186" height="92" rx="12" fill="#3b5bdb"/>
+        <text x="101" y="402" font-size="26">📚</text>
+        <text class="w" x="101" y="426" font-size="12.5" font-weight="800">Perpustakaan bersama</text>
+        <text class="w" x="101" y="444" font-size="10.5">kontrak, SOP, peta data</text>
+        <rect x="206" y="368" width="186" height="92" rx="12" fill="#5c6b84"/>
+        <text x="299" y="402" font-size="26">📹</text>
+        <text class="w" x="299" y="426" font-size="12.5" font-weight="800">CCTV + buku catatan</text>
+        <text class="w" x="299" y="444" font-size="10.5">semua kegiatan terekam</text>
+      </g></svg>
+      <figcaption>Tiap kantor = satu perusahaan. Robot di dalamnya = agen perusahaan itu. Surat hanya lewat kurir, bukan masuk ke kantor orang lain.</figcaption></figure>
+    <div class="tw" style="margin-top:14px"><table>
+      <tr><th>Di perumpamaan</th><th>Istilah teknis</th><th>Artinya</th></tr>
+      <tr><td>🏢 Kantor</td><td>Perusahaan (enterprise)</td><td>Satu organisasi dengan data dan aturannya sendiri</td></tr>
+      <tr><td>🤖 Pegawai digital</td><td>Agen AI</td><td>Program yang bekerja dan memutuskan atas nama perusahaannya</td></tr>
+      <tr><td>🗄️ Lemari kantor</td><td>Sistem perusahaan (ERP, POS, database) lewat API/MCP</td><td>Agen hanya membuka lemari kantornya sendiri</td></tr>
+      <tr><td>📨 Kurir resmi</td><td>A2A (komunikasi antar-agen)</td><td>Pesan dengan format tetap, pengirimnya jelas, isinya terkunci</td></tr>
+      <tr><td>📋 Ketua panitia</td><td>Orkestrator + policy engine</td><td>Menyusun rencana bersama dan mengecek aturan</td></tr>
+      <tr><td>👩‍💼 Pimpinan</td><td>Human-in-the-loop</td><td>Manusia menyetujui keputusan besar sebelum dijalankan</td></tr>
+      <tr><td>📚 Perpustakaan</td><td>RAG + knowledge graph</td><td>Tempat agen mencari dokumen dan hubungan data sebelum menjawab</td></tr>
+      <tr><td>📹 CCTV</td><td>Observability + audit</td><td>Semua langkah dicatat supaya masalah bisa ditelusuri</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Enam lapis</p>
+    <h2>Dari atas ke bawah, arsitekturnya selalu punya enam lapis</h2>
+    <p class="muted narrow">Apa pun studi kasusnya, gambarnya disusun dengan enam lapis yang sama. Yang berubah hanya isi lapis keempat: perusahaan siapa saja, agennya apa, dan model AI-nya apa.</p>
+    <div class="lapis">
+      <div><span class="no" style="background:#b7791f">👤</span><div><h4>1. Manusia yang menyetujui</h4><p>Orang yang tanda tangan. Keputusan besar, mahal, atau menyangkut nasib orang harus disetujui manusia dulu.</p><div class="ist">Istilah: human-in-the-loop, human-on-the-loop</div></div></div>
+      <div><span class="no" style="background:#6741d9">🧠</span><div><h4>2. Pengatur bersama</h4><p>Seperti ketua panitia. Menyusun rencana untuk semua perusahaan dan mengecek apakah tindakan agen melanggar aturan.</p><div class="ist">Istilah: orkestrator, policy engine</div></div></div>
+      <div><span class="no" style="background:#0c8a7d">📨</span><div><h4>3. Jalur pesan antar-agen</h4><p>Seperti kurir resmi. Agen dari perusahaan berbeda saling mengirim pesan dengan format yang disepakati dan identitas yang jelas.</p><div class="ist">Istilah: A2A, identitas agen, enkripsi</div></div></div>
+      <div><span class="no" style="background:#2f8a3e">🏢</span><div><h4>4. Perusahaan dan agennya</h4><p>Tiap perusahaan punya agen sendiri. Agen memakai "otak" berupa model AI dan membuka sistem perusahaannya sendiri lewat API.</p><div class="ist">Istilah: agen, model AI, API/MCP, ERP/POS</div></div></div>
+      <div><span class="no" style="background:#3b5bdb">📚</span><div><h4>5. Pengetahuan bersama</h4><p>Seperti perpustakaan. Kontrak, SOP, dan peta hubungan data yang bisa dibaca agen supaya jawabannya berdasar bukti.</p><div class="ist">Istilah: RAG, knowledge graph</div></div></div>
+      <div><span class="no" style="background:#5c6b84">👁</span><div><h4>6. Pemantauan</h4><p>Seperti CCTV dan buku catatan. Setiap langkah agen direkam supaya kalau ada masalah, penyebabnya bisa dicari.</p><div class="ist">Istilah: observability (trace, metrik, log), audit</div></div></div>
+    </div>
+    <h3 style="margin-top:26px">Satu agen itu isinya apa?</h3>
+    <p class="muted narrow">Satu agen seperti satu pegawai: punya otak, tangan, ingatan, dan rem.</p>
+    <figure class="fig pic"><svg viewBox="0 0 400 300" role="img" aria-label="Isi satu agen: otak model AI, tangan tool, ingatan data, rem aturan">
+      <g font-family="Inter,system-ui,sans-serif" text-anchor="middle" stroke-linecap="round">
+        <line x1="200" y1="150" x2="100" y2="58" stroke="#8a94a6" stroke-width="2.5"/><line x1="200" y1="150" x2="300" y2="58" stroke="#8a94a6" stroke-width="2.5"/>
+        <line x1="200" y1="150" x2="100" y2="242" stroke="#8a94a6" stroke-width="2.5"/><line x1="200" y1="150" x2="300" y2="242" stroke="#8a94a6" stroke-width="2.5"/>
+        <rect x="8" y="14" width="184" height="88" rx="12" fill="#6741d9"/><text x="100" y="44" font-size="22">🧠</text><text class="w" x="100" y="68" font-size="12.5" font-weight="800">Otak = model AI</text><text class="w" x="100" y="86" font-size="10.5">menebak, memilih, berbahasa</text>
+        <rect x="208" y="14" width="184" height="88" rx="12" fill="#1c7ed6"/><text x="300" y="44" font-size="22">🛠️</text><text class="w" x="300" y="68" font-size="12.5" font-weight="800">Tangan = tool / API</text><text class="w" x="300" y="86" font-size="10.5">cek stok, buat pesanan</text>
+        <rect x="8" y="198" width="184" height="88" rx="12" fill="#2f8a3e"/><text x="100" y="228" font-size="22">🗄️</text><text class="w" x="100" y="252" font-size="12.5" font-weight="800">Ingatan = data</text><text class="w" x="100" y="270" font-size="10.5">milik perusahaannya sendiri</text>
+        <rect x="208" y="198" width="184" height="88" rx="12" fill="#c2413a"/><text x="300" y="228" font-size="22">🚦</text><text class="w" x="300" y="252" font-size="12.5" font-weight="800">Rem = aturan</text><text class="w" x="300" y="270" font-size="10.5">batas wewenang, izin</text>
+        <circle cx="200" cy="150" r="44" fill="#1b2440" stroke="#ffd43b" stroke-width="3"/><text x="200" y="152" font-size="26">🤖</text><text class="w" x="200" y="174" font-size="11" font-weight="800">Agen</text>
+      </g></svg></figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Sepuluh studi kasus</p>
+    <h2>Pilih studi kasus, lihat gambarnya, lalu putar alurnya</h2>
+    <p class="muted narrow">Setiap gambar memakai enam lapis yang sama. Tekan <b>Langkah berikutnya</b> untuk melihat siapa mengirim pesan ke siapa. Panah kuning menunjukkan langkah yang sedang terjadi.</p>
+    <div class="lab" data-id="arsi-kasus" data-xp="45">
+      <div class="lab-h"><span class="kind">Gambar</span><h3>Putar alur sampai selesai di tiga studi kasus</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="choice" id="csPick"></div>
+        <div class="cs-head" id="csHead"></div>
+        <div id="dg"></div>
+        <div class="player"><button class="btn ghost" id="prev">◀ Sebelumnya</button><button class="btn" id="next">Langkah berikutnya ▶</button><button class="btn ghost" id="auto">▶ Putar otomatis</button><span class="cnt" id="cnt"></span></div>
+        <div class="stepbox" id="stepTxt" aria-live="polite"></div>
+        <p class="small muted" id="prog" style="margin-top:8px"></p>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card"><h4>🏢 Kenapa harus beberapa perusahaan?</h4><ul class="small" id="csWhy"></ul></div>
+          <div class="card"><h4>👤 Siapa yang memutuskan?</h4><p class="small" id="csHum"></p><h4 style="margin-top:12px">🤖 Agen dan model AI-nya</h4><ul class="small" id="csAg"></ul></div>
+        </div>
+        <div class="card" style="margin-top:14px"><h4>∑ Rumus yang cocok untuk kasus ini</h4><div id="csRumus"></div></div>
+        <div class="siap" style="margin-top:14px"><b>💬 Kalimat siap pakai saat ujian:</b> <span id="csKal"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <p class="eyebrow">Saat ujian</p>
+    <h2>Cara menggambar arsitektur dalam lima langkah</h2>
+    <ol class="langkah">
+      <li><div><b>Tulis perusahaan yang terlibat</b> sebagai kotak berjajar di tengah kertas. Satu kotak = satu perusahaan.</div></li>
+      <li><div><b>Isi tiap kotak</b> dengan: nama agen, model AI-nya, dan sistem yang dibuka (ERP, POS, sensor).</div></li>
+      <li><div><b>Gambar tiga lapis di atasnya:</b> jalur pesan antar-agen, pengatur bersama, dan manusia yang menyetujui. Tulis siapa manusianya dan keputusan apa yang ia setujui.</div></li>
+      <li><div><b>Gambar dua lapis di bawahnya:</b> pengetahuan bersama (dokumen, peta data) dan pemantauan (catatan semua langkah).</div></li>
+      <li><div><b>Beri nomor panah 1, 2, 3, …</b> untuk alur satu kejadian, lalu tulis satu rumus beserta artinya.</div></li>
+    </ol>
+    <div class="note key"><span class="lbl">Jangan lupa</span>Dua hal yang paling sering lupa ditulis: <b>nama model AI di kotak agen</b> dan <b>titik persetujuan manusia</b>. Tanpa keduanya, gambarnya terlihat seperti gambar aplikasi biasa.</div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji pemahaman</p>
+    <h2>Dua game singkat</h2>
+    <div class="lab" data-id="arsi-lapis" data-xp="35">
+      <div class="lab-h"><span class="kind">Game</span><h3>Kejadian ini terjadi di lapis mana?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="gLapis"></div></div>
+    </div>
+    <div class="lab" data-id="arsi-istilah" data-xp="35">
+      <div class="lab-h"><span class="kind">Game</span><h3>Perumpamaan ini istilah teknisnya apa?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="gIstilah"></div></div>
+    </div>
+    <div style="margin-top:18px" data-quiz="arsi-quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <div class="finish"><div class="badge-big">🗺️</div><h3>Lencana Pembaca Peta</h3><p class="st small muted"></p></div>
+    <nav class="pnav"><a href="07-proyek-ekosistem.html"><span class="d">Sebelumnya</span><div class="t">7 · Proyek ekosistem</div></a><a class="nx" href="latihan.html"><span class="d">Berikutnya</span><div class="t">⚔ Arena latihan dan kisi-kisi</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam contoh bersifat fiktif.</div></footer>
+
+<script src="assets/ace.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  function math(el) {
+    if (!window.renderMathInElement || !el) return;
+    try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }], throwOnError: false }); } catch (e) {}
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* ===== Gambar perumpamaan: empat kantor ===== */
+  (function () {
+    var K = [['Kantor A', '#2f8a3e'], ['Kantor B', '#c2413a'], ['Kantor C', '#1c7ed6'], ['Kantor D', '#d9480f']], g = '';
+    K.forEach(function (k, i) {
+      var x = 8 + i * 98, w = 90, cx = x + w / 2;
+      g += '<line x1="' + cx + '" y1="184" x2="' + cx + '" y2="214" stroke="#8a94a6" stroke-width="2.5"/>';
+      g += '<polygon points="' + x + ',236 ' + cx + ',212 ' + (x + w) + ',236" fill="' + k[1] + '" opacity=".75"/>';
+      g += '<rect x="' + x + '" y="236" width="' + w + '" height="118" rx="8" fill="' + k[1] + '"/>';
+      g += '<text class="w" x="' + cx + '" y="256" font-size="11.5" font-weight="800">' + k[0] + '</text>';
+      g += '<text x="' + cx + '" y="290" font-size="24">🤖</text>';
+      g += '<text class="w" x="' + cx + '" y="306" font-size="9.5">pegawai digital</text>';
+      g += '<text x="' + cx + '" y="334" font-size="16">🗄️</text>';
+      g += '<text class="w" x="' + cx + '" y="348" font-size="9.5">lemari data sendiri</text>';
+    });
+    $('kantor').innerHTML = g;
+  })();
+
+  /* ===== Sepuluh studi kasus ===== */
+  var C = [
+    { id: 'bayar', n: 'Pembayaran lintas bank', en: 'Cross-Bank Payment & Financial Ecosystem', lv: 't',
+      m: 'Pembeli membayar dengan aplikasi bank A, sedangkan toko memakai bank B. Uangnya harus lewat beberapa pihak. Transfer bisa lambat, penipuan sulit dicegat, dan mencocokkan uang masuk dengan tagihan masih manual.',
+      P: [['🏪', 'Toko (merchant)', 'Agen Kasir', 'Aturan + API tagihan', 'Aplikasi kasir (POS)'],
+          ['🔀', 'PSP (gateway bayar)', 'Agen Gateway', 'Optimasi jalur bayar', 'Sistem gateway'],
+          ['🏦', 'Bank pembeli', 'Agen Risiko', 'XGBoost deteksi penipuan', 'Core banking bank A'],
+          ['🏛️', 'Bank toko', 'Agen Rekonsiliasi', 'Pencocokan otomatis', 'Core banking bank B'],
+          ['📱', 'Fintech', 'Agen Kredit', 'Regresi logistik skor kredit', 'Sistem paylater']],
+      H: 'Analis penipuan (transaksi mencurigakan) · petugas kepatuhan (transfer besar)',
+      O: 'Jaringan pembayaran: aturan bersama, batas nilai, catatan audit',
+      A: [['Pembeli memindai QR di toko. <b>Agen Kasir</b> membuat tagihan dan mengirimnya ke <b>Agen Gateway</b>.', 0, 1],
+          ['<b>Agen Gateway</b> memilih jalur paling murah dan cepat, lalu meneruskan permintaan ke bank pembeli.', 1, 2],
+          ['<b>Agen Risiko</b> memberi skor penipuan. Kalau skornya tinggi, transaksi ditahan dan <b>diperiksa analis</b>.', 2, 'H'],
+          ['Kalau aman, uang dikirim ke bank toko. <b>Agen Rekonsiliasi</b> mencocokkan uang masuk dengan tagihan.', 2, 3],
+          ['Kalau saldo pembeli kurang, <b>Agen Kredit</b> fintech menawarkan paylater sesuai skor kreditnya.', 4, 0]],
+      W: ['Uang ada di bank, tagihan di toko, jalur pembayaran di PSP. Tidak ada satu pihak yang memegang semuanya.', 'Data nasabah dilindungi aturan, jadi tiap bank hanya membagikan seperlunya, misalnya status "berhasil" atau "ditolak".', 'Kepentingannya berbeda: bank menekan penipuan, toko ingin cepat dibayar, fintech ingin kredit lancar.'],
+      F: ['\\text{tahan jika } p \\cdot V > C'],
+      R: 'p = peluang transaksi itu penipuan (dari model), V = nilai transaksi, C = biaya analis memeriksa satu transaksi. Kalau perkiraan rugi (p × V) lebih besar daripada biaya memeriksa, transaksi ditahan dulu. Contoh: p = 0,02 dan V = Rp10 juta → p·V = Rp200 ribu, lebih besar dari C = Rp50 ribu → tahan dan periksa.' },
+    { id: 'pabrik', n: 'Manufaktur dan rantai pasok global', en: 'Global Manufacturing & Supply Chain', lv: 'm',
+      m: 'Pabrik sering berhenti karena bahan baku telat datang, sementara gudang distributor kadang penuh dan kadang kosong. Tiap perusahaan membuat rencananya sendiri-sendiri.',
+      P: [['🧱', 'Pemasok', 'Agen Pemasok', 'Random Forest risiko telat', 'ERP pemasok'],
+          ['🏭', 'Pabrik', 'Agen Produksi', 'Optimasi LP jadwal produksi', 'ERP pabrik'],
+          ['📦', 'Distributor', 'Agen Permintaan', 'Time series ramal permintaan', 'Sistem gudang (WMS)'],
+          ['🚚', 'Perusahaan logistik', 'Agen Pengiriman', 'Optimasi rute', 'Sistem armada + GPS']],
+      H: 'Manajer pengadaan (ganti pemasok) · kepala produksi (ubah jadwal besar)',
+      O: 'Perencanaan bersama: rencana produksi dan pengiriman mingguan',
+      A: [['<b>Agen Permintaan</b> distributor meramal penjualan 4 minggu ke depan dan membagikan angkanya ke pabrik.', 2, 1],
+          ['<b>Agen Produksi</b> menyusun jadwal produksi, lalu memesan bahan ke pemasok.', 1, 0],
+          ['<b>Agen Pemasok</b> menilai risiko telat kirim. Kalau risikonya tinggi, ia memberi tahu pabrik lebih awal.', 0, 1],
+          ['Pindah ke pemasok cadangan harus <b>disetujui manajer pengadaan</b>.', 1, 'H'],
+          ['<b>Agen Pengiriman</b> mengatur truk dari pemasok ke pabrik dan dari pabrik ke distributor.', 3, 2]],
+      W: ['Bahan baku di pemasok, mesin di pabrik, data penjualan di distributor, truk di perusahaan logistik.', 'Kalau tiap pihak hanya melihat pesanan dari tetangganya, pesanan makin naik-turun liar ke arah pabrik (efek bullwhip).', 'Dengan berbagi ramalan permintaan, semua pihak cukup menyimpan stok lebih sedikit.'],
+      F: ['BW = \\frac{\\text{Var}(\\text{pesanan ke pabrik})}{\\text{Var}(\\text{permintaan})}'],
+      R: 'Var = seberapa naik-turun suatu angka. BW = berapa kali lebih liar pesanan yang diterima pabrik dibanding permintaan pembeli. BW = 6 artinya enam kali lebih liar. Setelah distributor membagikan ramalannya, BW bisa turun mendekati 1.' },
+    { id: 'sehat', n: 'Layanan kesehatan dan asuransi', en: 'Smart Healthcare & Insurance', lv: 't',
+      m: 'Pasien menunggu lama: hasil lab lambat sampai ke dokter, rumah sakit harus menelepon asuransi untuk minta persetujuan, lalu apotek menunggu konfirmasi lagi.',
+      P: [['🏥', 'Rumah sakit', 'Agen Layanan Pasien', 'LLM + RAG merangkum rekam medis', 'Sistem rekam medis'],
+          ['🧪', 'Laboratorium', 'Agen Hasil Lab', 'Klasifikasi nilai berbahaya', 'Sistem lab'],
+          ['💊', 'Apotek', 'Agen Stok Obat', 'Time series ramal kebutuhan obat', 'Sistem apotek'],
+          ['🛡️', 'Asuransi', 'Agen Klaim', 'XGBoost klaim janggal', 'Sistem polis & klaim']],
+      H: 'Dokter (selalu memutuskan diagnosis dan resep) · verifikator asuransi (klaim di luar aturan)',
+      O: 'Pertukaran data kesehatan: hanya data minimum, dengan izin pasien',
+      A: [['Lab selesai memeriksa darah. <b>Agen Hasil Lab</b> mengirim hasilnya ke rumah sakit dan menandai nilai yang berbahaya.', 1, 0],
+          ['<b>Agen Layanan Pasien</b> merangkum hasil untuk dokter. <b>Dokter</b> yang memutuskan diagnosis dan resep.', 0, 'H'],
+          ['Rumah sakit mengirim kode tindakan dan perkiraan biaya (bukan rekam medis lengkap) ke <b>Agen Klaim</b>.', 0, 3],
+          ['Sesuai aturan polis → disetujui otomatis. Di luar aturan → <b>verifikator asuransi</b> memeriksa.', 3, 'H'],
+          ['Apotek menerima resep dan status jaminan, lalu menyiapkan obat. <b>Agen Stok Obat</b> memesan ulang bila stok menipis.', 0, 2]],
+      W: ['Data medis di rumah sakit, hasil tes di lab, obat di apotek, polis di asuransi.', 'Aturan privasi kesehatan melarang menyatukan semua data di satu tempat.', 'Rumah sakit tidak berhak memutuskan jaminan atas nama asuransi.'],
+      F: ['E[T] = q \\cdot T_1 + (1-q) \\cdot T_2'],
+      R: 'E[T] = rata-rata waktu tunggu persetujuan. q = bagian kasus yang disetujui otomatis, T<sub>1</sub> = waktunya (misalnya 5 menit), T<sub>2</sub> = waktu kalau diperiksa manusia (misalnya 60 menit). Dengan q = 0,8: 0,8·5 + 0,2·60 = 16 menit, jauh lebih cepat daripada 120 menit sebelumnya.' },
+    { id: 'energi', n: 'Perdagangan dan distribusi energi', en: 'Smart Energy Trading & Distribution', lv: 't',
+      m: 'Listrik dari panel surya dan kincir angin naik-turun tergantung cuaca, dan kebutuhan pabrik juga berubah-ubah. Kalau tidak seimbang, listrik terbuang atau jaringan bisa padam.',
+      P: [['⚡', 'Pembangkit', 'Agen Pembangkit', 'LSTM ramal produksi dari cuaca', 'Sistem pembangkit (SCADA)'],
+          ['🗼', 'Pengelola jaringan', 'Agen Jaringan', 'Optimasi beban jaringan', 'Sistem kendali jaringan'],
+          ['🏭', 'Industri', 'Agen Konsumsi', 'Time series ramal kebutuhan', 'Sistem energi pabrik'],
+          ['💹', 'Pedagang energi', 'Agen Dagang', 'Optimasi harga (lelang)', 'Platform jual-beli energi']],
+      H: 'Operator jaringan (risiko padam, beban besar) · manajer energi (kontrak besar)',
+      O: 'Pasar energi bersama: penawaran, permintaan, dan batas jaringan',
+      A: [['<b>Agen Pembangkit</b> meramal listrik yang bisa dihasilkan besok per jam, dari ramalan cuaca.', 0, 3],
+          ['<b>Agen Konsumsi</b> pabrik meramal kebutuhannya dan mengirim permintaan beli ke Agen Dagang.', 2, 3],
+          ['<b>Agen Dagang</b> mempertemukan penjual dan pembeli dengan harga terbaik.', 3, 1],
+          ['<b>Agen Jaringan</b> mengecek apakah kabel dan gardu kuat menyalurkannya. Kalau berisiko padam, <b>operator jaringan</b> memutuskan.', 1, 'H'],
+          ['Listrik disalurkan. Selisih ramalan dan kenyataan dicatat untuk memperbaiki model.', 1, 2]],
+      W: ['Pembangkit, jaringan, dan pemakai listrik dimiliki perusahaan berbeda.', 'Listrik harus seimbang setiap saat: pasokan = kebutuhan. Itu hanya bisa kalau semua pihak berbagi ramalan.', 'Harga terbentuk dari banyak penjual dan pembeli, bukan ditentukan satu perusahaan.'],
+      F: ['\\min \\sum_i c_i \\, g_i', '\\text{syarat: } \\sum_i g_i = D, \\;\\; 0 \\le g_i \\le G_i'],
+      R: 'Pilih berapa listrik g<sub>i</sub> yang diambil dari tiap pembangkit i supaya total biaya paling kecil. Syaratnya: jumlah listrik sama dengan kebutuhan D, dan tiap pembangkit tidak melebihi kapasitasnya G<sub>i</sub>. c<sub>i</sub> = biaya per kWh pembangkit i.' },
+    { id: 'wisata', n: 'Pariwisata dan perjalanan', en: 'AI Tourism & Travel Ecosystem', lv: 'm',
+      m: 'Wisatawan harus memesan tiket, hotel, dan transportasi di tempat berbeda. Kalau pesawat terlambat, hotel dan penjemputan tidak tahu, sehingga semuanya kacau.',
+      P: [['🧳', 'Travel agent', 'Agen Perjalanan', 'LLM menyusun paket', 'Aplikasi pemesanan'],
+          ['✈️', 'Maskapai', 'Agen Penerbangan', 'Time series ramal keterlambatan', 'Sistem reservasi'],
+          ['🏨', 'Hotel', 'Agen Kamar', 'Harga dinamis (regresi)', 'Sistem hotel'],
+          ['🚐', 'Transportasi lokal', 'Agen Antar-jemput', 'Optimasi rute', 'Sistem armada']],
+      H: 'Wisatawan (menyetujui paket dan pembayaran) · layanan pelanggan (refund besar)',
+      O: 'Jadwal perjalanan bersama: satu jadwal untuk semua pihak',
+      A: [['Wisatawan menulis keinginannya ("3 hari di Bali, budget Rp5 juta"). <b>Agen Perjalanan</b> mulai menyusun paket.', 0, 1],
+          ['<b>Agen Perjalanan</b> menanyakan kursi pesawat dan kamar hotel ke agen masing-masing.', 0, 2],
+          ['<b>Wisatawan</b> memilih dan menyetujui paket serta pembayarannya.', 0, 'H'],
+          ['Pesawat terlambat 2 jam. <b>Agen Penerbangan</b> langsung mengabari Agen Antar-jemput dan Agen Kamar.', 1, 3],
+          ['<b>Agen Antar-jemput</b> menggeser jadwal jemput, dan <b>Agen Kamar</b> menahan kamar supaya tidak dibatalkan.', 3, 2]],
+      W: ['Kursi ada di maskapai, kamar di hotel, mobil di perusahaan transportasi.', 'Satu perubahan, misalnya pesawat terlambat, harus langsung diketahui semua pihak.', 'Tiap pihak ingin menjual dengan harga terbaik, jadi perlu tawar-menawar antar-agen.'],
+      F: ['\\text{skor} = w_1 \\cdot \\text{harga} + w_2 \\cdot \\text{lama}'],
+      R: 'Agen memilih paket dengan skor paling kecil. w<sub>1</sub> dan w<sub>2</sub> = seberapa penting harga dan lama perjalanan bagi wisatawan. Contoh w<sub>1</sub> = 1 per juta rupiah, w<sub>2</sub> = 0,5 per jam. Paket A: Rp4 juta, 6 jam → 4 + 3 = 7. Paket B: Rp3,5 juta, 10 jam → 3,5 + 5 = 8,5. Pilih A.' },
+    { id: 'tani', n: 'Pertanian dan rantai pasok pangan', en: 'Smart Agriculture & Food Supply Chain', lv: 'm',
+      m: 'Saat panen raya, banyak sayur busuk karena tidak tertampung. Saat paceklik, rak toko kosong. Petani, koperasi, pabrik, dan toko tidak saling berbagi rencana.',
+      P: [['🌾', 'Petani', 'Agen Panen', 'Random Forest ramal panen', 'Sensor kebun'],
+          ['🤝', 'Koperasi', 'Agen Koperasi', 'Negosiasi harga', 'Sistem koperasi'],
+          ['🏭', 'Pengolahan', 'Agen Pengolahan', 'Optimasi LP kapasitas olah', 'ERP pabrik'],
+          ['🛒', 'Retailer', 'Agen Toko', 'Time series ramal penjualan', 'Kasir (POS)'],
+          ['🚚', 'Logistik', 'Agen Truk Dingin', 'Optimasi rute', 'Sistem armada']],
+      H: 'Ketua koperasi (harga) · manajer pabrik (kontrak) · pemilik toko (pesanan besar)',
+      O: 'Pengatur bersama: membagi hasil panen supaya tidak terbuang',
+      A: [['<b>Agen Panen</b> meramal panen 10 ton minggu depan dan melapor ke Agen Koperasi.', 0, 1],
+          ['<b>Agen Toko</b> meramal toko hanya butuh 3 ton. Agen Pengolahan bisa mengolah 2 ton.', 3, 1],
+          ['<b>Pengatur bersama</b> menghitung pembagian terbaik: toko 3 ton, pabrik 2 ton, gudang dingin 4 ton.', 1, 'O'],
+          ['<b>Ketua koperasi</b> menyetujui harga, <b>manajer pabrik</b> menyetujui kontrak.', 1, 'H'],
+          ['<b>Agen Truk Dingin</b> mengatur rute pengiriman ke toko dan pabrik.', 4, 3]],
+      W: ['Panen ada di petani, kapasitas olah di pabrik, data penjualan di toko, truk di perusahaan logistik.', 'Kalau tiap pihak memutuskan sendiri, hasil panen terbuang saat melimpah.', 'Koperasi mewakili banyak petani kecil supaya posisi tawarnya kuat.'],
+      F: ['\\min \\sum_j c_j x_j + \\lambda L', '\\text{syarat: } \\sum_j x_j + L = H'],
+      R: 'Bagi panen H ke tiap tujuan j (toko, pabrik, gudang) sebanyak x<sub>j</sub> dengan biaya c<sub>j</sub> paling kecil, dan beri denda λ untuk setiap ton yang terbuang (L). Dengan pembagian 3 + 2 + 4 ton, yang terbuang tinggal 1 dari 10 ton (10%), dari sebelumnya 50%.' },
+    { id: 'bencana', n: 'Penanganan bencana dan asuransi', en: 'Disaster Response & Insurance Ecosystem', lv: 't',
+      m: 'Setelah banjir, bantuan menumpuk di satu tempat dan kurang di tempat lain, listrik dan sinyal lama pulih, dan klaim asuransi korban baru cair berbulan-bulan kemudian.',
+      P: [['🚨', 'Lembaga penanganan bencana', 'Agen Koordinasi', 'LLM merangkum laporan', 'Sistem posko'],
+          ['🚚', 'Logistik', 'Agen Bantuan', 'Optimasi rute & pembagian', 'Gudang & armada'],
+          ['🔌', 'Penyedia infrastruktur', 'Agen Pemulihan', 'Optimasi urutan perbaikan', 'Jaringan listrik & sinyal'],
+          ['🛡️', 'Asuransi', 'Agen Klaim', 'CNN menilai foto kerusakan', 'Sistem klaim']],
+      H: 'Kepala posko (prioritas bantuan) · penilai asuransi (klaim besar)',
+      O: 'Pusat komando bersama: satu peta kebutuhan untuk semua pihak',
+      A: [['Laporan masuk dari relawan dan warga. <b>Agen Koordinasi</b> merangkumnya menjadi peta kebutuhan per desa.', 0, 'O'],
+          ['<b>Kepala posko</b> menetapkan desa mana yang dibantu duluan.', 0, 'H'],
+          ['<b>Agen Bantuan</b> menghitung rute dan jumlah bantuan untuk tiap desa.', 1, 0],
+          ['<b>Agen Pemulihan</b> menentukan urutan perbaikan listrik dan sinyal, dimulai dari rumah sakit dan posko.', 2, 0],
+          ['Korban mengirim foto kerusakan. <b>Agen Klaim</b> menilainya: klaim kecil cair cepat, klaim besar diperiksa <b>penilai</b>.', 3, 'H']],
+      W: ['Bantuan, jaringan listrik dan sinyal, serta dana asuransi dipegang lembaga yang berbeda.', 'Semua pihak butuh gambaran lapangan yang sama supaya bantuan tidak menumpuk di satu tempat.', 'Waktu sangat penting: berbagi data mempercepat bantuan dan klaim.'],
+      F: ['\\text{prioritas} = \\frac{N \\times K}{T}'],
+      R: 'N = jumlah orang terdampak, K = tingkat keparahan (1–3), T = waktu tempuh dalam jam. Desa dengan banyak korban, kerusakan parah, dan mudah dijangkau dibantu lebih dulu. Contoh: desa A 500 × 3 / 2 = 750, desa B 800 × 2 / 4 = 400 → desa A duluan.' },
+    { id: 'kampus', n: 'Kampus, industri, dan rekrutmen', en: 'University–Industry–Recruitment Ecosystem', lv: 'm',
+      m: 'Lulusan sulit mendapat kerja, padahal perusahaan kekurangan tenaga terampil. Isi kuliah tertinggal dari kebutuhan industri.',
+      P: [['🎓', 'Universitas', 'Agen Kurikulum', 'LLM membaca daftar keterampilan', 'Sistem akademik'],
+          ['🏢', 'Perusahaan', 'Agen Kebutuhan SDM', 'Time series ramal kebutuhan', 'Sistem HR'],
+          ['📘', 'Lembaga pelatihan', 'Agen Kursus', 'Sistem rekomendasi', 'Platform pelatihan'],
+          ['🧑‍💼', 'Penyedia rekrutmen', 'Agen Pencocok', 'Kemiripan cosine CV–lowongan', 'Portal lowongan']],
+      H: 'HR perusahaan (memutuskan wawancara dan penerimaan) · pengelola prodi (perubahan kurikulum)',
+      O: 'Peta keterampilan bersama: yang dicari industri vs yang dimiliki lulusan',
+      A: [['<b>Agen Kebutuhan SDM</b> meramal perusahaan butuh 20 analis data tahun depan, beserta keterampilannya.', 1, 'O'],
+          ['<b>Agen Kurikulum</b> membandingkannya dengan mata kuliah yang ada dan mengusulkan perubahan ke <b>pengelola prodi</b>.', 0, 'H'],
+          ['Mahasiswa yang kurang satu keterampilan diberi rekomendasi kursus oleh <b>Agen Kursus</b>.', 2, 0],
+          ['<b>Agen Pencocok</b> mencocokkan CV dengan lowongan dan mengurutkan kandidat.', 3, 1],
+          ['<b>HR perusahaan</b> memilih siapa yang diwawancara dan diterima. Agen hanya memberi usulan.', 1, 'H']],
+      W: ['Data mahasiswa ada di kampus, kebutuhan di perusahaan, kursus di lembaga pelatihan, lowongan di portal rekrutmen.', 'Data pribadi mahasiswa hanya boleh dibagi dengan izin mereka.', 'Keputusan menerima orang harus tetap di tangan manusia dan diuji keadilannya.'],
+      F: ['\\cos(c, l) = \\frac{c \\cdot l}{\\lVert c \\rVert \\, \\lVert l \\rVert}'],
+      R: 'c = keterampilan di CV, l = keterampilan yang diminta lowongan, keduanya ditulis sebagai daftar angka. Hasilnya 1 = sangat cocok, 0 = tidak cocok. Contoh: lowongan minta (SQL, Python, statistik) = (1, 1, 1), CV punya (1, 0, 1) → 2 / (√3 · √2) ≈ 0,82.' },
+    { id: 'sirkular', n: 'Manufaktur sirkular dan limbah', en: 'Circular Manufacturing & Waste Management', lv: 'm',
+      m: 'Limbah pabrik dibuang begitu saja, padahal sebagian bisa didaur ulang dan dijual. Pabrik tidak tahu siapa yang mau membeli, dan pembeli tidak tahu ada material yang tersedia.',
+      P: [['🏭', 'Pabrik', 'Agen Limbah', 'Sensor + pencatatan limbah', 'Sistem produksi'],
+          ['🚛', 'Pengumpul limbah', 'Agen Penjemputan', 'Optimasi rute jemput', 'Sistem armada'],
+          ['♻️', 'Recycler', 'Agen Pemilah', 'CNN memilah dari gambar', 'Mesin pemilah'],
+          ['🧾', 'Pembeli material', 'Agen Pembeli', 'Regresi harga material', 'Sistem pengadaan']],
+      H: 'Petugas mutu (cek kualitas material) · petugas K3 (limbah berbahaya)',
+      O: 'Pasar material bekas bersama: stok, kualitas, dan harga',
+      A: [['<b>Agen Limbah</b> pabrik melaporkan ada 2 ton plastik dan 500 kg logam siap diambil.', 0, 1],
+          ['<b>Agen Penjemputan</b> menggabungkan jemputan dari beberapa pabrik dalam satu rute.', 1, 2],
+          ['<b>Agen Pemilah</b> memilah material dan menilai kualitasnya. <b>Petugas mutu</b> mengecek sampelnya.', 2, 'H'],
+          ['Material yang lolos ditawarkan ke <b>Agen Pembeli</b> dengan harga sesuai kualitas.', 2, 3],
+          ['Limbah berbahaya tidak boleh diproses otomatis: harus diperiksa <b>petugas K3</b>.', 0, 'H']],
+      W: ['Limbah ada di pabrik, truk di pengumpul, mesin pemilah di recycler, kebutuhan di pembeli.', 'Limbah satu pabrik sedikit. Kalau digabung dari banyak pabrik, baru menguntungkan.', 'Perlu catatan asal limbah supaya pembeli percaya kualitasnya.'],
+      F: ['R = \\frac{\\text{material terjual}}{\\text{total limbah}}'],
+      R: 'R = tingkat daur ulang, yaitu persen limbah yang berhasil kembali menjadi bahan baku. Contoh: limbah 10 ton, terjual 6 ton → R = 60%. Sebelum ada ekosistem, mungkin hanya 20%.' },
+    { id: 'pelabuhan', n: 'Pelabuhan, kargo, dan bea cukai', en: 'International Port, Cargo & Customs Ecosystem', lv: 'st',
+      m: 'Kontainer menumpuk di pelabuhan rata-rata 6 hari. Jadwal kapal, dokumen bea cukai, bongkar-muat, dan pengambilan oleh truk diurus pihak berbeda dengan sistemnya masing-masing.',
+      P: [['🚢', 'Perusahaan pelayaran', 'Agen Pelayaran', 'Regresi ramal waktu tiba', 'Sistem jadwal kapal'],
+          ['⚓', 'Pelabuhan (terminal)', 'Agen Terminal', 'Optimasi jadwal crane', 'Sistem terminal'],
+          ['🛂', 'Bea cukai', 'Agen Risiko', 'Random Forest jalur hijau/merah', 'Sistem kepabeanan'],
+          ['📑', 'Importir', 'Agen Importir', 'LLM membaca dokumen', 'ERP importir'],
+          ['🚚', 'Ekspedisi', 'Agen Ekspedisi', 'Optimasi slot & rute', 'Sistem armada']],
+      H: 'Petugas bea cukai (jalur merah) · importir (biaya tambahan) · manajer terminal',
+      O: 'Sistem satu pintu: satu jadwal dan status kontainer untuk semua pihak',
+      A: [['48 jam sebelum kapal sandar, <b>Agen Pelayaran</b> mengirim daftar muatan dan perkiraan waktu tiba.', 0, 2],
+          ['<b>Agen Importir</b> menyiapkan dokumen. <b>Agen Risiko</b> bea cukai memberi jalur hijau atau merah sebelum kapal tiba.', 3, 2],
+          ['Kontainer jalur merah tetap diperiksa <b>petugas bea cukai</b>.', 2, 'H'],
+          ['<b>Agen Terminal</b> menjadwalkan crane dan tempat kontainer, lalu memberi tahu ekspedisi.', 1, 4],
+          ['<b>Agen Ekspedisi</b> memesan slot ambil supaya truk datang tepat waktu dan mengabari importir.', 4, 3]],
+      W: ['Setiap tahap dipegang organisasi berbeda dengan kewenangan hukumnya sendiri.', 'Lama kontainer di pelabuhan = jumlah antrean di semua pihak. Mempercepat satu pihak saja hanya memindahkan antrean.', 'Kalau data mengalir lebih awal, tahap-tahap bisa berjalan bersamaan.'],
+      F: ['W = t_{\\text{bongkar}} + t_{\\text{dokumen}} + t_{\\text{ambil}}', 'L = \\lambda \\cdot W'],
+      R: 'W = lama kontainer di pelabuhan. Sebelumnya 2 + 3 + 1 = 6 hari. Kalau dokumen diurus sebelum kapal tiba dan truk punya jadwal ambil, menjadi 2 + 0,5 + 0,5 = 3 hari. L = jumlah kontainer yang menumpuk = kontainer datang per hari (λ) × W: 1.000 × 6 = 6.000, turun menjadi 3.000.' }
+  ];
+  var COL = ['#2f8a3e', '#c2413a', '#1c7ed6', '#d9480f', '#a61e4d'];
+  var LV = { m: 'Menengah', t: 'Tinggi', st: 'Sangat tinggi' };
+
+  /* ===== Gambar arsitektur per kasus ===== */
+  function wrap(t, w, fs) {
+    var max = Math.max(6, Math.floor(w / (fs * 0.56))), words = String(t).split(' '), L = [], cur = '';
+    words.forEach(function (x) { var n = cur ? cur + ' ' + x : x; if (n.length > max && cur) { L.push(cur); cur = x; } else cur = n; });
+    if (cur) L.push(cur);
+    return L;
+  }
+  function tx(x, y, s, fs, cls, bold) {
+    return '<text class="' + (cls || 'w') + '" x="' + x + '" y="' + y + '" font-size="' + fs + '"' + (bold ? ' font-weight="800"' : '') + '>' + esc(s) + '</text>';
+  }
+  function band(x, y, w, title, sub, fill, fsT, fsS, hl) {
+    var L = sub ? wrap(sub, w - 20, fsS) : [], h = 14 + fsT + 6 + L.length * (fsS + 4) + 4, o = '';
+    o += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '"' + (hl ? ' stroke="#ffd43b" stroke-width="4"' : '') + '/>';
+    o += tx(x + w / 2, y + 10 + fsT, title, fsT, 'w', true);
+    L.forEach(function (l, i) { o += tx(x + w / 2, y + 10 + fsT + 6 + (i + 1) * (fsS + 4) - 2, l, fsS); });
+    return { svg: o, h: h };
+  }
+  var cur = 0, step = -1, timer = null;
+  function draw() {
+    var c = C[cur], box = $('dg'), narrow = (box.clientWidth || 800) < 600;
+    var W = narrow ? Math.round(Math.max(300, Math.min(420, (box.clientWidth || 360) - 6))) : 760, x0 = 8, iw = W - 16, y = 6, o = '', pos = {};
+    var st = step >= 0 ? c.A[step] : null;
+    function isHL(k) { return st && (st[1] === k || st[2] === k); }
+    var b = band(x0, y, iw, '👤 Manusia yang menyetujui', c.H, '#b7791f', 13, 11, isHL('H')); o += b.svg; pos.H = y + b.h; y += b.h + 10;
+    b = band(x0, y, iw, '🧠 Pengatur bersama (orkestrator)', c.O, '#6741d9', 13, 11, isHL('O')); o += b.svg; pos.O = y + b.h; y += b.h + 10;
+    b = band(x0, y, iw, narrow ? '📨 Jalur pesan antar-agen (A2A)' : '📨 Jalur pesan antar-agen (A2A) · identitas jelas · terkunci', '', '#0c8a7d', 12.5, 11, false);
+    o += b.svg; var aBot = y + b.h, busY = aBot + 11; y += b.h + 22;
+    var n = c.P.length, cols = narrow ? 2 : n, gap = narrow ? 14 : 10, cw = (iw - gap * (cols - 1)) / cols;
+    var cards = c.P.map(function (p) {
+      var nm = wrap(p[0] + ' ' + p[1], cw - 14, 12.5), ag = wrap('🤖 ' + p[2], cw - 14, 11.5), md = wrap(p[3], cw - 26, 10.5), sy = wrap('🗄️ ' + p[4], cw - 14, 10);
+      return { p: p, nm: nm, ag: ag, md: md, sy: sy, h: 12 + nm.length * 16 + 6 + ag.length * 15 + 8 + (md.length * 14 + 22) + 8 + sy.length * 13 + 10 };
+    });
+    var rows = Math.ceil(n / cols), gx = x0 + cw + gap / 2, cardTop = [], body = '';
+    for (var r = 0; r < rows; r++) {
+      var rh = 0; for (var k = r * cols; k < Math.min(n, (r + 1) * cols); k++) rh = Math.max(rh, cards[k].h);
+      for (k = r * cols; k < Math.min(n, (r + 1) * cols); k++) {
+        var cd = cards[k], col = k % cols, cx0 = x0 + col * (cw + gap), mid = cx0 + cw / 2, yy = y + 12, hl = isHL(k);
+        // narrow & odd last card: center it
+        if (narrow && r === rows - 1 && n % 2 === 1 && k === n - 1) { cx0 = x0 + (iw - cw) / 2; mid = cx0 + cw / 2; }
+        pos[k] = { x: mid, y: y, mid: y + 24, left: cx0, right: cx0 + cw, col: col };
+        body += '<rect x="' + cx0 + '" y="' + y + '" width="' + cw + '" height="' + rh + '" rx="12" fill="' + COL[k] + '"' + (hl ? ' stroke="#ffd43b" stroke-width="5"' : '') + '/>';
+        cd.nm.forEach(function (l) { yy += 16; body += tx(mid, yy - 2, l, 12.5, 'w', true); });
+        yy += 6; cd.ag.forEach(function (l) { yy += 15; body += tx(mid, yy - 2, l, 11.5, 'w', true); });
+        yy += 8; var mh = cd.md.length * 14 + 18;
+        body += '<rect x="' + (cx0 + 7) + '" y="' + yy + '" width="' + (cw - 14) + '" height="' + mh + '" rx="8" fill="rgba(255,255,255,.2)"/>';
+        body += tx(mid, yy + 13, '🧠 model AI', 9.5);
+        cd.md.forEach(function (l, i) { body += tx(mid, yy + 27 + i * 14, l, 10.5, 'w', true); });
+        yy += mh + 8;
+        body += '<rect x="' + (cx0 + 7) + '" y="' + (y + rh - cd.sy.length * 13 - 14) + '" width="' + (cw - 14) + '" height="' + (cd.sy.length * 13 + 8) + '" rx="6" fill="rgba(0,0,0,.22)"/>';
+        cd.sy.forEach(function (l, i) { body += tx(mid, y + rh - cd.sy.length * 13 - 1 + i * 13, l, 10); });
+        cardTop.push(y);
+        if (!narrow) o += '<line x1="' + mid + '" y1="' + aBot + '" x2="' + mid + '" y2="' + y + '" stroke="#8a94a6" stroke-width="2.5"/>';
+      }
+      y += rh + (narrow ? 14 : 0);
+    }
+    if (narrow) {
+      o += '<line x1="' + gx + '" y1="' + aBot + '" x2="' + gx + '" y2="' + (y - 14) + '" stroke="#8a94a6" stroke-width="2.5"/>';
+      for (k = 0; k < n; k++) { var P = pos[k], ex = P.col === 0 && !(n % 2 === 1 && k === n - 1) ? P.right : P.left; if (n % 2 === 1 && k === n - 1) continue; o += '<line x1="' + gx + '" y1="' + P.mid + '" x2="' + ex + '" y2="' + P.mid + '" stroke="#8a94a6" stroke-width="2.5"/>'; }
+      if (n % 2 === 1) { P = pos[n - 1]; o += '<line x1="' + gx + '" y1="' + (P.y - 14) + '" x2="' + gx + '" y2="' + P.y + '" stroke="#8a94a6" stroke-width="2.5"/>'; }
+    }
+    o += body;
+    y += narrow ? 0 : 14;
+    b = band(x0, y, iw, '📚 Pengetahuan bersama', 'Kontrak dan SOP yang bisa dicari agen (RAG) + peta hubungan data (knowledge graph)', '#3b5bdb', 12.5, 10.5, false); o += b.svg; y += b.h + 10;
+    b = band(x0, y, iw, '👁 Pemantauan', 'Setiap langkah dicatat: jejak, angka kinerja, catatan audit', '#5c6b84', 12.5, 10.5, false); o += b.svg; y += b.h + 6;
+    // arrow for the current step
+    if (st) {
+      var a = st[1], t = st[2], A = pos[a], d;
+      function anchor(P) { return narrow ? { x: (P.col === 0 && P.right < gx ? P.right : P.left), y: P.mid } : { x: P.x, y: P.y }; }
+      var s0 = anchor(A);
+      if (typeof t === 'number') {
+        var e0 = anchor(pos[t]);
+        if (narrow) {
+          var single = function (P) { return n % 2 === 1 && P === pos[n - 1]; };
+          var sp = single(A) ? { x: A.x, y: A.y } : s0, ep = single(pos[t]) ? { x: pos[t].x, y: pos[t].y } : e0;
+          if (A.y === pos[t].y) {
+            d = 'M' + A.x + ' ' + A.y + ' L' + A.x + ' ' + (A.y - 8) + ' L' + pos[t].x + ' ' + (A.y - 8) + ' L' + pos[t].x + ' ' + (A.y - 1);
+            s0 = { x: A.x, y: A.y };
+          } else {
+          d = single(A) ? 'M' + sp.x + ' ' + sp.y + ' L' + sp.x + ' ' + (sp.y - 7) + ' L' + gx + ' ' + (sp.y - 7) : 'M' + sp.x + ' ' + sp.y + ' L' + gx + ' ' + sp.y;
+          d += single(pos[t]) ? ' L' + gx + ' ' + (ep.y - 7) + ' L' + ep.x + ' ' + (ep.y - 7) + ' L' + ep.x + ' ' + (ep.y + 2) : ' L' + gx + ' ' + ep.y + ' L' + ep.x + ' ' + ep.y;
+          }
+        } else {
+          var off = a < t ? -6 : 6;
+          d = 'M' + (s0.x + off) + ' ' + s0.y + ' L' + (s0.x + off) + ' ' + busY + ' L' + (e0.x - off) + ' ' + busY + ' L' + (e0.x - off) + ' ' + (e0.y - 2);
+        }
+      } else {
+        var ty = t === 'H' ? pos.H : pos.O;
+        if (narrow) { var sp2 = (n % 2 === 1 && A === pos[n - 1]) ? { x: A.x, y: A.y } : s0; d = 'M' + sp2.x + ' ' + sp2.y + ' L' + (sp2.x === A.x ? sp2.x : gx) + ' ' + sp2.y + ' L' + (sp2.x === A.x ? sp2.x : gx) + ' ' + (ty + 2); }
+        else d = 'M' + (s0.x + 10) + ' ' + s0.y + ' L' + (s0.x + 10) + ' ' + (ty + 2);
+      }
+      o += '<path d="' + d + '" fill="none" stroke="#1b2440" stroke-width="7" stroke-linejoin="round" opacity=".55"/>';
+      o += '<path class="flowline" d="' + d + '" fill="none" stroke="#ffd43b" stroke-width="4" stroke-linejoin="round" marker-end="url(#ah)"/>';
+      o += '<circle cx="' + s0.x + '" cy="' + s0.y + '" r="12" fill="#ffd43b" stroke="#1b2440" stroke-width="2"/>' + tx(s0.x, s0.y + 4.5, String(step + 1), 12, 'dk', true);
+    }
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + y + '" style="max-width:' + W + 'px" role="img" aria-label="Gambar arsitektur ' + esc(c.n) + '"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ffd43b"/></marker></defs><g font-family="Inter,system-ui,sans-serif" text-anchor="middle">' + o + '</g></svg>';
+  }
+  function got(id) { return !!ACE.state().got['arsi-c-' + id]; }
+  function progress() {
+    var k = C.filter(function (c) { return got(c.id); }).length;
+    $('prog').textContent = k >= 3 ? '✓ ' + k + ' dari 10 studi kasus sudah kamu putar sampai selesai.' : k + ' dari 3 studi kasus sudah diputar sampai selesai. Selesaikan ' + (3 - k) + ' lagi untuk XP lab ini.';
+  }
+  function showStep() {
+    var c = C[cur];
+    $('cnt').textContent = step < 0 ? 'Langkah 0 / ' + c.A.length : 'Langkah ' + (step + 1) + ' / ' + c.A.length;
+    $('stepTxt').innerHTML = step < 0 ? 'Tekan <b>Langkah berikutnya</b> untuk mulai. Gambar di atas menunjukkan semua pihak sebelum ada kejadian.' : '<b>' + (step + 1) + '.</b> ' + c.A[step][0];
+    $('prev').disabled = step < 0; $('next').disabled = step >= c.A.length - 1;
+    draw();
+    if (step === c.A.length - 1 && !got(c.id)) {
+      ACE.award('arsi-c-' + c.id, 5, 'Alur selesai: ' + c.n);
+      if (C.filter(function (x) { return got(x.id); }).length >= 3) ACE.done('arsi-kasus');
+    }
+    progress();
+  }
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; $('auto').textContent = '▶ Putar otomatis'; } }
+  function pick(i) {
+    cur = i; step = -1; stopAuto();
+    var c = C[i];
+    $('csPick').innerHTML = C.map(function (x, k) { return '<button class="chip' + (k === i ? ' on' : '') + '" data-k="' + k + '">' + x.P[0][0] + ' ' + x.n + (got(x.id) ? ' ✓' : '') + '</button>'; }).join('');
+    $('csPick').querySelectorAll('.chip').forEach(function (b) { b.onclick = function () { pick(+b.getAttribute('data-k')); }; });
+    $('csHead').innerHTML = '<h3>' + c.n + '<span class="lvl ' + c.lv + '">Kompleksitas: ' + LV[c.lv] + '</span></h3><div class="small muted">' + c.en + '</div><div class="masalah"><b>Masalahnya:</b> ' + c.m + '</div>';
+    $('csWhy').innerHTML = c.W.map(function (w) { return '<li>' + w + '</li>'; }).join('');
+    $('csHum').textContent = c.H;
+    $('csAg').innerHTML = c.P.map(function (p) { return '<li><b>' + p[2] + '</b> (' + p[1] + '): ' + p[3] + '</li>'; }).join('');
+    $('csRumus').innerHTML = '<div class="formula">' + c.F.map(function (f) { return '$$' + f + '$$'; }).join('') + '</div><p class="arti"><b>Artinya:</b> ' + c.R + '</p>';
+    math($('csRumus'));
+    var pihak = c.P.map(function (p) { return p[1].toLowerCase(); });
+    $('csKal').innerHTML = 'Sistem kami melibatkan ' + pihak.slice(0, -1).join(', ') + ', dan ' + pihak[pihak.length - 1] + ', karena ' + c.W[0].charAt(0).toLowerCase() + c.W[0].slice(1, -1) + '. ' +
+      'Tiap pihak punya agen sendiri, misalnya ' + c.P.slice(0, 2).map(function (p) { return p[2] + ' yang memakai ' + p[3]; }).join(' dan ') + '. ' +
+      'Agen-agen bertukar pesan lewat jalur antar-agen (A2A) dan hanya membuka sistem perusahaannya sendiri lewat API. Keputusan penting tetap diputuskan manusia: ' + c.H.replace(/ · /g, '; ') + '.';
+    showStep();
+  }
+  $('next').onclick = function () { stopAuto(); if (step < C[cur].A.length - 1) { step++; showStep(); } };
+  $('prev').onclick = function () { stopAuto(); if (step >= 0) { step--; showStep(); } };
+  $('auto').onclick = function () {
+    if (timer) return stopAuto();
+    if (step >= C[cur].A.length - 1) step = -1;
+    $('auto').textContent = '⏸ Berhenti';
+    timer = setInterval(function () { if (step < C[cur].A.length - 1) { step++; showStep(); } else stopAuto(); }, 2600);
+    step++; showStep();
+  };
+  var lastNarrow = null;
+  var rt = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { var w = $('dg').clientWidth; if (w !== lastNarrow) { lastNarrow = w; draw(); } }, 150);
+  });
+  pick(0); lastNarrow = $('dg').clientWidth;
+
+  /* ===== Game ===== */
+  ACE.classify($('gLapis'), {
+    id: 'arsi-lapis', need: 6, options: ['👤 Manusia', '🧠 Pengatur bersama', '📨 Jalur pesan', '🏢 Agen perusahaan', '📚 Pengetahuan', '👁 Pemantauan'],
+    items: [
+      { q: 'Manajer pabrik menandatangani kontrak di atas Rp50 juta.', a: 0, why: 'Keputusan besar disetujui manusia.' },
+      { q: 'Menyusun rencana pembagian panen untuk semua perusahaan.', a: 1, why: 'Rencana bersama dibuat pengatur bersama (orkestrator).' },
+      { q: 'Agen pemasok mengirim penawaran harga ke agen pabrik dengan format pesan yang disepakati.', a: 2, why: 'Pesan antar-agen dari perusahaan berbeda lewat jalur A2A.' },
+      { q: 'Agen gudang membaca stok dari sistem gudang miliknya sendiri lewat API.', a: 3, why: 'Agen membuka sistem perusahaannya sendiri.' },
+      { q: 'Agen mencari pasal kontrak yang relevan sebelum menjawab pertanyaan mitra.', a: 4, why: 'Mencari dokumen dulu sebelum menjawab = RAG di lapis pengetahuan.' },
+      { q: 'Setiap langkah agen dicatat supaya keterlambatan bisa ditelusuri penyebabnya.', a: 5, why: 'Mencatat semua langkah = pemantauan (observability).' },
+      { q: 'Mengecek apakah sebuah pesanan melanggar batas anggaran sebelum dijalankan.', a: 1, why: 'Pengecekan aturan (policy engine) ada di lapis pengatur.' },
+      { q: 'Petugas bea cukai memeriksa kontainer jalur merah.', a: 0, why: 'Pemeriksaan oleh petugas = manusia dalam alur.' }
+    ]
+  });
+  ACE.classify($('gIstilah'), {
+    id: 'arsi-istilah', need: 5, options: ['Orkestrator', 'A2A', 'API / MCP', 'Human-in-the-loop', 'RAG', 'Observability'],
+    items: [
+      { q: 'Ketua panitia yang menyusun rencana untuk semua kantor.', a: 0, why: 'Pengatur bersama = orkestrator.' },
+      { q: 'Kurir resmi yang mengantar surat antar-kantor.', a: 1, why: 'Komunikasi agen ke agen = A2A.' },
+      { q: 'Loket tempat pegawai digital mengambil berkas dari lemari kantornya sendiri.', a: 2, why: 'Agen memakai sistem dan data lewat API atau MCP.' },
+      { q: 'Pimpinan yang harus tanda tangan dulu sebelum surat penting dikirim.', a: 3, why: 'Manusia menyetujui sebelum dijalankan = human-in-the-loop.' },
+      { q: 'Pegawai yang membuka buku di perpustakaan dulu sebelum menjawab pertanyaan.', a: 4, why: 'Mencari dokumen dulu, baru menjawab = RAG.' },
+      { q: 'CCTV dan buku catatan yang merekam semua kegiatan.', a: 5, why: 'Merekam semua langkah = observability.' }
+    ]
+  });
+  ACE.quiz($('quiz'), [
+    { q: 'Kenapa tiap perusahaan punya agennya sendiri?', o: ['Supaya terlihat canggih', 'Karena data dan keputusan tiap perusahaan milik perusahaan itu sendiri', 'Karena satu agen tidak bisa memakai internet', 'Supaya biayanya lebih mahal'], a: 1, e: 'Agen bekerja atas nama perusahaannya dan hanya membagikan data seperlunya.' },
+    { q: 'Bagian gambar yang wajib ada supaya keputusan besar tidak diambil mesin sendirian adalah…', o: ['Pemantauan', 'Pengetahuan bersama', 'Manusia yang menyetujui', 'Jalur pesan'], a: 2, e: 'Titik persetujuan manusia (human-in-the-loop).' },
+    { q: 'Agen pabrik ingin tahu stok di gudang milik perusahaan lain. Cara yang benar?', o: ['Masuk langsung ke database gudang itu', 'Menebak saja', 'Menyalin semua data gudang', 'Bertanya ke agen gudang lewat jalur pesan antar-agen'], a: 3, e: 'Data dibaca lewat agen pemiliknya, bukan masuk langsung ke sistem orang lain.' },
+    { q: 'Kasir, gudang, dan pabrik semuanya milik satu perusahaan. Sistem agennya termasuk…', o: ['Sistem multi-agen dalam satu perusahaan', 'Ekosistem multi-perusahaan', 'Pasar energi', 'Tidak bisa ditentukan'], a: 0, e: 'Multi-perusahaan berarti melibatkan beberapa organisasi yang berbeda pemilik.' },
+    { q: 'Fungsi pengatur bersama (orkestrator) adalah…', o: ['Menggantikan semua agen', 'Menyusun rencana bersama dan mengecek aturan', 'Menyimpan semua data perusahaan', 'Membuat tampilan aplikasi'], a: 1, e: 'Ia mengatur, bukan mengambil alih data atau pekerjaan agen lain.' },
+    { q: 'Kenapa semua langkah agen perlu dicatat?', o: ['Supaya server penuh', 'Supaya agen otomatis lebih pintar', 'Supaya kalau ada masalah, penyebabnya bisa ditelusuri', 'Tidak perlu dicatat'], a: 2, e: 'Itulah gunanya pemantauan (observability) dan audit.' }
+  ], { id: 'arsi-quiz', title: 'Kuis arsitektur', xp: 8, doneXp: 25 });
+})();
+</script>
+</body>
+</html>

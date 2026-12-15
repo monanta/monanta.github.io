@@ -85,7 +85,7 @@ window.KULIAH = {
       topik: ['Human-in-the-Loop', 'Co-Intelligence',
               'Interoperabilitas', 'MCP', 'A2A', 'Tata Kelola Agen', 'Adaptive Planning', 'Agentic RAG',
               'Knowledge Graph', 'Embodied AI'],
-      statistik: { misi: 7, lab: 38, soal: 105 },
+      statistik: { misi: 7, panduan: 1, lab: 41, soal: 111 },
       warna: 'ungu'
     },
 

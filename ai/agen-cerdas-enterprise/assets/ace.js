@@ -12,6 +12,7 @@
     { id: 'm6', file: '05-agentic-rag-kg.html', nav: '5 · RAG & KG', title: 'Agentic RAG, Knowledge Graph, Neuro-Symbolic', badge: '📚', bname: 'Pemburu Bukti' },
     { id: 'm7', file: '06-embodied-ai.html', nav: '6 · Embodied', title: 'Embodied AI dan Robotika', badge: '🤖', bname: 'Insinyur Gerak' },
     { id: 'm8', file: '07-proyek-ekosistem.html', nav: '7 · Proyek', title: 'Proyek Ekosistem Agentic', badge: '🏗️', bname: 'Arsitek Ekosistem' },
+    { id: 'arsi', file: 'arsitektur.html', nav: '🗺 Arsitektur', title: 'Arsitektur Multi-Perusahaan (Bahasa Awam)', badge: '🗺️', bname: 'Pembaca Peta' },
     { id: 'boss', file: 'latihan.html', nav: '⚔ Boss', title: 'Arena Latihan', badge: '👑', bname: 'Penakluk Boss' }
   ];
   var LEVELS = [
