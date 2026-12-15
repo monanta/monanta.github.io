@@ -103,6 +103,13 @@
     <p class="eyebrow">Kisi-kisi ujian akhir</p>
     <h2>Semua soal berangkat dari proyek tim</h2>
     <p class="muted narrow">Bocoran pola ujian akhir: tiga soal, masing-masing dua opsi. Yang diminta berputar di empat hal: <b>diagram arsitektur</b>, <b>model AI yang dipakai</b> (gambar, alasan, rumus, misalnya Random Forest), <b>skenario mengapa melibatkan beberapa perusahaan</b>, dan <b>sikap setuju atau tidak setuju terhadap rancangan tim lain</b>. Semuanya disertai rumus matematika. Tiga bagian di bawah melatih keempatnya, lalu simulasi ujian di bagian akhir menggabungkannya.</p>
+    <div class="tw" style="margin-top:12px"><table>
+      <tr><th>Soal</th><th>CO</th><th>Kemungkinan tuntutan kisi-kisi</th></tr>
+      <tr><td><b>1</b></td><td>CO 6 · Kolaborasi manusia–agen dan antar-enterprise</td><td>Skenario mengapa beberapa perusahaan, peran tiap perusahaan dan agen, titik persetujuan manusia, rumus</td></tr>
+      <tr><td><b>2</b></td><td>CO 7 · Integrasi ekosistem digital enterprise</td><td>Diagram arsitektur integrasi (API, event, knowledge base), model AI di lapisan pengetahuan, keamanan dan observability, rumus</td></tr>
+      <tr><td><b>3</b></td><td>CO 8 · Proyek sistem agentic enterprise</td><td>Diagram arsitektur proyek, model AI (gambar, alasan, rumus), evaluasi, setuju atau tidak dengan tim lain</td></tr>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">Pemetaan soal ke CO ini mengikuti pola UTS (satu soal per CO) dan masih berupa perkiraan. Siapkan semua tuntutan untuk semua soal.</p>
     <div class="pola">
       <div><b>🗺️</b>Diagram arsitektur sistem</div>
       <div><b>🤖</b>Model AI: gambar, alasan, rumus</div>
@@ -128,7 +135,7 @@
 
 <section class="blk">
   <div class="wrap">
-    <p class="eyebrow">Kisi-kisi 1 · Model AI</p>
+    <p class="eyebrow">Kisi-kisi · Model AI · dipakai di CO 7 dan CO 8</p>
     <h2>Model AI di proyekmu: gambar, alasan, rumus</h2>
     <p class="muted narrow">Soal akan menanyakan model yang <b>dipakai proyekmu</b>. Random Forest hanya contoh yang disebut dosen. Model apa pun yang kamu pakai dijelaskan dengan pola yang sama: <b>gambar cara kerjanya → alasan memilihnya dan kenapa bukan model lain → rumus dengan arti variabel → contoh hitung → kelemahan</b>. Pilih model di bawah untuk melihat kerangkanya.</p>
     <div class="choice" id="mPick" style="margin:14px 0"></div>
@@ -147,7 +154,7 @@
 
 <section class="blk">
   <div class="wrap">
-    <p class="eyebrow">Kisi-kisi 2 · Skenario</p>
+    <p class="eyebrow">Kisi-kisi · Skenario multi-perusahaan · CO 6</p>
     <h2>Kenapa sistemnya melibatkan beberapa perusahaan?</h2>
     <p class="muted narrow">Pertanyaan ini menguji apakah "multi-enterprise" di proyekmu memang perlu, atau hanya tempelan. Jawaban yang kuat menyebut alasan, peran tiap perusahaan, dan rumus yang menunjukkan kolaborasi menguntungkan semua pihak.</p>
     <div class="grid g3" style="margin-top:12px">
@@ -178,7 +185,7 @@
 
 <section class="blk">
   <div class="wrap">
-    <p class="eyebrow">Kisi-kisi 3 · Menanggapi tim lain</p>
+    <p class="eyebrow">Kisi-kisi · Menanggapi tim lain · CO 8</p>
     <h2>Setuju atau tidak setuju dengan rancangan tim lain?</h2>
     <p class="muted narrow">Tidak ada jawaban "setuju" atau "tidak setuju" yang otomatis benar. Yang dinilai adalah alasannya. Pakai pola lima langkah ini supaya jawabanmu terstruktur dan tidak sekadar opini.</p>
     <div class="flow">1. Ringkas proyek tim lain dalam 1–2 kalimat
@@ -198,7 +205,7 @@
   <div class="wrap narrow">
     <p class="eyebrow">Simulasi ujian</p>
     <h2>Uraian gaya ujian: kasus, lalu beberapa tuntutan</h2>
-    <p class="muted">Soal ujian uraian mata kuliah seperti ini biasanya berpola sama: satu kasus perusahaan, lalu pertanyaan yang meminta beberapa hal sekaligus. Ada dua paket: <b>paket kisi-kisi</b> (tiga soal sesuai pola ujian akhir; di ujian hanya dua opsi, di sini empat sampai lima opsi per soal supaya latihannya lebih banyak) dan <b>paket per topik CO</b> (tiga topik, masing-masing tiga opsi). Pilih satu opsi per soal. Nilai biasanya hilang bukan karena salah konsep, tetapi karena ada tuntutan yang lupa dijawab.</p>
+    <p class="muted">Soal ujian uraian mata kuliah seperti ini biasanya berpola sama: satu kasus perusahaan, lalu pertanyaan yang meminta beberapa hal sekaligus. Seperti UTS, setiap soal mewakili satu CO: <b>Soal 1 = CO 6</b> (kolaborasi manusia–agen dan antar-enterprise), <b>Soal 2 = CO 7</b> (integrasi ekosistem), <b>Soal 3 = CO 8</b> (proyek). Di ujian tiap soal punya dua opsi; di sini ada enam sampai sebelas opsi per soal supaya latihannya lebih banyak. Tuntutan kisi-kisi (diagram arsitektur, model AI, rumus, skenario multi-perusahaan, menanggapi tim lain) bisa muncul di soal mana pun, jadi siapkan semuanya.</p>
     <div class="pola">
       <div><b>📖</b>Jelaskan dan bandingkan konsepnya</div>
       <div><b>∑</b>Tuliskan notasi matematis dan arti variabelnya</div>
@@ -587,20 +594,29 @@
           '<h4>Perhitungan</h4><p>Dua truk, dua order. Biaya T1→O1 = 3, T1→O2 = 5, T2→O1 = 4, T2→O2 = 2. Pasangan lurus 3 + 2 = <b>5</b>, pasangan silang 5 + 4 = 9 → pilih T1→O1, T2→O2. Uji gangguan: 8 gangguan, 6 pulih → RR = 75%.</p><p><b>Sikap akhir:</b> setuju dengan catatan. Ini juga contoh bahwa "setuju" tetap harus diberi alasan dan usulan.</p>' },
     ]}
   ];
-  var PK = [{ n: 'Paket kisi-kisi · 3 soal, 14 opsi latihan', top: KISI }, { n: 'Paket per topik CO · 9 soal', top: TOP, dem: DEM }], cur = 0;
+  var ALLQ = {};
+  TOP.concat(KISI).forEach(function (T) { T.qs.forEach(function (q) { q.dem = q.dem || T.dem || DEM; ALLQ[q.id] = q; }); });
+  function pickQ(ids) { return ids.map(function (i) { return ALLQ[i]; }); }
+  var COS = [
+    { t: 'CO 6 · Kolaborasi manusia–agen dan antar-enterprise', d: 'Merancang kolaborasi manusia–agen, agen–agen, agen–aplikasi, agen–perusahaan, dan antar-perusahaan, termasuk human-in-the-loop, human-on-the-loop, dan supervisi tindakan agen.', qs: pickQ(['e61', 'e62', 'e63', 'k21', 'k22', 'k23']) },
+    { t: 'CO 7 · Integrasi ekosistem digital enterprise', d: 'Mengintegrasikan agen dengan API, microservices, database, knowledge base, event-driven system, cloud, dan aplikasi enterprise pada ekosistem homogen maupun heterogen, dengan memperhatikan interoperabilitas, keamanan, tata kelola, kepercayaan, keandalan, dan observability.', qs: pickQ(['e71', 'e72', 'e73', 'k12', 'k14', 'k24']) },
+    { t: 'CO 8 · Proyek sistem agentic enterprise', d: 'Menganalisis masalah, merancang arsitektur, mengimplementasikan, mengintegrasikan, menguji, mengevaluasi, dan mempresentasikan sistem agentic yang melibatkan banyak agen, manusia, aplikasi, dan beberapa organisasi, termasuk menilai rancangan tim lain.', qs: pickQ(['k11', 'k13', 'k15', 'e81', 'e82', 'e83', 'k31', 'k32', 'k33', 'k34', 'k35']) }
+  ];
+  var PK = [{ n: 'Paket ujian per CO', top: COS }], cur = 0;
   var pick = [], doneQ = {};
   function resetPick() { pick = PK[cur].top.map(function () { return 0; }); }
   resetPick();
   try { doneQ = JSON.parse(ls('ace:exam') || '{}') || {}; } catch (e) { doneQ = {}; }
   function renderPkg() {
+    $('exPkg').style.display = PK.length > 1 ? '' : 'none';
     $('exPkg').innerHTML = PK.map(function (p, k) { return '<button class="chip' + (k === cur ? ' on' : '') + '" data-p="' + k + '">' + p.n + '</button>'; }).join('');
     $('exPkg').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { cur = +c.getAttribute('data-p'); resetPick(); renderPkg(); renderExam(); }; });
   }
   function renderExam() {
     var TP = PK[cur].top;
     $('exam').innerHTML = TP.map(function (T, ti) {
-      var q = T.qs[pick[ti]], dm = T.dem || PK[cur].dem;
-      return '<div class="exq" data-t="' + ti + '"><div class="co">Soal ' + (ti + 1) + ' · ' + T.t + '</div>' +
+      var q = T.qs[pick[ti]], dm = q.dem || T.dem || PK[cur].dem;
+      return '<div class="exq" data-t="' + ti + '"><div class="co">Soal ' + (ti + 1) + ' · ' + T.t + '</div>' + (T.d ? '<p class="small muted" style="margin:4px 0 0">' + T.d + '</p>' : '') +
         '<div class="choice" style="margin:8px 0">' + T.qs.map(function (x, k) { return '<button class="chip' + (k === pick[ti] ? ' on' : '') + '" data-o="' + k + '">Opsi ' + (k + 1) + (doneQ[x.id] ? ' ✓' : '') + '</button>'; }).join('') + '</div>' +
         '<h3>' + q.h + '</h3><div class="kasus">' + q.k + '</div><p class="tanya"><b>Pertanyaan:</b> ' + q.p + '</p>' +
         '<textarea data-id="' + q.id + '" placeholder="Tulis jawabanmu di sini…"></textarea>' +
