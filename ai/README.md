@@ -43,6 +43,8 @@ kuliah/
 }
 ```
 
+**3 — naikkan versi.** Di `index.html`, ubah angka `?v=` pada `daftar-matakuliah.js` (misalnya ke tanggal hari ini). Tanpa ini, peramban pengunjung bisa memakai daftar lama dari cache selama beberapa menit.
+
 Selesai. Kartunya langsung muncul, ikut tersaring kotak pencarian, dan masuk ke kelompok bidang yang sesuai.
 
 Catatan kecil:
