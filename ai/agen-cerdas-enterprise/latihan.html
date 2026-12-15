@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Latihan · Agen Cerdas Enterprise</title>
+<meta name="description" content="Boss battle soal campuran, flashcard, dan soal uraian dengan kerangka jawaban untuk seluruh misi Agen Cerdas Enterprise.">
+<link rel="stylesheet" href="assets/ace.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+<style>
+  .arena { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; background: linear-gradient(140deg, #1b2440, #3a1f4d); color: #fff; border-radius: var(--r); padding: 18px; margin-bottom: 14px; box-shadow: var(--sh-lg); }
+  .arena .who { font-weight: 800; font-size: .9rem; }
+  .arena .face { font-size: 2.6rem; line-height: 1; transition: transform .2s; }
+  .arena .face.hit { transform: scale(.82) rotate(-8deg); }
+  .arena .vs { font: 800 1.1rem var(--mono); opacity: .7; }
+  .hp { height: 12px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .hp b { display: block; height: 100%; background: linear-gradient(90deg, #ff6b6b, #f06595); transition: width .4s; }
+  .hp.me b { background: linear-gradient(90deg, #51cf66, #20c997); }
+  .arena .r { text-align: right; }
+  .arena .hearts { font-size: 1.1rem; letter-spacing: 2px; margin-top: 4px; }
+  @media (max-width: 520px) { .arena { grid-template-columns: 1fr; text-align: center; } .arena .r { text-align: center; } }
+  details.ess { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); margin-bottom: 9px; }
+  details.ess summary { cursor: pointer; padding: 12px 16px; font-weight: 650; }
+  details.ess .b { padding: 0 16px 14px; font-size: .93rem; }
+</style>
+</head>
+<body data-mod="boss">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Arena · semua misi</span>
+  <h1>Lawan Boss: Si Kacau Ekosistem</h1>
+  <p class="lede">Dua puluh empat soal acak dari ketujuh misi. Setiap jawaban benar menghantam boss; setiap jawaban salah mengurangi nyawamu. Kalah pun tidak apa-apa: XP soal yang benar tetap tersimpan, dan kamu bisa menantang lagi.</p>
+</section>
+
+<section class="blk" style="padding-top:10px">
+  <div class="wrap narrow">
+    <div class="arena" aria-live="polite">
+      <div><div class="who">Kamu · Orkestrator</div><div class="hp me"><b id="meHp" style="width:100%"></b></div><div class="hearts" id="hearts">❤️❤️❤️❤️❤️</div></div>
+      <div class="vs">VS</div>
+      <div class="r"><div class="face" id="bossFace">👾</div><div class="who">Si Kacau Ekosistem</div><div class="hp"><b id="bossHp" style="width:100%"></b></div></div>
+    </div>
+    <div data-quiz="boss-quiz" id="quiz"></div>
+    <div class="verdict" id="bossV"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Hafalan aktif</p>
+    <h2>Enam belas kartu istilah</h2>
+    <div class="lab" data-id="boss-flip" data-xp="40">
+      <div class="lab-h"><span class="kind">Kartu</span><h3>Balik semua kartu</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="flips" data-id="boss-flip"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <p class="eyebrow">Soal uraian</p>
+    <h2>Enam soal uraian dengan kerangka jawaban</h2>
+    <p class="muted">Tulis jawabanmu dulu, baru buka kerangkanya. Kerangka ini pola penalaran, bukan satu-satunya jawaban benar.</p>
+    <details class="ess"><summary>1. Mengapa perusahaan dengan platform cloud yang sama belum tentu membentuk ekosistem homogen?</summary><div class="b">
+      <p>Homogenitas dinilai per lapisan: teknologi, data, proses, agen, tata kelola. Cloud hanya lapisan infrastruktur. Bila skema data dan arti atribut berbeda (contoh <code>available_stock</code> vs <code>inventory_available</code>), proses dan kebijakan juga berbeda, ekosistemnya tetap heterogen di lapisan-lapisan itu. Akibatnya tetap butuh model data kanonik, pemetaan skema, dan validasi semantik.</p></div></details>
+    <details class="ess"><summary>2. Rancang pengawasan manusia untuk agen pengadaan yang bekerja lintas perusahaan.</summary><div class="b">
+      <p>(1) Petakan keputusan pengadaan menurut dampak, bisa dibatalkan atau tidak, dan frekuensi: PO kecil ke pemasok terverifikasi → otonom; perubahan jadwal → human-on-the-loop dengan jendela veto; kontrak baru, pemasok baru, atau nilai di atas batas wewenang → human-in-the-loop. (2) Tetapkan ambang eskalasi dari biaya salah dan biaya tinjauan. (3) Beri agen identitas sendiri, izin minimum, dan akses ke sistem mitra hanya lewat API yang diizinkan. (4) Setiap usulan yang dieskalasikan membawa alasan, angka, dan kebijakan yang relevan, supaya manusia tidak sekadar menjadi stempel karet. (5) Catat semua keputusan dan persetujuan dalam jejak audit yang bisa dibaca kedua perusahaan.</p></div></details>
+    <details class="ess"><summary>3. Bagaimana sistem mempertahankan proses bisnis ketika satu layanan cloud tidak tersedia?</summary><div class="b">
+      <p>Monitoring agent mendeteksi gangguan → agent discovery mencari agen atau layanan pengganti dengan kemampuan setara → adaptive execution mengalihkan ke model cadangan atau cloud lain → orkestrator menjalankan ulang langkah yang gagal (idempoten) → bila pengalihan mengubah biaya atau kontrak, minta persetujuan. Pencegahannya: arsitektur loose coupling, kontrak API standar, antrean event agar pesan tidak hilang, dan uji kegagalan secara berkala.</p></div></details>
+    <details class="ess"><summary>4. Kapan keputusan boleh dijalankan otonom dan kapan butuh persetujuan manusia?</summary><div class="b">
+      <p>Nilai tiga faktor: besar dampak, bisa dibatalkan atau tidak, dan frekuensi. Dampak kecil + bisa dibatalkan + sering → otonom. Dampak sedang atau perlu cepat → human-on-the-loop dengan jendela veto. Dampak besar, mengikat hukum, menyangkut orang, atau tak bisa dibatalkan → human-in-the-loop. Tambahkan ambang eskalasi berbasis keyakinan terkalibrasi: eskalasikan bila <code>(1 − c)·E &gt; R + eₕ·E</code>. Waspadai automation bias bila terlalu banyak yang dieskalasikan.</p></div></details>
+    <details class="ess"><summary>5. Bagaimana mengukur apakah perencanaan agentic adaptif benar-benar lebih baik daripada perencanaan tradisional?</summary><div class="b">
+      <p>Rancang eksperimen pembanding pada skenario yang sama (normal dan gangguan) dengan baseline perencanaan statis. Ukur KPI: food loss atau stockout, fulfillment, biaya total, waktu respons replanning, keberhasilan negosiasi, pelanggaran kebijakan. Jalankan banyak seed atau skenario, laporkan rerata dan rentang ketidakpastian, dan uji signifikansinya. Sertakan biaya sistem agentic (komputasi, latensi) dan ablation: apa yang hilang bila komponen adaptif dimatikan.</p></div></details>
+    <details class="ess"><summary>6. Apakah manusia + AI selalu lebih cerdas? Jelaskan dengan dua ukuran.</summary><div class="b">
+      <p>Tidak selalu. Augmentasi = P<sub>HA</sub> − P<sub>H</sub>; sinergi = P<sub>HA</sub> − max(P<sub>H</sub>, P<sub>A</sub>). Meta-analisis Vaccaro dkk. (2024) atas 106 eksperimen menemukan kombinasi rata-rata lebih baik dari manusia saja, tetapi rata-rata tidak lebih baik dari pihak terbaik; rugi pada tugas memutuskan, untung pada tugas mencipta. Implikasinya: rancang pembagian peran, cara AI menyajikan rekomendasi, dan mekanisme koreksi, lalu ukur sinerginya, jangan diasumsikan.</p></div></details>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <div class="finish"><div class="badge-big">👑</div><h3>Lencana Penakluk Boss</h3><p class="st small muted"></p></div>
+    <nav class="pnav"><a href="07-proyek-ekosistem.html"><span class="d">Sebelumnya</span><div class="t">7 · Proyek ekosistem</div></a><a class="nx" href="index.html"><span class="d">Kembali</span><div class="t">Peta misi</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka.</div></footer>
+
+<script src="assets/ace.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  ACE.flips($('flips'), [
+    ['Human-in-the-loop', 'Agen mengusulkan, manusia menyetujui sebelum tindakan dijalankan.'],
+    ['Semantic interoperability', 'Sistem berbeda memahami data dengan makna bisnis yang konsisten.'],
+    ['Global Control Center', 'Koordinator ekosistem yang hanya membaca data yang dibagikan lewat API sesuai izin.'],
+    ['Human-on-the-loop', 'Agen bertindak, manusia memantau dan bisa membatalkan.'],
+    ['Automation bias', 'Manusia menyetujui usulan mesin tanpa benar-benar memeriksanya.'],
+    ['Sinergi manusia–AI', 'P<sub>HA</sub> − max(P<sub>H</sub>, P<sub>A</sub>) &gt; 0.'],
+    ['Common-mode failure', 'Satu cacat di standar bersama menjatuhkan semua anggota ekosistem homogen.'],
+    ['Model data kanonik', 'Skema bersama yang menekan penerjemah dari n(n−1) menjadi 2n.'],
+    ['MCP', 'Protokol agen ke tool, data, dan konteks.'],
+    ['A2A', 'Protokol agen ke agen, dengan Agent Card untuk discovery.'],
+    ['Least privilege', 'Agen hanya mendapat izin minimum untuk tugasnya.'],
+    ['Prompt injection', 'Instruksi tersembunyi di konten eksternal yang mencoba membajak agen.'],
+    ['MDP', '(S, A, P, R, γ): state, aksi, transisi, reward, diskon.'],
+    ['Open-world assumption', 'Tidak ditemukan ≠ salah; statusnya UNVERIFIED.'],
+    ['RRF', 'Σ 1/(k₀ + rank): menggabungkan retriever lewat posisi peringkat.'],
+    ['Control barrier function', 'Filter yang mengoreksi aksi seminimal mungkin agar state tetap aman, h(x) ≥ 0.']
+  ]);
+
+  var BANK = [
+    { q: 'Agen bertindak sendiri, petugas memantau dasbor dan bisa membatalkan. Ini…', o: ['Human-in-the-loop', 'Human-on-the-loop', 'Human-out-of-the-loop', 'Assistive'], a: 1, e: 'Manusia mengawasi, bukan menyetujui di depan.' },
+    { q: 'Mengapa tiap agen sebaiknya punya identitas sendiri?', o: ['Agar login cepat', 'Agar setiap aksi bisa ditelusuri dan izinnya dibatasi terpisah', 'Agar lolos audit', 'Agar bisa memakai akun admin'], a: 1, e: 'Akuntabilitas dan least privilege.' },
+    { q: 'Dengan 6 perusahaan, berapa penerjemah satu arah tanpa model kanonik?', o: ['12', '30', '36', '6'], a: 1, e: 'n(n−1) = 30, dibanding 2n = 12 dengan model kanonik.' },
+    { q: 'Pemicu → perencana → eksekutor → validator → persetujuan manusia. Level kematangannya?', o: ['Lv 2', 'Lv 3', 'Lv 5', 'Lv 6'], a: 2, e: 'Alur kerja otonom.' },
+    { q: 'Menolak klaim asuransi seorang petani sebaiknya…', o: ['Otonom', 'Human-on-the-loop', 'Human-in-the-loop', 'Tidak dicatat'], a: 2, e: 'Berdampak langsung pada orang.' },
+    { q: 'E = Rp2 juta, R = Rp100 ribu, eₕ = 2%. Ambang eskalasi τ?', o: ['93%', '98%', '50%', '75%'], a: 0, e: '1 − 0,05 − 0,02 = 0,93.' },
+    { q: 'P_H = 70, P_A = 90, P_HA = 85. Ada sinergi?', o: ['Ya, +15', 'Tidak, −5', 'Ya, +5', 'Tidak bisa dihitung'], a: 1, e: '85 − max(70, 90) = −5.' },
+    { q: 'Manajer memberi tujuan dan batas anggaran, agen merencanakan dan mengeksekusi. Jenis kolaborasi?', o: ['Assistive', 'Advisory', 'Delegative', 'Interactive'], a: 2, e: 'Goal → Agent → Action.' },
+    { q: 'Semantic interoperability berarti…', o: ['Server saling terhubung', 'Makna bisnis data dipahami konsisten antar-sistem', 'Data terenkripsi', 'Satu vendor'], a: 1, e: 'Koneksi teknis belum cukup.' },
+    { q: 'Harga 0,21 USD/lb, kurs 16.000. Harga per kg?', o: ['Rp3.360', 'Rp7.407', 'Rp1.524', 'Rp5.000'], a: 1, e: '3.360 / 0,4536 ≈ 7.407.' },
+    { q: 'Risiko khas ekosistem homogen?', o: ['Semantic mismatch', 'Common-mode failure dan ketergantungan standar', 'Terlalu banyak adapter', 'Protokol berbeda'], a: 1, e: 'Seragam = titik rawan yang sama.' },
+    { q: 'Agen harus memanggil fungsi cek_stok di sistem gudang secara standar. Protokol yang relevan?', o: ['A2A', 'MCP / function calling', 'SMTP', 'FTP'], a: 1, e: 'Agen ke tool.' },
+    { q: 'Policy enforcement yang benar berlangsung…', o: ['Setelah aksi', 'Sebelum tool dieksekusi', 'Sebulan sekali', 'Hanya saat audit'], a: 1, e: 'Gerbang, bukan sekadar log.' },
+    { q: 'Error muncul di span terakhir trace. Akar masalahnya…', o: ['Pasti di span terakhir', 'Ditelusuri mundur ke span yang pertama kali membuat data salah', 'Di orkestrator', 'Tidak bisa dicari'], a: 1, e: 'Gejala ≠ akar.' },
+    { q: 'C = p + 2.000t + 500f. S1: Rp50.000, 5 hari, 4%. Biaya efektif?', o: ['Rp56.500', 'Rp62.000', 'Rp68.000', 'Rp50.000'], a: 1, e: '50.000 + 10.000 + 2.000.' },
+    { q: 'Demand 1.200; S1 500 @100rb, S2 400 @105rb, S3 600 @110rb. Total biaya minimum?', o: ['Rp120 juta', 'Rp125 juta', 'Rp132 juta', 'Rp126 juta'], a: 1, e: '50 + 42 + 33 juta.' },
+    { q: 'Rute B: Rp25 jt, 5 hari, 5%; λ = 2 jt/hari, μ = 0,1 jt/%. Skornya?', o: ['Rp35,5 jt', 'Rp37 jt', 'Rp30 jt', 'Rp43,5 jt'], a: 0, e: '25 + 10 + 0,5.' },
+    { q: 'RRF dokumen di peringkat (1, 3), k₀ = 60?', o: ['1/61 + 1/63', '1/1 + 1/3', '2/62', '1/64'], a: 0, e: 'Σ 1/(k₀ + rank).' },
+    { q: 'Agen berhenti karena anggaran habis. Statusnya…', o: ['ANSWERED', 'BUDGET_EXHAUSTED', 'SUPPORTED', 'REFUTED'], a: 1, e: 'Bukan bukti cukup.' },
+    { q: 'Klaim tidak ditemukan di dokumen mana pun (open-world). Status?', o: ['REFUTED', 'UNVERIFIED', 'SUPPORTED', 'CONFLICTING'], a: 1, e: 'Ketiadaan bukti ≠ bukti negasi.' },
+    { q: 'P⁻ = 0,25, R = 0,09. Kalman gain?', o: ['0,265', '0,735', '0,5', '0,09'], a: 1, e: '0,25 / 0,34.' },
+    { q: 'Model menjawab pertanyaan tentang foto rak tanpa aksi fisik. Ini…', o: ['Embodied AI', 'Multimodal, bukan embodied', 'Robotika', 'Physical AI'], a: 1, e: 'Tanpa tubuh dan aksi fisik.' },
+    { q: 'Gudang dingin tinggal 1.000 kg. Prioritas penyimpanan?', o: ['Lot umur simpan terpendek', 'Lot paling awet; yang cepat rusak dikirim duluan', 'Lot termahal', 'Acak'], a: 1, e: 'Kirim yang cepat rusak lebih dulu.' },
+    { q: 'Ciri utama proyek agentic adaptif yang meyakinkan?', o: ['Dashboard cantik', 'Keputusan berubah secara terukur saat kondisi berubah', 'Memakai LLM terbesar', 'Banyak halaman'], a: 1, e: 'Adaptasi yang bisa diukur.' }
+  ];
+  var bossHP = 100, me = 5, dmg = 100 / 17;
+  function paint() {
+    $('bossHp').style.width = Math.max(0, bossHP) + '%'; $('meHp').style.width = (me / 5 * 100) + '%';
+    $('hearts').textContent = '❤️'.repeat(Math.max(0, me)) + '🖤'.repeat(5 - Math.max(0, me));
+  }
+  ACE.quiz($('quiz'), BANK, {
+    id: 'boss-quiz', title: '⚔ Pertarungan', shuffle: true, xp: 8, doneXp: 30,
+    onAnswer: function (ok) {
+      if (ok) { bossHP -= dmg; var f = $('bossFace'); f.classList.add('hit'); setTimeout(function () { f.classList.remove('hit'); }, 220); if (bossHP <= 0) f.textContent = '💥'; }
+      else me--;
+      paint();
+    },
+    onEnd: function (s, n) {
+      var v = $('bossV');
+      if (bossHP <= 0 && me > 0) { v.className = 'verdict show ok'; v.innerHTML = '<b>Boss tumbang!</b> ' + s + '/' + n + ' benar dengan ' + me + ' nyawa tersisa.'; ACE.award('boss-win', 100, 'Boss dikalahkan!'); }
+      else if (bossHP <= 0) { v.className = 'verdict show ok'; v.innerHTML = '<b>Menang tipis!</b> Boss tumbang tepat saat nyawamu habis. ' + s + '/' + n + ' benar.'; ACE.award('boss-win', 100, 'Boss dikalahkan!'); }
+      else { v.className = 'verdict show no'; v.innerHTML = 'Boss masih berdiri dengan ' + Math.round(bossHP) + '% HP. Butuh minimal 17 jawaban benar. Baca ulang misi yang meleset, lalu tantang lagi.'; }
+      bossHP = 100; me = 5; $('bossFace').textContent = '👾'; setTimeout(paint, 2500);
+    }
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

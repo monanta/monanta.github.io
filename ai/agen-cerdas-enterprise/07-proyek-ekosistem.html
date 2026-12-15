@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 7 — Proyek Ekosistem Agentic · Agen Cerdas Enterprise</title>
+<meta name="description" content="Merancang, mengintegrasikan, menguji, dan mengevaluasi sistem agentic multi-enterprise: tangga kematangan, kecerdasan lokal vs ekosistem, simulator rantai pasok tomat, dan cetak biru proyek.">
+<link rel="stylesheet" href="assets/ace.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+<style>
+  .alloc input { width: 84px; text-align: right; font-family: var(--mono); }
+  .alloc td, .alloc th { white-space: nowrap; }
+  .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top: 12px; }
+  .kpi { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; }
+  .kpi .n { font: 800 1.25rem var(--mono); }
+  .kpi.ok .n { color: var(--green); } .kpi.no .n { color: var(--red); }
+  .viol { margin: 10px 0 0; padding-left: 18px; font-size: .88rem; color: var(--red); }
+  .phase { display: inline-block; font-weight: 800; font-size: .78rem; padding: 3px 10px; border-radius: 99px; background: var(--teal-2); color: var(--teal); }
+  .phase.dis { background: var(--red-2); color: var(--red); }
+  .ladder { display: grid; gap: 8px; }
+  .ladder div { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 14px; }
+  .ladder b.l { font: 800 .9rem var(--mono); color: var(--pri); }
+</style>
+</head>
+<body data-mod="m8">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 7 · Proyek ekosistem agentic</span>
+  <h1>Saatnya merakit semuanya menjadi satu sistem yang bisa diuji.</h1>
+  <p class="lede">Proyek sistem agentic enterprise yang utuh mencakup analisis masalah, arsitektur, implementasi, integrasi, pengujian, evaluasi, dan presentasi, dengan banyak agen, manusia, aplikasi, dan beberapa organisasi sekaligus.</p>
+  <div class="brief">
+    <div class="who">Briefing dari ruang kendali</div>
+    <p>Hari besar di Ekosistem Tomat Nusantara: 4.500 kg tomat panen sekaligus. Kamu memegang Global Control Center. Susun rencana alokasi yang tidak membuang tomat, lalu bertahanlah saat gudang dingin ColdChain rusak di tengah hari.</p>
+    <ul class="objectives">
+      <li data-obj="m8-lvl">Tentukan tingkat kematangan lima sistem agentic</li>
+      <li data-obj="m8-loc">Pisahkan kecerdasan lokal dan kecerdasan ekosistem</li>
+      <li data-obj="m8-sim">Selesaikan simulator ekosistem, termasuk replanning saat gangguan</li>
+      <li data-obj="m8-bp">Susun cetak biru proyek yang lengkap</li>
+      <li data-obj="m8-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Tangga kematangan</p>
+    <h2>Dari chatbot sampai agen enterprise</h2>
+    <div class="ladder" style="margin-top:14px">
+      <div><b class="l">Lv 1</b><span><b>Chatbot sederhana.</b> Prompt → LLM → jawaban. Cepat dibuat, cocok untuk FAQ.</span></div>
+      <div><b class="l">Lv 2</b><span><b>Aplikasi RAG.</b> Menambah lapisan pengetahuan (embedding + vector DB) agar jawaban berdasar dokumen.</span></div>
+      <div><b class="l">Lv 3</b><span><b>Agen tunggal.</b> Merencanakan, menalar, dan bertindak lewat tool; tidak lagi sekadar menjawab.</span></div>
+      <div><b class="l">Lv 4</b><span><b>Sistem multi-agen.</b> Agen spesialis berbagi state dan berkolaborasi; hasilnya digabungkan.</span></div>
+      <div><b class="l">Lv 5</b><span><b>Alur kerja otonom.</b> Pemicu → perencana → eksekutor → validator → titik persetujuan manusia → keluaran.</span></div>
+      <div><b class="l">Lv 6</b><span><b>Agen enterprise.</b> Terintegrasi penuh dengan gateway AI, SSO, audit, pemantauan, dan pelacakan biaya.</span></div>
+    </div>
+    <div class="lab" data-id="m8-lvl" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Sistem ini di level berapa?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="lvlGame"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Dua lapis kecerdasan</p>
+    <h2>Lokal di tiap perusahaan, global di tingkat ekosistem</h2>
+    <div class="tw" style="margin-top:14px"><table>
+      <tr><th>Perusahaan</th><th>Peran</th><th>Kecerdasan lokal</th><th>Model contoh</th></tr>
+      <tr><td><b>AgroFarm</b></td><td>Produsen</td><td>Memantau tanaman, memprediksi panen</td><td>Random Forest</td></tr>
+      <tr><td><b>Koperasi Tani</b></td><td>Agregator dan penjual</td><td>Menggabungkan panen, menentukan harga tawar</td><td>Aturan + negosiasi</td></tr>
+      <tr><td><b>FreshFood</b></td><td>Pengolahan</td><td>Grading kualitas, rencana produksi</td><td>CNN untuk citra</td></tr>
+      <tr><td><b>ColdChain</b></td><td>Gudang dingin dan logistik</td><td>Kapasitas simpan, optimasi rute</td><td>Optimasi rute</td></tr>
+      <tr><td><b>SuperMart</b></td><td>Ritel</td><td>Peramalan permintaan, rencana pembelian</td><td>XGBoost</td></tr>
+    </table></div>
+    <p class="small muted" style="margin-top:10px">Global Control Center tidak menggantikan sistem internal perusahaan. Ia hanya membaca informasi yang dibagikan lewat API sesuai izin, lalu mengoordinasikan alokasi, negosiasi, dan replanning.</p>
+    <div class="lab" data-id="m8-loc" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Lokal atau ekosistem?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="locGame"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Lab puncak</p>
+    <h2>Global Control Center: alokasi 4.500 kg tomat</h2>
+    <div class="lab" data-id="m8-sim" data-xp="90">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Susun rencana, lalu replan saat gudang rusak</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p style="margin:0 0 8px"><span class="phase" id="phase">Fase 1 · kondisi normal</span></p>
+        <div class="grid g2">
+          <div class="small">
+            <b>Panen hari ini</b>
+            <ul style="padding-left:18px;margin:4px 0">
+              <li>Lot A: 2.000 kg, grade A, umur simpan 5 hari</li>
+              <li>Lot B: 1.500 kg, grade B, umur simpan 3 hari</li>
+              <li>Lot C: 1.000 kg, grade C, umur simpan 2 hari</li>
+            </ul>
+          </div>
+          <div class="small">
+            <b>Aturan main</b>
+            <ul style="padding-left:18px;margin:4px 0">
+              <li>SuperMart: maks 2.000 kg hari ini, hanya grade A/B</li>
+              <li>FreshFood: olah maks 2.000 kg, grade apa pun</li>
+              <li>Truk ColdChain hari ini: maks 3.000 kg (SuperMart + FreshFood)</li>
+              <li>Pembeli alternatif (pabrik saus): maks 500 kg, ambil sendiri, Rp3.000/kg, <b>butuh negosiasi</b></li>
+              <li>Sisanya masuk gudang dingin untuk dikirim besok (kapasitas <b id="capTxt">3.000</b> kg). Lot C yang disimpan rusak 50%.</li>
+              <li>Tomat yang tidak dialokasikan terbuang.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tw alloc" style="margin-top:10px"><table>
+          <tr><th>Lot</th><th class="num">SuperMart</th><th class="num">FreshFood</th><th class="num">Alternatif</th><th class="num">Simpan</th><th class="num">Terbuang</th></tr>
+          <tr data-l="A"><td><b>A</b> 2.000</td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num lost">0</td></tr>
+          <tr data-l="B"><td><b>B</b> 1.500</td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num lost">0</td></tr>
+          <tr data-l="C"><td><b>C</b> 1.000</td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num"><input type="number" min="0" step="100" value="0"></td><td class="num lost">0</td></tr>
+        </table></div>
+        <div class="btnrow" style="margin-top:12px"><button class="btn ghost" id="hint">💡 Minta petunjuk orkestrator</button><button class="btn" id="submit">Kirim rencana</button><button class="btn ghost" id="simReset">Ulang dari awal</button></div>
+        <div class="kpis" id="kpis"></div>
+        <ul class="viol" id="viol"></ul>
+        <div class="log" id="simLog" style="margin-top:12px;display:none"></div>
+        <div class="verdict" id="simV"></div>
+      </div>
+    </div>
+    <div class="note"><span class="lbl">Rumus KPI yang dipakai</span>Food loss rate = tomat rusak atau terbuang ÷ total panen · Order fulfillment = terkirim ke SuperMart ÷ permintaan · Negotiation success rate = negosiasi berhasil ÷ total negosiasi · Replanning response time = waktu dari gangguan terdeteksi sampai rencana baru disetujui.</div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Cetak biru</p>
+    <h2>Komponen proyek ekosistem agentic yang lengkap</h2>
+    <p class="muted narrow">Pakai daftar ini sebagai cetak biru saat membangun prototipe. Centang yang sudah ada di rancanganmu; yang belum tercentang adalah pekerjaan rumah.</p>
+    <div class="lab" data-id="m8-bp" data-xp="40">
+      <div class="lab-h"><span class="kind">Cetak biru</span><h3>Periksa rancangan proyekmu</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div id="bp"></div>
+        <div class="meter" style="margin-top:12px"><b id="bpBar" style="width:0"></b></div>
+        <p class="small" id="bpTxt" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+    <h3 style="margin-top:24px">Sepuluh ide studi kasus multi-enterprise</h3>
+    <div class="grid g2">
+      <div class="card small">1 · Pembayaran lintas bank (bank, PSP, merchant, fintech)<br>2 · Manufaktur dan rantai pasok global<br>3 · Rumah sakit, laboratorium, apotek, asuransi<br>4 · Perdagangan dan distribusi energi<br>5 · Pariwisata: hotel, maskapai, agen perjalanan</div>
+      <div class="card small">6 · Pertanian dan rantai pasok pangan<br>7 · Tanggap bencana, logistik, dan asuransi<br>8 · Universitas, industri, dan rekrutmen<br>9 · Manufaktur sirkular dan pengelolaan limbah<br>10 · Pelabuhan, pelayaran, dan bea cukai</div>
+    </div>
+    <h3 style="margin-top:24px">Contoh kontrak pesan antarsistem</h3>
+    <pre class="code">{ <span class="k">"message_id"</span>: <span class="s">"MSG-001"</span>,
+  <span class="k">"sender"</span>: <span class="s">"coldchain.monitoring_agent"</span>,
+  <span class="k">"receiver"</span>: <span class="s">"global.orchestrator"</span>,
+  <span class="k">"message_type"</span>: <span class="s">"INFORM_DISRUPTION"</span>,
+  <span class="k">"payload"</span>: { <span class="k">"facility"</span>: <span class="s">"CS-01"</span>, <span class="k">"capacity_kg_before"</span>: 3000, <span class="k">"capacity_kg_after"</span>: 1000 },
+  <span class="k">"reply_required"</span>: true }</pre>
+    <p class="small muted">Kontrak JSON ini dibuat untuk simulasi, bukan format pesan A2A standar yang lengkap. Untuk prototipe, kombinasi yang umum: Python, FastAPI untuk server tiap perusahaan, Streamlit untuk dashboard, SQLite atau PostgreSQL untuk data lokal, scikit-learn dan library optimasi untuk model. LLM boleh ditambahkan untuk penalaran atau membaca dokumen, tetapi tidak wajib menjadi inti semua agen.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis misi</h2>
+    <div data-quiz="m8-quiz" id="quiz"></div>
+    <h2 style="margin-top:36px">Tiga hal yang dibawa pulang</h2>
+    <div class="recap">
+      <div>Proyek agentic yang meyakinkan menunjukkan keputusan yang berubah secara terukur saat kondisi berubah, lengkap dengan log komunikasi dan jejak keputusan.</div>
+      <div>Kecerdasan ekosistem dibangun di atas kecerdasan lokal yang tetap berdaulat atas data dan wewenangnya.</div>
+      <div>Saat gangguan, prioritaskan produk dengan umur simpan terpendek, cari kapasitas alternatif lewat negosiasi, dan minta persetujuan untuk perubahan kontrak.</div>
+    </div>
+    <div class="finish"><div class="badge-big">🏗️</div><h3>Lencana Arsitek Ekosistem</h3><p class="st small muted"></p></div>
+    <nav class="pnav"><a href="06-embodied-ai.html"><span class="d">Sebelumnya</span><div class="t">6 · Embodied AI</div></a><a class="nx" href="latihan.html"><span class="d">Terakhir</span><div class="t">⚔ Arena latihan: lawan boss</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/ace.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  ACE.classify($('lvlGame'), {
+    id: 'm8-lvl', need: 4, options: ['Lv 1', 'Lv 2', 'Lv 3', 'Lv 4', 'Lv 5', 'Lv 6'],
+    items: [
+      { q: 'Bot yang menjawab "jam berapa gudang buka?" langsung dari LLM.', a: 0 },
+      { q: 'Asisten yang mencari SOP keamanan pangan di vector DB lalu merangkumnya dengan sitasi.', a: 1 },
+      { q: 'Agen yang diberi tujuan "bersihkan file CSV panen", menulis skrip, menjalankannya, dan memperbaiki error sendiri.', a: 2 },
+      { q: 'Agen peneliti, penulis, dan pemeriksa sitasi bekerja bergiliran pada satu laporan.', a: 3 },
+      { q: 'Pemantau stok memicu perencana, eksekutor membuat draft PO, validator memeriksa data pemasok, lalu manajer menyetujui.', a: 4 },
+      { q: 'Agen onboarding karyawan yang terhubung ke SSO, mencatat setiap aksi untuk audit, dipantau, dan biayanya dilacak per departemen.', a: 5 }
+    ].map(function (x) { x.why = ['Prompt → jawaban.', 'Ada lapisan retrieval.', 'Merencanakan dan bertindak lewat tool.', 'Beberapa agen spesialis.', 'Alur otonom dengan validator dan titik persetujuan.', 'Integrasi penuh dengan tata kelola enterprise.'][x.a]; return x; })
+  });
+
+  ACE.classify($('locGame'), {
+    id: 'm8-loc', need: 5, options: ['Lokal', 'Ekosistem'],
+    items: [
+      { q: 'AgroFarm memprediksi panen 4.500 kg dari data sensor kebunnya.', a: 0, why: 'Data dan keputusan milik satu perusahaan.' },
+      { q: 'Orkestrator mengalokasikan lot ke SuperMart dan FreshFood berdasarkan kapasitas keduanya.', a: 1, why: 'Menggabungkan kondisi beberapa perusahaan.' },
+      { q: 'FreshFood mengklasifikasi grade tomat dari foto di jalur produksinya.', a: 0, why: 'Proses internal FreshFood.' },
+      { q: 'Saat gudang ColdChain rusak, jadwal panen AgroFarm dan jadwal kedatangan di SuperMart ikut disusun ulang.', a: 1, why: 'Replanning lintas perusahaan.' },
+      { q: 'SuperMart meramal permintaan tomat per toko untuk minggu depan.', a: 0, why: 'Prediksi internal SuperMart.' },
+      { q: 'Agen negosiasi mencari pembeli alternatif untuk 500 kg sisa dan mengirim proposal ke tiga pabrik saus.', a: 1, why: 'Negosiasi antarorganisasi.' }
+    ]
+  });
+
+  /* Simulator */
+  var LOT = { A: { kg: 2000, p: 10000, life: 5, sm: true }, B: { kg: 1500, p: 7000, life: 3, sm: true }, C: { kg: 1000, p: 4000, life: 2, sm: false } };
+  var phase = 1, cap = 3000, done1 = false;
+  function rows() { return Array.prototype.slice.call(document.querySelectorAll('.alloc tr[data-l]')); }
+  function read() {
+    var r = {};
+    rows().forEach(function (tr) { var v = Array.prototype.map.call(tr.querySelectorAll('input'), function (i) { return Math.max(0, Math.round(+i.value || 0)); }); r[tr.getAttribute('data-l')] = { sm: v[0], ff: v[1], alt: v[2], st: v[3] }; });
+    return r;
+  }
+  function evalPlan(show) {
+    var r = read(), V = [], sm = 0, ff = 0, alt = 0, st = 0, loss = 0, rev = 0;
+    Object.keys(LOT).forEach(function (k) {
+      var x = r[k], L = LOT[k], used = x.sm + x.ff + x.alt + x.st, left = L.kg - used;
+      if (left < 0) V.push('Lot ' + k + ' dialokasikan ' + used + ' kg, melebihi panen ' + L.kg + ' kg.');
+      var lost = Math.max(0, left) + (k === 'C' ? x.st * .5 : 0);
+      document.querySelector('.alloc tr[data-l="' + k + '"] .lost').textContent = Math.round(Math.max(0, left)) + (k === 'C' && x.st ? ' + ' + x.st * .5 + ' rusak' : '');
+      if (!L.sm && x.sm) V.push('SuperMart tidak menerima grade C.');
+      sm += x.sm; ff += x.ff; alt += x.alt; st += x.st; loss += lost;
+      rev += (x.sm + x.ff) * L.p + x.alt * 3000 + x.st * (k === 'C' ? .5 : 1) * L.p * .95 - x.st * 200;
+    });
+    if (sm > 2000) V.push('SuperMart hanya butuh 2.000 kg hari ini (dialokasikan ' + sm + ').');
+    if (ff > 2000) V.push('FreshFood hanya bisa mengolah 2.000 kg (dialokasikan ' + ff + ').');
+    if (sm + ff > 3000) V.push('Truk hari ini maksimal 3.000 kg (SuperMart + FreshFood = ' + (sm + ff) + ').');
+    if (alt > 500) V.push('Pembeli alternatif maksimal 500 kg.');
+    if (st > cap) V.push('Gudang dingin hanya ' + cap.toLocaleString('id-ID') + ' kg (disimpan ' + st + ').');
+    var flr = loss / 4500 * 100, ofr = Math.min(sm, 2000) / 2000 * 100;
+    if (show) {
+      $('kpis').innerHTML = [
+        ['Food loss rate', flr.toFixed(1) + '%', flr === 0], ['Fulfillment SuperMart', ofr.toFixed(0) + '%', ofr === 100],
+        ['Truk terpakai', (sm + ff) + ' / 3.000', sm + ff <= 3000], ['Gudang terpakai', st + ' / ' + cap, st <= cap], ['Pendapatan (perkiraan)', ACE.rp(rev), true]
+      ].map(function (k) { return '<div class="kpi ' + (k[2] ? 'ok' : 'no') + '"><div class="small muted">' + k[0] + '</div><div class="n">' + k[1] + '</div></div>'; }).join('');
+      $('viol').innerHTML = V.map(function (v) { return '<li>' + v + '</li>'; }).join('');
+    }
+    return { V: V, flr: flr, ofr: ofr, alt: alt };
+  }
+  rows().forEach(function (tr) { tr.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', function () { evalPlan(true); }); }); });
+  function sl(c, t) { var l = $('simLog'); l.style.display = 'block'; var d = document.createElement('div'); d.className = c; d.textContent = t; l.appendChild(d); l.scrollTop = 1e6; }
+  $('hint').onclick = function () {
+    ACE.toast(phase === 1
+      ? 'Grade A ke SuperMart. Truk tinggal 1.000 kg: kirim lot dengan umur simpan terpendek hari ini, simpan yang lebih awet.'
+      : 'Gudang tinggal 1.000 kg. Simpan hanya lot yang awet; kelebihan 500 kg butuh pembeli alternatif lewat negosiasi.');
+  };
+  $('submit').onclick = function () {
+    var e = evalPlan(true), v = $('simV');
+    if (e.V.length || e.flr > 0 || e.ofr < 100) {
+      v.className = 'verdict show no';
+      v.innerHTML = '<b>Rencana belum layak.</b> ' + (e.V.length ? 'Masih ada pelanggaran batasan.' : e.ofr < 100 ? 'Pesanan SuperMart belum terpenuhi 100%.' : 'Masih ada tomat yang terbuang atau rusak (' + e.flr.toFixed(1) + '%).') + ' Target: semua batasan terpenuhi, food loss 0%, fulfillment 100%.';
+      return;
+    }
+    if (phase === 1) {
+      done1 = true; v.className = 'verdict show ok';
+      v.innerHTML = '<b>Fase 1 lulus.</b> Rencana dikirim ke semua agen. Tetapi tunggu…';
+      sl('g', 'orchestrator → all: inform {plan: v1, status: APPROVED}');
+      setTimeout(function () {
+        phase = 2; cap = 1000; $('capTxt').textContent = '1.000';
+        $('phase').textContent = 'Fase 2 · gudang dingin rusak'; $('phase').classList.add('dis');
+        sl('r', 'coldchain.monitoring_agent → orchestrator: INFORM_DISRUPTION {CS-01: 3000 → 1000 kg}');
+        sl('a', 'orchestrator → planning_agent: request replan (prioritas: umur simpan terpendek)');
+        sl('a', 'orchestrator → negotiation_agent: cfp pembeli alternatif, maks 500 kg');
+        sl('b', 'pabrik_saus → negotiation_agent: propose {kg: 500, harga: 3000/kg, ambil sendiri}');
+        sl('m', '// rencana v1 sekarang melanggar kapasitas gudang. Susun rencana v2.');
+        v.className = 'verdict show no'; v.innerHTML = '<b>⚡ Gangguan!</b> Kapasitas gudang ColdChain turun dari 3.000 ke 1.000 kg. Rencanamu yang tadi kini melanggar batas. Susun ulang.';
+        evalPlan(true);
+      }, 900);
+      return;
+    }
+    if (e.alt > 0) sl('g', 'negotiation_agent → pabrik_saus: accept-proposal {kg: ' + e.alt + '}');
+    sl('g', 'orchestrator → human.approver: propose plan v2 (perubahan jadwal kontrak ColdChain) → APPROVED');
+    v.className = 'verdict show ok';
+    v.innerHTML = '<b>Ekosistem selamat.</b> Food loss 0%, SuperMart terpenuhi 100%, gudang tidak meluap. Kamu menyimpan lot yang paling awet, mengirim lot yang paling cepat rusak hari ini, dan menutup kelebihan lewat negosiasi. Keputusan berubah secara terukur saat lingkungan berubah: inilah inti sistem agentic adaptif.';
+    ACE.done('m8-sim', 'Simulator ekosistem tuntas');
+  };
+  $('simReset').onclick = function () {
+    phase = 1; cap = 3000; $('capTxt').textContent = '3.000'; $('phase').textContent = 'Fase 1 · kondisi normal'; $('phase').classList.remove('dis');
+    document.querySelectorAll('.alloc input').forEach(function (i) { i.value = 0; });
+    $('simLog').innerHTML = ''; $('simLog').style.display = 'none'; $('simV').className = 'verdict'; evalPlan(true);
+  };
+  evalPlan(true);
+
+  /* Cetak biru */
+  var BP = [
+    'Masalah bisnis, stakeholder, dan KPI tiap perusahaan dirumuskan',
+    'Minimal empat organisasi dengan kepentingan bisnis berbeda',
+    'Perbedaan di minimal dua dimensi (data, aplikasi, database, format API, cloud, kebijakan)',
+    'Server API dan database sendiri untuk tiap perusahaan',
+    'Dashboard tiap perusahaan: data lokal, status agen, peran pengguna',
+    'Global Control Center yang hanya membaca data yang dibagikan sesuai izin',
+    'Minimal satu model prediktif dan satu algoritma perencanaan atau optimasi',
+    'Kontrak pesan antaragen dan log komunikasi',
+    'Skenario normal, gangguan, negosiasi, dan replanning',
+    'Keputusan yang berubah secara terukur saat kondisi berubah',
+    'Titik persetujuan manusia dan jejak audit untuk aksi berisiko',
+    'Evaluasi KPI, pengujian otomatis, dan dokumentasi cara menjalankan'
+  ];
+  $('bp').innerHTML = '<ul class="objectives">' + BP.map(function (b, k) { return '<li style="cursor:pointer" data-k="' + k + '" role="checkbox" aria-checked="false" tabindex="0">' + b + '</li>'; }).join('') + '</ul>';
+  var got = {};
+  function bpPaint() {
+    var n = Object.keys(got).length;
+    $('bpBar').style.width = (n / BP.length * 100) + '%';
+    $('bpTxt').textContent = n + ' dari ' + BP.length + ' komponen. ' + (n === BP.length ? 'Cetak biru lengkap. Sekarang tinggal membangunnya.' : 'Yang belum dicentang adalah pekerjaan rumahmu.');
+    if (n === BP.length) ACE.done('m8-bp', 'Cetak biru proyek lengkap');
+  }
+  $('bp').querySelectorAll('li').forEach(function (li) {
+    function t() { var k = li.getAttribute('data-k'); if (got[k]) delete got[k]; else got[k] = 1; li.classList.toggle('ok', !!got[k]); li.setAttribute('aria-checked', !!got[k]); bpPaint(); }
+    li.onclick = t; li.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } };
+  });
+  bpPaint();
+
+  ACE.quiz($('quiz'), [
+    { q: 'Apa yang membedakan simulasi sistem agentic adaptif dari dashboard perusahaan biasa?', o: ['Tampilannya lebih menarik', 'Ada keputusan yang berubah secara terukur ketika lingkungan berubah', 'Memakai LLM', 'Datanya lebih banyak'], a: 1, e: 'Dashboard hanya menampilkan; sistem adaptif memutuskan ulang.' },
+    { q: 'Global Control Center sebaiknya mengakses data perusahaan…', o: ['Langsung ke semua database', 'Hanya lewat informasi yang dibagikan melalui API sesuai izin', 'Lewat salinan harian semua tabel', 'Tidak perlu data'], a: 1, e: 'Kedaulatan data tiap perusahaan tetap terjaga.' },
+    { q: 'Gudang dingin tinggal 1.000 kg. Lot mana yang sebaiknya disimpan?', o: ['Lot dengan umur simpan terpendek', 'Lot dengan umur simpan terpanjang yang belum terkirim, sementara lot paling cepat rusak dikirim lebih dulu', 'Lot termahal', 'Acak'], a: 1, e: 'Prioritaskan pengiriman untuk umur simpan terpendek.' },
+    { q: 'Sistem dengan trigger, planner, executor, validator, dan titik persetujuan manusia berada di level…', o: ['Lv 2 RAG', 'Lv 3 agen tunggal', 'Lv 5 alur kerja otonom', 'Lv 1 chatbot'], a: 2, e: 'Ciri khas autonomous workflow.' },
+    { q: 'Food loss rate bila 225 kg dari 4.500 kg terbuang?', o: ['2,25%', '5%', '0,5%', '20%'], a: 1, e: '225 / 4.500 = 5%.' },
+    { q: 'Agar ekosistem layak disebut heterogen dalam proyek, minimal…', o: ['Satu perbedaan apa saja', 'Perbedaan di minimal dua dimensi, misalnya model data dan platform cloud', 'Semua perusahaan memakai cloud berbeda', 'Tidak ada syarat'], a: 1, e: 'Heterogenitas perlu nyata di lebih dari satu lapisan.' }
+  ], { id: 'm8-quiz', title: 'Kuis Misi 7' });
+})();
+</script>
+</body>
+</html>

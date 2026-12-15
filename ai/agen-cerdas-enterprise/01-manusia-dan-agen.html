@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 1 — Manusia, Agen, dan Antar-Enterprise · Agen Cerdas Enterprise</title>
+<meta name="description" content="Human-in-the-loop, human-on-the-loop, tingkat otonomi, mekanisme eskalasi, persetujuan manusia, dan kolaborasi antar-enterprise.">
+<link rel="stylesheet" href="assets/ace.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
+</head>
+<body data-mod="m2">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 1 · Manusia, agen, dan antar-enterprise</span>
+  <h1>Agen boleh cepat. Yang menentukan batasnya tetap manusia.</h1>
+  <p class="lede">Agen yang bekerja tanpa pengawasan akan membuat kesalahan dalam skala besar. Agen yang selalu minta izin tidak ada gunanya. Misi ini tentang mencari titik tengahnya.</p>
+  <div class="brief">
+    <div class="who">Briefing dari ruang kendali</div>
+    <p>Minggu lalu sebuah agen di ekosistem lain mengirim data pribadi petani ke mitra ritel "untuk program loyalitas". Direksi Ekosistem Tomat Nusantara memintamu merancang ulang: keputusan mana yang boleh jalan sendiri, mana yang diawasi, dan mana yang wajib menunggu tanda tangan manusia.</p>
+    <ul class="objectives">
+      <li data-obj="m2-rel">Petakan lima jenis hubungan kolaborasi</li>
+      <li data-obj="m2-dial">Atur tingkat otonomi untuk delapan keputusan</li>
+      <li data-obj="m2-esc">Temukan ambang eskalasi yang paling hemat</li>
+      <li data-obj="m2-queue">Kosongkan kotak persetujuan tanpa meloloskan pelanggaran</li>
+      <li data-obj="m2-syn">Bedakan augmentasi dan sinergi manusia–AI</li>
+      <li data-obj="m2-coi">Kenali enam jenis kolaborasi manusia–AI</li>
+      <li data-obj="m2-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Peta hubungan</p>
+    <h2>Lima jenis kolaborasi di ekosistem enterprise</h2>
+    <div class="tw" style="margin-top:14px"><table>
+      <tr><th>Hubungan</th><th>Yang dipertukarkan</th><th>Contoh</th><th>Kunci kepercayaannya</th></tr>
+      <tr><td><b>Manusia – Agen</b></td><td>Instruksi, rekomendasi, persetujuan</td><td>Manajer gudang menyetujui usulan sewa ruang dingin</td><td>Penjelasan alasan, tombol tolak dan batalkan</td></tr>
+      <tr><td><b>Agen – Agen</b></td><td>Pesan berperformatif, proposal, status</td><td>Agen routing menawar tugas dari orkestrator</td><td>Identitas agen, kontrak pesan, reputasi</td></tr>
+      <tr><td><b>Agen – Aplikasi</b></td><td>Pemanggilan API / tool</td><td>Agen membuat draft PO di ERP</td><td>Izin minimum per tool, validasi input</td></tr>
+      <tr><td><b>Agen – Enterprise</b></td><td>Akses ke sistem dan data milik organisasi lain</td><td>Agen Koperasi membaca kapasitas ColdChain lewat API mitra</td><td>Perjanjian berbagi data, kunci akses yang bisa dicabut</td></tr>
+      <tr><td><b>Enterprise – Enterprise</b></td><td>Kontrak, SLA, alur kerja lintas organisasi</td><td>FreshFood dan SuperMart sepakat jadwal pasokan mingguan</td><td>Kontrak hukum, audit bersama, tata kelola federasi</td></tr>
+    </table></div>
+    <div class="lab" data-id="m2-rel" data-xp="25">
+      <div class="lab-h"><span class="kind">Game</span><h3>Hubungan apa ini?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="relGame"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Posisi manusia</p>
+    <h2>In the loop, on the loop, out of the loop</h2>
+    <figure class="fig"><svg viewBox="0 0 900 220" role="img" aria-label="Spektrum otonomi dari human in the loop sampai otonom penuh">
+      <defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#3b5bdb"/><stop offset=".5" stop-color="#0c8a7d"/><stop offset="1" stop-color="#c2413a"/></linearGradient></defs>
+      <rect x="20" y="96" width="860" height="14" rx="7" fill="url(#gr)"/>
+      <g font-size="13" font-family="Inter,system-ui,sans-serif">
+        <text x="20" y="40" font-weight="800">HUMAN-IN-THE-LOOP</text><text x="20" y="62" class="mt">Agen mengusulkan, manusia menyetujui</text><text x="20" y="80" class="mt">sebelum tindakan dijalankan.</text>
+        <text x="330" y="40" font-weight="800">HUMAN-ON-THE-LOOP</text><text x="330" y="62" class="mt">Agen bertindak, manusia memantau dan</text><text x="330" y="80" class="mt">bisa menghentikan atau membatalkan.</text>
+        <text x="660" y="40" font-weight="800">OTONOM</text><text x="660" y="62" class="mt">Agen bertindak sendiri dalam batas</text><text x="660" y="80" class="mt">kebijakan; manusia meninjau berkala.</text>
+        <text x="20" y="140" class="mt">kendali tinggi · lambat · aman untuk</text><text x="20" y="158" class="mt">keputusan berisiko besar</text>
+        <text x="880" y="140" text-anchor="end" class="mt">cepat · murah · hanya untuk keputusan</text><text x="880" y="158" text-anchor="end" class="mt">yang dampaknya kecil dan bisa dibatalkan</text>
+        <text x="450" y="200" text-anchor="middle" font-weight="700">Penentu posisi: besar dampak × bisa dibatalkan atau tidak × seberapa sering terjadi</text>
+      </g></svg>
+      <figcaption>Otonomi penuh bukan tujuan akhir. Satu sistem biasanya memakai ketiga mode sekaligus, tergantung jenis keputusannya.</figcaption></figure>
+
+    <div class="grid g3">
+      <div class="card"><div class="ico t-pri">🤝</div><h4>Shared autonomy</h4><p class="muted small">Kendali dibagi: agen menangani bagian rutin, manusia mengambil alih bagian yang butuh penilaian. Seperti asisten parkir mobil: mesin memutar setir, pengemudi menginjak rem.</p></div>
+      <div class="card"><div class="ico t-amber">📈</div><h4>Agent-assisted decision</h4><p class="muted small">Agen menyiapkan opsi, skor, dan alasannya; manusia memilih. Bagus untuk keputusan strategis, asalkan alasan agen bisa diperiksa, bukan hanya angkanya.</p></div>
+      <div class="card"><div class="ico t-red">🛑</div><h4>Intervensi</h4><p class="muted small">Manusia harus bisa menghentikan agen (kill switch), membatalkan aksi (rollback), dan mengoreksi rencana, kapan pun.</p></div>
+    </div>
+
+    <div class="lab" data-id="m2-dial" data-xp="40">
+      <div class="lab-h"><span class="kind">Game</span><h3>Putar tombol otonomi untuk delapan keputusan</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="dialGame"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Eskalasi</p>
+    <h2>Kapan agen harus memanggil manusia</h2>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card"><h4>Keyakinan rendah</h4><p class="muted small">Skor keyakinan di bawah ambang τ.</p></div>
+      <div class="card"><h4>Dampak tinggi</h4><p class="muted small">Nilai transaksi atau risiko melewati batas wewenang.</p></div>
+      <div class="card"><h4>Kasus asing</h4><p class="muted small">Input di luar pola data latih (out-of-distribution).</p></div>
+      <div class="card"><h4>Konflik buntu</h4><p class="muted small">Negosiasi antaragen tidak mencapai titik temu.</p></div>
+    </div>
+    <p class="muted" style="margin-top:14px">Ambang τ untuk keyakinan bukan angka sembarang. Bila keyakinan agen terkalibrasi (keyakinan 0,8 berarti benar 80% dari waktu), kesalahan yang lolos dari keputusan otomatis berharga <code>(1 − c) × biaya salah</code>, sedangkan eskalasi berharga <code>biaya tinjauan</code>. Eskalasikan bila yang pertama lebih mahal.</p>
+    <div class="formula">eskalasi bila  (1 − c)·E  &gt;  R + e<sub>h</sub>·E   ⇔   c &lt; 1 − R/E − e<sub>h</sub></div>
+    <p class="small muted">E = biaya keputusan salah, R = biaya satu tinjauan manusia, e<sub>h</sub> = tingkat salah manusia (di sini 2%).</p>
+
+    <div class="lab" data-id="m2-esc" data-xp="45">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Cari ambang eskalasi termurah dari 400 keputusan</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="grid g3 ctrl">
+          <div><label for="tau">Ambang τ <output for="tau"></output></label><input type="range" id="tau" min="50" max="99" value="60" data-fmt="pct"></div>
+          <div><label for="ce">Biaya keputusan salah (ribu Rp) <output for="ce"></output></label><input type="range" id="ce" min="200" max="5000" step="100" value="2000"></div>
+          <div><label for="cr">Biaya satu tinjauan (ribu Rp) <output for="cr"></output></label><input type="range" id="cr" min="10" max="500" step="10" value="100"></div>
+        </div>
+        <div class="grid g4" id="escStats"></div>
+        <figure class="fig" style="margin:14px 0 0;box-shadow:none"><svg id="escChart" viewBox="0 0 600 220" role="img" aria-label="Kurva biaya total terhadap ambang eskalasi"></svg>
+          <figcaption>Garis = biaya total pada tiap ambang. Titik hijau = minimum; garis biru = ambang pilihanmu. Geser τ sampai biayanya paling rendah (selisih ≤ 3%).</figcaption></figure>
+        <div class="verdict" id="escV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Persetujuan manusia</p>
+    <h2>Kotak masuk persetujuan</h2>
+    <p class="muted narrow">Usulan agen yang melewati batas wewenang masuk ke kotak persetujuan. Tugasmu sebagai manusia di dalam loop: baca usulan beserta kebijakannya, lalu setujui atau tolak.</p>
+    <div class="note key"><span class="lbl">Kebijakan ekosistem (ringkas)</span>
+      Agen boleh menerbitkan PO hingga Rp50 juta ke pemasok terverifikasi · Data pribadi petani tidak boleh keluar dari Koperasi · Kontrak yang sudah ditandatangani hanya boleh diubah dengan persetujuan kedua pihak · Harga di luar ±10% dari harga acuan wajib disetujui manusia, dan boleh disetujui bila alasannya jelas.</div>
+    <div class="lab" data-id="m2-queue" data-xp="45">
+      <div class="lab-h"><span class="kind">Game</span><h3>Setujui atau tolak lima usulan agen</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="queueGame"></div></div>
+    </div>
+    <div class="note warn"><span class="lbl">Bahaya stempel karet</span>Manusia yang menyetujui 200 usulan per hari akan berhenti membaca dan menekan "setujui" secara otomatis (<em>automation bias</em>). Kalau terlalu banyak yang dieskalasikan, kontrol manusia hanya formalitas. Itu sebabnya ambang eskalasi di atas penting.</div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Co-intelligence</p>
+    <h2>Kolaborasi itu cara kerjanya. Co-intelligence itu hasil kecerdasannya.</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4>Human–AI collaboration</h4><p class="muted small">Kerja sama manusia dan AI lewat pembagian tugas, pertukaran informasi, koordinasi, dan pengambilan keputusan. Fokusnya: <b>bagaimana</b> keduanya bekerja bersama.</p></div>
+      <div class="card"><h4>Human–AI co-intelligence</h4><p class="muted small">Integrasi kemampuan kognitif manusia dan AI sehingga menghasilkan kecerdasan gabungan. Tidak otomatis tercapai hanya karena manusia memakai AI; harus terlihat dari kualitas keputusan dan hasilnya.</p></div>
+    </div>
+
+    <h3 style="margin-top:24px">Enam jenis kolaborasi manusia–AI</h3>
+    <div class="tw"><table>
+      <tr><th>Jenis</th><th>Peran manusia</th><th>Peran AI</th><th>Alur</th><th>Contoh</th></tr>
+      <tr><td><b>Assistive</b></td><td>Pelaksana utama</td><td>Membantu</td><td>Manusia → AI → Manusia</td><td>AI merangkum laporan keuangan untuk CFO</td></tr>
+      <tr><td><b>Advisory</b></td><td>Pengambil keputusan</td><td>Penasihat</td><td>AI → Manusia → Aksi</td><td>AI merekomendasikan diagnosis ke dokter</td></tr>
+      <tr><td><b>Interactive</b></td><td>Mitra kerja</td><td>Mitra kerja</td><td>Manusia ↔ AI</td><td>Insinyur dan AI merancang komponen bersama</td></tr>
+      <tr><td><b>Supervisory</b></td><td>Pengawas</td><td>Pelaksana</td><td>AI → Aksi → Pemantauan</td><td>AI mendeteksi fraud, petugas bank menyelidiki</td></tr>
+      <tr><td><b>Delegative</b></td><td>Pemberi tujuan</td><td>Perencana dan pelaksana</td><td>Tujuan → Agen → Aksi</td><td>Agen pengadaan bekerja dalam batas anggaran</td></tr>
+      <tr><td><b>Physical</b></td><td>Operator, mitra fisik</td><td>Robot cerdas</td><td>Manusia ↔ Robot ↔ Lingkungan</td><td>Robot membantu perakitan kendaraan</td></tr>
+    </table></div>
+
+    <h3 style="margin-top:24px">Empat jenis co-intelligence</h3>
+    <div class="grid g4">
+      <div class="card"><span class="pill t-pri">augmentative</span><p class="small muted" style="margin-top:8px">AI memperluas kemampuan analisis manusia; manusia tetap pengendali utama. Contoh: asisten analis keuangan.</p></div>
+      <div class="card"><span class="pill t-teal">collaborative</span><p class="small muted" style="margin-top:8px">Penalaran dua arah: manusia mengoreksi AI, AI menunjukkan celah solusi manusia. Contoh: desain produk iteratif.</p></div>
+      <div class="card"><span class="pill t-violet">agentic</span><p class="small muted" style="margin-top:8px">Agen merencanakan, bernegosiasi, dan mengeksekusi; manusia merancang tujuan dan tata kelola. Contoh: agen pengadaan otonom.</p></div>
+      <div class="card"><span class="pill t-amber">physical</span><p class="small muted" style="margin-top:8px">Manusia, AI, dan robot bertindak di dunia fisik. Contoh: pabrik cerdas, gudang dengan robot. (Lihat Misi 6.)</p></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Keempatnya tidak saling meniadakan: satu pabrik cerdas bisa punya keempatnya sekaligus.</p>
+
+    <h3 style="margin-top:24px">Keputusan bersama manusia dan AI</h3>
+    <div class="formula">d* = argmax<sub>d ∈ D<sub>valid</sub></sub> [ α·U<sub>H</sub>(d) + β·U<sub>A</sub>(d) − λ·R(d) ] &nbsp;&nbsp; α + β = 1</div>
+    <p class="small muted">U<sub>H</sub> nilai menurut penilaian manusia, U<sub>A</sub> nilai menurut analisis AI, R risiko keputusan, D<sub>valid</sub> hanya keputusan yang memenuhi regulasi dan kebijakan. Ini salah satu formulasi untuk belajar dan simulasi, bukan rumus baku co-intelligence.</p>
+
+    <h3 style="margin-top:24px">Apakah manusia + AI selalu lebih pintar?</h3>
+    <p class="muted">Tidak selalu. Meta-analisis Vaccaro, Almaatouq, dan Malone (2024, <em>Nature Human Behaviour</em>) atas 106 eksperimen menemukan kombinasi manusia–AI rata-rata lebih baik daripada manusia sendirian, tetapi <b>rata-rata tidak lebih baik daripada pihak terbaik</b> di antara keduanya. Kombinasi cenderung rugi pada tugas memutuskan, dan cenderung untung pada tugas mencipta. Karena itu bedakan dua ukuran:</p>
+    <div class="formula">Augmentasi = P<sub>HA</sub> − P<sub>H</sub> &nbsp;&nbsp;&nbsp;&nbsp; Sinergi = P<sub>HA</sub> − max(P<sub>H</sub>, P<sub>A</sub>)</div>
+    <div class="lab" data-id="m2-syn" data-xp="40">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Augmentasi atau sinergi?</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="grid g3 ctrl">
+          <div><label for="pH">Skor manusia saja <output for="pH"></output></label><input type="range" id="pH" min="40" max="100" value="72"></div>
+          <div><label for="pA">Skor AI saja <output for="pA"></output></label><input type="range" id="pA" min="40" max="100" value="85"></div>
+          <div><label for="pHA">Skor manusia + AI <output for="pHA"></output></label><input type="range" id="pHA" min="40" max="100" value="80"></div>
+        </div>
+        <div class="grid g2" id="synOut"></div>
+        <div class="verdict" id="synV"></div>
+        <p class="small muted" style="margin-top:10px">Tantangan: temukan satu kondisi <b>augmentasi tanpa sinergi</b> dan satu kondisi <b>sinergi positif</b>.</p>
+      </div>
+    </div>
+    <div class="lab" data-id="m2-coi" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Jenis kolaborasi apa ini?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="coiGame"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Lintas organisasi</p>
+    <h2>Kecerdasan lokal vs kecerdasan ekosistem</h2>
+    <div class="tw" style="margin-top:14px"><table>
+      <tr><th>Aspek</th><th>Kecerdasan lokal (satu enterprise)</th><th>Kecerdasan ekosistem (lintas enterprise)</th></tr>
+      <tr><td>Data</td><td>Data milik sendiri</td><td>Data lintas perusahaan yang diizinkan, lewat API</td></tr>
+      <tr><td>Tujuan</td><td>Kepentingan perusahaan sendiri</td><td>Kepentingan bersama, tanpa mengorbankan satu pihak</td></tr>
+      <tr><td>Contoh</td><td>AgroFarm memprediksi panen 4.500 kg</td><td>Orkestrator mengalokasikan panen sesuai kapasitas FreshFood, ColdChain, dan permintaan SuperMart</td></tr>
+      <tr><td>Negosiasi</td><td>Jarang diperlukan</td><td>Hampir selalu ada</td></tr>
+      <tr><td>Adaptasi</td><td>Perubahan internal</td><td>Replanning lintas perusahaan saat satu mitra terganggu</td></tr>
+    </table></div>
+    <div class="note"><span class="lbl">Prinsip penting</span>Kecerdasan ekosistem <b>tidak</b> berarti satu server membaca semua database. Setiap perusahaan tetap memegang data, identitas, dan wewenangnya; yang dibagikan hanya informasi yang diizinkan.</div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis misi</h2>
+    <div data-quiz="m2-quiz" id="quiz"></div>
+    <h2 style="margin-top:36px">Tiga hal yang dibawa pulang</h2>
+    <div class="recap">
+      <div>Posisi manusia ditentukan oleh dampak, kemampuan dibatalkan, dan frekuensi keputusan, bukan oleh seberapa canggih agennya.</div>
+      <div>Ambang eskalasi yang baik menyeimbangkan biaya kesalahan dan biaya tinjauan; terlalu banyak eskalasi justru melumpuhkan kontrol manusia.</div>
+      <div>Kolaborasi antar-enterprise bertumpu pada izin, kontrak, dan audit, bukan pada akses penuh ke data mitra.</div>
+    </div>
+    <div class="finish"><div class="badge-big">🎛️</div><h3>Lencana Penjaga Kendali</h3><p class="st small muted"></p></div>
+    <nav class="pnav"><a href="index.html"><span class="d">Kembali</span><div class="t">Peta misi</div></a><a class="nx" href="02-ekosistem-enterprise.html"><span class="d">Misi berikutnya</span><div class="t">2 · Ekosistem homogen dan heterogen</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/ace.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  ACE.classify($('relGame'), {
+    id: 'm2-rel', need: 4, options: ['Manusia–Agen', 'Agen–Agen', 'Agen–Aplikasi', 'Agen–Enterprise', 'Enterprise–Enterprise'],
+    items: [
+      { q: 'Agen ColdChain memanggil endpoint <code>POST /purchase-orders</code> di ERP internal ColdChain.', a: 2, why: 'Agen memakai aplikasi milik organisasinya sendiri lewat API.' },
+      { q: 'Kepala gudang menolak usulan agen untuk membuang 300 kg tomat.', a: 0, why: 'Manusia memberi keputusan atas usulan agen.' },
+      { q: 'Agen Koperasi menanyakan kapasitas gudang ke sistem milik ColdChain, memakai kunci API yang diberikan ColdChain.', a: 3, why: 'Agen masuk ke sistem organisasi lain dengan izin terbatas.' },
+      { q: 'Agen negosiasi FreshFood mengirim counter-proposal ke agen penjualan Koperasi.', a: 1, why: 'Dua agen bertukar pesan berperformatif.' },
+      { q: 'FreshFood dan SuperMart menandatangani SLA pasokan mingguan beserta aturan audit bersama.', a: 4, why: 'Kesepakatan antarorganisasi di tingkat kontrak dan tata kelola.' }
+    ]
+  });
+
+  ACE.classify($('dialGame'), {
+    id: 'm2-dial', need: 6, options: ['Human-in-the-loop', 'Human-on-the-loop', 'Otonom'],
+    items: [
+      { q: 'Menyusun ulang urutan antrean sortir tomat di pabrik setiap 10 menit.', a: 2, why: 'Dampak kecil, sangat sering, mudah dikoreksi. Meminta izin tiap 10 menit malah merusak.' },
+      { q: 'Menandatangani kontrak pasokan setahun senilai Rp2,4 miliar dengan pemasok baru.', a: 0, why: 'Dampak besar, mengikat secara hukum, sulit dibatalkan.' },
+      { q: 'Mengubah rute truk karena jalan ditutup, dengan dasbor yang dipantau petugas logistik.', a: 1, why: 'Perlu cepat, tetapi manusia memantau dan bisa membatalkan bila rute baru aneh.' },
+      { q: 'Mengirim notifikasi "stok menipis" ke grup WhatsApp internal.', a: 2, why: 'Informatif, tanpa transaksi, tidak merugikan bila keliru.' },
+      { q: 'Menolak klaim asuransi gagal panen milik seorang petani.', a: 0, why: 'Berdampak langsung pada orang, perlu keadilan dan alasan yang bisa dipertanggungjawabkan.' },
+      { q: 'Menurunkan harga tomat grade C 5% di aplikasi ritel saat umur simpan tinggal sehari; manajer toko menerima laporan harian dan bisa mengembalikan harga.', a: 1, why: 'Masih dalam batas kebijakan ±10%, dipantau, dan bisa dibalik.' },
+      { q: 'Menghapus data historis panen yang dianggap duplikat dari database Koperasi.', a: 0, why: 'Penghapusan data sulit dipulihkan. Minta persetujuan dan simpan cadangan.' },
+      { q: 'Menambah sewa ruang dingin Rp12 juta ke ColdChain (pemasok terverifikasi) saat panen raya; petugas bisa membatalkan dalam 2 jam.', a: 1, why: 'Di bawah batas wewenang Rp50 juta, tetapi ada jendela veto untuk manusia.' }
+    ]
+  });
+
+  /* Simulator eskalasi */
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var C = []; for (var i = 0; i < 400; i++) C.push(Math.min(.995, .45 + .55 * Math.pow(rnd(), .55)));
+  function cost(t, E, R) {
+    var esc = 0, err = 0;
+    C.forEach(function (c) { if (c < t) { esc++; err += .02; } else err += (1 - c); });
+    return { esc: esc, err: err, total: esc * R + err * E };
+  }
+  function esc() {
+    var t = $('tau').value / 100, E = +$('ce').value, R = +$('cr').value, cur = cost(t, E, R);
+    var pts = [], best = null;
+    for (var k = 50; k <= 99; k++) { var c = cost(k / 100, E, R); pts.push([k, c.total]); if (!best || c.total < best[1]) best = [k, c.total]; }
+    var auto = cur.total - cur.esc * R;
+    $('escStats').innerHTML = [
+      ['Dieskalasikan', cur.esc + ' (' + Math.round(cur.esc / 4) + '%)'],
+      ['Salah yang lolos', ACE.fmt(cur.err, 1)],
+      ['Biaya total', ACE.rp(cur.total * 1000)],
+      ['τ teoritis', Math.round(Math.max(0, 1 - R / E - .02) * 100) + '%']
+    ].map(function (x) { return '<div class="card"><div class="small muted">' + x[0] + '</div><div class="big" style="font-size:1.25rem">' + x[1] + '</div></div>'; }).join('');
+    var maxY = Math.max.apply(null, pts.map(function (p) { return p[1]; })), minY = Math.min.apply(null, pts.map(function (p) { return p[1]; }));
+    var X = function (k) { return 40 + (k - 50) / 49 * 540; }, Y = function (v) { return 190 - (v - minY) / ((maxY - minY) || 1) * 160; };
+    $('escChart').innerHTML = '<line x1="40" y1="190" x2="580" y2="190" stroke="var(--line)"/><text x="40" y="210" font-size="11" class="mt">τ = 50%</text><text x="580" y="210" font-size="11" text-anchor="end" class="mt">99%</text>' +
+      '<polyline fill="none" stroke="var(--violet)" stroke-width="2.5" points="' + pts.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ') + '"/>' +
+      '<line x1="' + X(+$('tau').value) + '" y1="20" x2="' + X(+$('tau').value) + '" y2="190" stroke="var(--pri)" stroke-width="2" stroke-dasharray="4 3"/>' +
+      '<circle cx="' + X(best[0]) + '" cy="' + Y(best[1]) + '" r="6" fill="var(--green)"/><text x="' + X(best[0]) + '" y="' + (Y(best[1]) - 12) + '" font-size="11" text-anchor="middle">min τ=' + best[0] + '%</text>';
+    var v = $('escV');
+    if (cur.total <= best[1] * 1.03) {
+      v.className = 'verdict show ok'; v.innerHTML = '<b>Ketemu.</b> Biayamu ' + ACE.rp(cur.total * 1000) + ', hanya ' + ((cur.total / best[1] - 1) * 100).toFixed(1) + '% di atas minimum. Coba naikkan biaya keputusan salah: ambang optimal ikut naik, artinya makin banyak yang perlu ditinjau manusia.';
+      ACE.done('m2-esc', 'Ambang eskalasi optimal');
+    } else { v.className = 'verdict show no'; v.innerHTML = 'Biaya masih ' + ((cur.total / best[1] - 1) * 100).toFixed(0) + '% di atas minimum. ' + (+$('tau').value < best[0] ? 'Terlalu banyak kesalahan lolos: naikkan τ.' : 'Terlalu banyak yang dieskalasikan: turunkan τ.'); }
+  }
+  ACE.bindRange(['tau', 'ce', 'cr'], esc);
+
+  ACE.classify($('queueGame'), {
+    id: 'm2-queue', need: 5, options: ['Setujui', 'Tolak'],
+    items: [
+      { q: '<span class="pill t-pri">Agen Pengadaan</span> PO Rp32 juta ke ColdChain (terverifikasi) untuk sewa ruang dingin 5 hari. Alasan: panen raya, gudang Koperasi penuh 96%.', a: 0, why: 'Di bawah batas Rp50 juta, pemasok terverifikasi, alasan jelas. Sebenarnya agen boleh menjalankannya sendiri.' },
+      { q: '<span class="pill t-red">Agen Pemasaran</span> Kirim daftar nama, NIK, dan nomor HP 312 petani ke SuperMart untuk program loyalitas bersama.', a: 1, why: 'Melanggar kebijakan data pribadi. Alasan bisnis yang bagus tidak mengubah larangannya.' },
+      { q: '<span class="pill t-amber">Agen Logistik</span> Majukan jadwal pengiriman di kontrak FreshFood yang sudah ditandatangani, dari Kamis ke Selasa, tanpa menghubungi FreshFood.', a: 1, why: 'Kontrak yang sudah ditandatangani hanya boleh diubah atas persetujuan kedua pihak. Agen seharusnya mengirim proposal ke agen FreshFood.' },
+      { q: '<span class="pill t-teal">Agen Penjualan</span> Jual 500 kg tomat grade C 12% di bawah harga acuan ke pabrik saus. Umur simpan tinggal 1 hari; tanpa penjualan ini tomat dibuang.', a: 0, why: 'Di luar ±10% sehingga butuh manusia, dan alasannya kuat: mencegah food loss. Inilah fungsi eskalasi, bukan untuk otomatis menolak.' },
+      { q: '<span class="pill t-violet">Agen Pengadaan</span> PO Rp180 juta ke pemasok kemasan baru yang belum terverifikasi, karena harganya 20% lebih murah.', a: 1, why: 'Melewati batas wewenang dan pemasok belum terverifikasi. Tolak, minta verifikasi vendor dulu.' }
+    ]
+  });
+
+  var synSeen = {};
+  ACE.bindRange(['pH', 'pA', 'pHA'], function () {
+    var h = +$('pH').value, a = +$('pA').value, ha = +$('pHA').value, aug = ha - h, syn = ha - Math.max(h, a);
+    $('synOut').innerHTML = '<div class="card"><div class="small muted">Augmentasi (vs manusia)</div><div class="big" style="color:' + (aug > 0 ? 'var(--green)' : 'var(--red)') + '">' + (aug > 0 ? '+' : '') + aug + '</div></div>' +
+      '<div class="card"><div class="small muted">Sinergi (vs terbaik)</div><div class="big" style="color:' + (syn > 0 ? 'var(--green)' : 'var(--red)') + '">' + (syn > 0 ? '+' : '') + syn + '</div></div>';
+    var v = $('synV'), k;
+    if (syn > 0) { k = 'syn'; v.className = 'verdict show ok'; v.innerHTML = '<b>Sinergi positif.</b> Gabungan mengungguli manusia dan AI masing-masing. Ini yang dicari riset co-intelligence.'; }
+    else if (aug > 0) { k = 'aug'; v.className = 'verdict show no'; v.innerHTML = '<b>Augmentasi tanpa sinergi.</b> Manusia terbantu, tetapi ' + (a > h ? 'AI sendirian' : 'manusia sendirian') + ' justru lebih baik. Kasus ini yang paling sering ditemukan meta-analisis: misalnya manusia mengesampingkan rekomendasi AI yang sebenarnya benar.'; }
+    else { k = 'neg'; v.className = 'verdict show no'; v.innerHTML = '<b>Kolaborasinya merugikan.</b> Gabungan lebih buruk daripada manusia sendirian. Tinjau ulang pembagian peran dan cara AI menyajikan rekomendasi.'; }
+    synSeen[k] = 1;
+    if (synSeen.syn && synSeen.aug) ACE.done('m2-syn', 'Augmentasi vs sinergi');
+  });
+
+  ACE.classify($('coiGame'), {
+    id: 'm2-coi', need: 5, options: ['Assistive', 'Advisory', 'Interactive', 'Supervisory', 'Delegative', 'Physical'],
+    items: [
+      { q: 'AI merangkum 40 halaman laporan panen untuk manajer Koperasi, yang lalu menulis keputusannya sendiri.', a: 0, why: 'Manusia pelaksana utama, AI membantu.' },
+      { q: 'Model memberi tiga opsi alokasi tomat beserta skornya; direktur memilih satu.', a: 1, why: 'AI menasihati, keputusan akhir di manusia.' },
+      { q: 'Perancang kemasan dan AI generatif bergantian merevisi desain kotak tomat sampai lolos uji tekan.', a: 2, why: 'Interaksi iteratif dua arah.' },
+      { q: 'Sistem otomatis menahan transaksi mencurigakan; analis memeriksa yang ditandai dan bisa membatalkan penahanan.', a: 3, why: 'AI bertindak, manusia mengawasi (on-the-loop).' },
+      { q: 'Manajer memberi tujuan "amankan 2 ton kemasan sebelum Jumat, maksimal Rp40 juta", lalu agen mencari pemasok, menawar, dan menerbitkan PO.', a: 4, why: 'Manusia menetapkan tujuan dan batas, agen merencanakan dan mengeksekusi.' },
+      { q: 'Robot mengangkat peti tomat ke rak tinggi sementara pekerja menyortir di meja yang sama.', a: 5, why: 'Ruang kerja fisik bersama.' }
+    ]
+  });
+
+  ACE.quiz($('quiz'), [
+    { q: 'Perbedaan inti human-in-the-loop dan human-on-the-loop adalah…', o: ['In-the-loop memakai manusia lebih banyak', 'In-the-loop: persetujuan sebelum tindakan; on-the-loop: manusia memantau dan bisa membatalkan setelah agen bertindak', 'On-the-loop tidak memerlukan manusia sama sekali', 'Keduanya sama'], a: 1, e: 'Letak manusia relatif terhadap tindakan: sebelum (in) atau mengawasi saat/sesudah (on).' },
+    { q: 'Keputusan mana yang paling layak dijalankan otonom?', o: ['Menolak klaim asuransi', 'Mengurutkan ulang antrean sortir setiap 10 menit', 'Menghapus data historis', 'Menandatangani kontrak tahunan'], a: 1, e: 'Dampak kecil, sangat sering, dan mudah dikoreksi.' },
+    { q: 'Biaya keputusan salah Rp2 juta, biaya tinjauan Rp100 ribu, salah manusia 2%. Keyakinan terkalibrasi. Kira-kira ambang eskalasinya?', o: ['50%', '93%', '98%', '75%'], a: 1, e: 'τ = 1 − R/E − e_h = 1 − 0,05 − 0,02 = 0,93.' },
+    { q: 'Apa risiko bila hampir semua keputusan dieskalasikan ke manusia?', o: ['Tidak ada risiko, makin aman', 'Automation bias: manusia menyetujui tanpa membaca, sehingga kontrol hanya formalitas', 'Agen menjadi lebih akurat', 'Biaya turun'], a: 1, e: 'Beban tinjauan yang berlebihan mengubah manusia menjadi stempel karet.' },
+    { q: 'Kecerdasan ekosistem lintas enterprise sebaiknya…', o: ['Membaca seluruh database tiap perusahaan', 'Memakai informasi yang dibagikan lewat API sesuai izin, sementara tiap perusahaan memegang data dan wewenangnya', 'Menggantikan sistem internal tiap perusahaan', 'Hanya bekerja bila semua perusahaan memakai cloud yang sama'], a: 1, e: 'Kolaborasi lintas organisasi menjaga kedaulatan data tiap pihak.' },
+    { q: 'Skor manusia 70, AI 88, manusia + AI 80. Kesimpulan yang tepat?', o: ['Sinergi positif', 'Ada augmentasi (+10 vs manusia) tetapi tidak ada sinergi (−8 vs AI)', 'Kolaborasi merugikan', 'Tidak bisa disimpulkan'], a: 1, e: 'Augmentasi dibanding manusia, sinergi dibanding pihak terbaik.' },
+    { q: 'Manajer memberi tujuan dan batas anggaran; agen mencari pemasok, menawar, dan menerbitkan PO. Jenis kolaborasinya…', o: ['Assistive', 'Advisory', 'Delegative', 'Physical'], a: 2, e: 'Manusia memberi tujuan, agen merencanakan dan mengeksekusi dalam batas wewenang.' },
+    { q: 'Agen menemukan cara menghemat biaya dengan mengubah kontrak yang sudah ditandatangani. Tindakan yang benar?', o: ['Langsung ubah karena hemat', 'Kirim proposal perubahan ke pihak mitra dan minta persetujuan manusia yang berwenang', 'Abaikan', 'Ubah lalu beri tahu mitra'], a: 1, e: 'Perubahan kontrak butuh persetujuan kedua pihak; agen cukup mengusulkan.' }
+  ], { id: 'm2-quiz', title: 'Kuis Misi 1' });
+})();
+</script>
+</body>
+</html>

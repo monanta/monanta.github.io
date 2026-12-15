@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 2 — Ekosistem Homogen dan Heterogen · Agen Cerdas Enterprise</title>
+<meta name="description" content="Homogeneous dan heterogeneous enterprise ecosystem, dimensi heterogenitas, model data kanonik, dan semantic interoperability.">
+<link rel="stylesheet" href="assets/ace.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+<style>
+  .map { display: grid; gap: 10px; }
+  .maprow { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1.6fr) 28px; gap: 10px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; }
+  .maprow .src { font-family: var(--mono); font-size: .8rem; }
+  .maprow .src small { display: block; font-family: var(--sans); color: var(--ink-3); margin-top: 2px; }
+  .maprow select { width: 100%; }
+  .maprow .mk { font-size: 1.1rem; text-align: center; }
+  @media (max-width: 620px) { .maprow { grid-template-columns: 1fr 24px; } .maprow select { grid-column: 1 / -1; grid-row: 2; } }
+  .srcs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 14px; }
+  .srcs pre { margin: 0; }
+  .srcs h4 { font-size: .85rem; margin: 0 0 4px; }
+</style>
+</head>
+<body data-mod="m3">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 2 · Ekosistem homogen dan heterogen</span>
+  <h1>Server sudah tersambung. Tapi apakah mereka saling mengerti?</h1>
+  <p class="lede">Menghubungkan sistem antarperusahaan itu mudah. Membuat semua sistem memahami data dengan makna bisnis yang sama, itu yang sulit.</p>
+  <div class="brief">
+    <div class="who">Briefing dari ruang kendali</div>
+    <p>Ekosistem Tomat Nusantara kedatangan dua anggota baru: mitra ekspor yang memakai AWS dan satuan pound, serta gudang lama dengan sistem warisan berformat teks. Agen pengadaan sudah dua kali menjanjikan stok yang ternyata sudah dipesan orang lain. Tugasmu: bereskan penerjemahan maknanya.</p>
+    <ul class="objectives">
+      <li data-obj="m3-sort">Bedakan ekosistem homogen dan heterogen di tujuh kasus</li>
+      <li data-obj="m3-map">Petakan data tiga perusahaan ke model kanonik tanpa salah makna</li>
+      <li data-obj="m3-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Ekosistem homogen</p>
+    <h2>Seragam di lapisan yang penting</h2>
+    <p class="muted narrow"><b>Homogeneous enterprise ecosystem</b>: beberapa perusahaan dengan keseragaman tinggi pada standar teknologi, model data, protokol komunikasi, atau proses bisnis. <b>Tidak harus</b> semua identik: keseragaman bisa hanya di lapisan tertentu, misalnya semua memakai model data inventori yang sama walau servernya berbeda.</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><span class="pill t-pri">teknologi</span><p class="small muted" style="margin-top:8px">Platform utama sama, misalnya semua memakai ERP yang sama.</p></div>
+      <div class="card"><span class="pill t-teal">data</span><p class="small muted" style="margin-top:8px">Struktur dan arti atribut sama.</p></div>
+      <div class="card"><span class="pill t-amber">proses</span><p class="small muted" style="margin-top:8px">Pengadaan dan distribusi mengikuti standar bersama.</p></div>
+      <div class="card"><span class="pill t-violet">agen</span><p class="small muted" style="margin-top:8px">Framework, protokol, dan format pesan agen seragam.</p></div>
+      <div class="card"><span class="pill t-red">tata kelola</span><p class="small muted" style="margin-top:8px">Kebijakan akses dan audit mengikuti aturan konsorsium.</p></div>
+      <div class="card"><span class="pill t-green">model formal</span><p class="small muted" style="margin-top:8px"><code>e<sub>i</sub> = (A<sub>i</sub>, D<sub>i</sub>, P<sub>i</sub>, T<sub>i</sub>, G<sub>i</sub>)</code>: agen, data, protokol, teknologi, tata kelola. Homogen di data dan protokol: <code>D<sub>i</sub> = D<sub>j</sub>, P<sub>i</sub> = P<sub>j</sub></code>.</p></div>
+    </div>
+    <h3 style="margin-top:26px">Alur koordinasi di ekosistem homogen</h3>
+    <ol class="steps">
+      <li><div><b>Inventory Agent</b> mendeteksi stok bahan baku di bawah batas minimum.</div></li>
+      <li><div><b>Planning Agent</b> menghitung kebutuhan produksi.</div></li>
+      <li><div><b>Procurement Agent</b> mengirim permintaan penawaran ke Supplier Agents.</div></li>
+      <li><div><b>Supplier Agents</b> menjawab harga, kapasitas, dan waktu kirim dalam format yang sama.</div></li>
+      <li><div><b>Negotiation Agent</b> membandingkan penawaran.</div></li>
+      <li><div><b>Decision Agent</b> memilih pemasok sesuai anggaran dan kebijakan.</div></li>
+      <li><div><b>ERP Agent</b> mencatat purchase order setelah otorisasi.</div></li>
+    </ol>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="note good" style="margin:0"><span class="lbl">Keunggulan</span>Interoperabilitas mudah, data konsisten, koordinasi sederhana.</div>
+      <div class="note warn" style="margin:0"><span class="lbl">Risiko</span>Ketergantungan pada satu standar atau vendor, dan <b>common-mode failure</b>: satu cacat di standar bersama menjatuhkan semua anggota sekaligus.</div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Ekosistem heterogen</p>
+    <h2>Berbeda platform, data, protokol, model, dan aturan</h2>
+    <p class="muted narrow">Contoh: pabrik memakai SAP di Azure, pemasok memakai Oracle di AWS, distributor membuat aplikasi Python di Google Cloud, dan perusahaan logistik masih menjalankan sistem warisan di pusat data sendiri.</p>
+    <div class="tw" style="margin-top:14px"><table>
+      <tr><th>Dimensi</th><th>Contoh perbedaan</th><th>Solusi agentic</th></tr>
+      <tr><td><b>Platform</b></td><td>AWS, Azure, GCP, on-premises</td><td>Orkestrasi multi-cloud</td></tr>
+      <tr><td><b>Database</b></td><td>SQL Server, PostgreSQL, MongoDB</td><td>Konektor data dan pemetaan skema</td></tr>
+      <tr><td><b>Semantik</b></td><td>Kode produk, mata uang, satuan berbeda</td><td>Penyelarasan ontologi, penalaran semantik</td></tr>
+      <tr><td><b>Protokol</b></td><td>REST, SOAP, MQTT, gRPC</td><td>Protocol adapter dan API gateway</td></tr>
+      <tr><td><b>Model AI</b></td><td>LLM, ML klasik, RL, berbasis aturan</td><td>Model routing dan kolaborasi agen</td></tr>
+      <tr><td><b>Tata kelola</b></td><td>Hak akses, privasi, regulasi berbeda</td><td>Policy enforcement, tata kelola federasi</td></tr>
+    </table></div>
+
+    <h3 style="margin-top:26px">Kenapa perlu model data kanonik</h3>
+    <p class="muted">Tanpa model bersama, setiap pasangan perusahaan butuh penerjemah sendiri: <code>f<sub>ij</sub>: D<sub>i</sub> → D<sub>j</sub></code>. Dengan model kanonik <code>C</code>, tiap perusahaan cukup punya penerjemah ke dan dari <code>C</code>.</p>
+    <div class="card">
+      <div class="ctrl"><label for="nn">Jumlah perusahaan <output for="nn"></output></label><input type="range" id="nn" min="2" max="20" value="5"></div>
+      <div class="grid g2" id="hubOut"></div>
+    </div>
+    <div class="note key"><span class="lbl">Transformasi saja tidak cukup</span>Mengubah pound ke kilogram itu mudah. Yang sulit adalah memastikan <b>maknanya</b> tetap benar: identitas produk, satuan, zona waktu, mata uang, dan arti atribut. Kemampuan ini disebut <b>semantic interoperability</b>.</div>
+    <div class="note warn"><span class="lbl">Contoh klasik</span><code>available_stock</code> di satu perusahaan berarti stok fisik di gudang. <code>inventory_available</code> di perusahaan lain berarti stok setelah dikurangi reservasi pelanggan. Kalau keduanya dianggap sama, agen pengadaan menjanjikan barang yang sudah dipesan orang lain.</div>
+    <p class="muted">Solusinya kombinasi: <b>schema registry</b>, <b>ontologi</b>, <b>validasi semantik</b>, <b>API adapter</b>, komunikasi berbasis event, dan persetujuan manusia untuk keputusan berisiko tinggi.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Lab utama</p>
+    <h2>Petakan tiga sistem ke model kanonik</h2>
+    <div class="lab" data-id="m3-map" data-xp="60">
+      <div class="lab-h"><span class="kind">Puzzle</span><h3>Penerjemah makna untuk agen pengadaan</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small muted">Model kanonik ekosistem: <code>product_id</code> (kode ontologi, misalnya <code>TOMATO.GRADE_B</code>), <code>quantity_kg</code>, <code>available_kg</code> (stok bebas, sudah dikurangi reservasi), <code>price_idr_per_kg</code>, <code>date</code> (ISO 8601). Tiga perusahaan mengirim data seperti ini:</p>
+        <div class="srcs">
+          <div><h4>Koperasi Tani · PostgreSQL</h4><pre class="code">{ "kode_produk": "TMT-B",
+  "berat_kg": 1500,
+  "stok_tersedia": 1500,
+  "reservasi_kg": 600,
+  "tanggal": "05/12/2026" }</pre></div>
+          <div><h4>Mitra ekspor · AWS</h4><pre class="code">{ "sku": "TOMATO-GRADE-B",
+  "weight_lb": 3306.9,
+  "inventory_available": 900,
+  "price_usd_per_lb": 0.21,
+  "date": "2026-12-05" }</pre></div>
+          <div><h4>Gudang lama · sistem warisan</h4><pre class="code">ITEM=TOM_B;QTY_TON=1.2;
+TGL=20261205</pre></div>
+        </div>
+        <p class="small"><b>Catatan lapangan:</b> <code>stok_tersedia</code> di Koperasi adalah stok fisik, belum dikurangi reservasi. <code>inventory_available</code> mitra ekspor sudah dikurangi reservasi dan satuannya kg. Kurs acuan Rp16.000/USD, 1 lb = 0,4536 kg. Format tanggal Koperasi: hari/bulan/tahun.</p>
+        <div class="map" id="map"></div>
+        <div class="btnrow" style="margin-top:14px"><button class="btn" id="mapCheck">Periksa pemetaan</button><span class="small muted" id="mapScore"></span></div>
+        <div class="verdict" id="mapV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Perbandingan</p>
+    <h2>Homogen vs heterogen</h2>
+    <div class="tw" style="margin-top:14px"><table>
+      <tr><th>Aspek</th><th>Homogen</th><th>Heterogen</th></tr>
+      <tr><td>Platform</td><td>Relatif seragam</td><td>Beragam</td></tr>
+      <tr><td>Model data</td><td>Skema bersama</td><td>Butuh pemetaan</td></tr>
+      <tr><td>Komunikasi</td><td>Protokol konsisten</td><td>Adapter dan lapisan interoperabilitas</td></tr>
+      <tr><td>Orkestrasi agen</td><td>Lebih sederhana</td><td>Lebih kompleks</td></tr>
+      <tr><td>Fleksibilitas teknologi</td><td>Terbatas pada standar bersama</td><td>Lebih tinggi</td></tr>
+      <tr><td>Ketergantungan vendor</td><td>Bisa terkonsentrasi</td><td>Tersebar, tapi integrasi rumit</td></tr>
+      <tr><td>Perencanaan adaptif</td><td>Fokus koordinasi operasi</td><td>Koordinasi plus adaptasi lintas platform</td></tr>
+      <tr><td>Tantangan utama</td><td>Standardisasi dan common-mode failure</td><td>Semantic mismatch, keamanan, tata kelola</td></tr>
+    </table></div>
+    <div class="note"><span class="lbl">Bukan pilihan biner</span>Satu ekosistem bisa homogen di standar komunikasi tetapi heterogen di infrastruktur cloud dan model AI. Sebutkan lapisannya saat menilai.</div>
+    <div class="lab" data-id="m3-sort" data-xp="35">
+      <div class="lab-h"><span class="kind">Game</span><h3>Homogen atau heterogen?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="sortGame"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis misi</h2>
+    <div data-quiz="m3-quiz" id="quiz"></div>
+    <h2 style="margin-top:36px">Tiga hal yang dibawa pulang</h2>
+    <div class="recap">
+      <div>Homogen dan heterogen dinilai per lapisan: teknologi, data, proses, agen, tata kelola.</div>
+      <div>Masalah utama ekosistem heterogen bukan koneksi, tetapi makna. Nama atribut yang mirip bisa berarti hal berbeda.</div>
+      <div>Model data kanonik menekan jumlah penerjemah dari n(n−1) menjadi 2n, dan menjadi satu tempat untuk memvalidasi makna.</div>
+    </div>
+    <div class="finish"><div class="badge-big">🌐</div><h3>Lencana Penerjemah Makna</h3><p class="st small muted"></p></div>
+    <nav class="pnav"><a href="01-manusia-dan-agen.html"><span class="d">Sebelumnya</span><div class="t">1 · Manusia dan agen</div></a><a class="nx" href="03-integrasi-tata-kelola.html"><span class="d">Misi berikutnya</span><div class="t">3 · Integrasi, keamanan, observability</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/ace.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  ACE.bindRange(['nn'], function () {
+    var n = +$('nn').value;
+    $('hubOut').innerHTML = '<div><div class="small muted">Titik-ke-titik</div><div class="big">' + n * (n - 1) + '</div><div class="small muted">penerjemah satu arah, n(n−1)</div></div>' +
+      '<div><div class="small muted">Lewat model kanonik</div><div class="big" style="color:var(--teal)">' + 2 * n + '</div><div class="small muted">penerjemah, 2n (ke dan dari C)</div></div>';
+  });
+
+  var ROWS = [
+    { src: 'kode_produk: "TMT-B"', from: 'Koperasi', a: 2, o: ['product_id = "TMT-B" apa adanya', 'product_id = hapus tanda hubung → "TMTB"', 'product_id = cari di tabel ontologi → TOMATO.GRADE_B'] },
+    { src: 'stok_tersedia: 1500, reservasi_kg: 600', from: 'Koperasi', a: 1, o: ['available_kg = 1500', 'available_kg = 1500 − 600 = 900', 'available_kg = 1500 + 600 = 2100'] },
+    { src: 'tanggal: "05/12/2026"', from: 'Koperasi', a: 0, o: ['date = 2026-12-05 (hari/bulan/tahun)', 'date = 2026-05-12 (bulan/hari/tahun)', 'date = teks apa adanya'] },
+    { src: 'weight_lb: 3306.9', from: 'Mitra ekspor', a: 1, o: ['quantity_kg = 3306,9', 'quantity_kg = 3306,9 × 0,4536 ≈ 1.500', 'quantity_kg = 3306,9 ÷ 0,4536 ≈ 7.290'] },
+    { src: 'inventory_available: 900', from: 'Mitra ekspor', a: 0, o: ['available_kg = 900 (sudah bersih dari reservasi)', 'available_kg = 900 × 0,4536', 'available_kg = 900 − reservasi lagi'] },
+    { src: 'price_usd_per_lb: 0.21', from: 'Mitra ekspor', a: 2, o: ['price_idr_per_kg = 0,21 × 16.000 = 3.360', 'price_idr_per_kg = 0,21 × 16.000 × 0,4536 ≈ 1.524', 'price_idr_per_kg = 0,21 × 16.000 ÷ 0,4536 ≈ 7.407'] },
+    { src: 'QTY_TON=1.2', from: 'Gudang lama', a: 1, o: ['quantity_kg = 1,2', 'quantity_kg = 1,2 × 1000 = 1.200', 'quantity_kg = 1,2 × 0,4536'] },
+    { src: 'TGL=20261205', from: 'Gudang lama', a: 2, o: ['date = 20261205 sebagai angka', 'date = 2026-05-12', 'date = 2026-12-05 (pola TTTTBBHH)'] }
+  ];
+  var WHY = [
+    'Kode produk antarperusahaan diselaraskan lewat ontologi atau tabel padanan, bukan dimanipulasi teksnya.',
+    'Ini jebakan available_stock. Stok fisik belum dikurangi reservasi, jadi stok bebasnya 900 kg.',
+    'Format Koperasi hari/bulan/tahun. Salah baca menjadi 12 Mei, lima bulan meleset.',
+    'Pound ke kilogram dikali 0,4536.',
+    'Sudah bersih dari reservasi dan sudah dalam kg menurut catatan lapangan. Mengurangi lagi berarti hitung dobel.',
+    'Harga per pound harus dibagi 0,4536 untuk mendapat harga per kg, karena 1 kg lebih berat dari 1 lb.',
+    'Satu ton = 1.000 kg.',
+    'Format TTTTBBHH: tahun 2026, bulan 12, hari 05.'
+  ];
+  $('map').innerHTML = ROWS.map(function (r, k) {
+    return '<div class="maprow" data-k="' + k + '"><div class="src">' + r.src + '<small>' + r.from + '</small></div><select aria-label="Pemetaan ' + r.src.replace(/"/g, '') + '"><option value="">— pilih transformasi —</option>' +
+      r.o.map(function (o, j) { return '<option value="' + j + '">' + o + '</option>'; }).join('') + '</select><span class="mk"></span></div>';
+  }).join('');
+  $('mapCheck').onclick = function () {
+    var ok = 0, bad = [];
+    document.querySelectorAll('.maprow').forEach(function (row) {
+      var k = +row.getAttribute('data-k'), v = row.querySelector('select').value, right = v !== '' && +v === ROWS[k].a;
+      row.querySelector('.mk').textContent = v === '' ? '·' : right ? '✅' : '❌';
+      if (right) ok++; else if (v !== '') bad.push(WHY[k]);
+    });
+    $('mapScore').textContent = ok + ' / ' + ROWS.length + ' benar';
+    var v = $('mapV');
+    if (ok === ROWS.length) {
+      v.className = 'verdict show ok';
+      v.innerHTML = '<b>Semua makna selamat.</b> Hasil kanonik: Koperasi 1.500 kg (bebas 900), mitra ekspor ≈1.500 kg (bebas 900, Rp7.407/kg), gudang lama 1.200 kg. Total stok bebas yang bisa dijanjikan agen pengadaan dari dua sumber pertama: <b>1.800 kg</b>, bukan 2.400 kg seperti yang dihitung kemarin.';
+      ACE.done('m3-map', 'Semua pemetaan benar');
+    } else {
+      v.className = 'verdict show no';
+      v.innerHTML = '<b>' + (ROWS.length - ok) + ' pemetaan belum benar.</b>' + (bad.length ? '<ul style="margin:6px 0 0;padding-left:18px">' + bad.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' : ' Isi semua baris.');
+    }
+  };
+
+  ACE.classify($('sortGame'), {
+    id: 'm3-sort', need: 5, options: ['Homogen', 'Heterogen'],
+    items: [
+      { q: 'Lima pabrik otomotif dalam konsorsium memakai ERP, skema data, dan protokol agen yang sama.', a: 0, why: 'Seragam di teknologi, data, dan protokol.' },
+      { q: 'Empat perusahaan sama-sama di AWS, tetapi masing-masing punya skema produk dan arti kolom stok sendiri.', a: 1, why: 'Cloud sama tidak cukup. Di lapisan data, ekosistem ini heterogen.' },
+      { q: 'Bank memakai Azure, PSP memakai Google Cloud, merchant di private cloud; semua bicara lewat API REST dengan kontrak JSON yang berbeda-beda.', a: 1, why: 'Platform dan kontrak data berbeda.' },
+      { q: 'Jaringan waralaba ritel: satu distributor dan lima toko memakai POS, ERP, dan kontrak data yang sama.', a: 0, why: 'Platform dan kontrak data bersama.' },
+      { q: 'Pelabuhan menyimpan berat dalam ton, perusahaan pelayaran dalam pound, bea cukai memakai kode HS, importir memakai SKU internal.', a: 1, why: 'Perbedaan semantik: satuan dan sistem kode produk.' },
+      { q: 'Grup rumah sakit milik satu yayasan: sistem rekam medis, standar data, dan kebijakan akses sama di semua cabang.', a: 0, why: 'Satu standar di semua lapisan penting.' },
+      { q: 'Agen pabrik memakai LLM, agen pemasok berbasis aturan, agen logistik memakai reinforcement learning.', a: 1, why: 'Heterogen di dimensi model AI; butuh kontrak pesan bersama.' }
+    ]
+  });
+
+  ACE.quiz($('quiz'), [
+    { q: 'Mengapa perusahaan dengan platform cloud yang sama belum tentu membentuk ekosistem homogen?', o: ['Karena tagihan cloud-nya berbeda', 'Karena keseragaman dinilai per lapisan; skema data, arti atribut, proses, dan kebijakannya bisa tetap berbeda', 'Karena cloud selalu heterogen', 'Sebenarnya pasti homogen'], a: 1, e: 'Cloud hanyalah lapisan infrastruktur.' },
+    { q: 'Apa itu common-mode failure dalam ekosistem homogen?', o: ['Kegagalan satu agen', 'Satu cacat pada standar bersama yang menjatuhkan semua anggota sekaligus', 'Kegagalan jaringan biasa', 'Agen yang gagal bernegosiasi'], a: 1, e: 'Keseragaman mempermudah koordinasi tetapi menyatukan titik rawan.' },
+    { q: 'Dengan 8 perusahaan, berapa penerjemah satu arah yang dibutuhkan bila memakai model kanonik?', o: ['56', '16', '8', '64'], a: 1, e: '2n = 16, dibanding n(n−1) = 56 untuk titik-ke-titik.' },
+    { q: 'Semantic interoperability berarti…', o: ['Server bisa saling ping', 'Sistem berbeda memahami informasi dengan makna bisnis yang konsisten', 'Semua memakai bahasa pemrograman sama', 'Data dienkripsi'], a: 1, e: 'Koneksi teknis hanya syarat awal.' },
+    { q: 'Harga USD 0,21 per pound, kurs Rp16.000. Harga per kg dalam rupiah sekitar…', o: ['Rp1.524', 'Rp3.360', 'Rp7.407', 'Rp16.000'], a: 2, e: '0,21 × 16.000 = Rp3.360 per lb; dibagi 0,4536 menjadi sekitar Rp7.407 per kg.' },
+    { q: 'Atribut <code>available_stock</code> (stok fisik) dan <code>inventory_available</code> (setelah reservasi) dianggap sama oleh agen. Akibatnya?', o: ['Tidak ada akibat', 'Agen menjanjikan stok yang sudah dipesan pelanggan lain', 'Agen menolak semua pesanan', 'Harga menjadi salah'], a: 1, e: 'Nama mirip, makna berbeda. Itulah kenapa validasi semantik diperlukan.' }
+  ], { id: 'm3-quiz', title: 'Kuis Misi 2' });
+})();
+</script>
+</body>
+</html>

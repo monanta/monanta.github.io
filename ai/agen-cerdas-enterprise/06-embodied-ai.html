@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 6 — Embodied AI dan Robotika · Agen Cerdas Enterprise</title>
+<meta name="description" content="Embodied AI, VLA, kinematika lengan robot, Kalman filter, A*, differential drive, sim-to-real, dan keselamatan agen fisik.">
+<link rel="stylesheet" href="assets/ace.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<style>
+  .gridmap { display: grid; gap: 2px; max-width: 460px; margin: 0 auto; touch-action: manipulation; }
+  .gridmap button { aspect-ratio: 1; border: 0; border-radius: 4px; background: var(--bg-3); cursor: pointer; padding: 0; font-size: .7rem; color: var(--ink-3); }
+  .gridmap button.wall { background: var(--ink); }
+  .gridmap button.seen { background: var(--pri-2); }
+  .gridmap button.path { background: var(--amber); }
+  .gridmap button.s, .gridmap button.g { background: var(--green); color: #fff; font-weight: 800; }
+  .gridmap button.g { background: var(--red); }
+</style>
+</head>
+<body data-mod="m7">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 6 · Embodied AI dan robotika</span>
+  <h1>Dari menjawab pertanyaan ke mengangkat peti tomat.</h1>
+  <p class="lede">Embodied AI menempatkan persepsi, keputusan, dan pembelajaran di dalam interaksi antara agen, tubuhnya, dan lingkungan fisik. Tubuh menentukan apa yang bisa dirasakan, bagaimana bisa bergerak, dan apa akibat dari setiap tindakan.</p>
+  <div class="brief">
+    <div class="who">Briefing dari ruang kendali</div>
+    <p>Gudang ColdChain memasang lengan robot untuk memindahkan peti dan robot bergerak (AMR) untuk mengantar palet. Sebelum robot bekerja di samping manusia, kamu harus paham cara robot menghitung posisi, memperkirakan lokasinya dari sensor yang bising, dan mencari jalan.</p>
+    <ul class="objectives">
+      <li data-obj="m7-kind">Bedakan AI, agentic, multimodal, embodied, dan robotika</li>
+      <li data-obj="m7-arm">Arahkan lengan robot ke peti tomat</li>
+      <li data-obj="m7-kf">Rasakan pengaruh noise sensor pada Kalman gain</li>
+      <li data-obj="m7-astar">Bandingkan A* dengan Dijkstra di peta gudang</li>
+      <li data-obj="m7-drive">Kemudikan robot differential drive</li>
+      <li data-obj="m7-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Konsep</p>
+    <h2>Agen, tubuh, dan lingkungan</h2>
+    <div class="formula">s<sub>t+1</sub> = f(s<sub>t</sub>, a<sub>t</sub>, w<sub>t</sub>) &nbsp;&nbsp; o<sub>t</sub> = h(s<sub>t</sub>, v<sub>t</sub>) &nbsp;&nbsp; a<sub>t</sub> = π(o<sub>0:t</sub>, a<sub>0:t−1</sub>, g)</div>
+    <p class="small muted">Gangguan w<sub>t</sub> dan noise sensor v<sub>t</sub> adalah alasan agen fisik selalu butuh umpan balik: ia tidak pernah melihat keadaan sebenarnya, hanya observasi yang bising.</p>
+    <div class="tw" style="margin-top:12px"><table>
+      <tr><th>Aspek</th><th>AI tradisional</th><th>Agentic AI</th><th>Embodied AI</th><th>Robotika</th><th>Physical AI</th></tr>
+      <tr><td>Fokus</td><td>Prediksi</td><td>Tugas dan keputusan</td><td>Interaksi lewat tubuh</td><td>Mesin dan kontrol</td><td>Dinamika fisik</td></tr>
+      <tr><td>Tindakan</td><td>Informasi</td><td>Digital atau fisik</td><td>Di lingkungan</td><td>Aktuator</td><td>Perubahan fisik</td></tr>
+      <tr><td>Tubuh</td><td>Tidak wajib</td><td>Tidak wajib</td><td>Sentral (nyata atau simulasi)</td><td>Robot nyata</td><td>Fisik atau simulasi</td></tr>
+      <tr><td>Contoh</td><td>Klasifikasi</td><td>Agen coding</td><td>Navigasi di simulator</td><td>Robot industri</td><td>Robot adaptif</td></tr>
+    </table></div>
+    <div class="note key"><span class="lbl">Dua jebakan</span>Tidak semua robot memakai AI. Tidak semua agen multimodal mampu bertindak di dunia fisik: tanya jawab tentang gambar tanpa aksi fisik bukan embodied AI.</div>
+    <div class="lab" data-id="m7-kind" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Kategori mana yang paling tepat?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="kindGame"></div></div>
+    </div>
+
+    <h3 style="margin-top:24px">Tiga lapis arsitektur robot cerdas</h3>
+    <div class="grid g3">
+      <div class="card"><span class="pill t-pri">high-level</span><p class="small muted" style="margin-top:8px">Penalaran dan perencanaan tugas: "ambil peti biru di rak 3".</p></div>
+      <div class="card"><span class="pill t-teal">mid-level</span><p class="small muted" style="margin-top:8px">Persepsi, lokalisasi, perencanaan gerak: cari peti dan rutenya.</p></div>
+      <div class="card"><span class="pill t-red">low-level</span><p class="small muted" style="margin-top:8px">Motor, kontrol gaya, keselamatan: gerakkan sendi dan roda.</p></div>
+    </div>
+
+    <h3 style="margin-top:24px">Vision-Language-Action (VLA)</h3>
+    <p class="muted narrow">VLA memetakan gambar, instruksi bahasa, dan state robot langsung menjadi aksi atau potongan aksi: <code>a<sub>t</sub> = π<sub>θ</sub>(I<sub>t</sub>, L, q<sub>t</sub>)</code>. Contoh riset: RT-2 (2023), OpenVLA (2024), Gemini Robotics (2025). Keluarannya tetap dilewatkan ke <b>safety controller</b> sebelum sampai ke aktuator.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kinematika</p>
+    <h2>Dari sudut sendi ke posisi ujung lengan</h2>
+    <div class="formula">x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂) &nbsp;&nbsp; y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)</div>
+    <p class="small muted">Forward kinematics menghitung posisi dari sudut. Inverse kinematics sebaliknya, dan biasanya punya dua solusi (siku atas atau siku bawah). Contoh materi: L₁ = 1 m, L₂ = 0,7 m, θ₁ = 30°, θ₂ = 45° → (1,047; 1,176).</p>
+    <div class="lab" data-id="m7-arm" data-xp="40">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Jangkau peti tomat</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="grid g2">
+          <div>
+            <div class="ctrl">
+              <div><label for="t1">θ₁ (sendi bahu) <output for="t1"></output></label><input type="range" id="t1" min="0" max="180" value="30"></div>
+              <div><label for="t2">θ₂ (sendi siku) <output for="t2"></output></label><input type="range" id="t2" min="-150" max="150" value="45"></div>
+            </div>
+            <div class="out" id="armOut"></div>
+            <div class="verdict" id="armV"></div>
+          </div>
+          <svg id="armSvg" viewBox="-180 -20 360 220" style="max-width:360px;display:block;margin:auto" role="img" aria-label="Lengan robot dua sendi dan target peti"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Persepsi</p>
+    <h2>Kalman filter: menimbang tebakan dan pengukuran</h2>
+    <div class="formula">K = P⁻ / (P⁻ + R) &nbsp;&nbsp; x̂ = x̂⁻ + K(z − x̂⁻) &nbsp;&nbsp; P = (1 − K) P⁻</div>
+    <p class="small muted">Belief robot tentang posisinya diperbarui dengan setiap pengukuran. Bila sensor bising (R besar), robot lebih percaya prediksinya sendiri. Contoh materi: x̂⁻ = 2,0 m, P⁻ = 0,25, z = 2,4 m, R = 0,09 → K = 0,735, x̂ = 2,294 m.</p>
+    <div class="lab" data-id="m7-kf" data-xp="35">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Satu langkah update Kalman 1D</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="grid g2 ctrl">
+          <div><label for="kp">Varian prediksi P⁻ <output for="kp"></output></label><input type="range" id="kp" min="1" max="100" value="25"></div>
+          <div><label for="kr">Varian sensor R <output for="kr"></output></label><input type="range" id="kr" min="1" max="100" value="9"></div>
+        </div>
+        <p class="small muted" style="margin-top:-6px">Nilai slider dibagi 100 (25 → 0,25 m²). Prediksi 2,0 m; sensor membaca 2,4 m.</p>
+        <svg id="kfSvg" viewBox="0 0 560 140" style="width:100%" role="img" aria-label="Posisi prediksi, pengukuran, dan posterior"></svg>
+        <div class="out" id="kfOut"></div>
+        <div class="verdict" id="kfV"></div>
+        <p class="small muted" style="margin-top:8px">Tantangan: buat K &lt; 0,2 (sensor buruk) dan K &gt; 0,9 (sensor sangat bagus).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Perencanaan gerak</p>
+    <h2>A*: Dijkstra yang tahu arah</h2>
+    <div class="formula">f(n) = g(n) + h(n) &nbsp;&nbsp; h(n) = |x<sub>n</sub> − x<sub>goal</sub>| + |y<sub>n</sub> − y<sub>goal</sub>|</div>
+    <p class="small muted">g = biaya dari start, h = perkiraan sisa jarak (Manhattan). Dijkstra adalah A* dengan h = 0. Peta yang berubah butuh algoritma replanning seperti D* Lite; ruang berdimensi tinggi memakai sampling seperti RRT.</p>
+    <div class="lab" data-id="m7-astar" data-xp="40">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Antar palet melewati rak gudang</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small muted">Ketuk sel untuk memasang atau melepas rak. S = dok muat, G = ruang dingin.</p>
+        <div class="gridmap" id="gm"></div>
+        <div class="btnrow" style="margin:12px 0"><button class="btn" id="runA">Jalankan A*</button><button class="btn ghost" id="runD">Jalankan Dijkstra</button><button class="btn ghost" id="gmReset">Peta awal</button></div>
+        <div class="out" id="gmOut">Belum dijalankan.</div>
+        <div class="verdict" id="gmV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Gerak robot</p>
+    <h2>Differential drive: dua roda, satu arah</h2>
+    <div class="formula">v = (v<sub>R</sub> + v<sub>L</sub>) / 2 &nbsp;&nbsp; ω = (v<sub>R</sub> − v<sub>L</sub>) / b &nbsp;&nbsp; x<sub>t+1</sub> = x<sub>t</sub> + v cos θ Δt</div>
+    <div class="lab" data-id="m7-drive" data-xp="35">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Kemudikan AMR selama 6 detik</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="grid g2">
+          <div>
+            <div class="ctrl">
+              <div><label for="vl">v kiri (m/s) <output for="vl"></output></label><input type="range" id="vl" min="-0.6" max="0.6" step="0.05" value="0.4"></div>
+              <div><label for="vr">v kanan (m/s) <output for="vr"></output></label><input type="range" id="vr" min="-0.6" max="0.6" step="0.05" value="0.6"></div>
+            </div>
+            <div class="out" id="drOut"></div>
+            <div class="verdict" id="drV"></div>
+            <p class="small muted" style="margin-top:8px">Jarak roda b = 0,5 m. Tantangan: jalan lurus, lalu berputar di tempat.</p>
+          </div>
+          <svg id="drSvg" viewBox="-2 -2 4 4" style="max-width:320px;display:block;margin:auto;background:var(--bg-3);border-radius:10px" role="img" aria-label="Lintasan robot"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Belajar dan keselamatan</p>
+    <h2>Belajar dari demonstrasi, dari simulasi, dan batas yang tak boleh dilanggar</h2>
+    <div class="tw"><table>
+      <tr><th>Metode</th><th>Data</th><th>Kekuatan</th><th>Risiko</th></tr>
+      <tr><td>Behavior cloning</td><td>Demonstrasi ahli</td><td>Sederhana</td><td>Distribution shift</td></tr>
+      <tr><td>DAgger</td><td>Koreksi ahli</td><td>Mengurangi covariate shift</td><td>Butuh ahli terus</td></tr>
+      <tr><td>Offline RL</td><td>Transisi tersimpan</td><td>Tanpa eksplorasi berbahaya</td><td>Aksi di luar data</td></tr>
+      <tr><td>Online RL</td><td>Interaksi langsung</td><td>Adaptif</td><td>Eksplorasi berisiko</td></tr>
+      <tr><td>Sim-to-real</td><td>Simulasi + nyata</td><td>Hemat eksperimen</td><td>Reality gap</td></tr>
+    </table></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4>Domain randomization</h4><p class="small muted">Acak gesekan, massa, cahaya, dan noise di simulator agar kebijakan tahan saat pindah ke dunia nyata. Memperluas ketahanan, tidak menjamin generalisasi tanpa batas. Simulator: MuJoCo, Gazebo, Isaac Sim, Habitat, ManiSkill, PyBullet.</p></div>
+      <div class="card"><h4>Safety filter dan CBF</h4><p class="small muted">Penalti tabrakan di reward <b>bukan</b> jaminan keselamatan. Aksi yang benar-benar terlarang dicegah oleh constraint atau <em>control barrier function</em>: aksi nominal dikoreksi seminimal mungkin agar state tetap di himpunan aman <code>h(x) ≥ 0</code>.</p></div>
+    </div>
+    <div class="formula">a<sub>t</sub> = SafetyFilter( π<sub>θ</sub>(b<sub>t</sub>, g), b<sub>t</sub> ) &nbsp;&nbsp; ← belief → kebijakan → filter → aktuator</div>
+    <h3 style="margin-top:20px">Metrik evaluasi</h3>
+    <div class="grid g4">
+      <div class="card"><b>Success rate</b><p class="small muted">87 berhasil dari 100 tugas = 87%.</p></div>
+      <div class="card"><b>Path efficiency</b><p class="small muted">L<sub>referensi</sub> / L<sub>aktual</sub> = 12/15 = 0,8.</p></div>
+      <div class="card"><b>Energi</b><p class="small muted">120 W × 50 s = 6.000 J ≈ 1,67 Wh.</p></div>
+      <div class="card"><b>Keselamatan</b><p class="small muted">Pelanggaran atau tabrakan per episode.</p></div>
+    </div>
+    <div class="note"><span class="lbl">Di enterprise</span>Bedakan bukti industri dari demo pemasaran. Ukur produktivitas, biaya, waktu henti, insiden keselamatan, dan bandingkan dengan baseline dalam kondisi setara. Robot yang bekerja di samping manusia adalah contoh <b>physical co-intelligence</b> dari Misi 1.</div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis misi</h2>
+    <div data-quiz="m7-quiz" id="quiz"></div>
+    <h2 style="margin-top:36px">Tiga hal yang dibawa pulang</h2>
+    <div class="recap">
+      <div>Embodied AI ditandai oleh interaksi tubuh dan lingkungan, bukan oleh banyaknya modalitas input.</div>
+      <div>Robot tidak pernah tahu posisinya pasti; ia memelihara belief dan memperbaruinya dengan Kalman filter atau sejenisnya.</div>
+      <div>Keselamatan fisik dijaga oleh constraint dan safety filter, bukan oleh penalti di fungsi reward.</div>
+    </div>
+    <div class="finish"><div class="badge-big">🤖</div><h3>Lencana Insinyur Gerak</h3><p class="st small muted"></p></div>
+    <nav class="pnav"><a href="05-agentic-rag-kg.html"><span class="d">Sebelumnya</span><div class="t">5 · Agentic RAG dan KG</div></a><a class="nx" href="07-proyek-ekosistem.html"><span class="d">Misi berikutnya</span><div class="t">7 · Proyek ekosistem agentic</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/ace.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, D = Math.PI / 180;
+
+  ACE.classify($('kindGame'), {
+    id: 'm7-kind', need: 4, options: ['Multimodal (bukan embodied)', 'Agentic AI', 'Embodied AI', 'Robotika tanpa AI'],
+    items: [
+      { q: 'Model menjawab "ada berapa peti di foto rak ini?" tanpa melakukan apa pun di gudang.', a: 0, why: 'Multimodal, tetapi tidak bertindak di lingkungan fisik.' },
+      { q: 'Agen menyusun dan menerbitkan PO lewat API ERP.', a: 1, why: 'Bertindak secara digital, tanpa tubuh.' },
+      { q: 'Lengan robot menerima instruksi "ambil tomat yang paling merah", melihat lewat kamera, lalu memegangnya dengan gripper.', a: 2, why: 'Persepsi, bahasa, dan aksi fisik dalam satu loop.' },
+      { q: 'Konveyor dan lengan pemindah yang menjalankan urutan gerak tetap hasil pemrograman, tanpa sensor penglihatan.', a: 3, why: 'Robot, tetapi tidak memakai AI.' },
+      { q: 'Agen belajar menavigasi rumah virtual di simulator Habitat.', a: 2, why: 'Tubuh simulasi tetap embodied.' }
+    ]
+  });
+
+  /* Lengan */
+  var L1 = 1, L2 = .7, TX = .55, TY = 1.35;
+  ACE.bindRange(['t1', 't2'], function () {
+    var a = +$('t1').value * D, b = +$('t2').value * D;
+    var ex = L1 * Math.cos(a), ey = L1 * Math.sin(a), x = ex + L2 * Math.cos(a + b), y = ey + L2 * Math.sin(a + b), d = Math.hypot(x - TX, y - TY), S = 100;
+    $('armSvg').innerHTML = '<line x1="-170" y1="180" x2="170" y2="180" stroke="var(--line)"/>' +
+      '<rect x="' + (TX * S - 12) + '" y="' + (180 - TY * S - 10) + '" width="24" height="20" rx="3" fill="#c2413a" opacity=".85"/><text x="' + (TX * S) + '" y="' + (180 - TY * S - 14) + '" font-size="10" text-anchor="middle">peti</text>' +
+      '<line x1="0" y1="180" x2="' + ex * S + '" y2="' + (180 - ey * S) + '" stroke="#3b5bdb" stroke-width="9" stroke-linecap="round"/>' +
+      '<line x1="' + ex * S + '" y1="' + (180 - ey * S) + '" x2="' + x * S + '" y2="' + (180 - y * S) + '" stroke="#0c8a7d" stroke-width="7" stroke-linecap="round"/>' +
+      '<circle cx="0" cy="180" r="8" fill="var(--ink)"/><circle cx="' + ex * S + '" cy="' + (180 - ey * S) + '" r="6" fill="var(--ink)"/><circle cx="' + x * S + '" cy="' + (180 - y * S) + '" r="5" fill="#f6b73c"/>';
+    $('armOut').innerHTML = 'Ujung lengan: (<b>' + x.toFixed(3) + '</b>, <b>' + y.toFixed(3) + '</b>) m<br>Target peti: (' + TX + ', ' + TY + ') m · jarak <b>' + d.toFixed(3) + '</b> m';
+    var v = $('armV');
+    if (d < .05) { v.className = 'verdict show ok'; v.innerHTML = '<b>Tergenggam.</b> Coba cari konfigurasi kedua yang juga mencapai peti (ubah tanda θ₂): itulah dua solusi inverse kinematics.'; ACE.done('m7-arm', 'Lengan mencapai target'); }
+    else v.className = 'verdict';
+  });
+
+  /* Kalman */
+  var kfSeen = {};
+  ACE.bindRange(['kp', 'kr'], function () {
+    var P = $('kp').value / 100, R = $('kr').value / 100, K = P / (P + R), x = 2 + K * .4, Pp = (1 - K) * P;
+    var X = function (v) { return 40 + (v - 1.6) / 1.2 * 480; };
+    function bell(m, s2, c) { var pts = []; for (var u = 1.6; u <= 2.8; u += .02) { pts.push(X(u) + ',' + (120 - 95 * Math.exp(-(u - m) * (u - m) / (2 * s2)))); } return '<polyline fill="none" stroke="' + c + '" stroke-width="2.5" points="' + pts.join(' ') + '"/>'; }
+    $('kfSvg').innerHTML = '<line x1="40" y1="120" x2="520" y2="120" stroke="var(--line)"/>' + bell(2, P, '#3b5bdb') + bell(2.4, R, '#c2413a') + bell(x, Pp, '#2f8a3e') +
+      '<text x="' + X(2) + '" y="136" font-size="11" text-anchor="middle">2,0</text><text x="' + X(2.4) + '" y="136" font-size="11" text-anchor="middle">2,4</text>' +
+      '<text x="44" y="16" font-size="11" style="fill:#3b5bdb">prediksi</text><text x="110" y="16" font-size="11" style="fill:#c2413a">sensor</text><text x="166" y="16" font-size="11" style="fill:#2f8a3e">posterior</text>';
+    $('kfOut').innerHTML = 'K = ' + P.toFixed(2) + ' / (' + P.toFixed(2) + ' + ' + R.toFixed(2) + ') = <b>' + K.toFixed(3) + '</b> · x̂ = <b>' + x.toFixed(3) + ' m</b> · P = <b>' + Pp.toFixed(4) + '</b>';
+    if (K < .2) kfSeen.lo = 1; if (K > .9) kfSeen.hi = 1;
+    if (kfSeen.lo && kfSeen.hi) { $('kfV').className = 'verdict show ok'; $('kfV').innerHTML = 'Sensor bising → K kecil → robot tetap dekat prediksinya. Sensor tajam → K besar → posterior mengikuti pengukuran. Varian posterior selalu lebih kecil dari keduanya: menggabungkan dua sumber selalu menambah kepastian.'; ACE.done('m7-kf', 'Kalman gain dipahami'); }
+  });
+
+  /* A* */
+  var W = 12, H = 8, S0 = [0, 6], G0 = [11, 1], walls;
+  var BASE = ['3,1', '3,2', '3,3', '3,4', '3,5', '7,2', '7,3', '7,4', '7,5', '7,6', '7,7', '9,0', '9,1', '9,2'];
+  function key(x, y) { return x + ',' + y; }
+  function gmReset() { walls = {}; BASE.forEach(function (k) { walls[k] = 1; }); paintGM({}, []); $('gmOut').textContent = 'Belum dijalankan.'; }
+  function paintGM(seen, path) {
+    var h = '';
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var k = key(x, y), c = walls[k] ? 'wall' : '', t = '';
+      if (x === S0[0] && y === S0[1]) { c = 's'; t = 'S'; } else if (x === G0[0] && y === G0[1]) { c = 'g'; t = 'G'; }
+      else if (path.indexOf(k) >= 0) c = 'path'; else if (seen[k]) c = 'seen';
+      h += '<button data-k="' + k + '" class="' + c + '" aria-label="sel ' + k + '">' + t + '</button>';
+    }
+    $('gm').style.gridTemplateColumns = 'repeat(' + W + ',1fr)'; $('gm').innerHTML = h;
+    $('gm').querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () { var k = b.getAttribute('data-k'); if (k === key(S0[0], S0[1]) || k === key(G0[0], G0[1])) return; if (walls[k]) delete walls[k]; else walls[k] = 1; paintGM({}, []); };
+    });
+  }
+  var res = {};
+  function search(useH) {
+    var open = [[S0[0], S0[1], 0]], g = {}, came = {}, closed = {}, n = 0;
+    g[key(S0[0], S0[1])] = 0;
+    while (open.length) {
+      open.sort(function (a, b) { return (a[2] + (useH ? Math.abs(a[0] - G0[0]) + Math.abs(a[1] - G0[1]) : 0)) - (b[2] + (useH ? Math.abs(b[0] - G0[0]) + Math.abs(b[1] - G0[1]) : 0)); });
+      var c = open.shift(), ck = key(c[0], c[1]);
+      if (closed[ck]) continue; closed[ck] = 1; n++;
+      if (c[0] === G0[0] && c[1] === G0[1]) break;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+        var nx = c[0] + d[0], ny = c[1] + d[1], nk = key(nx, ny);
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H || walls[nk] || closed[nk]) return;
+        var ng = c[2] + 1; if (g[nk] === undefined || ng < g[nk]) { g[nk] = ng; came[nk] = ck; open.push([nx, ny, ng]); }
+      });
+    }
+    var path = [], k = key(G0[0], G0[1]);
+    if (g[k] === undefined) return { n: n, len: null, seen: closed, path: [] };
+    while (k) { path.push(k); k = came[k]; }
+    return { n: n, len: g[key(G0[0], G0[1])], seen: closed, path: path };
+  }
+  function run(useH) {
+    var r = search(useH); paintGM(r.seen, r.path); res[useH ? 'a' : 'd'] = r;
+    $('gmOut').innerHTML = (useH ? '<b>A*</b>' : '<b>Dijkstra</b>') + ': ' + (r.len === null ? 'tidak ada jalan — rak menutup semua rute.' : 'panjang jalur <b>' + r.len + '</b> langkah, sel yang diperiksa <b>' + r.n + '</b>') +
+      (res.a && res.d && res.a.len !== null && res.d.len !== null ? '<br>Perbandingan: A* memeriksa ' + res.a.n + ' sel, Dijkstra ' + res.d.n + ' sel, panjang jalur sama (' + res.a.len + ').' : '');
+    if (res.a && res.d && res.a.len !== null && res.a.len === res.d.len) {
+      $('gmV').className = 'verdict show ok'; $('gmV').innerHTML = 'Keduanya menemukan jalur terpendek yang sama, tetapi A* memeriksa lebih sedikit sel karena heuristik Manhattan tidak pernah melebih-lebihkan jarak (admissible). Ubah rak dan jalankan lagi.';
+      ACE.done('m7-astar', 'A* vs Dijkstra');
+    }
+  }
+  $('runA').onclick = function () { run(true); }; $('runD').onclick = function () { run(false); };
+  $('gmReset').onclick = function () { res = {}; gmReset(); $('gmV').className = 'verdict'; }; gmReset();
+
+  /* Differential drive */
+  var drSeen = {};
+  ACE.bindRange(['vl', 'vr'], function () {
+    var vl = +$('vl').value, vr = +$('vr').value, b = .5, v = (vr + vl) / 2, w = (vr - vl) / b, x = 0, y = -1.5, th = Math.PI / 2, pts = [[x, y]];
+    for (var t = 0; t < 6; t += .05) { x += v * Math.cos(th) * .05; y += v * Math.sin(th) * .05; th += w * .05; pts.push([x, y]); }
+    $('drSvg').innerHTML = '<polyline fill="none" stroke="#3b5bdb" stroke-width=".05" points="' + pts.map(function (p) { return p[0].toFixed(3) + ',' + (-p[1]).toFixed(3); }).join(' ') + '"/>' +
+      '<circle cx="0" cy="1.5" r=".08" fill="#2f8a3e"/><circle cx="' + x.toFixed(3) + '" cy="' + (-y).toFixed(3) + '" r=".1" fill="#f6b73c"/>' +
+      '<line x1="' + x.toFixed(3) + '" y1="' + (-y).toFixed(3) + '" x2="' + (x + .25 * Math.cos(th)).toFixed(3) + '" y2="' + (-(y + .25 * Math.sin(th))).toFixed(3) + '" stroke="#c2413a" stroke-width=".05"/>';
+    $('drOut').innerHTML = 'v = <b>' + v.toFixed(2) + ' m/s</b> · ω = <b>' + w.toFixed(2) + ' rad/s</b><br>' + (Math.abs(w) < 1e-9 ? (Math.abs(v) < 1e-9 ? 'Diam.' : 'Lurus.') : Math.abs(v) < 1e-9 ? 'Berputar di tempat.' : 'Melengkung dengan jari-jari ' + Math.abs(v / w).toFixed(2) + ' m.');
+    if (Math.abs(w) < 1e-9 && Math.abs(v) > .05) drSeen.s = 1;
+    if (Math.abs(v) < 1e-9 && Math.abs(w) > .1) drSeen.r = 1;
+    if (drSeen.s && drSeen.r) { $('drV').className = 'verdict show ok'; $('drV').innerHTML = 'Roda sama cepat → lurus (ω = 0). Roda berlawanan sama besar → berputar di tempat (v = 0). Di antaranya, lengkungan dengan jari-jari v/ω.'; ACE.done('m7-drive', 'AMR dikemudikan'); }
+  });
+
+  ACE.quiz($('quiz'), [
+    { q: 'Mana yang BUKAN embodied AI?', o: ['Robot gudang yang menavigasi dengan LiDAR', 'Agen di simulator yang belajar berjalan', 'Model yang menjawab pertanyaan tentang foto tanpa aksi fisik', 'Lengan robot VLA yang mengambil objek dari instruksi'], a: 2, e: 'Multimodal tidak otomatis embodied.' },
+    { q: 'L₁ = 1, L₂ = 0,7, θ₁ = 30°, θ₂ = 45°. Nilai x ujung lengan kira-kira…', o: ['0,866', '1,047', '1,176', '1,7'], a: 1, e: 'cos 30° + 0,7 cos 75° = 0,866 + 0,181 ≈ 1,047.' },
+    { q: 'P⁻ = 0,25 dan R = 0,09. Kalman gain K?', o: ['0,265', '0,735', '0,36', '0,09'], a: 1, e: '0,25 / 0,34 ≈ 0,735.' },
+    { q: 'Mengapa A* memeriksa lebih sedikit sel dibanding Dijkstra?', o: ['Karena memakai GPU', 'Karena heuristik h(n) mengarahkan pencarian ke tujuan', 'Karena jalurnya lebih pendek', 'Karena mengabaikan rintangan'], a: 1, e: 'Dijkstra = A* dengan h = 0.' },
+    { q: 'vL = 0,4 m/s, vR = 0,6 m/s, b = 0,5 m. Nilai v dan ω?', o: ['v = 0,5; ω = 0,4', 'v = 1,0; ω = 0,2', 'v = 0,1; ω = 0,4', 'v = 0,5; ω = 0,1'], a: 0, e: 'v = (0,6 + 0,4)/2 = 0,5; ω = (0,6 − 0,4)/0,5 = 0,4.' },
+    { q: 'Robot RL diberi penalti besar untuk tabrakan. Apakah itu menjamin robot tidak menabrak?', o: ['Ya', 'Tidak; aksi terlarang harus dicegah oleh constraint atau safety filter', 'Ya, bila penaltinya cukup besar', 'Hanya di simulator'], a: 1, e: 'Penalti hanya mendorong; filter keselamatan yang mencegah.' },
+    { q: 'Jalur referensi 12 m, jalur aktual 15 m. Path efficiency?', o: ['1,25', '0,8', '0,2', '3'], a: 1, e: '12/15 = 0,8.' }
+  ], { id: 'm7-quiz', title: 'Kuis Misi 6' });
+})();
+</script>
+</body>
+</html>

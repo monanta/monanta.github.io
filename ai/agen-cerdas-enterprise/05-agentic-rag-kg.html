@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 5 — Agentic RAG, Knowledge Graph, Neuro-Symbolic · Agen Cerdas Enterprise</title>
+<meta name="description" content="RAG, cosine similarity, BM25, reciprocal rank fusion, agentic retrieval, knowledge graph, open-world assumption, provenance, forward chaining, dan constraint solving.">
+<link rel="stylesheet" href="assets/ace.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  .ev { display: grid; gap: 6px; margin: 10px 0; }
+  .ev div { font-size: .85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .facts span { font: .8rem var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+  .facts span.new { background: var(--green-2); border-color: var(--green); }
+</style>
+</head>
+<body data-mod="m6">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 5 · Agentic RAG, knowledge graph, neuro-symbolic</span>
+  <h1>Agen yang menjawab tanpa bukti hanyalah agen yang pandai mengarang.</h1>
+  <p class="lede">Agen enterprise harus bisa mencari pengetahuan di dokumen dan basis pengetahuan perusahaan, menelusuri asal-usul buktinya, dan tahu kapan harus berkata "bukti belum cukup".</p>
+  <div class="brief">
+    <div class="who">Briefing dari ruang kendali</div>
+    <p>SuperMart bertanya: "Apakah ColdChain masih tersertifikasi keamanan pangan?" Agen lama langsung menjawab "ya" berdasarkan dokumen tahun lalu. Sertifikatnya ternyata sudah lewat masa berlaku. Kali ini kamu yang memimpin pencarian buktinya.</p>
+    <ul class="objectives">
+      <li data-obj="m6-cos">Hitung kemiripan kosinus dan lihat peringkatnya berubah</li>
+      <li data-obj="m6-fuse">Gabungkan retriever dengan RRF dan skor hybrid</li>
+      <li data-obj="m6-loop">Jalankan agentic RAG sampai jawabannya didukung bukti</li>
+      <li data-obj="m6-owa">Bedakan open-world dan closed-world</li>
+      <li data-obj="m6-chain">Jalankan forward chaining sampai titik tetap</li>
+      <li data-obj="m6-csp">Temukan solusi optimum yang memenuhi semua constraint</li>
+      <li data-obj="m6-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">RAG</p>
+    <h2>Cari dulu, baru jawab</h2>
+    <div class="formula">D<sub>q</sub> = Retrieve(q, D, k) &nbsp;&nbsp;→&nbsp;&nbsp; y = G<sub>θ</sub>(q, D<sub>q</sub>)</div>
+    <p class="muted narrow">Retrieval-Augmented Generation (Lewis dkk., 2020) menambahkan dokumen eksternal saat pertanyaan diproses, bukan hanya mengandalkan pengetahuan di parameter model.</p>
+    <div class="tw" style="margin-top:12px"><table>
+      <tr><th>Masalah LLM</th><th>Yang dibantu RAG</th><th>Batasnya</th></tr>
+      <tr><td>Pengetahuan usang</td><td>Dokumen bisa diperbarui</td><td>Indeks pun bisa usang</td></tr>
+      <tr><td>Data privat organisasi</td><td>Konteks dari dokumen internal</td><td>Hak akses dan privasi tetap harus dijaga</td></tr>
+      <tr><td>Halusinasi</td><td>Ada sumber pembanding</td><td>Jawaban tetap bisa tidak didukung sumber</td></tr>
+      <tr><td>Keterlacakan</td><td>Sitasi ke dokumen</td><td>Sitasinya bisa keliru</td></tr>
+    </table></div>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card"><b>Naive</b><p class="small muted">Retrieve sekali, generate.</p></div>
+      <div class="card"><b>Hybrid</b><p class="small muted">Leksikal (BM25) + dense, lalu digabung.</p></div>
+      <div class="card"><b>GraphRAG</b><p class="small muted">Memakai relasi entitas dan ringkasan komunitas di graph.</p></div>
+      <div class="card"><b>Agentic</b><p class="small muted">Agen memilih tool dan mengulang pencarian sampai bukti cukup.</p></div>
+    </div>
+
+    <h3 style="margin-top:26px">Kemiripan kosinus</h3>
+    <div class="formula">sim(q, d) = (e<sub>q</sub> · e<sub>d</sub>) / (‖e<sub>q</sub>‖ ‖e<sub>d</sub>‖)</div>
+    <div class="lab" data-id="m6-cos" data-xp="30">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Geser vektor dokumen</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="grid g2">
+          <div>
+            <div class="grid g2 ctrl">
+              <div><label for="q1">q x <output for="q1"></output></label><input type="range" id="q1" min="0" max="4" step=".5" value="1"></div>
+              <div><label for="q2">q y <output for="q2"></output></label><input type="range" id="q2" min="0" max="4" step=".5" value="2"></div>
+              <div><label for="a1">d₁ x <output for="a1"></output></label><input type="range" id="a1" min="0" max="4" step=".5" value="2"></div>
+              <div><label for="a2">d₁ y <output for="a2"></output></label><input type="range" id="a2" min="0" max="4" step=".5" value="1"></div>
+              <div><label for="b1">d₂ x <output for="b1"></output></label><input type="range" id="b1" min="0" max="4" step=".5" value="1"></div>
+              <div><label for="b2">d₂ y <output for="b2"></output></label><input type="range" id="b2" min="0" max="4" step=".5" value="3"></div>
+            </div>
+            <div class="out" id="cosOut"></div>
+          </div>
+          <svg id="cosSvg" viewBox="0 0 220 220" style="max-width:280px;margin:auto;display:block" role="img" aria-label="Vektor query dan dua dokumen"></svg>
+        </div>
+        <p class="small muted" style="margin-top:10px">Contoh materi: q=(1,2), d₁=(2,1), d₂=(1,3) memberi 0,8 dan 0,990. Tantangan: geser d₁ sampai ia mengalahkan d₂. Ingat: kosinus mengukur kesamaan <b>arah</b>, bukan dukungan bukti.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px">Menggabungkan retriever</h3>
+    <p class="muted narrow">BM25 unggul untuk istilah eksak, nomor, dan kode. Dense retrieval unggul untuk parafrasa, tetapi bisa meleset pada angka dan nama spesifik. Keduanya digabung.</p>
+    <div class="formula">RRF(d) = Σ<sub>r</sub> 1 / (k₀ + rank<sub>r</sub>(d)), k₀ = 60 &nbsp;&nbsp;&nbsp; S(d) = α·S<sub>sem</sub> + β·S<sub>lex</sub> + γ·S<sub>graph</sub></div>
+    <div class="lab" data-id="m6-fuse" data-xp="35">
+      <div class="lab-h"><span class="kind">Eksperimen</span><h3>RRF dan skor hybrid</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small">Dokumen A di peringkat (1, 3) dan dokumen C di (2, 2) pada dua retriever. Tebak: siapa yang menang dengan RRF?</p>
+        <div class="choice" id="rrfPick"><button class="chip" data-x="A">A</button><button class="chip" data-x="C">C</button><button class="chip" data-x="T">Seri persis</button></div>
+        <div class="out" id="rrfOut" style="margin-top:10px;display:none"></div>
+        <h4 style="margin-top:18px">Skor hybrid: dokumen A (0,9; 0,4; 0,3) vs B (0,7; 0,8; 0,9)</h4>
+        <div class="grid g3 ctrl">
+          <div><label for="ha">α semantik <output for="ha"></output></label><input type="range" id="ha" min="0" max="10" value="4"></div>
+          <div><label for="hb">β leksikal <output for="hb"></output></label><input type="range" id="hb" min="0" max="10" value="2"></div>
+          <div><label for="hg">γ graph <output for="hg"></output></label><input type="range" id="hg" min="0" max="10" value="4"></div>
+        </div>
+        <div class="out" id="hyOut"></div>
+        <p class="small muted" style="margin-top:8px">Bobot dinormalisasi agar α+β+γ=1. Tantangan: temukan bobot yang membuat A menang.</p>
+        <div class="verdict" id="fuseV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Agentic RAG</p>
+    <h2>Retrieve, tulis ulang, telusuri graph, verifikasi, lalu jawab atau abstain</h2>
+    <p class="muted narrow">Di Agentic RAG, agen punya state <code>s<sub>t</sub> = (q, E<sub>t</sub>, H<sub>t</sub>, B<sub>t</sub>)</code>: pertanyaan, bukti yang terkumpul, riwayat aksi, dan sisa anggaran. Ia memilih aksi berikutnya, dan boleh <b>abstain</b>. Berhenti karena anggaran habis tidak sama dengan bukti sudah cukup.</p>
+    <div class="tw" style="margin-top:12px"><table>
+      <tr><th>Status akhir</th><th>Artinya</th></tr>
+      <tr><td><code>ANSWERED</code></td><td>Bukti dan validasi memadai</td></tr>
+      <tr><td><code>PARTIALLY_SUPPORTED</code></td><td>Hanya sebagian klaim didukung</td></tr>
+      <tr><td><code>INSUFFICIENT_EVIDENCE</code></td><td>Bukti belum cukup</td></tr>
+      <tr><td><code>CONFLICTING_EVIDENCE</code></td><td>Ada pertentangan yang perlu diperiksa</td></tr>
+      <tr><td><code>CONSTRAINT_VIOLATION</code></td><td>Kandidat melanggar batasan</td></tr>
+      <tr><td><code>BUDGET_EXHAUSTED</code></td><td>Berhenti karena sumber daya habis</td></tr>
+    </table></div>
+    <div class="lab" data-id="m6-loop" data-xp="55">
+      <div class="lab-h"><span class="kind">Game</span><h3>"Apakah ColdChain masih tersertifikasi keamanan pangan?"</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small muted">Hari ini Desember 2026. Anggaran: 6 aksi. Pilih aksi satu per satu.</p>
+        <div class="btnrow" id="ragAct">
+          <button class="btn ghost" data-a="ret">🔎 Retrieve</button>
+          <button class="btn ghost" data-a="rew">✏️ Rewrite query</button>
+          <button class="btn ghost" data-a="kg">🕸️ Graph search</button>
+          <button class="btn ghost" data-a="ver">✅ Verify</button>
+          <button class="btn" data-a="ans">💬 Answer</button>
+          <button class="btn warn" data-a="abs">✋ Abstain</button>
+        </div>
+        <div class="small" style="margin:10px 0" id="ragState"></div>
+        <div class="ev" id="ragEv"></div>
+        <div class="log" id="ragLog"></div>
+        <div class="verdict" id="ragV"></div>
+        <button class="btn ghost" id="ragReset" style="margin-top:10px">Ulang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Knowledge graph</p>
+    <h2>Fakta sebagai triple, dengan asal-usulnya</h2>
+    <div class="formula">KG = (V, ℛ, E), &nbsp; E ⊆ V × ℛ × V &nbsp;&nbsp; contoh: (ColdChain, memiliki_sertifikat, HACCP-2026)</div>
+    <div class="grid g3">
+      <div class="card"><h4>Property graph</h4><p class="small muted">Node, edge, dan properti. Praktis untuk aplikasi enterprise.</p></div>
+      <div class="card"><h4>RDF / ontologi</h4><p class="small muted">Subjek–predikat–objek, kelas, dan aksioma untuk penalaran formal (OWL).</p></div>
+      <div class="card"><h4>Temporal & provenance</h4><p class="small muted">Edge menyimpan masa berlaku dan sumbernya, sehingga bisa diaudit.</p></div>
+    </div>
+    <div class="note warn"><span class="lbl">Tiga kesalahan tafsir</span>Jalur di graph bukan bukti kausal. PageRank mengukur sentralitas, bukan kebenaran. Relasi "may_affect" tidak membuktikan pengaruh.</div>
+
+    <h3 style="margin-top:24px">Open-world vs closed-world</h3>
+    <p class="muted narrow">Dalam <b>closed-world assumption</b> (CWA), fakta yang tidak tersimpan dianggap salah, seperti tabel database jadwal kereta. Dalam <b>open-world assumption</b> (OWA), ketiadaan informasi tidak membuktikan negasinya. Agen enterprise yang menalar dari dokumen sebaiknya memakai OWA dan menandai klaim <code>SUPPORTED</code>, <code>REFUTED</code>, atau <code>UNVERIFIED</code>.</p>
+    <div class="formula">KG ⊭ Eligible(A) &nbsp;&nbsp;⇏&nbsp;&nbsp; KG ⊨ ¬Eligible(A)</div>
+    <div class="lab" data-id="m6-owa" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Status epistemik yang tepat</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="owaGame"></div></div>
+    </div>
+
+    <h3 style="margin-top:24px">Provenance: bukti harus bisa ditelusuri</h3>
+    <pre class="code">{ <span class="k">"evidence_id"</span>: <span class="s">"EV-001"</span>, <span class="k">"claim_id"</span>: <span class="s">"CL-001"</span>,
+  <span class="k">"source_id"</span>: <span class="s">"DOC-2026-01"</span>, <span class="k">"source_version"</span>: <span class="s">"v2"</span>, <span class="k">"document_section"</span>: <span class="s">"3.2"</span>,
+  <span class="k">"relation_to_claim"</span>: <span class="s">"SUPPORTS"</span>, <span class="k">"epistemic_status"</span>: <span class="s">"SUPPORTED"</span>,
+  <span class="k">"retrieval_method"</span>: <span class="s">"hybrid"</span>, <span class="k">"verified_by"</span>: <span class="s">"source-validation-procedure"</span> }</pre>
+    <p class="small muted">Evidence completeness = klaim yang punya bukti valid ÷ klaim yang butuh bukti. Skor 0,8 tidak berarti 80% jawaban benar.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Neuro-symbolic</p>
+    <h2>Jaringan saraf membaca, logika memeriksa</h2>
+    <p class="muted narrow">Komponen neural menangani data tak terstruktur (teks, gambar); komponen simbolik memeriksa konsekuensi logis dari aturan yang eksplisit. Bentuknya bisa neural → simbolik (ekstrak fakta lalu menalar), simbolik → neural (aturan membimbing pelatihan), atau verifikasi simbolik atas keluaran neural.</p>
+    <div class="formula">L(θ) = L<sub>data</sub>(θ) + λ·L<sub>logic</sub>(θ) &nbsp;&nbsp; ← penalti lunak, bukan jaminan keras</div>
+    <div class="lab" data-id="m6-chain" data-xp="35">
+      <div class="lab-h"><span class="kind">Stepper</span><h3>Forward chaining sampai least fixed point</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small"><b>Aturan:</b><br><code>R1: Verified(x) ∧ Supports(x, c) → Admissible(x, c)</code><br><code>R2: Admissible(x, c) → Supported(c)</code></p>
+        <div class="facts" id="facts"></div>
+        <div class="btnrow"><button class="btn" id="chStep">Terapkan aturan satu iterasi</button><button class="btn ghost" id="chReset">Ulang</button><span class="small muted" id="chInfo"></span></div>
+        <div id="chQ" style="display:none;margin-top:12px" class="out">
+          <p style="margin:0 0 8px">Titik tetap tercapai. Klaim <code>C2</code> hanya didukung bukti <code>E3</code> yang belum terverifikasi. Status <code>C2</code>?</p>
+          <div class="choice"><button class="chip" data-x="0">REFUTED (salah)</button><button class="chip" data-x="1">UNVERIFIED</button><button class="chip" data-x="2">SUPPORTED</button></div>
+        </div>
+        <div class="verdict" id="chV"></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:24px">Constraint solving: layak dulu, baru optimal</h3>
+    <div class="formula">CSP = (X, D, Φ) &nbsp;&nbsp; x ≥ 0, y ≥ 0, x + y ≤ 100, x ≥ 40, y ≥ 20 &nbsp;&nbsp; maks 3x + 2y</div>
+    <div class="lab" data-id="m6-csp" data-xp="35">
+      <div class="lab-h"><span class="kind">Puzzle</span><h3>Alokasi anggaran stimulus (x) dan kompensasi (y)</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="grid g2 ctrl">
+          <div><label for="cx">x <output for="cx"></output></label><input type="range" id="cx" min="0" max="100" value="50"></div>
+          <div><label for="cy">y <output for="cy"></output></label><input type="range" id="cy" min="0" max="100" value="30"></div>
+        </div>
+        <label class="small"><input type="checkbox" id="c90"> Ganti constraint menjadi x ≥ 90</label>
+        <div class="out" id="cspOut" style="margin-top:10px"></div>
+        <div class="verdict" id="cspV"></div>
+      </div>
+    </div>
+    <p class="small muted">Di produksi, pemeriksaan seperti ini dikerjakan solver SAT/SMT seperti Z3. Bila constraint mustahil dipenuhi bersama, solver menjawab <b>UNSAT</b>, dan agen wajib berhenti dengan status <code>CONSTRAINT_VIOLATION</code>, bukan mengarang solusi.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis misi</h2>
+    <div data-quiz="m6-quiz" id="quiz"></div>
+    <h2 style="margin-top:36px">Tiga hal yang dibawa pulang</h2>
+    <div class="recap">
+      <div>Kemiripan dan peringkat retrieval mengukur relevansi, bukan kebenaran. Bukti tetap harus diverifikasi: sumber, versi, dan masa berlakunya.</div>
+      <div>Agentic RAG yang baik tahu kapan menulis ulang query, kapan menelusuri graph, dan kapan abstain.</div>
+      <div>Di dunia terbuka, "tidak ditemukan" berarti UNVERIFIED, bukan salah. Constraint yang mustahil dipenuhi harus dilaporkan, bukan disiasati.</div>
+    </div>
+    <div class="finish"><div class="badge-big">📚</div><h3>Lencana Pemburu Bukti</h3><p class="st small muted"></p></div>
+    <nav class="pnav"><a href="04-perencanaan-adaptif.html"><span class="d">Sebelumnya</span><div class="t">4 · Perencanaan adaptif</div></a><a class="nx" href="06-embodied-ai.html"><span class="d">Misi berikutnya</span><div class="t">6 · Embodied AI dan robotika</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan, dokumen, dan angka dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/ace.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  /* Kosinus */
+  function cs(a, b) { var n = Math.hypot(a[0], a[1]) * Math.hypot(b[0], b[1]); return n ? (a[0] * b[0] + a[1] * b[1]) / n : NaN; }
+  var cosSeen = {};
+  ACE.bindRange(['q1', 'q2', 'a1', 'a2', 'b1', 'b2'], function () {
+    var q = [+$('q1').value, +$('q2').value], d1 = [+$('a1').value, +$('a2').value], d2 = [+$('b1').value, +$('b2').value];
+    var s1 = cs(q, d1), s2 = cs(q, d2), top = s1 > s2 ? 'd₁' : s2 > s1 ? 'd₂' : 'seri';
+    $('cosOut').innerHTML = 'sim(q, d₁) = <b>' + (isNaN(s1) ? 'tak terdefinisi (vektor nol)' : s1.toFixed(3)) + '</b><br>sim(q, d₂) = <b>' + (isNaN(s2) ? 'tak terdefinisi (vektor nol)' : s2.toFixed(3)) + '</b><br>Peringkat teratas: <b>' + top + '</b>';
+    var P = function (v) { return [20 + v[0] * 45, 200 - v[1] * 45]; };
+    function ar(v, c, l) { var p = P(v); return '<line x1="20" y1="200" x2="' + p[0] + '" y2="' + p[1] + '" stroke="' + c + '" stroke-width="3"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="' + c + '"/><text x="' + (p[0] + 6) + '" y="' + (p[1] - 6) + '" font-size="13" font-weight="700">' + l + '</text>'; }
+    $('cosSvg').innerHTML = '<line x1="20" y1="200" x2="215" y2="200" stroke="var(--line)"/><line x1="20" y1="200" x2="20" y2="5" stroke="var(--line)"/>' + ar(q, '#3b5bdb', 'q') + ar(d1, '#0c8a7d', 'd₁') + ar(d2, '#c2413a', 'd₂');
+    cosSeen[top] = 1;
+    if (cosSeen['d₁'] && cosSeen['d₂']) ACE.done('m6-cos', 'Peringkat kosinus berubah');
+  });
+
+  /* RRF + hybrid */
+  var fuse = {};
+  $('rrfPick').querySelectorAll('.chip').forEach(function (c) {
+    c.onclick = function () {
+      var A = 1 / 61 + 1 / 63, C = 2 / 62, ok = c.getAttribute('data-x') === 'A';
+      $('rrfPick').querySelectorAll('.chip').forEach(function (x) { x.classList.remove('right', 'wrong'); });
+      c.classList.add(ok ? 'right' : 'wrong');
+      $('rrfOut').style.display = 'block';
+      $('rrfOut').innerHTML = 'RRF(A) = 1/61 + 1/63 = <b>' + A.toFixed(5) + '</b><br>RRF(C) = 1/62 + 1/62 = <b>' + C.toFixed(5) + '</b><br>' + (ok ? 'A menang tipis.' : 'A menang, tipis sekali.') + ' RRF menggabungkan <b>posisi peringkat</b>, bukan skor mentah, sehingga aman menggabungkan retriever yang skalanya berbeda.';
+      if (ok) fuse.rrf = 1; chk();
+    };
+  });
+  ACE.bindRange(['ha', 'hb', 'hg'], function () {
+    var a = +$('ha').value, b = +$('hb').value, g = +$('hg').value, s = a + b + g || 1;
+    a /= s; b /= s; g /= s;
+    var SA = .9 * a + .4 * b + .3 * g, SB = .7 * a + .8 * b + .9 * g;
+    $('hyOut').innerHTML = 'α=' + a.toFixed(2) + ' β=' + b.toFixed(2) + ' γ=' + g.toFixed(2) + '<br>S(A) = <b>' + SA.toFixed(3) + '</b> · S(B) = <b>' + SB.toFixed(3) + '</b> → <b>' + (SA > SB ? 'A' : SB > SA ? 'B' : 'seri') + '</b>';
+    if (SA > SB) fuse.a = 1; if (SB > SA) fuse.b = 1; chk();
+  });
+  function chk() {
+    if (fuse.rrf && fuse.a && fuse.b) {
+      $('fuseV').className = 'verdict show ok';
+      $('fuseV').innerHTML = 'A hanya menang bila bobot semantik sangat dominan (sekitar 0,2α &gt; 0,4β + 0,6γ). Bobot fusi adalah keputusan desain yang harus divalidasi di data evaluasi, bukan dipilih karena hasilnya enak dilihat.';
+      ACE.done('m6-fuse', 'Fusi retriever dikuasai');
+    }
+  }
+
+  /* Agentic RAG */
+  var G;
+  function ragReset() {
+    G = { b: 6, rew: false, d1: false, d2: false, kg: false, ver: null, over: false, n: 0 };
+    $('ragLog').innerHTML = ''; $('ragEv').innerHTML = ''; $('ragV').className = 'verdict';
+    $('ragAct').querySelectorAll('button').forEach(function (b) { b.disabled = false; }); paintRag();
+  }
+  function paintRag() { $('ragState').innerHTML = 'Anggaran tersisa: <b>' + G.b + '</b> · Bukti: <b>' + ((G.d1 ? 1 : 0) + (G.d2 ? 1 : 0) + (G.kg ? 1 : 0)) + '</b> · Terverifikasi: <b>' + (G.ver || 'belum') + '</b>'; }
+  function lg(c, t) { var d = document.createElement('div'); d.className = c; d.textContent = t; $('ragLog').appendChild(d); $('ragLog').scrollTop = 1e6; }
+  function ev(t) { var d = document.createElement('div'); d.innerHTML = t; $('ragEv').appendChild(d); }
+  function finish(ok, html) {
+    G.over = true; $('ragAct').querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    $('ragV').className = 'verdict show ' + (ok ? 'ok' : 'no'); $('ragV').innerHTML = html;
+    if (ok) ACE.done('m6-loop', 'Jawaban didukung bukti');
+  }
+  $('ragAct').querySelectorAll('button').forEach(function (btn) {
+    btn.onclick = function () {
+      if (G.over) return;
+      var a = btn.getAttribute('data-a');
+      if (a !== 'ans' && a !== 'abs') { G.b--; }
+      if (a === 'ret') {
+        if (G.rew && !G.d2) { G.d2 = true; lg('g', 'retrieve(q′) → DOC-CC-17 v2: "Perpanjangan sertifikat HACCP ColdChain disetujui Januari 2026, berlaku sampai Januari 2028."'); ev('📄 <b>DOC-CC-17 v2</b> · perpanjangan HACCP, berlaku s.d. 01-2028'); }
+        else if (!G.d1) { G.d1 = true; lg('b', 'retrieve("sertifikat ColdChain") → DOC-CC-03: "Sertifikat HACCP ColdChain berlaku sampai Juni 2025."'); ev('📄 <b>DOC-CC-03</b> · HACCP berlaku s.d. 06-2025'); }
+        else lg('m', 'retrieve(query sama) → hasil yang sama. Anggaran terbuang.');
+      } else if (a === 'rew') {
+        if (!G.rew) { G.rew = true; lg('a', 'rewrite → q′ = "perpanjangan sertifikat HACCP ColdChain 2026"'); } else lg('m', 'rewrite lagi → tidak ada perubahan berarti.');
+      } else if (a === 'kg') {
+        if (!G.kg) { G.kg = true; lg('g', 'graph-search(ColdChain, memiliki_sertifikat, ?) → HACCP-2026 [valid 2026-01..2028-01] · provenance: DOC-CC-17 v2'); ev('🕸️ <b>KG</b> · (ColdChain, memiliki_sertifikat, HACCP-2026) · sumber DOC-CC-17 v2'); }
+        else lg('m', 'graph-search sama → tidak ada edge baru.');
+      } else if (a === 'ver') {
+        if (G.d2 || G.kg) { G.ver = 'SUPPORTED'; lg('g', 'verify → sumber resmi, versi v2, masa berlaku mencakup Desember 2026. Konflik dengan DOC-CC-03 dijelaskan oleh perbedaan waktu.'); }
+        else if (G.d1) { G.ver = 'kedaluwarsa'; lg('r', 'verify → satu-satunya bukti sudah kedaluwarsa (06-2025). Klaim "masih tersertifikasi" tidak didukung.'); }
+        else { G.ver = 'kosong'; lg('r', 'verify → belum ada bukti untuk diperiksa.'); }
+      } else if (a === 'ans') {
+        if (G.ver === 'SUPPORTED') return finish(true, '<b>ANSWERED.</b> "Ya, ColdChain tersertifikasi HACCP sampai Januari 2028 (DOC-CC-17 v2, bagian perpanjangan)." Jawabanmu punya bukti, versi, masa berlaku, dan penjelasan mengapa dokumen lama tidak lagi berlaku. Dipakai ' + (6 - G.b) + ' aksi.');
+        if (G.d1 && !G.d2 && !G.kg) return finish(false, '<b>Jawaban tidak didukung.</b> Kamu menjawab dari dokumen 2025 yang sudah kedaluwarsa, persis kesalahan agen lama. Ulangi: tulis ulang query atau telusuri graph, lalu verifikasi.');
+        return finish(false, '<b>Belum diverifikasi.</b> Bukti mungkin ada, tetapi agen belum memeriksa sumber dan masa berlakunya. Jalankan Verify sebelum Answer.');
+      } else if (a === 'abs') {
+        return finish(false, (G.d2 || G.kg ? '<b>Abstain terlalu cepat.</b> Bukti yang cukup sebenarnya sudah ada; tinggal diverifikasi.' : '<b>INSUFFICIENT_EVIDENCE.</b> Abstain lebih baik daripada mengarang, tetapi masih ada aksi yang belum dicoba (rewrite query, graph search).') + ' Ulangi dan coba capai ANSWERED.');
+      }
+      paintRag();
+      if (G.b <= 0 && !G.over) finish(false, '<b>BUDGET_EXHAUSTED.</b> Anggaran habis sebelum jawaban terverifikasi. Ingat: berhenti karena anggaran bukan berarti bukti cukup.');
+    };
+  });
+  $('ragReset').onclick = ragReset; ragReset();
+
+  ACE.classify($('owaGame'), {
+    id: 'm6-owa', need: 4, options: ['SUPPORTED', 'REFUTED', 'UNVERIFIED'],
+    items: [
+      { q: 'Klaim: "AgroFarm punya sertifikat organik." Pencarian di semua dokumen tidak menemukan apa pun soal sertifikat organik AgroFarm.', a: 2, why: 'Dalam OWA, tidak ditemukan bukan berarti salah.' },
+      { q: 'Klaim: "Gudang ColdChain berkapasitas 3.000 kg." Dokumen teknis resmi v3 menyebut 3.000 kg dan sudah diverifikasi.', a: 0, why: 'Ada bukti resmi yang terverifikasi.' },
+      { q: 'Klaim: "Truk T-07 berpendingin." Dokumen inspeksi resmi menyatakan unit pendingin T-07 dilepas permanen.', a: 1, why: 'Ada bukti yang menolak klaim.' },
+      { q: 'Klaim: "Harga tomat naik karena stimulus." KG punya edge (Stimulus, may_affect, HargaTomat) tanpa sumber studi.', a: 2, why: 'Edge "may_affect" tanpa bukti bukan dukungan kausal.' },
+      { q: 'Klaim: "SuperMart memesan 2.000 kg minggu ini." Purchase order resmi PO-881 berisi 2.000 kg.', a: 0, why: 'Didukung dokumen transaksi resmi.' }
+    ]
+  });
+
+  /* Forward chaining */
+  var base = ['Verified(E1)', 'Supports(E1,C1)', 'Verified(E2)', 'Supports(E2,C1)', 'Supports(E3,C2)'], F, it;
+  function chReset() { F = base.slice(); it = 0; paintF([]); $('chQ').style.display = 'none'; $('chV').className = 'verdict'; $('chStep').disabled = false; $('chInfo').textContent = 'Iterasi 0'; }
+  function paintF(nw) { $('facts').innerHTML = F.map(function (f) { return '<span' + (nw.indexOf(f) >= 0 ? ' class="new"' : '') + '>' + f + '</span>'; }).join(''); }
+  $('chStep').onclick = function () {
+    var add = [];
+    F.forEach(function (f) {
+      var m = f.match(/^Supports\((\w+),(\w+)\)$/);
+      if (m && F.indexOf('Verified(' + m[1] + ')') >= 0) add.push('Admissible(' + m[1] + ',' + m[2] + ')');
+      var n = f.match(/^Admissible\((\w+),(\w+)\)$/);
+      if (n) add.push('Supported(' + n[2] + ')');
+    });
+    add = add.filter(function (x, k) { return F.indexOf(x) < 0 && add.indexOf(x) === k; });
+    it++;
+    if (!add.length) { $('chInfo').textContent = 'Iterasi ' + it + ': tidak ada fakta baru → least fixed point'; this.disabled = true; $('chQ').style.display = 'block'; paintF([]); return; }
+    F = F.concat(add); paintF(add); $('chInfo').textContent = 'Iterasi ' + it + ': +' + add.length + ' fakta';
+  };
+  $('chQ').querySelectorAll('.chip').forEach(function (c) {
+    c.onclick = function () {
+      var x = +c.getAttribute('data-x'), v = $('chV');
+      $('chQ').querySelectorAll('.chip').forEach(function (y) { y.classList.remove('right', 'wrong'); });
+      if (x === 1) { c.classList.add('right'); v.className = 'verdict show ok'; v.innerHTML = '<b>Tepat.</b> Aturan tidak bisa menurunkan Supported(C2) karena E3 belum terverifikasi, tetapi juga tidak ada bukti yang menolak C2. Di dunia terbuka statusnya UNVERIFIED.'; ACE.done('m6-chain', 'Forward chaining tuntas'); }
+      else { c.classList.add('wrong'); v.className = 'verdict show no'; v.innerHTML = x === 0 ? 'Itu cara berpikir closed-world. Tidak bisa diturunkan ≠ terbukti salah.' : 'Supported(C2) tidak muncul di himpunan fakta akhir.'; }
+    };
+  });
+  $('chReset').onclick = chReset; chReset();
+
+  /* CSP */
+  ACE.bindRange(['cx', 'cy'], csp); $('c90').onchange = csp;
+  function csp() {
+    var x = +$('cx').value, y = +$('cy').value, lo = $('c90').checked ? 90 : 40;
+    var c = [['x + y ≤ 100', x + y <= 100], ['x ≥ ' + lo, x >= lo], ['y ≥ 20', y >= 20]], feas = c.every(function (k) { return k[1]; });
+    $('cspOut').innerHTML = c.map(function (k) { return (k[1] ? '✅ ' : '❌ ') + k[0]; }).join(' &nbsp; ') + '<br>Status: <b>' + (feas ? 'feasible' : 'tidak feasible') + '</b>' + (feas ? ' · objektif 3x + 2y = <b>' + (3 * x + 2 * y) + '</b>' : '');
+    var v = $('cspV');
+    if ($('c90').checked) { v.className = 'verdict show no'; v.innerHTML = '<b>UNSAT.</b> x ≥ 90 dan y ≥ 20 menuntut jumlah minimal 110, padahal x + y ≤ 100. Tidak ada geseran slider yang bisa menolong. Agen harus melaporkan CONSTRAINT_VIOLATION.'; }
+    else if (feas && 3 * x + 2 * y === 280) { v.className = 'verdict show ok'; v.innerHTML = '<b>Optimum: (80, 20) = 280.</b> Karena x bernilai 3 dan y bernilai 2, isi y seminimal mungkin (20) dan sisanya ke x. Sekarang centang "x ≥ 90" untuk melihat kasus mustahil.'; ACE.done('m6-csp', 'Optimum CSP ditemukan'); }
+    else v.className = 'verdict';
+  }
+
+  ACE.quiz($('quiz'), [
+    { q: 'e_q = (1,2) dan e₁ = (2,1). Kemiripan kosinusnya?', o: ['0,5', '0,8', '0,99', '1'], a: 1, e: '(1·2 + 2·1) / (√5 · √5) = 4/5 = 0,8.' },
+    { q: 'Mengapa RRF dipakai untuk menggabungkan BM25 dan dense retrieval?', o: ['Karena lebih cepat', 'Karena memakai posisi peringkat, sehingga skor dengan skala berbeda tidak perlu disetarakan', 'Karena selalu lebih akurat', 'Karena menghapus dokumen duplikat'], a: 1, e: 'Skor BM25 dan kosinus punya skala berbeda; peringkat tidak.' },
+    { q: 'Agen berhenti karena anggaran habis. Status yang jujur?', o: ['ANSWERED', 'BUDGET_EXHAUSTED', 'SUPPORTED', 'REFUTED'], a: 1, e: 'Berhenti karena sumber daya ≠ bukti cukup.' },
+    { q: 'Dalam open-world assumption, fakta yang tidak ada di KG…', o: ['Dianggap salah', 'Tidak membuktikan negasinya; statusnya belum terverifikasi', 'Dianggap benar', 'Dihapus dari KG'], a: 1, e: 'KG ⊭ φ tidak berarti KG ⊨ ¬φ.' },
+    { q: 'Precision@5 bila 4 dari 5 dokumen teratas relevan?', o: ['0,4', '0,8', '0,625', '1,25'], a: 1, e: '4/5 = 0,8.' },
+    { q: 'Mengapa logic-regularized loss tidak cukup untuk aturan yang tidak boleh dilanggar?', o: ['Karena terlalu lambat', 'Karena penalti lunak hanya mendorong, tidak menjamin; aturan keras perlu mekanisme yang menolak solusi invalid', 'Karena tidak bisa dihitung', 'Karena λ harus nol'], a: 1, e: 'Soft regularization ≠ hard assurance.' },
+    { q: 'Constraint x ≥ 90, y ≥ 20, x + y ≤ 100. Hasil solver?', o: ['(90, 10)', '(90, 20)', 'UNSAT', '(80, 20)'], a: 2, e: 'Jumlah minimum 110 > 100.' }
+  ], { id: 'm6-quiz', title: 'Kuis Misi 5' });
+})();
+</script>
+</body>
+</html>

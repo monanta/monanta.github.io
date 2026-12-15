@@ -63,7 +63,7 @@ window.KULIAH = {
 
     {
       folder: 'sains-dan-analisis-data',
-      kode: 'MIK226405',
+      kode: '',
       nama: 'Sains dan Analisis Data',
       bidang: 'Kecerdasan Artifisial',
       ringkas: 'Taksonomi analisis data, delapan dimensi ML, protokol evaluasi bebas kebocoran, visualisasi dan storytelling, sampai deployment dan drift.',
@@ -77,14 +77,16 @@ window.KULIAH = {
     /* ---- Materi yang sedang disiapkan. ---- */
 
     {
-      folder: null,
+      folder: 'agen-cerdas-enterprise',
       kode: '',
       nama: 'Agen Cerdas Enterprise',
       bidang: 'Kecerdasan Artifisial',
-      ringkas: 'Sistem multiagen untuk kebutuhan enterprise.',
-      topik: ['Multiagent System', 'Agen Cerdas'],
-      statistik: null,
-      warna: 'jingga'
+      ringkas: 'Tujuh misi bergaya game tentang sistem agentic AI enterprise: manusia dan agen, ekosistem lintas perusahaan, integrasi dan tata kelola, perencanaan adaptif, RAG, embodied AI, sampai proyek ekosistem.',
+      topik: ['Human-in-the-Loop', 'Co-Intelligence',
+              'Interoperabilitas', 'MCP', 'A2A', 'Tata Kelola Agen', 'Adaptive Planning', 'Agentic RAG',
+              'Knowledge Graph', 'Embodied AI'],
+      statistik: { misi: 7, lab: 33, soal: 70 },
+      warna: 'ungu'
     },
 
     {

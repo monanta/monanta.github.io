@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 4 — Perencanaan dan Keputusan Adaptif · Agen Cerdas Enterprise</title>
+<meta name="description" content="Siklus adaptive agentic enterprise, MDP, skor biaya efektif pemasok, alokasi pengadaan, replenishment, dan replanning rute saat gangguan.">
+<link rel="stylesheet" href="assets/ace.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+</head>
+<body data-mod="m5">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 4 · Perencanaan dan keputusan adaptif</span>
+  <h1>Rencana terbaik pagi ini bisa jadi rencana terburuk siang nanti.</h1>
+  <p class="lede">Otomasi alur kerja menjalankan urutan yang sama terus-menerus. Sistem agentic yang adaptif memantau perubahan, menalar ulang, dan menyusun rencana baru. Pembeda utamanya: <b>keputusan berubah secara terukur ketika lingkungan berubah</b>.</p>
+  <div class="brief">
+    <div class="who">Briefing dari ruang kendali</div>
+    <p>Hari ini penuh gangguan: kapasitas pemasok turun, permintaan naik 20%, dan pelabuhan macet. Setiap kalkulator di bawah adalah satu keputusan yang harus kamu ambil, lalu ambil ulang ketika kondisinya berubah.</p>
+    <ul class="objectives">
+      <li data-obj="m5-role">Kenali delapan agen dalam siklus adaptif</li>
+      <li data-obj="m5-sup">Pilih pemasok, lalu replan saat kapasitasnya turun</li>
+      <li data-obj="m5-lp">Hitung alokasi pengadaan termurah</li>
+      <li data-obj="m5-rep">Bagi stok saat kapasitas distribusi tidak cukup</li>
+      <li data-obj="m5-route">Pulihkan pengiriman saat rute terganggu</li>
+      <li data-obj="m5-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Siklus adaptif</p>
+    <h2>Persepsi → penalaran → rencana → keputusan → aksi → pantau → ulangi</h2>
+    <figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="Siklus adaptive agentic enterprise">
+      <defs><marker id="a5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9z" fill="#7d889c"/></marker></defs>
+      <g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+        <g id="cyc"></g>
+        <text x="380" y="142" font-size="15">Tujuan organisasi</text>
+        <text x="380" y="162" font-size="11.5" font-weight="500" class="mt">biaya · waktu · risiko · layanan</text>
+      </g></svg>
+      <figcaption>Delapan peran agen. Monitoring menutup loop: begitu ada penyimpangan, persepsi menerima sinyal baru dan seluruh siklus berjalan lagi.</figcaption></figure>
+    <div class="lab" data-id="m5-role" data-xp="35">
+      <div class="lab-h"><span class="kind">Game</span><h3>Agen mana yang bertugas?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="roleGame"></div></div>
+    </div>
+
+    <h3 style="margin-top:24px">Model matematikanya: Markov Decision Process</h3>
+    <div class="formula">M = (S, A, P, R, γ) &nbsp;&nbsp;&nbsp; π* = argmax<sub>π</sub> E[ Σ<sub>t</sub> γ<sup>t</sup> R(s<sub>t</sub>, a<sub>t</sub>) ]</div>
+    <div class="grid g2">
+      <div class="card"><p class="small" style="margin:0"><b>S</b> state: stok, harga, kapasitas · <b>A</b> aksi agen: pesan, tahan, alihkan · <b>P(s′|s,a)</b> peluang transisi · <b>R</b> reward · <b>γ ∈ [0,1)</b> faktor diskon, makin kecil makin "rabun jauh".</p></div>
+      <div class="card"><p class="small" style="margin:0">Reward enterprise biasanya gabungan: <code>R = w₁·untung − w₂·biaya − w₃·terlambat − w₄·risiko + w₅·kepuasan</code>. Koefisiennya harus dinormalisasi atau dikalibrasi, karena rupiah dan hari tidak bisa dijumlah begitu saja.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Keputusan 1</p>
+    <h2>Harga termurah belum tentu biaya termurah</h2>
+    <p class="muted narrow">Butuh 1.000 unit bahan baku. Tiga pemasok menawar. Agen keputusan menilai <b>biaya efektif per unit</b> yang memasukkan penalti waktu dan risiko gagal.</p>
+    <div class="formula">C<sub>i</sub> = p<sub>i</sub> + α·t<sub>i</sub> + β·f<sub>i</sub> &nbsp;&nbsp; p harga/unit, t hari kirim, f risiko gagal (%)</div>
+    <div class="lab" data-id="m5-sup" data-xp="45">
+      <div class="lab-h"><span class="kind">Kalkulator</span><h3>Skor pemasok dan replanning</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="grid g2 ctrl">
+          <div><label for="al">α penalti per hari kirim (Rp) <output for="al"></output></label><input type="range" id="al" min="0" max="4000" step="100" value="2000"></div>
+          <div><label for="be">β penalti per 1% risiko (Rp) <output for="be"></output></label><input type="range" id="be" min="0" max="1500" step="50" value="500"></div>
+        </div>
+        <div class="tw"><table id="supT"></table></div>
+        <div class="btnrow" style="margin-top:12px"><label class="small"><input type="checkbox" id="cap600"> ⚡ Gangguan: kapasitas pemasok terpilih turun menjadi 600 unit</label></div>
+        <div class="out" id="supOut" style="margin-top:10px"></div>
+        <div class="verdict" id="supV"></div>
+        <p class="small muted" style="margin-top:10px">Tantangan: temukan nilai α dan β yang membuat <b>S3</b> (harga termurah) menang, lalu aktifkan gangguan untuk melihat rencana dipecah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Keputusan 2 · Konsorsium otomotif (homogen)</p>
+    <h2>Alokasi pengadaan dengan kapasitas terbatas</h2>
+    <p class="muted narrow">Lima perusahaan dalam satu konsorsium berbagi ERP dan skema data. Permintaan komponen dipenuhi dari tiga pemasok dengan kapasitas berbeda.</p>
+    <div class="formula">min Σ c<sub>i</sub>x<sub>i</sub> &nbsp; s.t. &nbsp; Σ x<sub>i</sub> = D, &nbsp; 0 ≤ x<sub>i</sub> ≤ K<sub>i</sub></div>
+    <div class="lab" data-id="m5-lp" data-xp="45">
+      <div class="lab-h"><span class="kind">Hitung</span><h3>Berapa total biaya untuk 1.200 unit?</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="tw" style="margin-bottom:12px"><table>
+          <tr><th>Pemasok</th><th class="num">Kapasitas</th><th class="num">Biaya/unit</th></tr>
+          <tr><td>S1</td><td class="num">500</td><td class="num">Rp100.000</td></tr>
+          <tr><td>S2</td><td class="num">400</td><td class="num">Rp105.000</td></tr>
+          <tr><td>S3</td><td class="num">600</td><td class="num">Rp110.000</td></tr>
+        </table></div>
+        <p class="small">Hitung dulu di kertas. Petunjuk: bila biaya hanya harga unit dan batasannya hanya kapasitas, isi pemasok termurah sampai penuh, lalu pindah ke yang berikutnya.</p>
+        <div class="btnrow"><label class="small" for="lpAns">Total biaya (Rp)</label><input type="number" id="lpAns" placeholder="contoh: 120000000" style="width:200px"><button class="btn" id="lpCheck">Periksa</button></div>
+        <div class="verdict" id="lpV"></div>
+        <div id="lpPlay" style="display:none;margin-top:16px">
+          <div class="ctrl"><label for="dem">Permintaan D <output for="dem"></output></label><input type="range" id="dem" min="300" max="1600" step="20" value="1200"></div>
+          <div class="btnrow" style="margin-bottom:10px"><button class="btn ghost" id="up20">📈 Permintaan naik 20%</button><label class="small"><input type="checkbox" id="s1cut"> ⚡ Kapasitas S1 turun ke 300</label></div>
+          <div class="out" id="lpOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Keputusan 3 · Jaringan waralaba ritel</p>
+    <h2>Replenishment saat kapasitas distribusi kurang</h2>
+    <div class="formula">Q<sub>i</sub> = max(0, D̂<sub>i</sub> + SS<sub>i</sub> − I<sub>i</sub>) &nbsp;&nbsp; D̂ prediksi permintaan, SS safety stock, I stok tersedia</div>
+    <div class="lab" data-id="m5-rep" data-xp="45">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Bagi 300 unit ke tiga toko</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="btnrow" style="margin-bottom:10px"><label class="small"><input type="checkbox" id="promo"> 📣 Promo di R3: prediksi permintaan R3 naik 30%</label></div>
+        <div class="ctrl"><label for="capD">Kapasitas distribusi <output for="capD"></output></label><input type="range" id="capD" min="100" max="500" step="10" value="300"></div>
+        <div class="choice" id="repRule" style="margin-bottom:12px">
+          <button class="chip on" data-r="prop">Proporsional terhadap kebutuhan</button>
+          <button class="chip" data-r="risk">Prioritas risiko kehabisan stok</button>
+        </div>
+        <div class="tw"><table id="repT"></table></div>
+        <div class="out" id="repOut" style="margin-top:10px"></div>
+        <div class="verdict" id="repV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Keputusan 4 · Rantai pasok multi-cloud (heterogen)</p>
+    <h2>Pelabuhan macet: replanning rute lintas empat sistem</h2>
+    <p class="muted narrow">Pabrik di Azure + SAP, pemasok di AWS + Oracle, distributor di Google Cloud + PostgreSQL, logistik di private cloud dengan API warisan. Agen integrasi menerjemahkan data, agen penalaran menilai dampak, agen negosiasi meminta alternatif, agen perencanaan memilih rencana pemulihan.</p>
+    <div class="formula">min<sub>r</sub> ( C<sub>r</sub> + λ·T<sub>r</sub> + μ·P<sub>r</sub> ) &nbsp;&nbsp; λ = Rp2 juta/hari, μ = Rp0,1 juta per 1% risiko</div>
+    <div class="lab" data-id="m5-route" data-xp="45">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Pilih dan pulihkan rute</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="tw"><table id="rtT"></table></div>
+        <div class="btnrow" style="margin:12px 0"><button class="btn warn" id="rtBreak">⚡ Rute B ikut terganggu</button><button class="btn ghost" id="rtReset">Ulang</button></div>
+        <div class="log" id="rtLog"></div>
+        <div id="rtAsk" style="display:none;margin-top:12px" class="out">
+          <p style="margin:0 0 8px"><b>Agen perencanaan:</b> rute A dipilih, tetapi biaya naik dari kontrak awal. Kontrak pengiriman yang sudah disetujui berubah. Apa yang dilakukan agen?</p>
+          <div class="choice"><button class="chip" data-x="0">Langsung ubah kontrak, toh lebih optimal</button><button class="chip" data-x="1">Ajukan perubahan ke manusia berwenang, sertakan perhitungan</button><button class="chip" data-x="2">Batalkan pengiriman</button></div>
+        </div>
+        <div class="verdict" id="rtV"></div>
+      </div>
+    </div>
+    <div class="note"><span class="lbl">Multi-agen, multi-perusahaan</span>Untuk n perusahaan, tujuan bersama dapat ditulis <code>max Σ wᵢ Uᵢ(a)</code> dengan batasan <code>gₖ(a) ≤ 0</code> (biaya, kapasitas, keamanan, regulasi). Tetapi perusahaan bisa punya kepentingan yang bertentangan, sehingga optimasi utilitas bersama tidak bisa dipaksakan tanpa negosiasi, kontrak, dan tata kelola. Carilah solusi yang layak dan diterima semua pihak, bukan yang mengoptimalkan satu perusahaan dengan merugikan yang lain.</div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis misi</h2>
+    <div data-quiz="m5-quiz" id="quiz"></div>
+    <h2 style="margin-top:36px">Tiga hal yang dibawa pulang</h2>
+    <div class="recap">
+      <div>Sistem adaptif dibuktikan dengan keputusan yang berubah secara terukur saat kondisi berubah, bukan dengan dashboard yang bagus.</div>
+      <div>Penalti waktu dan risiko dalam fungsi skor adalah asumsi. Uji sensitivitasnya: bobot berbeda bisa memilih pemasok berbeda.</div>
+      <div>Replanning tetap tunduk pada wewenang: agen boleh menghitung rencana baru, tetapi perubahan kontrak tetap butuh persetujuan.</div>
+    </div>
+    <div class="finish"><div class="badge-big">🧭</div><h3>Lencana Perencana Ulung</h3><p class="st small muted"></p></div>
+    <nav class="pnav"><a href="03-integrasi-tata-kelola.html"><span class="d">Sebelumnya</span><div class="t">3 · Integrasi</div></a><a class="nx" href="05-agentic-rag-kg.html"><span class="d">Misi berikutnya</span><div class="t">5 · Agentic RAG dan knowledge graph</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam simulasi bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ace.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  /* Diagram siklus */
+  var R = ['Perception', 'Reasoning', 'Prediction', 'Planning', 'Negotiation', 'Decision', 'Execution', 'Monitoring'];
+  var col = ['#3b5bdb', '#7048c8', '#0c8a7d', '#2f8a3e', '#b7791f', '#c2413a', '#1c7ed6', '#5c6b84'], g = '';
+  R.forEach(function (r, k) {
+    var a = -Math.PI / 2 + k * Math.PI / 4, x = 380 + 300 * Math.cos(a), y = 150 + 112 * Math.sin(a);
+    var a2 = a + Math.PI / 4, x2 = 380 + 300 * Math.cos(a2), y2 = 150 + 112 * Math.sin(a2);
+    g += '<line x1="' + (x + (x2 - x) * .3) + '" y1="' + (y + (y2 - y) * .3) + '" x2="' + (x + (x2 - x) * .7) + '" y2="' + (y + (y2 - y) * .7) + '" stroke="#7d889c" stroke-width="1.6" marker-end="url(#a5)"/>';
+    g += '<rect x="' + (x - 62) + '" y="' + (y - 16) + '" width="124" height="32" rx="16" fill="' + col[k] + '"/><text x="' + x + '" y="' + (y + 5) + '" style="fill:#fff">' + r + '</text>';
+  });
+  $('cyc').innerHTML = g;
+
+  ACE.classify($('roleGame'), {
+    id: 'm5-role', need: 6, options: R,
+    items: [
+      { q: 'Membaca stok gudang, pesanan masuk, dan status pengiriman.', a: 0 },
+      { q: 'Menyimpulkan bahwa keterlambatan produksi disebabkan pasokan kemasan, bukan mesin.', a: 1 },
+      { q: 'Meramalkan permintaan tomat minggu depan.', a: 2 },
+      { q: 'Menyusun urutan pembelian dan alokasi truk.', a: 3 },
+      { q: 'Bertukar tawaran harga dengan agen pemasok.', a: 4 },
+      { q: 'Memilih kombinasi pemasok yang diizinkan kebijakan.', a: 5 },
+      { q: 'Membuat draft purchase order lewat API ERP.', a: 6 },
+      { q: 'Mendeteksi bahwa pengiriman meleset dari jadwal.', a: 7 }
+    ].map(function (x) { x.why = 'Peran ' + R[x.a] + '.'; return x; })
+  });
+
+  /* Pemasok */
+  var SUP = [{ n: 'S1', p: 50000, t: 5, f: 4 }, { n: 'S2', p: 52000, t: 2, f: 1 }, { n: 'S3', p: 48000, t: 8, f: 8 }], seenSup = {};
+  function sup() {
+    var al = +$('al').value, be = +$('be').value;
+    var rows = SUP.map(function (s) { return { s: s, c: s.p + al * s.t + be * s.f }; }).sort(function (a, b) { return a.c - b.c; });
+    var win = rows[0];
+    $('supT').innerHTML = '<tr><th>Pemasok</th><th class="num">Harga</th><th class="num">Hari</th><th class="num">Risiko</th><th class="num">Biaya efektif</th></tr>' +
+      SUP.map(function (s) { var c = s.p + al * s.t + be * s.f; return '<tr' + (s === win.s ? ' class="win"' : '') + '><td><b>' + s.n + '</b></td><td class="num">' + ACE.rp(s.p) + '</td><td class="num">' + s.t + '</td><td class="num">' + s.f + '%</td><td class="num"><b>' + ACE.rp(c) + '</b></td></tr>'; }).join('');
+    var o = '<b>Terpilih: ' + win.s.n + '</b> dengan biaya efektif ' + ACE.rp(win.c) + '/unit.';
+    if (win.s.n !== 'S3' && al === 2000 && be === 500) o += ' Inilah hasil di materi: S2 menang walau harganya paling mahal, karena cepat dan berisiko rendah.';
+    if ($('cap600').checked) {
+      var a1 = Math.min(600, 1000), rest = 1000 - a1, nx = rows[1];
+      o += '<br>⚡ Kapasitas ' + win.s.n + ' tinggal 600. Rencana baru: <b>600 unit dari ' + win.s.n + ' + ' + rest + ' unit dari ' + nx.s.n + '</b>, biaya efektif total ' + ACE.rp(a1 * win.c + rest * nx.c) + ' (rata-rata ' + ACE.rp((a1 * win.c + rest * nx.c) / 1000) + '/unit).';
+    }
+    $('supOut').innerHTML = o;
+    seenSup[win.s.n] = 1; if ($('cap600').checked) seenSup.cap = 1;
+    if (seenSup.S3 && seenSup.S2 && seenSup.cap) {
+      $('supV').className = 'verdict show ok';
+      $('supV').innerHTML = 'Bobot penalti adalah asumsi bisnis, dan hasilnya sensitif terhadapnya. Laporkan pilihan pemasok beserta rentang α dan β yang membuatnya tetap menang. Saat kapasitas turun, agen tidak memilih ulang dari nol, tetapi memecah pesanan ke kandidat berikutnya.';
+      ACE.done('m5-sup', 'Pemasok dipilih dan direplan');
+    }
+  }
+  ACE.bindRange(['al', 'be'], sup); $('cap600').onchange = sup;
+
+  /* LP */
+  function alloc(D, cut) {
+    var S = [{ n: 'S1', k: cut ? 300 : 500, c: 100000 }, { n: 'S2', k: 400, c: 105000 }, { n: 'S3', k: 600, c: 110000 }], left = D, tot = 0, out = [];
+    S.forEach(function (s) { var x = Math.min(s.k, left); left -= x; tot += x * s.c; out.push({ n: s.n, x: x, k: s.k, c: s.c }); });
+    return { out: out, tot: tot, short: left };
+  }
+  $('lpCheck').onclick = function () {
+    var v = +String($('lpAns').value).replace(/[^\d]/g, ''), V = $('lpV');
+    if (v === 125000000) {
+      V.className = 'verdict show ok'; V.innerHTML = '<b>Benar: Rp125.000.000.</b> 500 × 100.000 + 400 × 105.000 + 300 × 110.000 = 50 + 42 + 33 juta. Sekarang mainkan permintaan dan gangguannya di bawah.';
+      $('lpPlay').style.display = 'block'; ACE.done('m5-lp', 'Alokasi optimal dihitung'); lp();
+    } else if (v === 130800000 || v === 132000000) { V.className = 'verdict show no'; V.innerHTML = 'Hampir. Sepertinya urutan atau kapasitasnya tertukar. Isi S1 sampai penuh (500), lalu S2 (400), sisanya dari S3.'; }
+    else { V.className = 'verdict show no'; V.innerHTML = 'Belum tepat. Isi pemasok termurah sampai kapasitasnya habis, lalu lanjut ke yang berikutnya, hingga 1.200 unit terpenuhi.'; }
+  };
+  function lp() {
+    var r = alloc(+$('dem').value, $('s1cut').checked);
+    $('lpOut').innerHTML = '<div class="hbars">' + r.out.map(function (o) {
+      return '<div class="hbar"><span>' + o.n + ' (' + o.x + '/' + o.k + ')</span><div class="meter"><b style="width:' + (o.x / o.k * 100) + '%"></b></div><span class="v">' + ACE.fmt(o.x * o.c / 1e6, 1) + ' jt</span></div>';
+    }).join('') + '</div><p style="margin:10px 0 0"><b>Total ' + ACE.rp(r.tot) + '</b>' + (r.short ? ' · <span style="color:var(--red)">kurang ' + r.short + ' unit: kapasitas tidak cukup, perlu pemasok tambahan atau negosiasi jadwal.</span>' : '') + '</p><p class="small muted" style="margin:6px 0 0">Ilustratif: belum memasukkan biaya transportasi, risiko, dan keterlambatan.</p>';
+  }
+  ACE.bindRange(['dem'], lp); $('s1cut').onchange = lp;
+  $('up20').onclick = function () { $('dem').value = Math.min(1600, Math.round(+$('dem').value * 1.2 / 20) * 20); $('dem').dispatchEvent(new Event('input')); };
+
+  /* Replenishment */
+  var rule = 'prop', seenRule = {};
+  function rep() {
+    var promo = $('promo').checked, cap = +$('capD').value;
+    var st = [{ n: 'R1', d: 200, ss: 30, i: 100 }, { n: 'R2', d: 150, ss: 20, i: 120 }, { n: 'R3', d: promo ? 390 : 300, ss: 40, i: 180 }];
+    st.forEach(function (s) { s.q = Math.max(0, s.d + s.ss - s.i); s.cover = s.i / s.d; });
+    var need = st.reduce(function (a, s) { return a + s.q; }, 0), give;
+    if (cap >= need) give = st.map(function (s) { return s.q; });
+    else if (rule === 'prop') give = st.map(function (s) { return Math.floor(s.q / need * cap); });
+    else {
+      var left = cap; give = [0, 0, 0];
+      var ord = st.map(function (s, k) { return k; }).sort(function (a, b) { return st[a].cover - st[b].cover; });
+      ord.forEach(function (k) { var x = Math.min(st[k].q, Math.max(0, st[k].d - st[k].i)); x = Math.min(x, left); give[k] = x; left -= x; });
+      ord.forEach(function (k) { var x = Math.min(st[k].q - give[k], left); give[k] += x; left -= x; });
+    }
+    $('repT').innerHTML = '<tr><th>Toko</th><th class="num">D̂</th><th class="num">SS</th><th class="num">I</th><th class="num">Q butuh</th><th class="num">Dikirim</th><th class="num">Sisa setelah permintaan</th></tr>' +
+      st.map(function (s, k) { var end = s.i + give[k] - s.d; return '<tr' + (end < 0 ? ' class="bad"' : '') + '><td><b>' + s.n + '</b></td><td class="num">' + s.d + '</td><td class="num">' + s.ss + '</td><td class="num">' + s.i + '</td><td class="num">' + s.q + '</td><td class="num"><b>' + give[k] + '</b></td><td class="num" style="color:' + (end < 0 ? 'var(--red)' : 'inherit') + '">' + end + '</td></tr>'; }).join('');
+    var outs = st.filter(function (s, k) { return s.i + give[k] - s.d < 0; }).map(function (s) { return s.n; });
+    $('repOut').innerHTML = 'Total kebutuhan <b>' + need + '</b> unit, kapasitas <b>' + cap + '</b>. ' + (cap >= need ? 'Semua terpenuhi.' : (outs.length ? 'Toko yang <b>kehabisan stok</b> sebelum kiriman berikutnya: ' + outs.join(', ') + '.' : 'Tidak ada toko yang kehabisan; safety stock yang terpotong.'));
+    if (cap < need) seenRule[rule] = 1;
+    if (seenRule.prop && seenRule.risk) {
+      $('repV').className = 'verdict show ok';
+      $('repV').innerHTML = 'Proporsional terasa adil, tetapi bisa membuat toko yang stoknya paling tipis kehabisan. Prioritas risiko menutup permintaan inti dulu, baru safety stock. Aturan alokasi adalah keputusan kebijakan; agen menghitung, manusia menetapkan prioritasnya. Nyalakan promo untuk melihat agen beradaptasi sebelum jadwal kirim.';
+      ACE.done('m5-rep', 'Dua aturan alokasi dibandingkan');
+    }
+  }
+  document.querySelectorAll('#repRule .chip').forEach(function (c) { c.onclick = function () { document.querySelectorAll('#repRule .chip').forEach(function (x) { x.classList.remove('on'); }); c.classList.add('on'); rule = c.getAttribute('data-r'); rep(); }; });
+  $('promo').onchange = rep; ACE.bindRange(['capD'], rep);
+
+  /* Rute */
+  var RT, broke;
+  function rtPaint() {
+    var rows = RT.map(function (r) { r.sc = r.c + 2 * r.t + .1 * r.p; return r; });
+    var ok = rows.filter(function (r) { return !r.off; }).sort(function (a, b) { return a.sc - b.sc; }), win = ok[0];
+    $('rtT').innerHTML = '<tr><th>Rute</th><th class="num">Biaya</th><th class="num">Waktu</th><th class="num">Risiko</th><th class="num">Skor</th></tr>' + rows.map(function (r) {
+      return '<tr class="' + (r.off ? 'bad' : r === win ? 'win' : '') + '"><td><b>' + r.n + '</b>' + (r.off ? ' (terganggu)' : '') + '</td><td class="num">Rp' + r.c + ' jt</td><td class="num">' + r.t + ' hari</td><td class="num">' + r.p + '%</td><td class="num"><b>Rp' + ACE.fmt(r.sc, 1) + ' jt</b></td></tr>';
+    }).join('');
+    return win;
+  }
+  function rl(c, t) { var d = document.createElement('div'); d.className = c; d.textContent = t; $('rtLog').appendChild(d); }
+  function rtReset() {
+    RT = [{ n: 'A', c: 20, t: 8, p: 10 }, { n: 'B', c: 25, t: 5, p: 5 }, { n: 'C', c: 18, t: 12, p: 15 }]; broke = false;
+    $('rtLog').innerHTML = ''; $('rtAsk').style.display = 'none'; $('rtV').className = 'verdict'; $('rtBreak').disabled = false;
+    var w = rtPaint(); rl('b', 'planning-agent: skor A=37,0 · B=35,5 · C=43,5 → pilih rute ' + w.n + ' (kontrak disetujui)');
+  }
+  $('rtBreak').onclick = function () {
+    if (broke) return; broke = true; this.disabled = true;
+    RT[1].off = true;
+    rl('r', 'monitoring-agent: event PORT_CONGESTION pada rute B (sumber: API logistik, sistem warisan)');
+    rl('a', 'integration-agent: terjemahkan status warisan "DLY-72" → delay_hours = 72');
+    rl('a', 'reasoning-agent: dampak = SuperMart terlambat 3 hari, risiko stok kosong');
+    rl('a', 'negotiation-agent → logistics.routing: request alternatif rute');
+    var w = rtPaint(); rl('g', 'planning-agent: optimasi ulang → rute ' + w.n + ' (skor Rp' + ACE.fmt(w.sc, 1) + ' jt)');
+    $('rtAsk').style.display = 'block';
+  };
+  $('rtAsk').querySelectorAll('.chip').forEach(function (c) {
+    c.onclick = function () {
+      var x = +c.getAttribute('data-x'), v = $('rtV');
+      $('rtAsk').querySelectorAll('.chip').forEach(function (y) { y.classList.remove('right', 'wrong'); });
+      if (x === 1) { c.classList.add('right'); v.className = 'verdict show ok'; v.innerHTML = '<b>Tepat.</b> Agen boleh menghitung rencana pemulihan secepatnya, tetapi tidak boleh mengubah kontrak yang sudah disetujui tanpa wewenang. Ia mengajukan perubahan lengkap dengan alasan dan angka.'; rl('g', 'planning-agent → human.approver: propose change-request #CR-118 (rute A, +Rp1,5 jt skor)'); ACE.done('m5-route', 'Rute dipulihkan dengan benar'); }
+      else { c.classList.add('wrong'); v.className = 'verdict show no'; v.innerHTML = x === 0 ? 'Optimal secara hitungan, tetapi melanggar wewenang. Perubahan kontrak butuh persetujuan.' : 'Membatalkan bukan pemulihan; masih ada rute A yang layak.'; }
+    };
+  });
+  $('rtReset').onclick = rtReset; rtReset();
+
+  ACE.quiz($('quiz'), [
+    { q: 'Apa pembeda utama adaptive agentic system dari workflow automation?', o: ['Memakai LLM', 'Mengevaluasi ulang rencana dan mengubah keputusan secara terukur saat lingkungan berubah', 'Punya dashboard', 'Berjalan di cloud'], a: 1, e: 'Workflow automation menjalankan urutan yang relatif tetap.' },
+    { q: 'Dengan C = p + 2.000·t + 500·f, pemasok S2 (Rp52.000; 2 hari; 1%) punya biaya efektif…', o: ['Rp52.000', 'Rp56.500', 'Rp62.000', 'Rp68.000'], a: 1, e: '52.000 + 4.000 + 500 = Rp56.500.' },
+    { q: 'Dalam MDP, γ yang kecil berarti agen…', o: ['Lebih mementingkan imbalan jangka panjang', 'Lebih mementingkan imbalan dekat', 'Tidak peduli imbalan', 'Selalu memilih aksi acak'], a: 1, e: 'Imbalan masa depan didiskon lebih berat.' },
+    { q: 'Toko R1: prediksi 200, safety stock 30, stok 100. Kebutuhan replenishment?', o: ['100', '130', '230', '70'], a: 1, e: 'Q = max(0, 200 + 30 − 100) = 130.' },
+    { q: 'Rute dengan biaya Rp25 jt, 5 hari, risiko 5%, λ = Rp2 jt/hari, μ = Rp0,1 jt per %. Skornya?', o: ['Rp30 jt', 'Rp35,5 jt', 'Rp37 jt', 'Rp25,5 jt'], a: 1, e: '25 + 10 + 0,5 = 35,5.' },
+    { q: 'Mengapa max Σ wᵢUᵢ tidak bisa langsung dipaksakan di ekosistem multi-perusahaan?', o: ['Karena rumitnya hitungan', 'Karena tiap perusahaan punya kepentingan sendiri; bobot dan hasilnya harus disepakati lewat negosiasi, kontrak, dan tata kelola', 'Karena tidak ada solver', 'Karena perusahaan tidak punya utilitas'], a: 1, e: 'Solusi harus layak dan diterima para pihak.' }
+  ], { id: 'm5-quiz', title: 'Kuis Misi 4' });
+})();
+</script>
+</body>
+</html>
