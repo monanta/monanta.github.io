@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arena Latihan · Agen Cerdas Enterprise</title>
-<meta name="description" content="Boss battle soal campuran, flashcard, dan soal uraian dengan kerangka jawaban untuk seluruh misi Agen Cerdas Enterprise.">
+<meta name="description" content="Boss battle soal campuran, flashcard, soal uraian, dan simulasi ujian uraian bergaya kasus dengan kerangka jawaban untuk seluruh misi Agen Cerdas Enterprise.">
 <link rel="stylesheet" href="assets/ace.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
 <style>
@@ -22,6 +22,23 @@
   details.ess { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); margin-bottom: 9px; }
   details.ess summary { cursor: pointer; padding: 12px 16px; font-weight: 650; }
   details.ess .b { padding: 0 16px 14px; font-size: .93rem; }
+  .pola { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 12px 0 4px; }
+  .pola div { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; font-size: .84rem; }
+  .pola div b { display: block; font-size: 1.3rem; margin-bottom: 2px; }
+  .exbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+  .exbar .clock { font: 800 1.05rem var(--mono); padding: 6px 12px; border-radius: var(--r-sm); background: var(--bg-3); border: 1px solid var(--line); }
+  .exbar .clock.late { color: var(--red); }
+  .exq { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; margin-bottom: 16px; box-shadow: var(--sh); }
+  .exq .co { font: 800 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .exq h3 { margin: 4px 0 10px; font-size: 1.08rem; }
+  .exq .kasus { background: var(--bg-3); border-radius: var(--r-sm); padding: 12px 14px; font-size: .92rem; margin: 10px 0; }
+  .exq .tanya { font-size: .92rem; }
+  .exq textarea { width: 100%; min-height: 140px; margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: inherit; font-family: inherit; font-size: .9rem; line-height: 1.5; resize: vertical; box-sizing: border-box; }
+  .cek { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .84rem; margin: 4px 0 10px; }
+  .cek label { display: inline-flex; gap: 6px; align-items: center; }
+  .flow { font: .82rem/1.6 var(--mono); background: #0f1726; color: #cfe0ff; border-radius: var(--r-sm); padding: 12px 14px; white-space: pre-wrap; word-break: break-word; margin: 8px 0; }
+  .kj h4 { margin: 14px 0 4px; font-size: .9rem; }
+  .kj p, .kj li { font-size: .9rem; }
 </style>
 </head>
 <body data-mod="boss">
@@ -74,6 +91,31 @@
       <p>Rancang eksperimen pembanding pada skenario yang sama (normal dan gangguan) dengan baseline perencanaan statis. Ukur KPI: food loss atau stockout, fulfillment, biaya total, waktu respons replanning, keberhasilan negosiasi, pelanggaran kebijakan. Jalankan banyak seed atau skenario, laporkan rerata dan rentang ketidakpastian, dan uji signifikansinya. Sertakan biaya sistem agentic (komputasi, latensi) dan ablation: apa yang hilang bila komponen adaptif dimatikan.</p></div></details>
     <details class="ess"><summary>6. Apakah manusia + AI selalu lebih cerdas? Jelaskan dengan dua ukuran.</summary><div class="b">
       <p>Tidak selalu. Augmentasi = P<sub>HA</sub> − P<sub>H</sub>; sinergi = P<sub>HA</sub> − max(P<sub>H</sub>, P<sub>A</sub>). Meta-analisis Vaccaro dkk. (2024) atas 106 eksperimen menemukan kombinasi rata-rata lebih baik dari manusia saja, tetapi rata-rata tidak lebih baik dari pihak terbaik; rugi pada tugas memutuskan, untung pada tugas mencipta. Implikasinya: rancang pembagian peran, cara AI menyajikan rekomendasi, dan mekanisme koreksi, lalu ukur sinerginya, jangan diasumsikan.</p></div></details>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <p class="eyebrow">Simulasi ujian</p>
+    <h2>Uraian gaya ujian: kasus, lalu lima tuntutan</h2>
+    <p class="muted">Soal ujian uraian mata kuliah seperti ini biasanya berpola sama: satu kasus perusahaan, lalu pertanyaan yang meminta beberapa hal sekaligus. Ada tiga opsi per topik dan kamu cukup memilih satu. Nilai hilang bukan karena salah konsep, tetapi karena ada tuntutan yang lupa dijawab.</p>
+    <div class="pola">
+      <div><b>📖</b>Jelaskan dan bandingkan konsepnya</div>
+      <div><b>∑</b>Tuliskan notasi matematis dan arti variabelnya</div>
+      <div><b>🗺️</b>Gambarkan diagram arsitektur atau alur</div>
+      <div><b>🏭</b>Contoh fitur industri dari kasusmu sendiri</div>
+      <div><b>🧮</b>Ilustrasi perhitungan dengan angka</div>
+    </div>
+    <div class="note"><span class="lbl">Siapkan satu kasus andalan</span>Soal sering meminta contoh dari proyek, skripsi, atau pekerjaanmu sendiri. Siapkan satu kasus yang kamu kuasai (misalnya sistem stok, layanan pelanggan, atau penyaluran bantuan), lalu latih memakainya untuk semua soal di bawah. Urutan jawaban yang aman: definisi → perbandingan → notasi → diagram → contoh → hitungan.</div>
+    <div class="lab" data-id="boss-exam" data-xp="60">
+      <div class="lab-h"><span class="kind">Ujian</span><h3>Kerjakan satu opsi dari tiap topik</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="exbar"><button class="btn" id="exShuffle">🎲 Kocok paket soal</button><button class="btn ghost" id="exTimer">⏱ Mulai 120 menit</button><span class="clock" id="exClock">120:00</span></div>
+        <p class="small muted">Tulis jawabanmu di kotak (tersimpan di peramban ini), centang tuntutan yang sudah kamu penuhi, lalu bandingkan dengan kerangka jawaban. Satu soal tuntas = semua tuntutan tercentang.</p>
+        <div id="exam"></div>
+        <div class="verdict" id="exV"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -157,6 +199,139 @@
     }
   });
   paint();
+
+  /* ===== Simulasi ujian uraian ===== */
+  var DEM = ['Konsep dan perbandingan', 'Notasi matematis', 'Diagram', 'Contoh industri', 'Perhitungan'];
+  var TOP = [
+    { t: 'Kolaborasi manusia–agen dan antar-enterprise', qs: [
+      { id: 'e61', h: 'Supervisi tindakan agen',
+        k: 'Sebuah perusahaan distribusi memakai agen untuk menyetujui retur dan pengembalian dana pelanggan, dengan nilai dari puluhan ribu sampai jutaan rupiah. Staf mengeluh hampir semua kasus dilempar ke mereka. Padahal suatu kali agen justru meloloskan retur palsu bernilai besar tanpa diperiksa siapa pun.',
+        p: 'Jelaskan dan bandingkan <b>human-in-the-loop, human-on-the-loop, dan human-out-of-the-loop</b>. Tuliskan <b>fungsi keputusan eskalasi</b> dalam notasi matematis beserta arti tiap variabelnya. Gambarkan <b>diagram alur supervisi</b> tindakan agen. Berikan <b>satu contoh fitur industri</b> dari kasus yang kamu kenal, dan <b>ilustrasi perhitungan</b> kapan agen boleh memutuskan sendiri.',
+        a: '<h4>Konsep</h4><ul><li><b>Human-in-the-loop (HITL):</b> agen mengusulkan, manusia menyetujui sebelum eksekusi. Untuk dampak besar, mengikat hukum, menyangkut orang, atau tidak bisa dibatalkan.</li><li><b>Human-on-the-loop (HOTL):</b> agen mengeksekusi, manusia memantau dan bisa memveto atau membatalkan dalam jendela waktu tertentu. Untuk dampak sedang yang butuh kecepatan.</li><li><b>Human-out-of-the-loop:</b> otonom penuh dengan audit berkala. Hanya untuk dampak kecil, sering, dan bisa dibatalkan.</li></ul><p>Masalah di kasus ini dua arah: terlalu banyak eskalasi (biaya tinjauan dan automation bias, staf jadi stempel karet) dan tidak ada gerbang untuk nilai besar.</p>' +
+          '<h4>Notasi</h4><div class="formula">eskalasi bila (1 − c)·E &gt; R + eₕ·E &nbsp;⇔&nbsp; c &lt; τ = 1 − R/E − eₕ &nbsp; atau E &gt; W</div><p>c keyakinan agen yang terkalibrasi, E kerugian bila keputusan salah, R biaya satu tinjauan manusia, eₕ tingkat salah manusia, W batas wewenang agen (aturan keras yang tidak bisa ditawar oleh keyakinan setinggi apa pun).</p>' +
+          '<h4>Diagram</h4><div class="flow">Permintaan retur\n  → Agen: hitung c dan E, cek kebijakan\n  → Gerbang: E &gt; W atau c &lt; τ ?\n      ya   → antrean persetujuan (HITL) → manusia setuju/tolak\n      tidak→ eksekusi otomatis + log (HOTL, jendela veto 24 jam)\n  → Hasil dan koreksi manusia → kalibrasi ulang c dan τ</div>' +
+          '<h4>Perhitungan</h4><p>R = Rp50.000, eₕ = 2%, W = Rp3 juta.</p><ul><li>Retur Rp300.000, c = 0,95: (0,05)(300.000) = Rp15.000 ≤ 50.000 + 6.000 = Rp56.000 → <b>otomatis</b>.</li><li>Retur Rp2.000.000, c = 0,95: τ = 1 − 0,025 − 0,02 = 0,955. Karena c &lt; τ → <b>eskalasi</b>.</li><li>Retur Rp5.000.000, c = 0,99: E &gt; W → <b>eskalasi</b> walau keyakinan tinggi. Inilah gerbang yang hilang pada kasus retur palsu.</li></ul>' +
+          '<h4>Contoh industri</h4><p>Verifikasi klaim asuransi kendaraan: klaim kecil dengan foto jelas disetujui otomatis, klaim besar atau mencurigakan masuk antrean penilai dengan ringkasan bukti dari agen.</p>' },
+      { id: 'e62', h: 'Co-intelligence: kapan manusia + AI lebih baik',
+        k: 'Tim analis memakai asisten AI untuk memutuskan pesanan mana yang perlu diperiksa karena dicurigai penipuan. Evaluasi tiga bulan menunjukkan akurasi tim yang dibantu AI memang naik dibanding tanpa AI, tetapi masih kalah dibanding AI yang bekerja sendiri.',
+        p: 'Jelaskan konsep <b>co-intelligence</b>, serta beda <b>augmentasi dan sinergi</b> manusia–AI. Tuliskan <b>notasi matematis</b> keduanya. Rancang <b>pembagian peran (shared autonomy)</b> agar kolaborasi benar-benar sinergis, gambarkan <b>diagramnya</b>, berikan <b>contoh industri</b>, dan buktikan dengan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Konsep</h4><p>Co-intelligence memperlakukan AI sebagai rekan kerja dengan peran yang dirancang, bukan sekadar alat atau pengganti. <b>Augmentasi</b>: manusia + AI lebih baik daripada manusia saja. <b>Sinergi</b>: manusia + AI lebih baik daripada pihak terbaik di antara keduanya. Meta-analisis Vaccaro dkk. (2024) atas 106 eksperimen: augmentasi umum terjadi, sinergi rata-rata tidak. Kombinasi cenderung rugi pada tugas memutuskan dan untung pada tugas mencipta.</p>' +
+          '<h4>Notasi</h4><div class="formula">Augmentasi = P<sub>HA</sub> − P<sub>H</sub> &nbsp;&nbsp; Sinergi = P<sub>HA</sub> − max(P<sub>H</sub>, P<sub>A</sub>)</div><p>P<sub>H</sub>, P<sub>A</sub>, P<sub>HA</sub> kinerja manusia saja, AI saja, dan gabungan. Dengan pembagian peran berbasis keyakinan: P<sub>HA</sub> = q·P<sub>A|c≥τ</sub> + (1 − q)·P<sub>H|c&lt;τ</sub>, dengan q porsi kasus yang diputuskan AI.</p>' +
+          '<h4>Diagram</h4><div class="flow">Pesanan masuk → AI: skor risiko + keyakinan c + alasan\n  → c ≥ τ : AI memutuskan (diaudit sampel)\n  → c &lt; τ : analis memutuskan, melihat alasan AI\n  → hasil investigasi → umpan balik ke model dan ke analis</div>' +
+          '<h4>Perhitungan</h4><p>Sebelum: P<sub>H</sub> = 0,70, P<sub>A</sub> = 0,82, P<sub>HA</sub> = 0,78 → augmentasi +0,08, sinergi −0,04 (analis sering menimpa AI pada kasus yang AI justru benar).</p><p>Sesudah pembagian peran: 70% kasus keyakinan tinggi diputuskan AI dengan akurasi 0,90, sedangkan 30% kasus sulit ditangani analis dengan akurasi 0,75. P<sub>HA</sub> = 0,7·0,90 + 0,3·0,75 = 0,855 → sinergi = 0,855 − 0,82 = <b>+0,035</b>.</p>' +
+          '<h4>Contoh industri</h4><p>Skrining penipuan transaksi kartu, triase tiket layanan pelanggan, atau verifikasi data penerima bantuan: AI menangani yang jelas, manusia fokus pada kasus ambigu.</p>' },
+      { id: 'e63', h: 'Kolaborasi antar-enterprise',
+        k: 'Pabrik pengolahan dan pemasok bahan bakunya masing-masing memiliki agen. Pesanan pabrik melonjak sehingga ia ingin jadwal kirim dimajukan. Kedua perusahaan memakai sistem, data, dan kebijakan berbeda, dan tidak mau membuka seluruh datanya ke pihak lain.',
+        p: 'Rancang kolaborasi <b>Agent–Agent, Agent–Application, Agent–Enterprise, dan Enterprise–Enterprise</b> untuk kasus ini. Jelaskan <b>identitas, kepercayaan, batas wewenang, dan titik persetujuan manusia</b> di tiap perusahaan. Tuliskan <b>notasi kesepakatan yang layak</b>, gambarkan <b>diagram alur pesan</b> sampai tercapai kesepakatan, dan berikan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Konsep</h4><ul><li><b>Agent–Agent:</b> agen pabrik dan agen pemasok bertukar pesan terstruktur lewat protokol antar-agen (misalnya A2A), saling mengenali kemampuan lewat kartu agen.</li><li><b>Agent–Application:</b> tiap agen membaca dan menulis ke ERP perusahaannya sendiri lewat API atau tool (misalnya MCP), bukan ke ERP mitra.</li><li><b>Agent–Enterprise:</b> agen bertindak atas nama perusahaannya, punya identitas sendiri, izin minimum, dan batas wewenang.</li><li><b>Enterprise–Enterprise:</b> kontrak kerja sama dan SLA menentukan apa yang boleh disepakati agen, data apa yang dibagi, dan siapa menanggung biaya.</li></ul><p>Kepercayaan dibangun dari identitas terverifikasi (sertifikat atau OAuth), data minimum (hanya kapasitas dan harga, bukan seluruh stok), dan jejak audit yang bisa dibaca kedua pihak.</p>' +
+          '<h4>Notasi</h4><div class="formula">a* ∈ F<sub>P</sub> ∩ F<sub>S</sub>, &nbsp; U<sub>P</sub>(a*) ≥ r<sub>P</sub>, &nbsp; U<sub>S</sub>(a*) ≥ r<sub>S</sub>; &nbsp; agen boleh commit bila a* ∈ W<sub>P</sub> ∩ W<sub>S</sub></div><p>F himpunan opsi yang layak menurut kapasitas dan kebijakan tiap pihak, U utilitas, r nilai minimum yang masih diterima (reservation), W wilayah wewenang agen. Di luar W, keputusan naik ke manusia.</p>' +
+          '<h4>Diagram</h4><div class="flow">Agen Pabrik ──REQUEST(kirim H+3)──▶ Agen Pemasok\n                                     │ cek kapasitas di ERP pemasok\nAgen Pabrik ◀──PROPOSE(H+3, +Rp4 jt)─┘\n  │ cek kebijakan: Rp4 jt ≤ wewenang Rp5 jt ?\n  ├─ ya    → ACCEPT → kedua agen tulis ke ERP masing-masing + log audit bersama\n  └─ tidak → eskalasi ke manajer pengadaan</div>' +
+          '<h4>Perhitungan</h4><p>Bila kiriman tetap H+7, pabrik rugi Rp2 juta per hari keterlambatan setelah H+3, total 4 × 2 = Rp8 juta. Jadi pabrik mau membayar biaya percepatan sampai Rp8 juta (r<sub>P</sub>). Biaya lembur pemasok Rp3 juta, jadi pemasok mau asal dibayar ≥ Rp3 juta (r<sub>S</sub>). Zona kesepakatan Rp3–8 juta. Tawaran Rp4 juta layak bagi keduanya, dan di bawah wewenang agen pabrik (Rp5 juta), sehingga agen boleh commit. Bila pemasok meminta Rp6 juta, kesepakatan masih layak tetapi harus disetujui manajer.</p>' +
+          '<h4>Contoh industri</h4><p>Kolaborasi pabrik dan pemasok kemasan, rumah sakit dan distributor obat, atau perusahaan dan mitra logistiknya.</p>' }
+    ]},
+    { t: 'Integrasi ekosistem digital enterprise', qs: [
+      { id: 'e71', h: 'Ekosistem homogen vs heterogen',
+        k: 'Koperasi petani, pabrik saus, dan supermarket ingin agen mereka saling bertukar data stok. Ketiganya sudah memakai cloud yang sama, tetapi agen sering salah membaca data: angka stok koperasi tampak sangat kecil, dan stok supermarket tampak cukup padahal sebagian sudah dipesan pelanggan.',
+        p: 'Jelaskan perbedaan <b>ekosistem homogen dan heterogen</b> pada lapisan teknologi, data, proses, agen, dan tata kelola. Rancang <b>model data kanonik, pemetaan skema, dan validasi semantik</b>. Tuliskan <b>notasi pemetaannya</b>, gambarkan <b>diagram integrasi</b>, berikan <b>contoh industri</b>, dan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Konsep</h4><p>Homogenitas dinilai per lapisan. Cloud yang sama hanya menyeragamkan lapisan infrastruktur. Kasus ini heterogen di lapisan data (nama atribut, satuan, dan arti berbeda). Homogen: platform, skema, protokol, dan kebijakan agen seragam, sehingga integrasi mudah tetapi rawan kegagalan serempak (common-mode failure). Heterogen: tiap organisasi berbeda, sehingga butuh penerjemahan, tetapi lebih tahan dan fleksibel.</p>' +
+          '<h4>Notasi</h4><div class="formula">f<sub>i</sub>: D<sub>i</sub> → C, &nbsp; g<sub>j</sub>: C → D<sub>j</sub> &nbsp;&nbsp; penerjemah: point-to-point n(n − 1) vs kanonik 2n</div><p>D<sub>i</sub> skema perusahaan i, C model kanonik bersama. Validasi semantik: v(x) = benar bila satuan, definisi, dan waktu cocok dengan kamus data C.</p>' +
+          '<h4>Diagram</h4><div class="flow">ERP Koperasi ─f₁─┐\nERP Pabrik   ─f₂─┼─▶ Model kanonik C (stok_bebas_kg, waktu_UTC)\nPOS Supermarket─f₃┘        │ validasi semantik\n                           ▼\n                 Agen-agen membaca hanya dari C</div>' +
+          '<h4>Perhitungan</h4><ul><li>Koperasi <code>stok_tersedia = 80</code> dalam karton (1 karton = 12 kg): f₁(80) = 80 × 12 = <b>960 kg</b>.</li><li>Supermarket <code>inventory_available = 1.200 kg</code> termasuk 300 kg sudah dipesan: f₃ = 1.200 − 300 = <b>900 kg bebas</b>.</li><li>Untuk 6 perusahaan: point-to-point 6 × 5 = 30 penerjemah, kanonik 2 × 6 = 12.</li></ul>' +
+          '<h4>Contoh industri</h4><p>Integrasi data antar-rumah sakit (kode diagnosis berbeda), atau penggabungan data distributor dengan satuan karton, lusin, dan kilogram.</p>' },
+      { id: 'e72', h: 'Arsitektur integrasi, keamanan, dan observability',
+        k: 'Agen pengadaan memanggil ERP lama berbasis SOAP, layanan harga di cloud, database stok, dan menerima event dari gudang. Suatu hari sebuah purchase order terkirim dua kali ke pemasok, dan tidak ada yang bisa menjelaskan langkah mana yang menyebabkannya.',
+        p: 'Rancang <b>arsitektur integrasi</b> agen dengan <b>API gateway, microservices, database, event-driven system, dan aplikasi lama</b>. Jelaskan peran <b>MCP dan A2A</b>, <b>identitas dan izin agen</b>, <b>idempotensi</b>, serta <b>observability (trace, metrik, log)</b>. Tuliskan <b>notasi</b> yang sesuai, gambarkan <b>diagram berlapis</b>, dan berikan <b>ilustrasi perhitungan keandalan</b>.',
+        a: '<h4>Konsep</h4><ul><li><b>API gateway</b> menjadi pintu tunggal: autentikasi, rate limit, dan pencatatan. Sistem SOAP lama dibungkus adapter menjadi API modern.</li><li><b>MCP</b> menghubungkan agen ke tool dan data (agent–tool). <b>A2A</b> menghubungkan agen dengan agen lain (agent–agent).</li><li><b>Event-driven:</b> event gudang masuk antrean sehingga tidak hilang saat agen sibuk.</li><li><b>Identitas dan least privilege:</b> agen punya akun sendiri dengan izin minimum dan token berumur pendek.</li><li><b>Idempotensi:</b> setiap PO membawa kunci unik. Kirim ulang karena timeout tidak menggandakan pesanan. Inilah akar kasus PO ganda.</li><li><b>Observability:</b> trace (satu permintaan dipecah menjadi span per langkah), metrik, dan log membuat kejadian bisa dilacak ulang.</li></ul>' +
+          '<h4>Notasi</h4><div class="formula">allow(agen, sumber, aksi) ⇔ (agen, sumber, aksi) ∈ Π ∧ token valid ∧ nilai ≤ W &nbsp;&nbsp; A<sub>rantai</sub> = Π<sub>i</sub> a<sub>i</sub></div><p>Π kebijakan akses, W batas nilai transaksi, a<sub>i</sub> ketersediaan layanan ke-i dalam rantai panggilan.</p>' +
+          '<h4>Diagram</h4><div class="flow">[Lapisan agen]       Agen pengadaan ⇄(A2A)⇄ Agen gudang\n[Lapisan kendali]    Policy engine · identitas · approval\n[Lapisan integrasi]  API gateway · MCP server · antrean event\n[Lapisan sistem]     ERP lama (adapter SOAP) · layanan harga · DB stok\n[Lintas lapisan]     Trace · metrik · log · audit</div>' +
+          '<h4>Perhitungan</h4><p>Empat layanan berantai, masing-masing tersedia 99%: A = 0,99⁴ ≈ <b>96,06%</b>. Dengan satu kali retry per layanan (kegagalan dianggap independen), tiap layanan menjadi 1 − 0,01² = 0,9999, sehingga A ≈ 0,9999⁴ ≈ <b>99,96%</b>. Retry hanya aman bila panggilannya idempoten; tanpa kunci unik, retry justru menghasilkan PO ganda.</p>' +
+          '<h4>Contoh industri</h4><p>Bank yang menghubungkan core banking lama dengan layanan digital, atau ritel yang menyambungkan POS, gudang, dan marketplace.</p>' },
+      { id: 'e73', h: 'Lapisan pengetahuan: agentic RAG dan knowledge graph',
+        k: 'Agen layanan mitra menjawab pertanyaan pemasok berdasarkan dokumen kebijakan, kontrak, dan relasi produk–pemasok–gudang. Kadang ia menyebut pasal kontrak yang sebenarnya tidak ada, dan pemasok mulai tidak percaya pada jawabannya.',
+        p: 'Jelaskan bagaimana <b>agentic RAG dan knowledge graph</b> diintegrasikan sebagai lapisan pengetahuan enterprise, serta mekanisme <b>trust, provenance, dan guardrail</b> agar agen tidak mengarang. Tuliskan <b>notasi skor retrieval</b>, gambarkan <b>diagram alurnya</b>, berikan <b>contoh industri</b> dan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Konsep</h4><p>RAG mengambil potongan dokumen relevan sebelum menjawab. Agentic RAG menambah penalaran: agen merumuskan ulang kueri, memilih sumber (vektor, kata kunci, graf), menilai apakah bukti cukup, dan mengulang bila perlu. Knowledge graph menyimpan relasi eksplisit (produk–pemasok–gudang) yang sulit diambil dari teks. Trust dibangun dengan sitasi wajib, provenance (setiap fakta punya sumber dan tanggal), verifikasi klaim terhadap sumber, dan hak menolak menjawab (abstain) saat bukti kurang. Ketiadaan bukti berarti "tidak terverifikasi", bukan "salah".</p>' +
+          '<h4>Notasi</h4><div class="formula">RRF(d) = Σ<sub>r</sub> 1 / (k₀ + rank<sub>r</sub>(d)), k₀ = 60 &nbsp;&nbsp; jawab bila dukungan(klaim) ≥ θ, selain itu abstain/eskalasi</div>' +
+          '<h4>Diagram</h4><div class="flow">Pertanyaan → agen merumuskan kueri\n  → retriever BM25 + retriever vektor → fusi RRF\n  → kueri graf (relasi produk–pemasok–gudang)\n  → LLM menyusun jawaban + sitasi\n  → verifier: tiap klaim didukung sumber?\n      ya → jawab · tidak → cari lagi (maks. n kali) → abstain + eskalasi</div>' +
+          '<h4>Perhitungan</h4><p>Dokumen A berperingkat (1, 3) dan dokumen C (2, 2) pada dua retriever. RRF(A) = 1/61 + 1/63 ≈ 0,016393 + 0,015873 = <b>0,032266</b>. RRF(C) = 2/62 ≈ <b>0,032258</b>. A menang tipis. Bila verifier hanya menemukan dukungan untuk 2 dari 3 klaim (0,67) dan θ = 0,9, agen tidak menjawab dan meneruskan ke staf hukum.</p>' +
+          '<h4>Contoh industri</h4><p>Asisten kebijakan HR, asisten kontrak pengadaan, atau layanan informasi regulasi untuk mitra.</p>' }
+    ]},
+    { t: 'Proyek sistem agentic enterprise', qs: [
+      { id: 'e81', h: 'Merancang sistem agentic multi-enterprise',
+        k: 'Ekosistem tomat terdiri dari petani, koperasi, pabrik saus, gudang dingin, dan supermarket. Saat panen raya banyak tomat busuk karena tidak tertampung. Saat paceklik, rak supermarket kosong. Masing-masing pihak punya sistemnya sendiri dan tidak saling berbagi rencana.',
+        p: '<b>Analisis permasalahan</b>, lalu rancang <b>arsitektur sistem agentic multi-enterprise</b> yang melibatkan banyak agen, manusia, aplikasi, dan kolaborasi antar-organisasi. Tentukan <b>posisinya pada tangga kematangan</b>. Tuliskan <b>model optimasi</b> yang digunakan, gambarkan <b>diagram arsitektur</b>, dan berikan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Analisis</h4><p>Akar masalahnya bukan kurang tomat, tetapi tidak ada koordinasi lintas organisasi: rencana panen, kapasitas gudang, kontrak pabrik, dan permintaan ritel diputuskan terpisah.</p>' +
+          '<h4>Arsitektur</h4><div class="flow">Agen Panen (petani) ─┐\nAgen Koperasi ────────┤\nAgen Gudang Dingin ───┼─(A2A)─▶ Agen Orkestrator Ekosistem ─▶ rencana alokasi\nAgen Pabrik ──────────┤           │ policy engine + approval\nAgen Ritel (forecast) ┘           ▼\n                         Manusia: ketua koperasi (harga),\n                         manajer pabrik (kontrak), auditor\nTiap agen ⇄ (MCP/API) ⇄ ERP/POS/IoT sensor milik organisasinya</div><p>Posisi: Lv 5 (alur kerja otonom dengan titik persetujuan) menuju Lv 6 (terintegrasi dengan identitas, audit, pemantauan, dan biaya).</p>' +
+          '<h4>Notasi</h4><div class="formula">min Σ<sub>j</sub> c<sub>j</sub>x<sub>j</sub> + λ·L &nbsp; s.t. &nbsp; Σ<sub>j</sub> x<sub>j</sub> + L = H, &nbsp; 0 ≤ x<sub>j</sub> ≤ K<sub>j</sub></div><p>H total panen, x<sub>j</sub> alokasi ke tujuan j (ritel, gudang, pabrik), K<sub>j</sub> kapasitas, c<sub>j</sub> biaya per ton, L tomat yang terbuang, λ penalti susut.</p>' +
+          '<h4>Perhitungan</h4><p>Panen 10 ton. Tanpa koordinasi, semua dibawa ke pasar yang hanya menyerap 5 ton: susut 5 ton (50%). Dengan orkestrasi: ritel 3 ton, gudang dingin 4 ton (dijual minggu depan saat pasokan turun), pabrik 2 ton, sisa 1 ton. Susut turun dari 50% menjadi <b>10%</b>, dan stok gudang mengisi rak saat paceklik.</p>' +
+          '<h4>Contoh industri</h4><p>Rantai pasok ikan dan cold storage, distribusi beras antar-gudang, atau pengelolaan stok obat antar-apotek.</p>' },
+      { id: 'e82', h: 'Pengujian dan evaluasi prototipe',
+        k: 'Prototipe sistem multi-agen pengadaan sudah berjalan sebulan. Direksi bertanya dua hal: apakah sistem ini benar-benar lebih baik daripada cara lama, dan apakah aman dipakai lebih luas.',
+        p: 'Rancang <b>rencana pengujian dan evaluasi</b>: baseline pembanding, skenario normal dan gangguan, serta <b>metrik multidimensi</b>. Tuliskan <b>notasi tiap metrik</b>, gambarkan <b>diagram pipeline evaluasi</b>, berikan <b>contoh industri</b>, dan <b>ilustrasi perhitungan</b> hasilnya.',
+        a: '<h4>Konsep</h4><p>Bandingkan dengan baseline (proses lama atau perencanaan statis) pada skenario yang sama: normal dan gangguan (pemasok tidak tersedia, forecast meleset, API gagal). Akurasi saja tidak cukup; nilai juga biaya, latensi, keandalan, dan kepatuhan. Jalankan banyak skenario, laporkan rerata dan rentang ketidakpastian, dan lakukan ablation (matikan satu komponen untuk melihat kontribusinya).</p>' +
+          '<h4>Notasi</h4><div class="formula">GCR = sukses / total &nbsp; CVR = pelanggaran / eksekusi &nbsp; RR = gangguan pulih / gangguan &nbsp; TER = panggilan gagal / total panggilan</div><p>Gerbang keselamatan: sistem hanya lolos bila CVR = 0, apa pun skor lainnya.</p>' +
+          '<h4>Diagram</h4><div class="flow">Skenario uji (normal + gangguan)\n  → jalankan baseline dan sistem agentic\n  → kumpulkan trace, biaya, latensi\n  → hitung GCR, CVR, RR, TER\n  → gerbang: CVR = 0 ?\n  → laporan + rekomendasi (luaskan / perbaiki)</div>' +
+          '<h4>Perhitungan</h4><ul><li>GCR: agentic 46/50 = <b>92%</b>, baseline 40/50 = 80%.</li><li>RR: agentic 6/8 = <b>75%</b>, baseline 2/8 = 25%.</li><li>TER: 12/400 = <b>3%</b>.</li><li>CVR: 0 pelanggaran → lolos gerbang.</li></ul><p>Kesimpulan: lebih baik terutama saat gangguan. Sebelum diperluas, turunkan TER dan uji ulang dengan lebih banyak skenario.</p>' +
+          '<h4>Contoh industri</h4><p>Uji coba agen penjadwalan produksi di satu lini sebelum seluruh pabrik, atau agen layanan pelanggan di satu kanal sebelum semua kanal.</p>' },
+      { id: 'e83', h: 'Peta jalan kematangan',
+        k: 'Sebuah perusahaan ritel baru memiliki chatbot FAQ. Direksi ingin dalam tiga bulan langsung memiliki agen otonom penuh yang bertransaksi dengan mitra pemasok, padahal data produk masih tersebar dan belum ada kebijakan penggunaan AI.',
+        p: 'Jelaskan <b>tangga kematangan sistem AI dari Lv 1 sampai Lv 6</b> dan kriteria untuk naik level. Jelaskan <b>risiko melompati level</b>. Rancang <b>peta jalan bertahap</b>, tuliskan <b>notasi skor kesiapan</b>, gambarkan <b>diagramnya</b>, dan berikan <b>ilustrasi perhitungan</b>.',
+        a: '<h4>Konsep</h4><p>Lv 1 chatbot · Lv 2 aplikasi RAG · Lv 3 agen tunggal dengan tool · Lv 4 sistem multi-agen · Lv 5 alur kerja otonom dengan titik persetujuan · Lv 6 agen enterprise terintegrasi (SSO, audit, pemantauan, biaya). Naik level butuh fondasi level sebelumnya: data yang bersih untuk RAG, API untuk tool, tata kelola untuk otonomi. Melompat langsung ke otonomi lintas mitra berisiko transaksi salah tanpa jejak, kebocoran data, dan hilangnya kepercayaan mitra.</p>' +
+          '<h4>Notasi</h4><div class="formula">Kesiapan R = Σ<sub>k</sub> w<sub>k</sub>·s<sub>k</sub>, &nbsp; s<sub>k</sub> ∈ [0, 5]; &nbsp; Lv 5 butuh R ≥ 3,5 dan s<sub>tata kelola</sub> ≥ 3</div>' +
+          '<h4>Diagram</h4><div class="flow">Bulan 1–2  Lv 2: RAG katalog produk (data dirapikan)\nBulan 3–4  Lv 3: agen tunggal, baca-saja + draft PO\nBulan 5–7  Lv 4: agen stok, harga, dan pemasok internal\nBulan 8–10 Lv 5: PO otomatis kecil + persetujuan manusia\nBulan 11+  Lv 6: SSO, audit, biaya; baru kemudian A2A dengan mitra</div>' +
+          '<h4>Perhitungan</h4><p>Bobot: data 0,30, integrasi API 0,25, tata kelola 0,25, SDM 0,20. Skor saat ini: data 3, API 2, tata kelola 1, SDM 3. R = 0,9 + 0,5 + 0,25 + 0,6 = <b>2,25</b>. Belum memenuhi syarat Lv 5 (R ≥ 3,5 dan tata kelola ≥ 3). Target realistis tiga bulan: Lv 2–3, sambil menyusun kebijakan AI.</p>' +
+          '<h4>Contoh industri</h4><p>Perusahaan distribusi yang memulai dari asisten pencarian SOP sebelum mengotomatiskan pemesanan ulang.</p>' }
+    ]}
+  ];
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var pick = [0, 0, 0], doneQ = {};
+  try { doneQ = JSON.parse(ls('ace:exam') || '{}') || {}; } catch (e) { doneQ = {}; }
+  function renderExam() {
+    $('exam').innerHTML = TOP.map(function (T, ti) {
+      var q = T.qs[pick[ti]];
+      return '<div class="exq" data-t="' + ti + '"><div class="co">Topik ' + (ti + 1) + ' · ' + T.t + '</div>' +
+        '<div class="choice" style="margin:8px 0">' + T.qs.map(function (x, k) { return '<button class="chip' + (k === pick[ti] ? ' on' : '') + '" data-o="' + k + '">Opsi ' + (k + 1) + (doneQ[x.id] ? ' ✓' : '') + '</button>'; }).join('') + '</div>' +
+        '<h3>' + q.h + '</h3><div class="kasus">' + q.k + '</div><p class="tanya"><b>Pertanyaan:</b> ' + q.p + '</p>' +
+        '<textarea data-id="' + q.id + '" placeholder="Tulis jawabanmu di sini…"></textarea>' +
+        '<div class="cek">' + DEM.map(function (d, k) { return '<label><input type="checkbox" data-k="' + k + '"' + (doneQ[q.id] ? ' checked' : '') + '> ' + d + '</label>'; }).join('') + '</div>' +
+        '<details class="ess"><summary>Buka kerangka jawaban</summary><div class="b kj">' + q.a + '</div></details></div>';
+    }).join('');
+    $('exam').querySelectorAll('.exq').forEach(function (box) {
+      var ti = +box.getAttribute('data-t'), q = TOP[ti].qs[pick[ti]], ta = box.querySelector('textarea');
+      ta.value = ls('ace:essay:' + q.id) || '';
+      ta.oninput = function () { ls('ace:essay:' + q.id, ta.value); };
+      box.querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { pick[ti] = +c.getAttribute('data-o'); renderExam(); }; });
+      box.querySelectorAll('.cek input').forEach(function (cb) {
+        cb.onchange = function () {
+          var all = [].every.call(box.querySelectorAll('.cek input'), function (x) { return x.checked; });
+          if (all && !doneQ[q.id]) {
+            doneQ[q.id] = 1; ls('ace:exam', JSON.stringify(doneQ));
+            ACE.award('exam-' + q.id, 15, 'Soal uraian tuntas: ' + q.h);
+            checkExam(); renderExam();
+          }
+        };
+      });
+    });
+    checkExam();
+  }
+  function checkExam() {
+    var per = TOP.map(function (T) { return T.qs.filter(function (x) { return doneQ[x.id]; }).length; }), v = $('exV');
+    var n = per.reduce(function (a, b) { return a + b; }, 0);
+    if (per.every(function (x) { return x > 0; })) {
+      v.className = 'verdict show ok';
+      v.innerHTML = '<b>Satu paket ujian tuntas.</b> ' + n + ' dari 9 opsi sudah kamu kerjakan. Kocok lagi untuk mencoba opsi lain: soal sungguhan bisa memakai kasus yang berbeda, tetapi tuntutannya tetap sama.';
+      ACE.done('boss-exam', 'Simulasi ujian uraian tuntas');
+    } else if (n) { v.className = 'verdict show'; v.innerHTML = n + ' soal tuntas. Selesaikan satu opsi di setiap topik untuk menuntaskan paket.'; }
+  }
+  $('exShuffle').onclick = function () { pick = pick.map(function () { return Math.floor(Math.random() * 3); }); renderExam(); };
+  var tm = null, left = 7200;
+  function clk() { var m = Math.floor(left / 60), s = left % 60; $('exClock').textContent = m + ':' + (s < 10 ? '0' : '') + s; $('exClock').classList.toggle('late', left <= 600); }
+  $('exTimer').onclick = function () {
+    if (tm) { clearInterval(tm); tm = null; this.textContent = '⏱ Lanjutkan'; return; }
+    if (left <= 0) left = 7200;
+    this.textContent = '⏸ Jeda';
+    tm = setInterval(function () { left--; clk(); if (left <= 0) { clearInterval(tm); tm = null; $('exTimer').textContent = '⏱ Ulang 120 menit'; ACE.toast && ACE.toast('Waktu habis. Bandingkan jawabanmu dengan kerangka.'); } }, 1000);
+  };
+  renderExam();
 })();
 </script>
 </body>

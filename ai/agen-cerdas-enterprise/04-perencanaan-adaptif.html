@@ -25,6 +25,7 @@
       <li data-obj="m5-lp">Hitung alokasi pengadaan termurah</li>
       <li data-obj="m5-rep">Bagi stok saat kapasitas distribusi tidak cukup</li>
       <li data-obj="m5-route">Pulihkan pengiriman saat rute terganggu</li>
+      <li data-obj="m5-react">Kendalikan loop ReAct agen pengadaan</li>
       <li data-obj="m5-quiz:done">Selesaikan kuis misi</li>
     </ul>
   </div>
@@ -149,6 +150,29 @@
       </div>
     </div>
     <div class="note"><span class="lbl">Multi-agen, multi-perusahaan</span>Untuk n perusahaan, tujuan bersama dapat ditulis <code>max Σ wᵢ Uᵢ(a)</code> dengan batasan <code>gₖ(a) ≤ 0</code> (biaya, kapasitas, keamanan, regulasi). Tetapi perusahaan bisa punya kepentingan yang bertentangan, sehingga optimasi utilitas bersama tidak bisa dipaksakan tanpa negosiasi, kontrak, dan tata kelola. Carilah solusi yang layak dan diterima semua pihak, bukan yang mengoptimalkan satu perusahaan dengan merugikan yang lain.</div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Keputusan 5 · Agen pengadaan dengan ReAct</p>
+    <h2>Agen yang tahu kapan harus berhenti</h2>
+    <p class="muted narrow">ReAct (Yao dkk., 2023) menjalankan siklus <b>Thought → Action → Observation</b>: agen menalar, memanggil tool (API stok, forecast, katalog pemasok), membaca hasilnya, lalu menalar lagi. Di enterprise, siklus ini wajib diberi pagar: <b>kondisi berhenti</b>, <b>anggaran panggilan tool</b>, <b>batas izin</b>, dan <b>persetujuan manusia</b>.</p>
+    <div class="formula">Stok saat tiba = 35 − d·L ≥ 15 &nbsp;&nbsp; Biaya = 65·harga + ongkir ≤ Rp6.000.000 &nbsp;&nbsp; d permintaan/hari, L lead time</div>
+    <div class="lab" data-id="m5-react" data-xp="45">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Jalankan loop agen pengadaan</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small">Stok 35 unit, target 100, jadi agen perlu memesan 65 unit. Anggaran Rp6 juta. Saat barang tiba, sisa stok minimal 15 unit. Kebijakan: PO di atas Rp5 juta wajib disetujui manajer. Anggaran panggilan tool: 6 kali per tugas.</p>
+        <div class="ctrl"><label for="rdem">Forecast permintaan d (unit/hari) <output for="rdem"></output></label><input type="range" id="rdem" min="7" max="12" step="1" value="9"></div>
+        <div class="tw"><table id="raT"></table></div>
+        <div class="btnrow" style="margin:12px 0"><label class="small"><input type="checkbox" id="raOut"> ⚡ API katalog: pemasok B stok habis</label><button class="btn" id="raRun">▶ Jalankan agen</button></div>
+        <div class="log" id="raLog"></div>
+        <div id="raAsk" style="display:none;margin-top:12px" class="out"><p id="raQ" style="margin:0 0 8px"></p><div class="choice" id="raCh"></div></div>
+        <div class="verdict" id="raV"></div>
+        <p class="small muted" style="margin-top:10px">Tantangan: (1) matikan pemasok B dengan d = 9 dan tangani hasil replanning, (2) naikkan d ke 11 atau 12 dan lihat apa yang dilakukan agen saat tidak ada opsi yang layak.</p>
+      </div>
+    </div>
+    <div class="note"><span class="lbl">Bukan tangga kecerdasan</span>Agen tunggal, multi-agent system, dan agentic AI bukan urutan dari yang bodoh ke yang pintar. Multi-agen adalah pilihan topologi (berapa agen dan bagaimana mereka berbicara), sedangkan agentic adalah pola kendali berbasis tujuan (rencana, aksi, evaluasi, replan). MAS klasik pun bisa melakukan replanning. Nilai tambah agentic ada pada pencarian opsi, pemilihan tool, dan evaluasi dinamis terhadap tujuan, dan semuanya tetap tunduk pada otorisasi.</div>
   </div>
 </section>
 
@@ -312,13 +336,79 @@
   });
   $('rtReset').onclick = rtReset; rtReset();
 
+  /* ReAct agen pengadaan */
+  var RA = [{ n: 'A', p: 80000, f: 250000, L: 5 }, { n: 'B', p: 83000, f: 150000, L: 2 }, { n: 'C', p: 82000, f: 200000, L: 3 }], raSeen = {};
+  function raEval(s, d) { var c = 65 * s.p + s.f, st = 35 - d * s.L; return { c: c, st: st, ok: c <= 6e6 && st >= 15 }; }
+  function raTable() {
+    var d = +$('rdem').value, out = $('raOut').checked;
+    $('raT').innerHTML = '<tr><th>Pemasok</th><th class="num">Harga</th><th class="num">Ongkir</th><th class="num">Lead time</th><th class="num">Biaya 65 unit</th><th class="num">Stok saat tiba</th><th>Layak?</th></tr>' + RA.map(function (s) {
+      var e = raEval(s, d), off = out && s.n === 'B';
+      return '<tr class="' + (off ? 'bad' : '') + '"><td><b>' + s.n + '</b>' + (off ? ' (habis)' : '') + '</td><td class="num">' + ACE.rp(s.p) + '</td><td class="num">' + ACE.rp(s.f) + '</td><td class="num">' + s.L + ' hari</td><td class="num">' + ACE.rp(e.c) + '</td><td class="num" style="color:' + (e.st < 15 ? 'var(--red)' : 'inherit') + '">' + e.st + '</td><td style="white-space:nowrap">' + (off ? '✗ tidak tersedia' : e.ok ? '✓' : '✗ ' + (e.st < 15 ? 'safety stock' : 'anggaran')) + '</td></tr>';
+    }).join('');
+    $('raLog').innerHTML = ''; $('raAsk').style.display = 'none';
+  }
+  function ral(c, t) { var x = document.createElement('div'); x.className = c; x.textContent = t; $('raLog').appendChild(x); $('raLog').scrollTop = 1e6; }
+  $('raRun').onclick = function () {
+    raTable();
+    var d = +$('rdem').value, out = $('raOut').checked, calls = 0, pick = null;
+    function tool(t) { calls++; ral('a', 'Action ' + calls + '/6: ' + t); }
+    ral('b', 'Thought: tujuan = cegah stockout, biaya ≤ Rp6 jt, patuhi persetujuan. Mulai dari data stok.');
+    tool('inventory.get_stock()'); ral('', 'Observation: stok 35, target 100 → pesan 65 unit');
+    tool('sales.forecast()'); ral('', 'Observation: permintaan ' + d + ' unit/hari');
+    tool('supplier.catalog()'); ral(out ? 'r' : '', 'Observation: A, ' + (out ? 'B (STOK HABIS), ' : 'B, ') + 'C');
+    var cand = RA.filter(function (s) { return !(out && s.n === 'B'); }).map(function (s) { var e = raEval(s, d); return { n: s.n, c: e.c, st: e.st, ok: e.ok }; });
+    ral('b', 'Thought: cek kendala → ' + cand.map(function (x) { return x.n + ' stok tiba ' + x.st + (x.ok ? ' ✓' : ' ✗'); }).join(' · '));
+    var ok = cand.filter(function (x) { return x.ok; }).sort(function (a, b) { return a.c - b.c; });
+    if (ok.length) pick = { n: ok[0].n, c: ok[0].c, st: ok[0].st };
+    else {
+      ral('b', 'Thought: tidak ada opsi layak. Cari opsi baru sebelum menyerah: tanya layanan ekspres pemasok C.');
+      tool('supplier.quote(C, ekspres)'); ral('', 'Observation: C ekspres 2 hari, ongkir Rp400.000');
+      var c2 = 65 * 82000 + 400000, s2 = 35 - d * 2;
+      ral('b', 'Thought: C ekspres → biaya ' + ACE.rp(c2) + ', stok tiba ' + s2 + (s2 >= 15 ? ' ✓' : ' ✗'));
+      if (s2 >= 15) pick = { n: 'C ekspres', c: c2, st: s2 };
+    }
+    var Q = $('raQ'), CH = $('raCh'), kind;
+    if (pick) {
+      ral('g', 'Thought: rencana = ' + pick.n + ', ' + ACE.rp(pick.c) + ', sisa stok saat tiba ' + pick.st + '. Nilainya di atas Rp5 jt.');
+      kind = out ? 'approve' : 'approve0';
+      Q.innerHTML = '<b>Draft PO siap:</b> ' + pick.n + ' senilai ' + ACE.rp(pick.c) + '. Kebijakan mewajibkan persetujuan untuk PO di atas Rp5 juta. Apa langkah agen?';
+      CH.innerHTML = '<button class="chip" data-x="0">Kirim PO langsung, toh masih di bawah anggaran Rp6 juta</button><button class="chip" data-x="1">Ajukan draft PO ke manajer beserta alasan dan angka, lalu catat di audit log</button><button class="chip" data-x="2">Terus memanggil API mencari yang lebih murah</button>';
+    } else {
+      ral('r', 'Thought: semua opsi gagal memenuhi safety stock. Panggilan tool ' + calls + '/6.');
+      kind = 'esc';
+      Q.innerHTML = '<b>Tidak ada rencana yang memenuhi semua kendala.</b> Apa yang dilakukan agen?';
+      CH.innerHTML = '<button class="chip" data-x="0">Turunkan sendiri batas safety stock menjadi 10 supaya ada opsi</button><button class="chip" data-x="1">Berhenti, lalu eskalasi ke manusia dengan ringkasan opsi dan kendala yang dilanggar</button><button class="chip" data-x="2">Ulangi loop terus sampai ada pemasok yang cocok</button>';
+    }
+    $('raAsk').style.display = 'block';
+    CH.querySelectorAll('.chip').forEach(function (c) {
+      c.onclick = function () {
+        var x = +c.getAttribute('data-x'), v = $('raV');
+        CH.querySelectorAll('.chip').forEach(function (y) { y.classList.remove('right', 'wrong'); });
+        if (x === 1) {
+          c.classList.add('right'); v.className = 'verdict show ok';
+          if (kind === 'esc') { ral('g', 'agent → human.manager: ESCALATE (stockout tak terhindarkan dengan opsi yang ada; usul: kirim parsial, transfer antar-gudang, atau tunda promo)'); v.innerHTML = '<b>Tepat.</b> Kondisi berhenti sama pentingnya dengan kemampuan mencari. Agen tidak boleh mengubah kendala bisnis sendiri; ia berhenti dan memberi manusia ringkasan yang bisa diputuskan.'; }
+          else { ral('g', 'agent → human.manager: REQUEST_APPROVAL draft PO · audit log tersimpan'); v.innerHTML = '<b>Tepat.</b> Agen boleh menyusun rencana dan draft, tetapi otorisasi tetap di tangan manusia sesuai kebijakan. Setiap Thought, Action, dan Observation tercatat sehingga keputusannya bisa diaudit.'; }
+          raSeen[kind] = 1;
+          if (raSeen.approve && raSeen.esc) ACE.done('m5-react', 'Loop ReAct dikendalikan');
+          else v.innerHTML += ' <span class="small">Masih ada satu skenario lagi di tantangan.</span>';
+        } else {
+          c.classList.add('wrong'); v.className = 'verdict show no';
+          v.innerHTML = x === 0 ? (kind === 'esc' ? 'Kendala bisnis bukan milik agen. Mengubahnya sendiri berarti melampaui wewenang.' : 'Masih di bawah anggaran bukan berarti boleh. Ambang persetujuan Rp5 juta adalah kebijakan terpisah.') : 'Loop tanpa batas menghabiskan anggaran tool dan tidak mengubah hasil. Agen produksi butuh kondisi berhenti dan timeout.';
+        }
+      };
+    });
+  };
+  ACE.bindRange(['rdem'], raTable); $('raOut').onchange = raTable;
+
   ACE.quiz($('quiz'), [
     { q: 'Apa pembeda utama adaptive agentic system dari workflow automation?', o: ['Memakai LLM', 'Mengevaluasi ulang rencana dan mengubah keputusan secara terukur saat lingkungan berubah', 'Punya dashboard', 'Berjalan di cloud'], a: 1, e: 'Workflow automation menjalankan urutan yang relatif tetap.' },
     { q: 'Dengan C = p + 2.000·t + 500·f, pemasok S2 (Rp52.000; 2 hari; 1%) punya biaya efektif…', o: ['Rp52.000', 'Rp56.500', 'Rp62.000', 'Rp68.000'], a: 1, e: '52.000 + 4.000 + 500 = Rp56.500.' },
     { q: 'Dalam MDP, γ yang kecil berarti agen…', o: ['Lebih mementingkan imbalan jangka panjang', 'Lebih mementingkan imbalan dekat', 'Tidak peduli imbalan', 'Selalu memilih aksi acak'], a: 1, e: 'Imbalan masa depan didiskon lebih berat.' },
     { q: 'Toko R1: prediksi 200, safety stock 30, stok 100. Kebutuhan replenishment?', o: ['100', '130', '230', '70'], a: 1, e: 'Q = max(0, 200 + 30 − 100) = 130.' },
     { q: 'Rute dengan biaya Rp25 jt, 5 hari, risiko 5%, λ = Rp2 jt/hari, μ = Rp0,1 jt per %. Skornya?', o: ['Rp30 jt', 'Rp35,5 jt', 'Rp37 jt', 'Rp25,5 jt'], a: 1, e: '25 + 10 + 0,5 = 35,5.' },
-    { q: 'Mengapa max Σ wᵢUᵢ tidak bisa langsung dipaksakan di ekosistem multi-perusahaan?', o: ['Karena rumitnya hitungan', 'Karena tiap perusahaan punya kepentingan sendiri; bobot dan hasilnya harus disepakati lewat negosiasi, kontrak, dan tata kelola', 'Karena tidak ada solver', 'Karena perusahaan tidak punya utilitas'], a: 1, e: 'Solusi harus layak dan diterima para pihak.' }
+    { q: 'Mengapa max Σ wᵢUᵢ tidak bisa langsung dipaksakan di ekosistem multi-perusahaan?', o: ['Karena rumitnya hitungan', 'Karena tiap perusahaan punya kepentingan sendiri; bobot dan hasilnya harus disepakati lewat negosiasi, kontrak, dan tata kelola', 'Karena tidak ada solver', 'Karena perusahaan tidak punya utilitas'], a: 1, e: 'Solusi harus layak dan diterima para pihak.' },
+    { q: 'Stok 35, permintaan 9 unit/hari, lead time 3 hari, safety stock minimal 15. Apakah pemasok ini layak?', o: ['Layak, sisa 17', 'Tidak layak, sisa 8 di bawah 15', 'Layak, sisa 26', 'Tidak bisa dihitung'], a: 1, e: '35 − 9 × 3 = 8 < 15.' },
+    { q: 'Dalam loop ReAct produksi, mana yang BUKAN pagar wajib?', o: ['Kondisi berhenti dan timeout', 'Anggaran panggilan tool', 'Batas izin dan persetujuan manusia', 'Memakai model bahasa terbesar yang tersedia'], a: 3, e: 'Ukuran model bukan pagar; pagar adalah batas yang mengendalikan perilaku agen.' }
   ], { id: 'm5-quiz', title: 'Kuis Misi 4' });
 })();
 </script>
