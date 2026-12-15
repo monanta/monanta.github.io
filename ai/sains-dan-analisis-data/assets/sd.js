@@ -12,6 +12,16 @@
     try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) { /* mode privat */ }
   }
 
+  /* ---------- Diagram lebar: bungkus agar bisa digeser di layar kecil ---------- */
+  function initFigs() {
+    document.querySelectorAll('figure.fig > svg').forEach(function (svg) {
+      var w = document.createElement('div');
+      w.className = 'figscroll';
+      svg.parentNode.insertBefore(w, svg);
+      w.appendChild(svg);
+    });
+  }
+
   /* ---------- 1. Flashcard ---------- */
   function initFlips() {
     document.querySelectorAll('.flip').forEach(function (el) {
@@ -192,7 +202,7 @@
   }
 
   function boot() {
-    initFlips(); initChecks(); initChips(); initNav();
+    initFigs(); initFlips(); initChecks(); initChips(); initNav();
     markVisited(); paintProgress();
   }
 

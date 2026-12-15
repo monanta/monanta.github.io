@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Persiapan UAS — Sains dan Analisis Data (MIK226405)</title>
-<meta name="description" content="Materi belajar visual untuk UAS mata kuliah Sains dan Analisis Data, Magister Kecerdasan Artifisial UGM.">
+<title>Sains dan Analisis Data — Materi Belajar Mandiri</title>
+<meta name="description" content="Materi belajar visual dan gratis tentang sains dan analisis data: taksonomi model, validasi, evaluasi, visualisasi, dan deployment.">
 <link rel="stylesheet" href="assets/sd.css">
 </head>
 <body data-page="index">
 
 <header class="topbar">
   <div class="inner">
-    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <a class="home" href="index.html">Sains dan Analisis Data</a>
     <nav>
       <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
       <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
@@ -19,6 +19,7 @@
       <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
       <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
       <a href="06-latihan.html" data-for="m6">Latihan</a>
+      <a href="cheatsheet.html" data-for="cs">Cheatsheet</a>
     </nav>
   </div>
 </header>
@@ -26,51 +27,15 @@
 <main>
 
 <section class="wrap hero">
-  <span class="badge">UAS · 20% dari nilai akhir · CPMK .4 · .5 · .6</span>
-  <h1>Satu tempat untuk menyiapkan UAS Sains dan Analisis Data</h1>
-  <p class="lede">Lima modul visual yang menyusun ulang materi pasca-UTS menjadi alur berpikir yang utuh:
+  <span class="badge">Materi belajar mandiri · gratis · untuk umum</span>
+  <h1>Belajar sains dan analisis data dari pertanyaan sampai produksi</h1>
+  <p class="lede">Lima modul visual yang menyusun materi sains data menjadi alur berpikir yang utuh:
   dari <em>pertanyaan apa yang sedang dijawab</em>, cara membagi dan memvalidasi data,
   cara menilai dan membandingkan model, cara menyampaikannya ke pengambil keputusan,
   sampai apa yang terjadi setelah model dipakai.</p>
   <div class="progwrap" data-progress style="margin-top:22px"></div>
 </section>
 
-<section class="block">
-  <div class="wrap">
-    <p class="eyebrow">Peta ujian</p>
-    <h2>Yang diuji di UAS, menurut RPKPS</h2>
-    <p class="muted narrow">UAS muncul dua kali di blueprint penilaian, dengan bobot 10% masing-masing.
-    Dua baris itu menunjuk CPMK yang berbeda, dan gabungannya menentukan cakupan belajar.</p>
-
-    <div class="tablewrap" style="margin-top:20px">
-      <table>
-        <thead>
-          <tr><th>Basis evaluasi</th><th>Bobot</th><th>CPMK yang dipetakan</th><th>Artinya untuk belajar</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="nowrap"><strong>UAS</strong><br><small class="faint">Hasil Proyek</small></td>
-            <td class="nowrap">10%</td>
-            <td><span class="pill b">MIK226405.4</span> <span class="pill b">MIK226405.5</span></td>
-            <td>Data labeling, kualitas data, <em>splitting</em>, cross-validation, pencegahan kebocoran; lalu training, seleksi model, tuning, evaluasi.</td>
-          </tr>
-          <tr>
-            <td class="nowrap"><strong>UAS</strong><br><small class="faint">Kognitif</small></td>
-            <td class="nowrap">10%</td>
-            <td><span class="pill p">MIK226405.5</span> <span class="pill p">MIK226405.6</span></td>
-            <td>Evaluasi dan <em>packaging</em> model; deployment, monitoring, versioning, deteksi drift, dan retraining.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note key" style="margin-top:20px">
-      <span class="lbl">Pola yang terlihat</span>
-      <p>CPMK .5 muncul di <strong>kedua</strong> baris UAS. Modul 1 dan 3 (taksonomi model serta evaluasi)
-      adalah bagian dengan bobot terbesar, dan paling layak dikuasai lebih dulu.</p>
-    </div>
-  </div>
-</section>
 
 <section class="block">
   <div class="wrap">
@@ -132,7 +97,7 @@
           <path d="M888 162 L888 200 L92 200 L92 162" fill="none" stroke="#8a93a3" stroke-width="1.4"
                 stroke-dasharray="5 4" marker-end="url(#ar)"/>
           <text x="490" y="221" font-size="11.5" fill="#8a93a3" text-anchor="middle">drift terdeteksi → kembali ke pertanyaan dan data</text>
-          <text x="8" y="30" font-size="12" font-weight="700" fill="#8a93a3">SIKLUS HIDUP SAINS DATA — bagian pasca-UTS</text>
+          <text x="8" y="30" font-size="12" font-weight="700" fill="#8a93a3">SIKLUS HIDUP SAINS DATA</text>
         </g>
       </svg>
       <figcaption>Setiap modul menjawab satu pertanyaan kendali mutu. Kalau satu tahap dilewati, kesalahannya tidak hilang — hanya pindah ke tahap berikutnya dan menjadi lebih mahal.</figcaption>
@@ -148,7 +113,7 @@
 
       <a class="modcard" href="01-taksonomi.html" data-mod="m1">
         <span class="num">01</span>
-        <span class="pill b">CPMK .5</span>
+        <span class="pill b">Dasar</span>
         <h3>Taksonomi analisis data &amp; 8 dimensi ML</h3>
         <p class="muted">Enam jenis pertanyaan analitis dan standar buktinya, dua budaya pemodelan Breiman,
         lalu delapan dimensi untuk mengklasifikasikan algoritma apa pun.</p>
@@ -157,16 +122,16 @@
 
       <a class="modcard" href="02-validasi-kebocoran.html" data-mod="m2">
         <span class="num">02</span>
-        <span class="pill g">CPMK .4</span>
+        <span class="pill g">Data</span>
         <h3>Splitting, cross-validation &amp; kebocoran data</h3>
         <p class="muted">Urutan kerja bebas kebocoran, jenis-jenis split, nested CV,
-        dan empat sumber kebocoran yang paling sering lolos di tesis.</p>
+        dan empat sumber kebocoran yang paling sering lolos di penelitian.</p>
         <div class="meta"><span data-status></span><span>≈ 35 menit</span><span>kuis 6 soal</span></div>
       </a>
 
       <a class="modcard" href="03-evaluasi-model.html" data-mod="m3">
         <span class="num">03</span>
-        <span class="pill y">CPMK .5</span>
+        <span class="pill y">Model</span>
         <h3>Evaluasi, metrik &amp; perbandingan model yang adil</h3>
         <p class="muted">Memilih metrik dari biaya kesalahan, kalibrasi, baseline, uji statistik yang tepat,
         koreksi perbandingan berganda, dan pelaporan hasil.</p>
@@ -175,7 +140,7 @@
 
       <a class="modcard" href="04-visualisasi-storytelling.html" data-mod="m4">
         <span class="num">04</span>
-        <span class="pill p">CPMK .3 &amp; .5</span>
+        <span class="pill p">Komunikasi</span>
         <h3>Visualisasi data &amp; data storytelling</h3>
         <p class="muted">Ketelitian persepsi, memilih grafik dari tugas pembaca, grafik yang menyesatkan,
         menampilkan ketidakpastian, dan menerjemahkan metrik ke bahasa keputusan.</p>
@@ -184,18 +149,28 @@
 
       <a class="modcard" href="05-deployment-mlops.html" data-mod="m5">
         <span class="num">05</span>
-        <span class="pill r">CPMK .6</span>
+        <span class="pill r">Produksi</span>
         <h3>Packaging, deployment, monitoring &amp; drift</h3>
         <p class="muted">Pola serving, model registry dan versioning, jenis-jenis drift beserta cara
         mendeteksinya (PSI, KS), pemicu retraining, dan model card.</p>
         <div class="meta"><span data-status></span><span>≈ 35 menit</span><span>kuis 6 soal</span></div>
       </a>
 
+      <a class="modcard" href="cheatsheet.html" data-mod="cs">
+        <span class="num">★</span>
+        <span class="pill y">cetak</span>
+        <h3>Cheatsheet dua halaman</h3>
+        <p class="muted">Seluruh materi dipadatkan jadi 61 kotak di dua halaman A4: peta pertanyaan analitis,
+        delapan dimensi ML, alur bebas kebocoran, tabel uji statistik, kurva kalibrasi, evaluasi perspektif bisnis,
+        siklus deployment, dan ambang PSI.</p>
+        <div class="meta"><span data-status></span><span>61 kotak · 2 halaman</span><span>cetak A4, skala 100%</span></div>
+      </a>
+
       <a class="modcard" href="06-latihan.html" data-mod="m6">
         <span class="num">06</span>
-        <span class="pill">semua CPMK</span>
+        <span class="pill">semua modul</span>
         <h3>Ruang latihan</h3>
-        <p class="muted">Kuis campuran 30 soal, 28 flashcard untuk hafalan aktif, delapan soal esai
+        <p class="muted">Kuis campuran 30 soal, 28 flashcard untuk hafalan aktif, delapan soal uraian
         beserta kerangka jawabannya, dan glosarium istilah.</p>
         <div class="meta"><span data-status></span><span>≈ 60 menit</span><span>kerjakan terakhir</span></div>
       </a>
@@ -214,7 +189,7 @@
     <div class="steps" style="margin-top:22px">
       <div class="step"><span class="sn"></span><div>
         <h4>Hari 1 — Modul 1</h4>
-        <p>Kuasai enam jenis pertanyaan dan delapan dimensi. Ini kerangka yang dipakai menjawab hampir semua soal esai.</p>
+        <p>Kuasai enam jenis pertanyaan dan delapan dimensi. Ini kerangka berpikir untuk hampir semua modul berikutnya.</p>
       </div></div>
       <div class="step"><span class="sn"></span><div>
         <h4>Hari 2 — Modul 2</h4>
@@ -222,11 +197,11 @@
       </div></div>
       <div class="step"><span class="sn"></span><div>
         <h4>Hari 3 — Modul 3</h4>
-        <p>Hafal kapan memakai McNemar, 5×2cv, Wilcoxon, dan Friedman. Soal perbandingan model hampir pasti muncul.</p>
+        <p>Hafal kapan memakai McNemar, 5×2cv, Wilcoxon, dan Friedman. Perbandingan model adalah bagian yang paling sering keliru.</p>
       </div></div>
       <div class="step"><span class="sn"></span><div>
         <h4>Hari 4 — Modul 4 dan 5</h4>
-        <p>Dua modul yang paling cepat dibaca dan paling sering diremehkan. Modul 5 memegang separuh bobot UAS kognitif.</p>
+        <p>Dua modul yang paling cepat dibaca dan paling sering diremehkan.</p>
       </div></div>
       <div class="step"><span class="sn"></span><div>
         <h4>Hari 5 — Latihan</h4>
@@ -266,23 +241,16 @@
     <h2>Dari mana isinya</h2>
     <div class="grid g2">
       <div class="card">
-        <h4>Slide kuliah</h4>
-        <p class="muted" style="font-size:.93rem">Taksonomi Analisis Data dan Machine Learning · Visualisasi Data dan Data Storytelling ·
-        Menghindari Jebakan Machine Learning · RPKPS MIK226405 semester gasal 2026/2027.</p>
-      </div>
-      <div class="card">
-        <h4>Rujukan utama yang disebut di slide</h4>
+        <h4>Rujukan utama</h4>
         <p class="muted" style="font-size:.93rem">Lones (2024, <em>Patterns</em>) · Kapoor &amp; Narayanan (2023) · Breiman (2001) ·
         Shmueli (2010) · Leek &amp; Peng (2015) · Cleveland &amp; McGill (1984) · Knaflic (2015) ·
         Dietterich (1998) · Demšar (2006) · Niculescu-Mizil &amp; Caruana (2005).</p>
       </div>
-    </div>
-    <div class="note" style="margin-top:18px">
-      <span class="lbl">Catatan</span>
-      <p>Modul 5 melengkapi materi CPMK .6 (deployment dan monitoring) yang belum tercakup di tiga slide di atas.
-      Isinya disusun dari butir RPKPS dan rujukan matakuliah — <em>ML Ops: Operationalizing Data Science</em> (Sweenor dkk., 2020),
-      ditambah Sculley dkk. (2015) dan Paleyes dkk. (2022) yang dikutip di slide jebakan ML.
-      Kalau dosen memberi kisi-kisi UAS, kisi-kisi itu yang menang.</p>
+      <div class="card">
+        <h4>Rujukan MLOps</h4>
+        <p class="muted" style="font-size:.93rem"><em>ML Ops: Operationalizing Data Science</em> (Sweenor dkk., 2020) ·
+        Sculley dkk. (2015) · Paleyes dkk. (2022) · Mitchell dkk. (2019, model card).</p>
+      </div>
     </div>
   </div>
 </section>
@@ -291,8 +259,7 @@
 
 <footer class="ft">
   <div class="wrap">
-    <p>Materi belajar mandiri — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial, Universitas Gadjah Mada.<br>
-    Disusun untuk persiapan UAS semester gasal 2026/2027.</p>
+    <p>Sains dan Analisis Data — materi belajar terbuka untuk umum.</p>
   </div>
 </footer>
 

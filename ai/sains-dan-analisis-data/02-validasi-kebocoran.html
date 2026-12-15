@@ -10,7 +10,7 @@
 
 <header class="topbar">
   <div class="inner">
-    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <a class="home" href="index.html">Sains dan Analisis Data</a>
     <nav>
       <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
       <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
@@ -18,6 +18,7 @@
       <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
       <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
       <a href="06-latihan.html" data-for="m6">Latihan</a>
+      <a href="cheatsheet.html" data-for="cs">Cheatsheet</a>
     </nav>
   </div>
 </header>
@@ -25,9 +26,9 @@
 <main>
 
 <section class="wrap hero">
-  <span class="badge">Modul 2 · CPMK MIK226405.4</span>
+  <span class="badge">Modul 2</span>
   <h1>Splitting, cross-validation, dan kebocoran data</h1>
-  <p class="lede">Satu kalimat yang menyelamatkan separuh jawaban UAS:
+  <p class="lede">Satu kalimat yang perlu diingat:
   <strong>bagi dulu, fit hanya di data latih, uji sekali saja.</strong>
   Sebagian besar kegagalan machine learning berasal dari proses di sekitar model, bukan dari algoritmanya.</p>
 </section>
@@ -117,7 +118,7 @@
           <text x="6" y="210" font-size="12.5" fill="#4a5668">Setiap langkah itu membocorkan informasi data uji ke proses pelatihan.</text>
         </g>
       </svg>
-      <figcaption>Catatan penting untuk soal esai: pembagian dan penguncian test set dilakukan <strong>setelah</strong> penilaian data (langkah 1–2) dan <strong>sebelum</strong> praproses apa pun.</figcaption>
+      <figcaption>Catatan penting: pembagian dan penguncian test set dilakukan <strong>setelah</strong> penilaian data (langkah 1–2) dan <strong>sebelum</strong> praproses apa pun.</figcaption>
     </figure>
   </div>
 </section>
@@ -465,7 +466,7 @@ cross_val_score(pipe, X, y, cv=5)   <span class="c"># seleksi diulang di setiap 
 
 </main>
 
-<footer class="ft"><div class="wrap"><p>Modul 2 — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial UGM.</p></div></footer>
+<footer class="ft"><div class="wrap"><p>Modul 2 — Sains dan Analisis Data · materi belajar terbuka untuk umum.</p></div></footer>
 
 <script src="assets/sd.js"></script>
 <script>

@@ -10,7 +10,7 @@
 
 <header class="topbar">
   <div class="inner">
-    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <a class="home" href="index.html">Sains dan Analisis Data</a>
     <nav>
       <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
       <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
@@ -18,6 +18,7 @@
       <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
       <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
       <a href="06-latihan.html" data-for="m6">Latihan</a>
+      <a href="cheatsheet.html" data-for="cs">Cheatsheet</a>
     </nav>
   </div>
 </header>
@@ -25,7 +26,7 @@
 <main>
 
 <section class="wrap hero">
-  <span class="badge">Modul 3 · CPMK MIK226405.5</span>
+  <span class="badge">Modul 3</span>
   <h1>Evaluasi, metrik, dan perbandingan model yang adil</h1>
   <p class="lede">Angka yang lebih besar belum tentu model yang lebih baik.
   Modul ini tentang cara membuat angka evaluasi <em>layak dipercaya</em>: metrik yang sesuai biaya kesalahan,
@@ -237,7 +238,7 @@
 <section class="block">
   <div class="wrap">
     <h2>Checklist protokol evaluasi</h2>
-    <p class="muted narrow">Standar minimum untuk penelitian tugas akhir dan tesis. Delapan butir ini sangat mungkin jadi kerangka jawaban soal esai “rancang protokol evaluasi”.</p>
+    <p class="muted narrow">Standar minimum untuk penelitian, tugas akhir, maupun proyek di tempat kerja. Delapan butir ini bisa dipakai sebagai kerangka saat merancang protokol evaluasi.</p>
     <ul class="checks" style="margin-top:20px">
       <li><input type="checkbox" id="p1"><label for="p1"><strong>Split terstratifikasi</strong> — atau berbasis waktu / pasien bila relevan. Test set dikunci.</label></li>
       <li><input type="checkbox" id="p2"><label for="p2">Seluruh praproses <strong>di dalam Pipeline</strong>, di-fit per fold.</label></li>
@@ -390,7 +391,7 @@ mcnemar([[n11, 30], [15, n00]], exact=True).pvalue   <span class="c"># p = 0,036
 <section class="block">
   <div class="wrap narrow">
     <h2>Studi kasus: prediksi risiko diabetes</h2>
-    <p class="muted">Contoh jawaban lengkap yang menerapkan delapan dimensi pada satu masalah nyata — pola ini bisa langsung dipakai untuk soal esai serupa.</p>
+    <p class="muted">Contoh jawaban lengkap yang menerapkan delapan dimensi pada satu masalah nyata — pola ini bisa dipakai untuk masalah serupa.</p>
     <div class="steps" style="margin-top:20px">
       <div class="step"><span class="sn"></span><div><h4>Masalah</h4><p>Supervised, klasifikasi biner. Metrik utama: sensitivitas pada threshold klinis, PR-AUC, Brier score.</p></div></div>
       <div class="step"><span class="sn"></span><div><h4>Data</h4><p>Tabular kecil–menengah, fitur numerik, ada missing value, kelas tidak seimbang.</p></div></div>
@@ -426,7 +427,7 @@ mcnemar([[n11, 30], [15, n00]], exact=True).pvalue   <span class="c"># p = 0,036
 
 </main>
 
-<footer class="ft"><div class="wrap"><p>Modul 3 — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial UGM.</p></div></footer>
+<footer class="ft"><div class="wrap"><p>Modul 3 — Sains dan Analisis Data · materi belajar terbuka untuk umum.</p></div></footer>
 
 <script src="assets/sd.js"></script>
 <script>
@@ -493,7 +494,7 @@ SD.quiz('#kuis3', [
     e: 'Zech dkk. (2018): CNN dapat mengenali asal rumah sakit sebuah citra dengan akurasi &gt; 99%, misalnya dari penanda logam atau teks pada citra. Area panas Grad-CAM yang jatuh di penanda, bukan di paru, adalah indikasi shortcut. Solusinya validasi eksternal dan peninjauan kesalahan bersama pakar domain.'
   },
   {
-    q: 'Mana yang BUKAN bagian dari checklist protokol evaluasi untuk tesis?',
+    q: 'Mana yang BUKAN bagian dari checklist protokol evaluasi?',
     opts: [
       'Metrik utama ditetapkan sebelum eksperimen',
       'Baseline trivial (Dummy) dan baseline linear disertakan',

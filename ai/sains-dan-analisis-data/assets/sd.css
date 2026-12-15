@@ -1,4 +1,4 @@
-/* Sains dan Analisis Data — materi persiapan UAS
+/* Sains dan Analisis Data — materi belajar terbuka
    Design system bersama untuk semua halaman modul. */
 
 :root {
@@ -97,7 +97,7 @@ section.block:first-of-type { border-top: 0; }
 .topbar nav a.on { background: var(--ink); color: #fff; }
 
 /* ---------- Hero ---------- */
-.hero { padding: 58px 0 40px; }
+.hero { padding-top: 58px; padding-bottom: 40px; }
 .hero h1 { max-width: 20ch; }
 .badge {
   display: inline-flex; align-items: center; gap: 7px;
@@ -339,4 +339,47 @@ footer.ft a { color: var(--ink-soft); }
   .topbar, .pagenav, .btn, .chip { display: none !important; }
   body { background: #fff; }
   .card, .quiz, .tablewrap { box-shadow: none; }
+}
+
+/* ---------- Responsif ---------- */
+.grid > *, .vs > *, .steps > *, .step > div { min-width: 0; }
+.card, .step, .note, .expl, details.acc .body { overflow-wrap: break-word; }
+.card pre.code, .card .tablewrap { max-width: 100%; }
+.topbar nav { min-width: 0; scrollbar-width: none; }
+.topbar nav::-webkit-scrollbar { display: none; }
+img, video { max-width: 100%; height: auto; }
+.figscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 760px) {
+  .topbar .inner { flex-wrap: wrap; row-gap: 6px; padding: 9px 16px 8px; }
+  .topbar nav { margin-left: -6px; flex: 1 0 100%; }
+  html { scroll-padding-top: 104px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; line-height: 1.62; }
+  .wrap { padding: 0 16px; }
+  .hero { padding-top: 34px; padding-bottom: 26px; }
+  .lede { font-size: 1.02rem; }
+  section.block { padding: 38px 0; }
+  .card, .modcard { padding: 16px; }
+  .figbox { padding: 12px; }
+  .figscroll svg { min-width: 660px; }
+  .figscroll::after {
+    content: "Geser diagram ke samping →"; display: block; position: sticky; left: 0;
+    font-size: .72rem; color: var(--ink-faint); margin-top: 6px;
+  }
+  thead th { padding: 10px 11px; }
+  tbody td { padding: 10px 11px; }
+  table { font-size: .86rem; }
+  td.nowrap { white-space: normal; }
+  .quiz .qbody { padding: 18px 16px; }
+  .quiz .qtext { font-size: 1.06rem; }
+  .qhead, .qfoot { flex-wrap: wrap; }
+  .flip { height: 210px; }
+  .pagenav { flex-direction: column; }
+  .pagenav a { max-width: none; }
+  .pagenav a.next { margin-left: 0; }
+  .stat .n { font-size: 2.1rem; }
+  .icons { max-width: 100%; }
 }

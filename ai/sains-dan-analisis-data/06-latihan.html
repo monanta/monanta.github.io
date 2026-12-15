@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ruang Latihan — Persiapan UAS Sains dan Analisis Data</title>
+<title>Ruang Latihan — Sains dan Analisis Data</title>
 <link rel="stylesheet" href="assets/sd.css">
 </head>
 <body data-page="m6">
 
 <header class="topbar">
   <div class="inner">
-    <a class="home" href="index.html">Sains dan Analisis Data <span>· UAS</span></a>
+    <a class="home" href="index.html">Sains dan Analisis Data</a>
     <nav>
       <a href="01-taksonomi.html" data-for="m1">1 · Taksonomi</a>
       <a href="02-validasi-kebocoran.html" data-for="m2">2 · Validasi</a>
@@ -18,6 +18,7 @@
       <a href="04-visualisasi-storytelling.html" data-for="m4">4 · Visualisasi</a>
       <a href="05-deployment-mlops.html" data-for="m5">5 · Deployment</a>
       <a href="06-latihan.html" data-for="m6">Latihan</a>
+      <a href="cheatsheet.html" data-for="cs">Cheatsheet</a>
     </nav>
   </div>
 </header>
@@ -25,7 +26,7 @@
 <main>
 
 <section class="wrap hero">
-  <span class="badge">Latihan · semua CPMK</span>
+  <span class="badge">Latihan · semua modul</span>
   <h1>Ruang latihan</h1>
   <p class="lede">Kerjakan setelah kelima modul dibaca, dan sebaiknya <strong>tanpa membuka modul</strong>.
   Yang salah bukan masalah — catat nomornya, baca ulang bagian itu saja, lalu ulangi kuisnya.</p>
@@ -194,9 +195,9 @@
 <section class="block">
   <div class="wrap">
     <p class="eyebrow">Bagian 3</p>
-    <h2>Delapan soal esai beserta kerangka jawabannya</h2>
+    <h2>Delapan soal uraian beserta kerangka jawabannya</h2>
     <p class="muted narrow">Coba tulis jawaban Anda dulu di kertas, baru buka kerangkanya.
-    Kerangka ini bukan jawaban resmi — ini pola penalaran yang diharapkan dari materi kuliah.</p>
+    Kerangka ini bukan satu-satunya jawaban — ini pola penalaran yang diharapkan dari materi.</p>
 
     <div style="margin-top:22px">
       <details class="acc">
@@ -272,7 +273,7 @@
         <div class="body">
           <p style="font-size:.95rem"><strong>Mekanisme:</strong> SMOTE membangkitkan sampel sintetis dengan menginterpolasi antar tetangga terdekat kelas minoritas. Bila dijalankan sebelum split, sampel sintetis yang dibentuk dari baris yang kemudian masuk data validasi juga ikut berada di data latih. Model lalu dinilai pada baris yang “hampir identik” dengan yang sudah dilihatnya, sehingga skor terlalu optimistis dan tidak bisa direproduksi pada data baru.</p>
           <p style="font-size:.95rem"><strong>Cara yang benar:</strong> split dan kunci test set lebih dulu, lalu bungkus SMOTE bersama model di dalam <code>ImbPipeline</code>, sehingga resampling hanya berjalan pada fold latih di setiap putaran CV.</p>
-          <p style="font-size:.95rem"><strong>Tambahan yang dihargai:</strong> SMOTE tidak menciptakan informasi baru. Pada kelas minoritas yang sangat kecil, langkah pertama yang lebih tepat adalah menambah data, memakai <code>class_weight</code>, menyetel ambang keputusan, dan mengevaluasi dengan PR-AUC.</p>
+          <p style="font-size:.95rem"><strong>Tambahan yang berguna:</strong> SMOTE tidak menciptakan informasi baru. Pada kelas minoritas yang sangat kecil, langkah pertama yang lebih tepat adalah menambah data, memakai <code>class_weight</code>, menyetel ambang keputusan, dan mengevaluasi dengan PR-AUC.</p>
         </div>
       </details>
 
@@ -369,13 +370,13 @@
 <div class="wrap">
   <nav class="pagenav">
     <a href="05-deployment-mlops.html"><span class="dir">Sebelumnya</span><div class="t">5 · Deployment &amp; monitoring</div></a>
-    <a class="next" href="index.html"><span class="dir">Kembali</span><div class="t">Peta UAS</div></a>
+    <a class="next" href="index.html"><span class="dir">Kembali</span><div class="t">Beranda</div></a>
   </nav>
 </div>
 
 </main>
 
-<footer class="ft"><div class="wrap"><p>Ruang latihan — Sains dan Analisis Data (MIK226405), Magister Kecerdasan Artifisial UGM.</p></div></footer>
+<footer class="ft"><div class="wrap"><p>Ruang latihan — Sains dan Analisis Data · materi belajar terbuka untuk umum.</p></div></footer>
 
 <script src="assets/sd.js"></script>
 <script>
