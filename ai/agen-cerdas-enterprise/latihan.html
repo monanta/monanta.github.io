@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arena Latihan · Agen Cerdas Enterprise</title>
-<meta name="description" content="Boss battle soal campuran, flashcard, soal uraian, dan simulasi ujian uraian bergaya kasus dengan kerangka jawaban untuk seluruh misi Agen Cerdas Enterprise.">
+<meta name="description" content="Boss battle soal campuran, flashcard, soal uraian, kisi-kisi ujian akhir (diagram arsitektur, Random Forest, skenario multi-perusahaan, menanggapi tim lain), dan simulasi ujian uraian bergaya kasus dengan kerangka jawaban untuk seluruh misi Agen Cerdas Enterprise.">
 <link rel="stylesheet" href="assets/ace.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
 <style>
@@ -39,6 +39,9 @@
   .flow { font: .82rem/1.6 var(--mono); background: #0f1726; color: #cfe0ff; border-radius: var(--r-sm); padding: 12px 14px; white-space: pre-wrap; word-break: break-word; margin: 8px 0; }
   .kj h4 { margin: 14px 0 4px; font-size: .9rem; }
   .kj p, .kj li { font-size: .9rem; }
+  svg .w { fill: #fff; }
+  .mdl .formula { font-size: .8rem; white-space: normal; }
+  .mdl .flow { font-size: .76rem; }
 </style>
 </head>
 <body data-mod="boss">
@@ -49,6 +52,7 @@
   <span class="mission-tag">Arena · semua misi</span>
   <h1>Lawan Boss: Si Kacau Ekosistem</h1>
   <p class="lede">Dua puluh empat soal acak dari ketujuh misi. Setiap jawaban benar menghantam boss; setiap jawaban salah mengurangi nyawamu. Kalah pun tidak apa-apa: XP soal yang benar tetap tersimpan, dan kamu bisa menantang lagi.</p>
+  <div class="btnrow" style="margin-top:14px"><a class="btn" href="#kisi" style="text-decoration:none">🎯 Langsung ke kisi-kisi ujian akhir</a><a class="btn ghost" href="#exam" style="text-decoration:none">📝 Simulasi ujian</a></div>
 </section>
 
 <section class="blk" style="padding-top:10px">
@@ -94,11 +98,137 @@
   </div>
 </section>
 
+<section class="blk" id="kisi">
+  <div class="wrap">
+    <p class="eyebrow">Kisi-kisi ujian akhir</p>
+    <h2>Semua soal berangkat dari proyek tim</h2>
+    <p class="muted narrow">Bocoran pola ujian akhir: tiga soal, masing-masing dua opsi. Yang diminta berputar di empat hal: <b>diagram arsitektur</b>, <b>model AI yang dipakai</b> (gambar, alasan, rumus, misalnya Random Forest), <b>skenario mengapa melibatkan beberapa perusahaan</b>, dan <b>sikap setuju atau tidak setuju terhadap rancangan tim lain</b>. Semuanya disertai rumus matematika. Tiga bagian di bawah melatih keempatnya, lalu simulasi ujian di bagian akhir menggabungkannya.</p>
+    <div class="pola">
+      <div><b>🗺️</b>Diagram arsitektur sistem</div>
+      <div><b>🌲</b>Model AI: gambar, alasan, rumus</div>
+      <div><b>🏢</b>Kenapa beberapa perusahaan</div>
+      <div><b>⚖️</b>Setuju atau tidak dengan tim lain</div>
+      <div><b>∑</b>Rumus matematika di setiap jawaban</div>
+    </div>
+
+    <h3 style="margin-top:28px">Template diagram arsitektur</h3>
+    <p class="muted narrow">Diagram yang lengkap menunjukkan enam lapisan: manusia yang menyetujui, orkestrator dan kebijakan, jalur komunikasi antar-agen, kolom tiap perusahaan (agen, model AI, sistemnya), lapisan pengetahuan, dan observability. Tulis nama model AI langsung di kotak agennya.</p>
+    <figure class="fig"><div class="sc"><svg class="wide" viewBox="0 0 760 452" role="img" aria-label="Template arsitektur sistem agentic multi-perusahaan">
+      <g font-family="Inter,system-ui,sans-serif" font-size="12.5" text-anchor="middle">
+        <rect x="10" y="8" width="740" height="40" rx="10" fill="#b7791f"/><text class="w" x="380" y="33" font-weight="700">Manusia: ketua koperasi · manajer pabrik · manajer toko → persetujuan, veto, eskalasi</text>
+        <rect x="10" y="66" width="740" height="44" rx="10" fill="#7048c8"/><text class="w" x="380" y="86" font-weight="700">Orkestrator ekosistem + policy engine</text><text class="w" x="380" y="102" font-size="11">tujuan bersama · aturan wewenang · alokasi (optimasi LP) · audit</text>
+        <rect x="10" y="128" width="740" height="30" rx="8" fill="#0c8a7d"/><text class="w" x="380" y="148" font-weight="700">Jalur antar-agen (A2A): pesan terstruktur · identitas agen · enkripsi</text>
+        <g id="cols"></g>
+        <rect x="10" y="362" width="740" height="34" rx="8" fill="#3b5bdb"/><text class="w" x="380" y="384" font-weight="700">Lapisan pengetahuan: RAG dokumen kontrak + knowledge graph relasi produk–mitra</text>
+        <rect x="10" y="410" width="740" height="34" rx="8" fill="#5c6b84"/><text class="w" x="380" y="432" font-weight="700">Observability: trace · metrik · log · biaya</text>
+      </g></svg></div>
+      <figcaption>Contoh untuk Ekosistem Tomat Nusantara. Saat ujian, ganti kolom perusahaan dengan proyek timmu. Panah antar-lapisan boleh disederhanakan, tetapi nama model AI dan titik persetujuan manusia jangan sampai hilang.</figcaption></figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kisi-kisi 1 · Model AI</p>
+    <h2>Random Forest: gambar, alasan, rumus</h2>
+    <p class="muted narrow">Random Forest adalah kumpulan banyak pohon keputusan. Setiap pohon dilatih dengan sampel data acak (bootstrap) dan hanya melihat sebagian fitur di setiap percabangan. Untuk data baru, setiap pohon memberi suara, lalu suara terbanyak menjadi jawaban (klasifikasi) atau rata-ratanya menjadi jawaban (regresi).</p>
+    <figure class="fig"><div class="sc"><svg class="wide" viewBox="0 0 760 250" role="img" aria-label="Cara kerja Random Forest">
+      <g font-family="Inter,system-ui,sans-serif" font-size="12.5" text-anchor="middle" id="rfFig"></g></svg></div>
+      <figcaption>Cara menggambarnya di kertas: kotak data → beberapa sampel bootstrap → satu pohon per sampel → setiap pohon memilih → kotak voting. Tulis rumus voting di bawahnya.</figcaption></figure>
+    <div class="grid g2">
+      <div class="card"><h4>Rumus</h4>
+        <div class="formula">ŷ = mode{ h₁(x), h₂(x), …, h<sub>B</sub>(x) }</div>
+        <div class="formula">p̂(kelas) = (1/B) · Σ<sub>b</sub> 1[ h<sub>b</sub>(x) = kelas ]</div>
+        <div class="formula">regresi: ŷ = (1/B) · Σ<sub>b</sub> h<sub>b</sub>(x)</div>
+        <div class="formula">Gini(t) = 1 − Σ<sub>k</sub> p<sub>k</sub>²</div>
+        <p class="small muted">B jumlah pohon, h<sub>b</sub>(x) prediksi pohon ke-b, p<sub>k</sub> proporsi kelas k di simpul t. Pohon memilih percabangan yang paling menurunkan Gini.</p></div>
+      <div class="card"><h4>Alasan memilih Random Forest</h4><ul class="small">
+        <li>Cocok untuk <b>data tabular</b> perusahaan (lead time, harga, kualitas, cuaca) yang campuran angka dan kategori.</li>
+        <li><b>Tahan overfitting</b>: banyak pohon yang berbeda saling meratakan kesalahan.</li>
+        <li>Memberi <b>feature importance</b>, jadi keputusan agen bisa dijelaskan ke manajer.</li>
+        <li>Tidak butuh data sebesar deep learning dan cepat dilatih.</li>
+        <li>Kelemahan yang perlu disebut: kurang baik untuk ekstrapolasi tren dan pola waktu tanpa fitur lag.</li></ul>
+        <h4>Contoh hitung Gini</h4><p class="small">Simpul: 6 telat, 4 tepat waktu → Gini = 1 − (0,6² + 0,4²) = <b>0,48</b>. Dipecah dengan "curah hujan &gt; 200 mm": kiri (5 telat, 1 tepat) Gini 0,278; kanan (1, 3) Gini 0,375. Tertimbang 0,6·0,278 + 0,4·0,375 = <b>0,317</b>. Penurunan 0,163, jadi percabangan ini dipakai.</p></div>
+    </div>
+    <div class="lab" data-id="boss-rf" data-xp="40">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Hutan mini menilai risiko pemasok</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small">Agen pengadaan memakai 5 pohon. Geser data pemasok dan lihat jalur setiap pohon serta hasil votingnya. Tantangan: buat hutan berubah dari <b>Aman</b> menjadi <b>Berisiko</b>, lalu cari kondisi dengan suara tipis 3 lawan 2.</p>
+        <div class="grid g2 ctrl">
+          <div><label for="fTel">Rata-rata telat (hari) <output for="fTel"></output></label><input type="range" id="fTel" min="0" max="10" value="3"></div>
+          <div><label for="fKua">Skor kualitas <output for="fKua"></output></label><input type="range" id="fKua" min="50" max="100" value="80"></div>
+          <div><label for="fJar">Jarak (km) <output for="fJar"></output></label><input type="range" id="fJar" min="10" max="500" step="10" value="200"></div>
+          <div><label for="fGag">Pesanan gagal (%) <output for="fGag"></output></label><input type="range" id="fGag" min="0" max="20" value="5"></div>
+        </div>
+        <div class="log" id="rfLog"></div>
+        <div class="out" id="rfOut" style="margin-top:10px"></div>
+        <div class="verdict" id="rfV"></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Model lain yang sering dipakai agen</h3>
+    <p class="muted narrow">Satu agen satu tugas, dan satu tugas punya model yang cocok. Prinsip yang aman disebut saat ujian: <b>model ML memprediksi, optimasi memutuskan, LLM berkomunikasi dan merencanakan</b>.</p>
+    <div class="grid g3" id="models" style="margin-top:12px"></div>
+    <div class="lab" data-id="boss-model" data-xp="40">
+      <div class="lab-h"><span class="kind">Game</span><h3>Model mana untuk tugas agen ini?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="modelGame"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kisi-kisi 2 · Skenario</p>
+    <h2>Kenapa sistemnya melibatkan beberapa perusahaan?</h2>
+    <p class="muted narrow">Pertanyaan ini menguji apakah "multi-enterprise" di proyekmu memang perlu, atau hanya tempelan. Jawaban yang kuat menyebut alasan, peran tiap perusahaan, dan rumus yang menunjukkan kolaborasi menguntungkan semua pihak.</p>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card"><div class="ico t-pri">🗄️</div><h4>Data dan aset tersebar</h4><p class="small muted">Panen di koperasi, kapasitas di gudang, penjualan di supermarket. Tidak ada satu pihak yang melihat seluruh rantai.</p></div>
+      <div class="card"><div class="ico t-violet">🔐</div><h4>Kedaulatan data</h4><p class="small muted">Perusahaan tidak mau menyatukan datanya ke satu database. Agen di tiap perusahaan hanya berbagi yang perlu.</p></div>
+      <div class="card"><div class="ico t-amber">🎯</div><h4>Kepentingan berbeda</h4><p class="small muted">Tiap perusahaan mengejar untungnya sendiri, jadi perlu agen yang mewakili masing-masing, negosiasi, dan kontrak.</p></div>
+      <div class="card"><div class="ico t-red">📉</div><h4>Optimum lokal ≠ optimum ekosistem</h4><p class="small muted">Keputusan terpisah memicu efek bullwhip, stok menumpuk, dan susut. Koordinasi menaikkan nilai total.</p></div>
+      <div class="card"><div class="ico t-teal">🧩</div><h4>Kemampuan saling melengkapi</h4><p class="small muted">Petani menanam, pabrik mengolah, ritel menjual. Tidak ada yang bisa mengerjakan semuanya sendiri.</p></div>
+      <div class="card"><div class="ico t-green">🛡️</div><h4>Ketahanan</h4><p class="small muted">Bila satu mitra gagal, agen mencari mitra pengganti di dalam ekosistem.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4>Rumus: kapan kolaborasi layak</h4>
+        <div class="formula">Σ<sub>i</sub> U<sub>i</sub>(a*) &gt; Σ<sub>i</sub> U<sub>i</sub>(a<sub>i</sub><sup>solo</sup>) &nbsp;dan&nbsp; U<sub>i</sub>(a*) + t<sub>i</sub> ≥ U<sub>i</sub>(a<sub>i</sub><sup>solo</sup>) ∀i, &nbsp;Σ t<sub>i</sub> = 0</div>
+        <p class="small muted">Nilai total ekosistem harus naik, dan setiap perusahaan tidak boleh lebih rugi daripada jalan sendiri. Bila ada yang rugi, surplus dibagi lewat transfer t<sub>i</sub> (bagi hasil).</p>
+        <div class="tw"><table><tr><th>Untung (Rp juta)</th><th class="num">Sendiri</th><th class="num">Ekosistem</th><th class="num">Setelah bagi hasil</th></tr>
+          <tr><td>Petani/koperasi</td><td class="num">10</td><td class="num">14</td><td class="num">12</td></tr>
+          <tr><td>Pabrik</td><td class="num">8</td><td class="num">10</td><td class="num">10</td></tr>
+          <tr><td>Supermarket</td><td class="num">12</td><td class="num">11</td><td class="num">13</td></tr>
+          <tr><td><b>Total</b></td><td class="num"><b>30</b></td><td class="num"><b>35</b></td><td class="num"><b>35</b></td></tr></table></div>
+        <p class="small">Surplus Rp5 juta. Supermarket rugi Rp1 juta bila ikut, jadi ia tidak akan mau. Dengan transfer Rp2 juta dari koperasi, semua pihak untung dan kolaborasi stabil.</p></div>
+      <div class="card"><h4>Rumus: efek bullwhip</h4>
+        <div class="formula">BW<sub>k</sub> = Var(pesanan<sub>k</sub>) / Var(permintaan konsumen)</div>
+        <p class="small">Var permintaan 100. Tanpa berbagi data, pesanan ke pabrik Var 600, jadi BW = <b>6</b>. Setelah agen supermarket membagikan data penjualan harian agregat ke agen pabrik, Var turun ke 150 dan BW = <b>1,5</b>. Safety stock ikut turun karena SS = z·σ: dari 1,65·√600 ≈ 40 menjadi 1,65·√150 ≈ 20 unit.</p>
+        <div class="note" style="margin:10px 0 0"><span class="lbl">Kapan tidak perlu</span>Bila semua data dan keputusan ada di satu organisasi, cukup sistem multi-agen internal. Menyebutnya "multi-enterprise" justru menjadi celah kritik dari tim lain.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kisi-kisi 3 · Menanggapi tim lain</p>
+    <h2>Setuju atau tidak setuju dengan rancangan tim lain?</h2>
+    <p class="muted narrow">Tidak ada jawaban "setuju" atau "tidak setuju" yang otomatis benar. Yang dinilai adalah alasannya. Pakai pola lima langkah ini supaya jawabanmu terstruktur dan tidak sekadar opini.</p>
+    <div class="flow">1. Ringkas proyek tim lain dalam 1–2 kalimat
+2. "Saya setuju dengan … karena …"          → sebut konsep atau rumus
+3. "Saya kurang setuju dengan … karena …"   → tunjukkan risikonya
+4. "Sebaiknya …"                           → usulan perbaikan + rumus/angka
+5. Sikap akhir: setuju, setuju dengan catatan, atau tidak setuju</div>
+    <p class="small muted" style="margin-top:12px"><b>Enam titik periksa:</b> (1) alasan melibatkan beberapa perusahaan kuat? (2) model AI cocok dengan data dan tugasnya? (3) rumus benar dan variabelnya jelas? (4) ada titik persetujuan manusia untuk keputusan berdampak besar? (5) data antar-perusahaan aman dan minimum? (6) ada metrik evaluasi?</p>
+    <div class="lab" data-id="boss-critic" data-xp="45">
+      <div class="lab-h"><span class="kind">Game</span><h3>Jadi penguji: apa kelemahan utama rancangan ini?</h3><span class="rew"></span></div>
+      <div class="lab-b"><p class="small muted">Delapan rancangan tim fiktif. Pilih kelemahan utamanya, atau "sudah tepat" bila kamu setuju. Penjelasan setelah menjawab bisa kamu pakai sebagai contoh kalimat tanggapan.</p><div id="criticGame"></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="blk">
   <div class="wrap narrow">
     <p class="eyebrow">Simulasi ujian</p>
-    <h2>Uraian gaya ujian: kasus, lalu lima tuntutan</h2>
-    <p class="muted">Soal ujian uraian mata kuliah seperti ini biasanya berpola sama: satu kasus perusahaan, lalu pertanyaan yang meminta beberapa hal sekaligus. Ada tiga opsi per topik dan kamu cukup memilih satu. Nilai hilang bukan karena salah konsep, tetapi karena ada tuntutan yang lupa dijawab.</p>
+    <h2>Uraian gaya ujian: kasus, lalu beberapa tuntutan</h2>
+    <p class="muted">Soal ujian uraian mata kuliah seperti ini biasanya berpola sama: satu kasus perusahaan, lalu pertanyaan yang meminta beberapa hal sekaligus. Ada dua paket: <b>paket kisi-kisi</b> (tiga soal, masing-masing dua opsi, sesuai pola ujian akhir) dan <b>paket per topik CO</b> (tiga topik, masing-masing tiga opsi). Pilih satu opsi per soal. Nilai biasanya hilang bukan karena salah konsep, tetapi karena ada tuntutan yang lupa dijawab.</p>
     <div class="pola">
       <div><b>📖</b>Jelaskan dan bandingkan konsepnya</div>
       <div><b>∑</b>Tuliskan notasi matematis dan arti variabelnya</div>
@@ -108,8 +238,9 @@
     </div>
     <div class="note"><span class="lbl">Siapkan satu kasus andalan</span>Soal sering meminta contoh dari proyek, skripsi, atau pekerjaanmu sendiri. Siapkan satu kasus yang kamu kuasai (misalnya sistem stok, layanan pelanggan, atau penyaluran bantuan), lalu latih memakainya untuk semua soal di bawah. Urutan jawaban yang aman: definisi → perbandingan → notasi → diagram → contoh → hitungan.</div>
     <div class="lab" data-id="boss-exam" data-xp="60">
-      <div class="lab-h"><span class="kind">Ujian</span><h3>Kerjakan satu opsi dari tiap topik</h3><span class="rew"></span></div>
+      <div class="lab-h"><span class="kind">Ujian</span><h3>Kerjakan satu opsi dari tiap soal</h3><span class="rew"></span></div>
       <div class="lab-b">
+        <div class="choice" id="exPkg" style="margin-bottom:4px"></div>
         <div class="exbar"><button class="btn" id="exShuffle">🎲 Kocok paket soal</button><button class="btn ghost" id="exTimer">⏱ Mulai 120 menit</button><span class="clock" id="exClock">120:00</span></div>
         <p class="small muted">Tulis jawabanmu di kotak (tersimpan di peramban ini), centang tuntutan yang sudah kamu penuhi, lalu bandingkan dengan kerangka jawaban. Satu soal tuntas = semua tuntutan tercentang.</p>
         <div id="exam"></div>
@@ -283,30 +414,209 @@
     ]}
   ];
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  var pick = [0, 0, 0], doneQ = {};
+  /* ===== Template arsitektur: kolom perusahaan ===== */
+  (function () {
+    var C = [
+      { t: 'Koperasi Tani', a: 'Agen Panen', m: 'Random Forest', d: 'risiko panen & telat kirim', s: 'ERP koperasi · sensor kebun', c: '#2f8a3e' },
+      { t: 'Pabrik Saus + Gudang Dingin', a: 'Agen Produksi & Gudang', m: 'Optimasi LP', d: 'jadwal produksi & kapasitas', s: 'ERP pabrik · WMS gudang', c: '#c2413a' },
+      { t: 'Supermarket', a: 'Agen Permintaan', m: 'Time series / RF regresi', d: 'forecast penjualan harian', s: 'POS · database penjualan', c: '#1c7ed6' }
+    ], g = '';
+    C.forEach(function (k, i) {
+      var x = 10 + i * 250, w = 240, cx = x + w / 2;
+      g += '<line x1="' + cx + '" y1="158" x2="' + cx + '" y2="176" stroke="#7d889c" stroke-width="2"/>';
+      g += '<rect x="' + x + '" y="176" width="' + w + '' + '" height="170" rx="12" fill="' + k.c + '"/>';
+      g += '<text class="w" x="' + cx + '" y="198" font-weight="800">' + k.t + '</text>';
+      g += '<rect x="' + (x + 12) + '" y="210" width="' + (w - 24) + '" height="34" rx="8" fill="rgba(255,255,255,.18)"/><text class="w" x="' + cx + '" y="232" font-weight="700">🤖 ' + k.a + '</text>';
+      g += '<rect x="' + (x + 12) + '" y="252" width="' + (w - 24) + '" height="44" rx="8" fill="rgba(255,255,255,.18)"/><text class="w" x="' + cx + '" y="270" font-weight="700">Model: ' + k.m + '</text><text class="w" x="' + cx + '" y="287" font-size="11">' + k.d + '</text>';
+      g += '<rect x="' + (x + 12) + '" y="304" width="' + (w - 24) + '" height="30" rx="8" fill="rgba(0,0,0,.18)"/><text class="w" x="' + cx + '" y="323" font-size="11.5">MCP/API → ' + k.s + '</text>';
+      g += '<line x1="' + cx + '" y1="346" x2="' + cx + '" y2="362" stroke="#7d889c" stroke-width="2"/>';
+    });
+    $('cols').innerHTML = g;
+  })();
+
+  /* ===== Gambar Random Forest ===== */
+  (function () {
+    var g = '';
+    function box(x, y, w, h, fill, t1, t2) { g += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '"/><text class="w" x="' + (x + w / 2) + '" y="' + (y + (t2 ? h / 2 - 2 : h / 2 + 5)) + '" font-weight="700">' + t1 + '</text>' + (t2 ? '<text class="w" x="' + (x + w / 2) + '" y="' + (y + h / 2 + 14) + '" font-size="11">' + t2 + '</text>' : ''); }
+    function arr(x1, y1, x2, y2) { g += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#7d889c" stroke-width="1.6" marker-end="url(#rfA)"/>'; }
+    g += '<defs><marker id="rfA" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9z" fill="#7d889c"/></marker></defs>';
+    box(10, 95, 110, 56, '#5c6b84', 'Data pemasok', 'x = (telat, kualitas, …)');
+    var vote = ['Berisiko', 'Aman', 'Berisiko'], col = ['#c2413a', '#2f8a3e', '#c2413a'];
+    [40, 120, 200].forEach(function (y, i) {
+      arr(120, 123, 160, y + 4);
+      box(162, y - 18, 96, 40, '#7048c8', 'Sampel ' + (i + 1), 'bootstrap');
+      arr(258, y + 2, 290, y + 2);
+      var cx = 340, cy = y - 22;
+      [[cx, cy, cx - 26, cy + 22], [cx, cy, cx + 26, cy + 22], [cx - 26, cy + 22, cx - 40, cy + 44], [cx - 26, cy + 22, cx - 12, cy + 44], [cx + 26, cy + 22, cx + 12, cy + 44], [cx + 26, cy + 22, cx + 40, cy + 44]].forEach(function (l) { g += '<line x1="' + l[0] + '" y1="' + l[1] + '" x2="' + l[2] + '" y2="' + l[3] + '" stroke="#0c8a7d" stroke-width="2"/>'; });
+      [[cx, cy], [cx - 26, cy + 22], [cx + 26, cy + 22], [cx - 40, cy + 44], [cx - 12, cy + 44], [cx + 12, cy + 44], [cx + 40, cy + 44]].forEach(function (p) { g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#0c8a7d"/>'; });
+      g += '<text x="' + cx + '" y="' + (cy + 62) + '" font-size="11" class="mt">Pohon ' + (i + 1) + ' (fitur acak)</text>';
+      arr(392, y + 2, 440, y + 2);
+      box(442, y - 16, 112, 36, col[i], 'h' + (i + 1) + '(x) = ' + vote[i]);
+    });
+    [40, 120, 200].forEach(function (y) { arr(554, y + 2, 598, 123); });
+    box(600, 88, 150, 70, '#b7791f', 'Voting mayoritas', 'Berisiko (2 dari 3)');
+    $('rfFig').innerHTML = g;
+  })();
+
+  /* ===== Simulator Random Forest ===== */
+  var TREES = [
+    { n: 'Pohon 1', f: function (x) { return x.tel > 4 ? (x.gag > 8 ? ['telat ' + x.tel + ' > 4', 'gagal ' + x.gag + '% > 8', 1] : ['telat ' + x.tel + ' > 4', 'gagal ' + x.gag + '% ≤ 8', 0]) : (x.kua < 70 ? ['telat ' + x.tel + ' ≤ 4', 'kualitas ' + x.kua + ' < 70', 1] : ['telat ' + x.tel + ' ≤ 4', 'kualitas ' + x.kua + ' ≥ 70', 0]); } },
+    { n: 'Pohon 2', f: function (x) { return x.kua < 75 ? ['kualitas ' + x.kua + ' < 75', '', 1] : (x.jar > 300 ? ['kualitas ' + x.kua + ' ≥ 75', 'jarak ' + x.jar + ' > 300', 1] : ['kualitas ' + x.kua + ' ≥ 75', 'jarak ' + x.jar + ' ≤ 300', 0]); } },
+    { n: 'Pohon 3', f: function (x) { return x.gag > 10 ? ['gagal ' + x.gag + '% > 10', '', 1] : (x.tel > 6 ? ['gagal ' + x.gag + '% ≤ 10', 'telat ' + x.tel + ' > 6', 1] : ['gagal ' + x.gag + '% ≤ 10', 'telat ' + x.tel + ' ≤ 6', 0]); } },
+    { n: 'Pohon 4', f: function (x) { return x.jar > 250 ? (x.tel > 3 ? ['jarak ' + x.jar + ' > 250', 'telat ' + x.tel + ' > 3', 1] : ['jarak ' + x.jar + ' > 250', 'telat ' + x.tel + ' ≤ 3', 0]) : (x.gag > 12 ? ['jarak ' + x.jar + ' ≤ 250', 'gagal ' + x.gag + '% > 12', 1] : ['jarak ' + x.jar + ' ≤ 250', 'gagal ' + x.gag + '% ≤ 12', 0]); } },
+    { n: 'Pohon 5', f: function (x) { return x.tel > 5 ? ['telat ' + x.tel + ' > 5', '', 1] : (x.kua < 65 ? ['telat ' + x.tel + ' ≤ 5', 'kualitas ' + x.kua + ' < 65', 1] : ['telat ' + x.tel + ' ≤ 5', 'kualitas ' + x.kua + ' ≥ 65', 0]); } }
+  ], rfSeen = {};
+  function rf() {
+    var x = { tel: +$('fTel').value, kua: +$('fKua').value, jar: +$('fJar').value, gag: +$('fGag').value }, v = 0, L = $('rfLog');
+    L.innerHTML = '';
+    TREES.forEach(function (t) {
+      var r = t.f(x); v += r[2];
+      var d = document.createElement('div'); d.className = r[2] ? 'r' : 'g';
+      d.textContent = t.n + ': ' + r[0] + (r[1] ? ' → ' + r[1] : '') + ' → ' + (r[2] ? 'BERISIKO' : 'AMAN'); L.appendChild(d);
+    });
+    var p = v / 5, risk = v >= 3;
+    $('rfOut').innerHTML = 'Suara: <b>' + v + ' Berisiko</b>, <b>' + (5 - v) + ' Aman</b>. p̂(berisiko) = ' + v + '/5 = <b>' + ACE.fmt(p, 1) + '</b> → keputusan hutan: <b style="color:' + (risk ? 'var(--red)' : 'var(--green)') + '">' + (risk ? 'BERISIKO' : 'AMAN') + '</b>' + (risk ? '. Agen pengadaan menyiapkan pemasok cadangan dan memberi tahu manajer.' : '. Agen pengadaan melanjutkan pesanan seperti biasa.');
+    rfSeen[risk ? 'r' : 'a'] = 1; if (v === 3 || v === 2) rfSeen.tipis = 1;
+    if (rfSeen.r && rfSeen.a && rfSeen.tipis) {
+      $('rfV').className = 'verdict show ok';
+      $('rfV').innerHTML = 'Perhatikan: tidak ada satu pohon pun yang melihat keempat fitur, dan pohon-pohon bisa saling berbeda pendapat. Justru keragaman itu yang membuat hutan lebih stabil daripada satu pohon. Saat suara tipis (3 lawan 2), p̂ = 0,6 atau 0,4: di sinilah agen sebaiknya menurunkan keyakinan dan mempertimbangkan eskalasi ke manusia.';
+      ACE.done('boss-rf', 'Random Forest dipahami');
+    }
+  }
+  ACE.bindRange(['fTel', 'fKua', 'fJar', 'fGag'], rf);
+
+  /* ===== Kartu model AI ===== */
+  var MODELS = [
+    { n: 'Random Forest', i: '🌲', u: 'Agen risiko pemasok, prediksi telat kirim, skor kredit', w: 'Data tabular, tahan overfitting, ada feature importance', f: 'ŷ = mode{h<sub>b</sub>(x)} · Gini = 1 − Σp<sub>k</sub>²', g: 'data → bootstrap → B pohon → voting', x: 'Lemah untuk ekstrapolasi tren' },
+    { n: 'Gradient Boosting (XGBoost)', i: '🚀', u: 'Prediksi permintaan, churn, harga (tabular)', w: 'Biasanya paling akurat untuk tabular; pohon baru memperbaiki galat pohon lama', f: 'F<sub>m</sub>(x) = F<sub>m−1</sub>(x) + η·h<sub>m</sub>(x)', g: 'pohon 1 → residual → pohon 2 → … → jumlahkan', x: 'Sensitif hyperparameter, rawan overfit' },
+    { n: 'Time series (exponential smoothing, ARIMA)', i: '📈', u: 'Agen forecast penjualan harian atau mingguan', w: 'Memanfaatkan tren dan musiman, ringan, mudah dijelaskan', f: 'ŷ<sub>t+1</sub> = α·y<sub>t</sub> + (1 − α)·ŷ<sub>t</sub>', g: 'data historis → tren + musiman → ramalan', x: 'Sulit memasukkan banyak faktor eksternal' },
+    { n: 'LSTM (deep learning)', i: '🧠', u: 'Sensor IoT, pola waktu panjang dan kompleks', w: 'Mengingat ketergantungan jangka panjang', f: 'f<sub>t</sub> = σ(W<sub>f</sub>[h<sub>t−1</sub>, x<sub>t</sub>] + b<sub>f</sub>)', g: 'x₁ → sel → x₂ → sel → … → ŷ (memori c<sub>t</sub>)', x: 'Butuh data banyak, sulit dijelaskan' },
+    { n: 'K-Means', i: '🎯', u: 'Segmentasi pelanggan, pemasok, atau wilayah', w: 'Tanpa label; mengelompokkan yang mirip', f: 'min Σ<sub>k</sub> Σ<sub>x∈C<sub>k</sub></sub> ‖x − μ<sub>k</sub>‖²', g: 'pilih k pusat → tetapkan anggota → geser pusat → ulangi', x: 'Harus menentukan k; bukan untuk prediksi angka' },
+    { n: 'LLM (Transformer)', i: '💬', u: 'Agen percakapan, perencana tugas, pemanggil tool', w: 'Memahami bahasa alami dan instruksi, fleksibel', f: 'Attention = softmax(QKᵀ/√d<sub>k</sub>)·V', g: 'teks → token → lapisan attention → token berikutnya', x: 'Bisa berhalusinasi; hitungan serahkan ke tool' },
+    { n: 'RAG (embedding + retrieval)', i: '📚', u: 'Agen kebijakan, kontrak, layanan mitra', w: 'Jawaban berdasar dokumen perusahaan dan bisa disitasi', f: 'cos(q, d) = q·d / (‖q‖‖d‖)', g: 'pertanyaan → embedding → cari top-k → LLM + sitasi', x: 'Kualitas bergantung dokumen dan potongannya' },
+    { n: 'Q-learning (reinforcement learning)', i: '🎮', u: 'Harga dinamis, replenishment, rute, migrasi agen', w: 'Belajar keputusan berurutan dari reward jangka panjang', f: 'Q ← Q + α[r + γ·max Q(s′,a′) − Q]', g: 'state → aksi → reward → update Q → ulangi', x: 'Butuh simulator; eksplorasi di dunia nyata berisiko' },
+    { n: 'Optimasi LP/MILP', i: '⚙️', u: 'Agen alokasi, penjadwalan, orkestrator', w: 'Keputusan optimal dengan kendala eksplisit (kapasitas, anggaran)', f: 'min cᵀx s.t. Ax ≤ b, x ≥ 0', g: 'prediksi ML → parameter → solver → rencana', x: 'Bukan pembelajaran; butuh input dari model lain' }
+  ];
+  $('models').innerHTML = MODELS.map(function (m) {
+    return '<div class="card mdl"><h4>' + m.i + ' ' + m.n + '</h4><p class="small"><b>Dipakai:</b> ' + m.u + '</p><p class="small"><b>Alasan:</b> ' + m.w + '</p><div class="formula">' + m.f + '</div><div class="flow">' + m.g + '</div><p class="small muted"><b>Kelemahan:</b> ' + m.x + '</p></div>';
+  }).join('');
+  var MO = ['Random Forest', 'Time series', 'K-Means', 'LLM', 'RAG', 'Q-learning', 'Optimasi LP'];
+  ACE.classify($('modelGame'), {
+    id: 'boss-model', need: 6, options: MO,
+    items: [
+      { q: 'Memprediksi apakah pemasok akan telat dari data historis tabular (lead time, kualitas, jarak).', a: 0, why: 'Klasifikasi tabular: Random Forest.' },
+      { q: 'Meramal penjualan tomat harian minggu depan dari data dua tahun yang jelas musiman.', a: 1, why: 'Deret waktu dengan tren dan musiman.' },
+      { q: 'Mengelompokkan 5.000 pelanggan ke beberapa segmen tanpa label.', a: 2, why: 'Clustering tanpa label: K-Means.' },
+      { q: 'Menjawab pertanyaan mitra tentang pasal kontrak, lengkap dengan sitasi dokumennya.', a: 4, why: 'Pengetahuan dari dokumen: RAG.' },
+      { q: 'Memecah permintaan "siapkan laporan stok lalu kirim ke manajer" menjadi langkah dan memanggil tool.', a: 3, why: 'Perencanaan bahasa alami dan pemanggilan tool: LLM.' },
+      { q: 'Belajar menentukan diskon harian yang memaksimalkan untung jangka panjang lewat simulasi.', a: 5, why: 'Keputusan berurutan dengan reward: Q-learning.' },
+      { q: 'Membagi 1.200 unit pesanan ke tiga pemasok berkapasitas terbatas dengan biaya minimum.', a: 6, why: 'Keputusan dengan kendala: optimasi LP.' },
+      { q: 'Menilai risiko gagal bayar dari 20 fitur transaksi dan harus menunjukkan fitur yang paling berpengaruh.', a: 0, why: 'Tabular + feature importance: Random Forest.' }
+    ]
+  });
+
+  /* ===== Game penguji ===== */
+  var CO = ['Alasan multi-perusahaan lemah', 'Model AI tidak cocok', 'Tanpa persetujuan manusia', 'Data antar-perusahaan bermasalah', 'Tidak ada metrik evaluasi', 'Sudah tepat, setuju'];
+  ACE.classify($('criticGame'), {
+    id: 'boss-critic', need: 6, options: CO,
+    items: [
+      { q: 'Tim A: sistem rekomendasi menu untuk satu restoran dengan lima agen (menu, stok, kasir, dapur, promosi), disebut "ekosistem multi-enterprise".', a: 0, why: '"Saya kurang setuju dengan istilah multi-enterprise karena semua agen dan data milik satu organisasi. Sebaiknya libatkan pemasok bahan dan platform pesan-antar bila ingin disebut ekosistem."' },
+      { q: 'Tim B: agen prediksi permintaan beras memakai K-Means untuk meramal jumlah permintaan bulan depan.', a: 1, why: '"K-Means mengelompokkan data, bukan meramal angka. Sebaiknya pakai time series atau Random Forest regresi dengan fitur lag, dievaluasi dengan MAPE."' },
+      { q: 'Tim C: agen pembayaran otomatis mentransfer dana ke pemasok berapa pun nilainya begitu sensor gudang mencatat barang diterima.', a: 2, why: '"Saya setuju otomasi untuk nilai kecil, tetapi transfer besar harus human-in-the-loop: eskalasi bila nilai > W atau (1 − c)·E > R + eₕ·E."' },
+      { q: 'Tim D: agen rumah sakit mengirim seluruh rekam medis pasien ke agen asuransi agar klaim cepat diproses.', a: 3, why: '"Kurang setuju: melanggar prinsip data minimum. Cukup kirim kode tindakan dan biaya, dengan persetujuan pasien dan identitas yang disamarkan."' },
+      { q: 'Tim E: sistem multi-agen logistik empat perusahaan; mereka yakin lebih efisien karena memakai LLM terbaru.', a: 4, why: '"Klaim efisiensi perlu bukti: bandingkan dengan baseline memakai GCR, biaya per kiriman, dan waktu kirim pada skenario yang sama."' },
+      { q: 'Tim F: ekosistem paylater (marketplace, bank, kurir). Random Forest menilai risiko gagal bayar dari data transaksi, limit di atas Rp10 juta disetujui analis, akses API per mitra dengan token, diukur dengan rasio kredit macet dan waktu persetujuan.', a: 5, why: '"Saya setuju: alasan multi-perusahaan jelas, model cocok untuk tabular, ada HITL, data dibatasi, dan ada metrik. Catatan kecil: tambahkan uji keadilan model kredit."' },
+      { q: 'Tim G: Random Forest dipakai agen chatbot untuk memahami dan menjawab pertanyaan pelanggan dalam bahasa bebas.', a: 1, why: '"Random Forest butuh fitur tabular, bukan teks bebas. Sebaiknya LLM + RAG untuk menjawab; Random Forest bisa dipakai di belakang untuk skor prioritas tiket."' },
+      { q: 'Tim H: koperasi, pabrik, dan ritel menulis ke satu database pusat; atribut stok masing-masing dibaca apa adanya tanpa pemetaan.', a: 3, why: '"Kurang setuju: satuan dan arti stok berbeda (karton vs kg, stok bebas vs total). Perlu model data kanonik f<sub>i</sub>: D<sub>i</sub> → C dan validasi semantik."' }
+    ]
+  });
+
+  /* ===== Simulasi ujian: dua paket ===== */
+  var KISI = [
+    { t: 'Diagram arsitektur dan model AI', dem: ['Diagram arsitektur', 'Model AI tiap agen', 'Gambar cara kerja model', 'Alasan memilih model', 'Rumus + perhitungan'], qs: [
+      { id: 'k11', h: 'Arsitektur proyekmu dan model AI di dalamnya',
+        k: 'Timmu merancang sistem agentic untuk ekosistem bisnis yang melibatkan beberapa perusahaan. Bila belum punya proyek, pakai Ekosistem Tomat Nusantara: koperasi tani, pabrik saus, gudang dingin, dan supermarket.',
+        p: '<b>Gambarkan diagram arsitektur</b> sistem tersebut: perusahaan, agen, model AI, aplikasi, dan titik persetujuan manusia. Sebutkan <b>model AI yang dipakai setiap agen</b>. Pilih satu model, misalnya <b>Random Forest</b>, lalu <b>gambarkan cara kerjanya, jelaskan alasan memilihnya, dan tuliskan rumusnya</b> beserta ilustrasi perhitungan.',
+        a: '<h4>Diagram arsitektur</h4><div class="flow">[Manusia] ketua koperasi · manajer pabrik · manajer toko (persetujuan)\n[Orkestrator] tujuan bersama + policy engine + optimasi alokasi\n[A2A] pesan antar-agen dengan identitas\n[Koperasi]  Agen Panen       — Random Forest      — ERP koperasi, sensor\n[Pabrik]    Agen Produksi    — Optimasi LP        — ERP pabrik, WMS\n[Toko]      Agen Permintaan  — Time series / RF   — POS\n[Pengetahuan] RAG kontrak + knowledge graph\n[Observability] trace · metrik · log</div>' +
+          '<h4>Model tiap agen</h4><ul><li><b>Agen Panen:</b> Random Forest, memprediksi risiko gagal panen atau telat kirim dari data tabular (curah hujan, luas, umur tanam).</li><li><b>Agen Permintaan:</b> time series atau RF regresi untuk penjualan harian.</li><li><b>Orkestrator:</b> optimasi LP untuk membagi panen ke ritel, gudang, dan pabrik.</li><li><b>Agen Layanan Mitra:</b> LLM + RAG untuk menjawab soal kontrak dengan sitasi.</li></ul>' +
+          '<h4>Gambar Random Forest</h4><div class="flow">Data latih → sampel bootstrap 1..B → satu pohon per sampel (fitur acak di tiap cabang)\nData baru x → masuk ke semua pohon → tiap pohon memilih → voting mayoritas</div>' +
+          '<h4>Alasan</h4><p>Data koperasi berbentuk tabel campuran angka dan kategori, jumlahnya ratusan sampai ribuan baris (cukup untuk RF, kurang untuk deep learning). RF tahan overfitting, cepat, dan feature importance-nya bisa dijelaskan ke ketua koperasi ("curah hujan paling berpengaruh").</p>' +
+          '<h4>Rumus</h4><div class="formula">ŷ = mode{h<sub>b</sub>(x)} &nbsp; p̂ = (1/B)Σ<sub>b</sub> 1[h<sub>b</sub>(x) = risiko] &nbsp; Gini = 1 − Σ p<sub>k</sub>²</div>' +
+          '<h4>Perhitungan</h4><p>Lima pohon: 3 memilih "risiko", 2 "aman" → p̂ = 0,6 ≥ 0,5 → risiko. Agen Panen mengirim peringatan ke orkestrator, yang menyiapkan pasokan cadangan. Karena p̂ dekat ambang, keputusan membeli pasokan cadangan dieskalasikan ke ketua koperasi.</p><p>Gini simpul (6 telat, 4 tepat) = 0,48; setelah dipecah "hujan &gt; 200 mm" menjadi (5,1) dan (1,3): 0,6·0,278 + 0,4·0,375 = 0,317, turun 0,163.</p>' },
+      { id: 'k12', h: 'Memilih model untuk agen peramalan',
+        k: 'Supermarket dalam ekosistem ingin agen yang meramal penjualan harian 200 produk, agar agen pengadaan bisa memesan ke pemasok tepat waktu. Tersedia data penjualan dua tahun, harga, promo, hari libur, dan cuaca.',
+        p: '<b>Gambarkan diagram arsitektur</b> agen peramalan dan hubungannya dengan agen pengadaan dan agen pemasok. Bandingkan <b>Random Forest regresi</b> dengan model deret waktu, pilih salah satu dengan <b>alasannya</b>, <b>gambarkan cara kerjanya</b>, tuliskan <b>rumusnya</b>, dan berikan <b>ilustrasi perhitungan</b> sampai keputusan pesan.',
+        a: '<h4>Diagram arsitektur</h4><div class="flow">POS + kalender promo + cuaca\n  → Agen Peramalan (RF regresi) → ŷ per produk per hari\n  → Agen Pengadaan (ROP, anggaran) → draft PO\n  → (A2A) Agen Pemasok → ERP pemasok\n  → manajer toko menyetujui PO di atas batas</div>' +
+          '<h4>Perbandingan dan pilihan</h4><p><b>Deret waktu</b> (exponential smoothing, ARIMA): ringan dan bagus untuk tren dan musiman satu deret, tetapi sulit memasukkan promo, libur, dan cuaca. <b>RF regresi</b>: memakai banyak fitur sekaligus dan menangkap interaksi nonlinier (promo saat libur), tetapi perlu fitur lag untuk pola waktu dan tidak bisa mengekstrapolasi tren di luar data latih. Pilihan: <b>RF regresi</b> dengan fitur y<sub>t−1</sub>, y<sub>t−7</sub>, promo, libur, suhu, sementara deret waktu dipakai sebagai baseline pembanding.</p>' +
+          '<h4>Gambar</h4><div class="flow">x = (y_t−1, y_t−7, promo, libur, suhu)\n  → pohon 1: 120 · pohon 2: 130 · pohon 3: 110 · pohon 4: 125 · pohon 5: 115\n  → rata-rata = 120 unit</div>' +
+          '<h4>Rumus</h4><div class="formula">ŷ = (1/B)·Σ<sub>b</sub> h<sub>b</sub>(x) &nbsp; MAPE = (100%/n)·Σ|y − ŷ|/y &nbsp; ROP = ŷ·L + SS &nbsp; Q = target − stok</div>' +
+          '<h4>Perhitungan</h4><p>ŷ = (120 + 130 + 110 + 125 + 115)/5 = 120 unit/hari. Lead time 2 hari, SS 40 → ROP = 120·2 + 40 = 280. Stok 250 &lt; 280 → pesan. Target 500 → Q = 250 unit. Evaluasi: aktual 100 dan 120, prediksi 110 dan 114 → MAPE = (10% + 5%)/2 = 7,5%.</p>' }
+    ]},
+    { t: 'Skenario sistem multi-perusahaan', dem: ['Skenario sistem', 'Alasan beberapa perusahaan', 'Peran perusahaan dan agen', 'Rumus matematika', 'Ilustrasi perhitungan'], qs: [
+      { id: 'k21', h: 'Mengapa sistemmu melibatkan beberapa perusahaan',
+        k: 'Penguji bertanya: "Mengapa sistem kalian harus melibatkan beberapa perusahaan? Bukankah lebih sederhana bila satu perusahaan membangun semuanya sendiri?"',
+        p: 'Jelaskan <b>skenario sistem</b> proyekmu dari awal sampai akhir. Berikan <b>alasan mengapa melibatkan beberapa perusahaan</b>, <b>peran tiap perusahaan dan agennya</b>, tuliskan <b>rumus</b> yang menunjukkan kapan kolaborasi layak bagi semua pihak, dan <b>ilustrasi perhitungannya</b>.',
+        a: '<h4>Skenario</h4><div class="flow">1. Agen Panen koperasi (RF + sensor) memprediksi panen 10 ton minggu depan\n2. Agen Permintaan supermarket meramal kebutuhan 3 ton\n3. Agen Gudang melapor kapasitas 4 ton, Agen Pabrik siap 2 ton\n4. Orkestrator mengoptimasi alokasi (LP)\n5. Agen bernegosiasi harga lewat A2A\n6. Ketua koperasi dan manajer pabrik menyetujui\n7. Tiap agen menulis ke ERP perusahaannya\n8. Pemantauan; bila hujan deras, rencana diulang</div>' +
+          '<h4>Alasan beberapa perusahaan</h4><ul><li>Data dan aset dipegang pemilik berbeda: panen di koperasi, kapasitas di gudang, penjualan di supermarket.</li><li>Tidak ada satu perusahaan yang memiliki seluruh rantai nilai.</li><li>Kedaulatan data: tidak ada yang mau menyerahkan semua datanya ke satu database, jadi tiap perusahaan punya agen sendiri.</li><li>Optimum lokal ≠ optimum ekosistem: tanpa koordinasi, tomat busuk saat panen raya.</li><li>Ketahanan: bila satu mitra gagal, ada pengganti.</li></ul>' +
+          '<h4>Rumus</h4><div class="formula">Σ<sub>i</sub> U<sub>i</sub>(a*) &gt; Σ<sub>i</sub> U<sub>i</sub>(a<sub>i</sub><sup>solo</sup>), &nbsp; U<sub>i</sub>(a*) + t<sub>i</sub> ≥ U<sub>i</sub>(a<sub>i</sub><sup>solo</sup>) ∀i, &nbsp; Σ t<sub>i</sub> = 0</div>' +
+          '<h4>Perhitungan</h4><p>Untung sendiri-sendiri: koperasi 10, pabrik 8, supermarket 12 (total 30, Rp juta). Dalam ekosistem: 14, 10, 11 (total 35). Surplus 5, tetapi supermarket turun 1 sehingga tidak mau bergabung. Transfer 2 dari koperasi ke supermarket → 12, 10, 13: semua ≥ kondisi sendiri, total tetap 35. Susut panen juga turun dari 50% menjadi 10% (10 ton: ritel 3, gudang 4, pabrik 2, terbuang 1).</p>' },
+      { id: 'k22', h: 'Efek bullwhip dan berbagi data antar-perusahaan',
+        k: 'Pabrik, distributor, dan toko dalam satu rantai pasok masing-masing memesan hanya berdasarkan pesanan dari pihak di hilirnya. Permintaan konsumen sebenarnya stabil, tetapi pesanan ke pabrik naik-turun tajam sehingga pabrik sering kelebihan atau kekurangan stok.',
+        p: 'Jelaskan <b>skenario sistem agentic multi-perusahaan</b> yang mengatasi masalah ini, <b>mengapa harus melibatkan ketiga perusahaan</b> dan bukan hanya pabrik, <b>peran agen di tiap perusahaan</b>, <b>rumus</b> efek bullwhip, dan <b>ilustrasi perhitungan</b> sebelum dan sesudah.',
+        a: '<h4>Skenario dan peran</h4><div class="flow">Agen Toko: kirim penjualan harian agregat (bukan data pelanggan)\n  → A2A → Agen Distributor: gabungkan dengan stok gudangnya\n  → A2A → Agen Pabrik: forecast dari permintaan konsumen asli\n  → Orkestrator: rencana produksi + pengiriman bersama\n  → manajer tiap perusahaan menyetujui perubahan kontrak</div>' +
+          '<h4>Mengapa tiga perusahaan</h4><p>Masalahnya muncul karena informasi permintaan asli hanya ada di toko, sedangkan keputusan produksi ada di pabrik. Pabrik sendirian tidak bisa melihat permintaan konsumen, jadi solusi satu perusahaan tidak menyentuh akar masalah. Setiap perusahaan tetap memegang datanya dan hanya membagikan yang disepakati dalam kontrak.</p>' +
+          '<h4>Rumus</h4><div class="formula">BW<sub>k</sub> = Var(pesanan<sub>k</sub>) / Var(permintaan konsumen) &nbsp;&nbsp; SS = z·σ<sub>L</sub></div>' +
+          '<h4>Perhitungan</h4><p>Var permintaan = 100. Sebelum: toko 180 (BW 1,8), distributor 320 (3,2), pabrik 600 (<b>6</b>). Sesudah berbagi data: pesanan pabrik Var 150 (BW <b>1,5</b>). Safety stock pabrik dengan z = 1,65, L = 1: dari 1,65·√600 ≈ 40 menjadi 1,65·√150 ≈ 20 unit, hemat sekitar 50%.</p>' }
+    ]},
+    { t: 'Menanggapi rancangan tim lain', dem: ['Ringkasan proyek tim lain', 'Bagian yang disetujui + alasan', 'Bagian yang tidak disetujui + alasan', 'Usulan perbaikan', 'Rumus matematika'], qs: [
+      { id: 'k31', h: 'Menanggapi proyek penyaluran pupuk bersubsidi',
+        k: 'Tim lain mempresentasikan sistem penyaluran pupuk bersubsidi dengan agen dinas pertanian, agen distributor, agen kios, dan agen kelompok tani. Mereka memakai LLM untuk memprediksi kebutuhan pupuk per desa, penyaluran berjalan otomatis tanpa persetujuan petugas, dan data NIK petani dibagikan ke semua agen supaya verifikasi cepat.',
+        p: 'Ringkas rancangan tim tersebut, lalu nyatakan <b>bagian mana yang kamu setujui dan mana yang tidak</b>, masing-masing dengan alasan. Berikan <b>usulan perbaikan</b>, termasuk model AI yang lebih tepat, dan tuliskan <b>rumus matematika</b> pendukungnya.',
+        a: '<h4>Setuju</h4><p>Melibatkan banyak pihak itu tepat: kebutuhan ada di kelompok tani, stok di distributor dan kios, kuota di dinas. Tidak ada satu pihak yang memegang semuanya, jadi satu agen per pihak masuk akal.</p>' +
+          '<h4>Tidak setuju 1: LLM untuk prediksi angka</h4><p>LLM bukan model regresi; angkanya tidak presisi dan sulit diaudit. Usul: <b>Random Forest regresi</b> dengan fitur luas lahan, komoditas, musim tanam, dan realisasi tahun lalu, dievaluasi dengan MAPE. LLM cukup untuk antarmuka percakapan dengan petani.</p><div class="formula">ŷ = (1/B)·Σ<sub>b</sub> h<sub>b</sub>(x) &nbsp;&nbsp; MAPE = (100%/n)·Σ|y − ŷ|/y</div>' +
+          '<h4>Tidak setuju 2: tanpa persetujuan</h4><p>Pupuk bersubsidi menyangkut uang negara dan hak petani. Penetapan kuota harus human-in-the-loop; pengiriman rutin cukup human-on-the-loop.</p><div class="formula">eskalasi bila (1 − c)·E &gt; R + eₕ·E atau E &gt; W</div>' +
+          '<h4>Tidak setuju 3: NIK ke semua agen</h4><p>Melanggar prinsip data minimum. Usul: NIK disamarkan (hash), dan hanya agen kios yang bertanya ke API dinas "apakah petani ini berhak?" lalu menerima jawaban ya/tidak.</p>' +
+          '<h4>Usulan metrik dan perhitungan</h4><p>Ketepatan sasaran = tersalur tepat / total tersalur. Contoh: lima pohon memprediksi kebutuhan desa 12, 14, 13, 15, 11 ton → ŷ = 13 ton. Kuota 12 ton → kurang 1 ton → agen mengusulkan tambahan kuota ke petugas dinas, bukan menambah sendiri.</p><p><b>Sikap akhir:</b> setuju dengan arsitektur multi-pihaknya, tidak setuju pada pilihan model, otomasi penuh, dan cara berbagi data.</p>' },
+      { id: 'k32', h: 'Menanggapi proyek paylater e-commerce',
+        k: 'Tim lain merancang ekosistem paylater: agen marketplace, agen bank, agen kurir, dan agen penjual. Agen bank memakai Random Forest untuk menilai risiko gagal bayar pembeli dari riwayat transaksi. Agen kurir memakai Q-learning untuk memilih rute. Limit di atas Rp10 juta disetujui analis bank. Kinerja diukur dengan rasio kredit macet dan waktu kirim.',
+        p: 'Ringkas rancangan tim tersebut, lalu nyatakan <b>apakah kamu setuju atau tidak</b> dengan alasan per bagian. Berikan <b>usulan perbaikan</b> dan tuliskan <b>rumus matematika</b> yang mendukung argumenmu.',
+        a: '<h4>Setuju</h4><ul><li>Alasan multi-perusahaan kuat: riwayat transaksi di marketplace, dana di bank, pengiriman di kurir.</li><li>Random Forest cocok untuk data transaksi tabular dan feature importance-nya membantu menjelaskan penolakan kredit.</li><li>Ada human-in-the-loop untuk limit besar dan ada metrik.</li></ul>' +
+          '<h4>Catatan dan kurang setuju</h4><ul><li><b>Q-learning untuk rute langsung di jalan nyata berisiko:</b> eksplorasi menyebabkan paket telat. Latih dulu di simulator, atau pakai algoritma rute (A*, VRP) dan biarkan RL hanya menyetel parameternya.</li><li><b>Model kredit</b> perlu penjelasan per keputusan dan uji keadilan antar-kelompok.</li><li><b>Data pembeli ke bank</b> hanya fitur yang disetujui pembeli (consent).</li><li>Tambah metrik approval rate dan penolakan keliru (false rejection).</li></ul>' +
+          '<h4>Rumus dan perhitungan</h4><div class="formula">Q(s,a) ← Q(s,a) + α[r + γ·max<sub>a′</sub> Q(s′,a′) − Q(s,a)] &nbsp;&nbsp; p̂ = (1/B)·Σ 1[h<sub>b</sub>(x) = macet]</div><p>Q = 10, rute telat sehingga r = −3, γ = 0,9, max Q′ = 12, α = 0,1: Q ← 10 + 0,1(−3 + 10,8 − 10) = <b>9,78</b>. Nilai rute itu turun, tetapi butuh banyak percobaan (artinya banyak paket telat) sebelum stabil: alasan memakai simulator.</p><p>Random Forest 100 pohon, 18 memilih "macet" → p̂ = 0,18 &lt; ambang 0,2 → layak. Tetapi limit Rp12 juta &gt; Rp10 juta → tetap ke analis.</p><p><b>Sikap akhir:</b> setuju dengan catatan.</p>' }
+    ]}
+  ];
+  var PK = [{ n: 'Paket kisi-kisi · 3 soal × 2 opsi', top: KISI }, { n: 'Paket per topik CO · 9 soal', top: TOP, dem: DEM }], cur = 0;
+  var pick = [], doneQ = {};
+  function resetPick() { pick = PK[cur].top.map(function () { return 0; }); }
+  resetPick();
   try { doneQ = JSON.parse(ls('ace:exam') || '{}') || {}; } catch (e) { doneQ = {}; }
+  function renderPkg() {
+    $('exPkg').innerHTML = PK.map(function (p, k) { return '<button class="chip' + (k === cur ? ' on' : '') + '" data-p="' + k + '">' + p.n + '</button>'; }).join('');
+    $('exPkg').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { cur = +c.getAttribute('data-p'); resetPick(); renderPkg(); renderExam(); }; });
+  }
   function renderExam() {
-    $('exam').innerHTML = TOP.map(function (T, ti) {
-      var q = T.qs[pick[ti]];
-      return '<div class="exq" data-t="' + ti + '"><div class="co">Topik ' + (ti + 1) + ' · ' + T.t + '</div>' +
+    var TP = PK[cur].top;
+    $('exam').innerHTML = TP.map(function (T, ti) {
+      var q = T.qs[pick[ti]], dm = T.dem || PK[cur].dem;
+      return '<div class="exq" data-t="' + ti + '"><div class="co">Soal ' + (ti + 1) + ' · ' + T.t + '</div>' +
         '<div class="choice" style="margin:8px 0">' + T.qs.map(function (x, k) { return '<button class="chip' + (k === pick[ti] ? ' on' : '') + '" data-o="' + k + '">Opsi ' + (k + 1) + (doneQ[x.id] ? ' ✓' : '') + '</button>'; }).join('') + '</div>' +
         '<h3>' + q.h + '</h3><div class="kasus">' + q.k + '</div><p class="tanya"><b>Pertanyaan:</b> ' + q.p + '</p>' +
         '<textarea data-id="' + q.id + '" placeholder="Tulis jawabanmu di sini…"></textarea>' +
-        '<div class="cek">' + DEM.map(function (d, k) { return '<label><input type="checkbox" data-k="' + k + '"' + (doneQ[q.id] ? ' checked' : '') + '> ' + d + '</label>'; }).join('') + '</div>' +
+        '<div class="cek">' + dm.map(function (d, k) { return '<label><input type="checkbox" data-k="' + k + '"' + (doneQ[q.id] ? ' checked' : '') + '> ' + d + '</label>'; }).join('') + '</div>' +
         '<details class="ess"><summary>Buka kerangka jawaban</summary><div class="b kj">' + q.a + '</div></details></div>';
     }).join('');
     $('exam').querySelectorAll('.exq').forEach(function (box) {
-      var ti = +box.getAttribute('data-t'), q = TOP[ti].qs[pick[ti]], ta = box.querySelector('textarea');
+      var ti = +box.getAttribute('data-t'), q = TP[ti].qs[pick[ti]], ta = box.querySelector('textarea');
       ta.value = ls('ace:essay:' + q.id) || '';
       ta.oninput = function () { ls('ace:essay:' + q.id, ta.value); };
-      box.querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { pick[ti] = +c.getAttribute('data-o'); renderExam(); }; });
+      box.querySelectorAll('.choice .chip').forEach(function (c) { c.onclick = function () { pick[ti] = +c.getAttribute('data-o'); renderExam(); }; });
       box.querySelectorAll('.cek input').forEach(function (cb) {
         cb.onchange = function () {
           var all = [].every.call(box.querySelectorAll('.cek input'), function (x) { return x.checked; });
           if (all && !doneQ[q.id]) {
             doneQ[q.id] = 1; ls('ace:exam', JSON.stringify(doneQ));
             ACE.award('exam-' + q.id, 15, 'Soal uraian tuntas: ' + q.h);
-            checkExam(); renderExam();
+            renderExam();
           }
         };
       });
@@ -314,23 +624,25 @@
     checkExam();
   }
   function checkExam() {
-    var per = TOP.map(function (T) { return T.qs.filter(function (x) { return doneQ[x.id]; }).length; }), v = $('exV');
-    var n = per.reduce(function (a, b) { return a + b; }, 0);
+    var TP = PK[cur].top, per = TP.map(function (T) { return T.qs.filter(function (x) { return doneQ[x.id]; }).length; }), v = $('exV');
+    var n = per.reduce(function (a, b) { return a + b; }, 0), tot = TP.reduce(function (a, T) { return a + T.qs.length; }, 0);
     if (per.every(function (x) { return x > 0; })) {
       v.className = 'verdict show ok';
-      v.innerHTML = '<b>Satu paket ujian tuntas.</b> ' + n + ' dari 9 opsi sudah kamu kerjakan. Kocok lagi untuk mencoba opsi lain: soal sungguhan bisa memakai kasus yang berbeda, tetapi tuntutannya tetap sama.';
+      v.innerHTML = '<b>Satu paket ujian tuntas.</b> ' + n + ' dari ' + tot + ' opsi di paket ini sudah kamu kerjakan. Kocok lagi atau coba paket lain: kasus di ujian bisa berbeda, tetapi tuntutannya sama.';
       ACE.done('boss-exam', 'Simulasi ujian uraian tuntas');
-    } else if (n) { v.className = 'verdict show'; v.innerHTML = n + ' soal tuntas. Selesaikan satu opsi di setiap topik untuk menuntaskan paket.'; }
+    } else if (n) { v.className = 'verdict show'; v.innerHTML = n + ' soal tuntas di paket ini. Selesaikan satu opsi di setiap soal untuk menuntaskan paket.'; }
+    else { v.className = 'verdict'; v.innerHTML = ''; }
   }
-  $('exShuffle').onclick = function () { pick = pick.map(function () { return Math.floor(Math.random() * 3); }); renderExam(); };
+  $('exShuffle').onclick = function () { pick = PK[cur].top.map(function (T) { return Math.floor(Math.random() * T.qs.length); }); renderExam(); };
   var tm = null, left = 7200;
   function clk() { var m = Math.floor(left / 60), s = left % 60; $('exClock').textContent = m + ':' + (s < 10 ? '0' : '') + s; $('exClock').classList.toggle('late', left <= 600); }
   $('exTimer').onclick = function () {
     if (tm) { clearInterval(tm); tm = null; this.textContent = '⏱ Lanjutkan'; return; }
     if (left <= 0) left = 7200;
     this.textContent = '⏸ Jeda';
-    tm = setInterval(function () { left--; clk(); if (left <= 0) { clearInterval(tm); tm = null; $('exTimer').textContent = '⏱ Ulang 120 menit'; ACE.toast && ACE.toast('Waktu habis. Bandingkan jawabanmu dengan kerangka.'); } }, 1000);
+    tm = setInterval(function () { left--; clk(); if (left <= 0) { clearInterval(tm); tm = null; $('exTimer').textContent = '⏱ Ulang 120 menit'; ACE.toast('Waktu habis. Bandingkan jawabanmu dengan kerangka.'); } }, 1000);
   };
+  renderPkg();
   renderExam();
 })();
 </script>
