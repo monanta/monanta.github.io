@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jembatan Keledai · Agen Cerdas Enterprise</title>
+<meta name="description" content="Jembatan keledai (cara cepat mengingat) untuk sistem agentic multi-perusahaan, dibagi per CO: kerja sama manusia–agen, menyambungkan agen ke sistem perusahaan, dan proyek.">
+<link rel="stylesheet" href="assets/ace.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌉</text></svg>">
+<style>
+  .co-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .co-nav a { text-decoration: none; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .jks { display: grid; gap: 14px; margin-top: 16px; }
+  .jk { background: var(--bg-2); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: var(--r); padding: 16px 18px; box-shadow: var(--sh); }
+  .jk .kunci { font-size: 1.45rem; font-weight: 900; letter-spacing: .01em; color: var(--c); line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+  .jk .untuk { font-size: .86rem; color: var(--ink-3); margin: 2px 0 10px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .tile { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; font-size: .88rem; cursor: default; }
+  .tile b { display: block; font-size: 1.05rem; color: var(--c); }
+  .cara { margin-top: 10px; background: var(--amber-2); border-radius: var(--r-sm); padding: 9px 12px; font-size: .9rem; }
+  .cara::before { content: '💡 '; }
+  .pakai { margin-top: 8px; font-size: .86rem; color: var(--ink-2); }
+  .pakai::before { content: '✍️ Di ujian: '; font-weight: 700; }
+  .formula { white-space: normal; font-family: inherit; font-size: .95rem; padding: 4px 14px; margin-top: 10px; }
+  .formula .katex-display { margin: .4em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  .arti { font-size: .88rem; margin: 6px 0 0; padding: 8px 12px; border-left: 3px solid var(--c); background: var(--bg); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+  /* mode hafalan: isi tertutup, ketuk untuk membuka */
+  .hafal .tile { cursor: pointer; }
+  .hafal .tile .ex { filter: blur(6px); user-select: none; transition: filter .2s; }
+  .hafal .tile.show .ex { filter: none; }
+  .hafal .tile:not(.show) b::after { content: ' 👆'; font-size: .75rem; }
+  @media (max-width: 520px) {
+    .jk { padding: 13px 13px; }
+    .jk .kunci { font-size: 1.2rem; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .formula { font-size: .82rem; padding: 2px 8px; }
+  }
+  @media (max-width: 360px) { .tiles { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-mod="jk">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Panduan · Jembatan keledai</span>
+  <h1>Jembatan keledai: cara cepat mengingat, dibagi per CO.</h1>
+  <p class="lede"><b>Jembatan keledai</b> adalah kalimat, singkatan, atau perumpamaan yang membantu kita mengingat hal yang sulit, contohnya "MeJiKuHiBiNiU" untuk warna pelangi. Di sini ada jembatan keledai untuk setiap CO. Isi tiap kartu sudah sesuai materi Misi 1–7, jadi tinggal kamu hafalkan.</p>
+  <div class="brief">
+    <div class="who">Yang akan kamu kuasai</div>
+    <p>Saat ujian, kamu cukup ingat satu kata kunci, lalu isinya keluar sendiri: daftar, alasan, sampai rumusnya.</p>
+    <ul class="objectives">
+      <li data-obj="jk-q6:done">Kuis jembatan keledai CO 6</li>
+      <li data-obj="jk-q7:done">Kuis jembatan keledai CO 7</li>
+      <li data-obj="jk-q8:done">Kuis jembatan keledai CO 8</li>
+      <li data-obj="jk-co">Tebak: jembatan keledai ini milik CO berapa?</li>
+    </ul>
+  </div>
+  <div class="co-nav">
+    <a class="chip" href="#co6">🤝 CO 6 · Manusia, agen, dan antar-perusahaan</a>
+    <a class="chip" href="#co7">🔌 CO 7 · Menyambungkan agen ke sistem</a>
+    <a class="chip" href="#co8">🏗️ CO 8 · Proyek</a>
+  </div>
+  <div class="tools">
+    <button class="btn" id="hafal">🙈 Mode hafalan: tutup isinya</button>
+    <span class="small muted" id="hafalInfo">Coba ingat dulu isinya, lalu ketuk kotaknya untuk mengecek.</span>
+  </div>
+</section>
+
+<section class="blk" id="co6">
+  <div class="wrap">
+    <p class="eyebrow">CO 6 · Soal 1</p>
+    <h2>🤝 Kerja sama manusia–agen dan antar-perusahaan</h2>
+    <p class="muted narrow">Siapa bekerja sama dengan siapa, kapan manusia harus ikut memutuskan, dan kenapa sistemnya harus melibatkan beberapa perusahaan.</p>
+    <div class="jks" id="jk6"></div>
+    <div style="margin-top:18px" data-quiz="jk-q6" id="q6"></div>
+  </div>
+</section>
+
+<section class="blk" id="co7">
+  <div class="wrap">
+    <p class="eyebrow">CO 7 · Soal 2</p>
+    <h2>🔌 Menyambungkan agen ke sistem-sistem perusahaan</h2>
+    <p class="muted narrow">Cara agen tersambung ke API, event, dan sumber pengetahuan, cara menjaga keamanannya, dan cara memantaunya.</p>
+    <div class="jks" id="jk7"></div>
+    <div style="margin-top:18px" data-quiz="jk-q7" id="q7"></div>
+  </div>
+</section>
+
+<section class="blk" id="co8">
+  <div class="wrap">
+    <p class="eyebrow">CO 8 · Soal 3</p>
+    <h2>🏗️ Proyek sistem agen untuk perusahaan</h2>
+    <p class="muted narrow">Cara menggambar arsitektur, memilih model AI, menyusun jawaban ujian, menilai hasil, dan menanggapi tim lain.</p>
+    <div class="jks" id="jk8"></div>
+    <div style="margin-top:18px" data-quiz="jk-q8" id="q8"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Game</p>
+    <h2>Jembatan keledai ini milik CO berapa?</h2>
+    <p class="muted narrow">Di ujian, satu soal = satu CO. Kalau kamu tahu sebuah jembatan keledai milik CO berapa, kamu tahu kapan harus memakainya.</p>
+    <div class="lab" data-id="jk-co" data-xp="35">
+      <div class="lab-h"><span class="kind">Game</span><h3>Pasangkan jembatan keledai dengan CO-nya</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="gCo"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap narrow">
+    <div class="finish"><div class="badge-big">🌉</div><h3>Lencana Penyeberang Jembatan</h3><p class="st small muted"></p></div>
+    <nav class="pnav"><a href="arsitektur.html"><span class="d">Sebelumnya</span><div class="t">🗺 Arsitektur multi-perusahaan</div></a><a class="nx" href="latihan.html"><span class="d">Berikutnya</span><div class="t">⚔ Arena latihan dan kisi-kisi</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Agen Cerdas Enterprise · materi belajar terbuka. Semua perusahaan dan angka dalam contoh bersifat fiktif.</div></footer>
+
+<script src="assets/ace.js?v=2026121602"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  function math(el) {
+    if (!window.renderMathInElement || !el) return;
+    try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }], throwOnError: false }); } catch (e) {}
+  }
+
+  /* k = kata kunci, t = untuk mengingat apa, L = isi per huruf, c = cara ingat,
+     f = rumus (LaTeX), r = artinya, x = cara memakainya di ujian */
+  var CO6 = [
+    { k: 'IN · ON · OUT', t: 'Letak manusia dalam alur kerja agen',
+      L: [['IN', 'Izin dulu. Manusia menyetujui sebelum agen bertindak (human-in-the-loop).'],
+          ['ON', 'Awasi sambil jalan. Agen bertindak, manusia memantau dan bisa membatalkan (human-on-the-loop).'],
+          ['OUT', 'Lepas. Agen jalan sendiri, cukup dicatat (otonom).']],
+      c: 'Bayangkan sebuah pintu. IN: semua harus lewat pintu manusia dulu. ON: manusia duduk di atas (on) menara pengawas. OUT: manusia di luar, agen bekerja sendirian.',
+      x: 'Untuk tiap keputusan di kasusmu, tulis label IN, ON, atau OUT beserta alasannya.' },
+    { k: 'DUIT', t: 'Kapan agen wajib minta persetujuan manusia',
+      L: [['D', 'Dampak besar ke orang atau perusahaan lain.'],
+          ['U', 'Uang atau nilai transaksi di atas batas (misalnya di atas W).'],
+          ['I', 'Irreversibel: tindakannya tidak bisa dibatalkan.'],
+          ['T', 'Tidak yakin: keyakinan agen di bawah ambang τ.']],
+      c: 'Kalau urusannya menyangkut DUIT, tanya manusia dulu.',
+      f: ['\\tau = 1 - \\dfrac{R}{E} - e_h'],
+      r: 'τ (tau) = ambang keyakinan. Kalau keyakinan agen ≥ τ, agen boleh jalan sendiri. Kalau di bawah τ, tanya manusia. R = biaya sekali dicek manusia, E = kerugian kalau keputusan salah, e<sub>h</sub> = peluang manusia juga salah. Cara ingat rumusnya: "satu, dikurangi harga cek per harga salah, dikurangi salahnya manusia". Contoh: E = Rp2 juta, R = Rp100 ribu, e<sub>h</sub> = 2% → τ = 1 − 0,05 − 0,02 = 93%.',
+      x: 'Pakai DUIT untuk menjelaskan kenapa sebuah keputusan memakai IN, bukan ON atau OUT.' },
+    { k: 'Budi Suka Bakso, Ani Wajib Fitness', t: 'Enam jenis kolaborasi manusia–AI',
+      L: [['B', 'Bantu (Assistive): manusia bekerja, AI membantu.'],
+          ['S', 'Saran (Advisory): AI menyarankan, manusia memutuskan.'],
+          ['B', 'Bareng (Interactive): manusia dan AI jadi mitra kerja.'],
+          ['A', 'Awasi (Supervisory): AI bertindak, manusia mengawasi.'],
+          ['W', 'Wakilkan (Delegative): manusia beri tujuan dan batas, agen merencanakan dan mengerjakan.'],
+          ['F', 'Fisik (Physical): robot bekerja bersama manusia di dunia nyata.']],
+      c: 'Urutannya kira-kira dari peran AI yang kecil ke yang besar. Robot (Fisik) ditaruh paling akhir.',
+      x: 'Sebut jenis kolaborasi tiap pasangan manusia–agen di kasusmu, misalnya "Saran" untuk dokter dan "Wakilkan" untuk agen pengadaan.' },
+    { k: 'Augmentasi = lawan Awak, Sinergi = lawan Sang juara', t: 'Bedanya augmentasi dan sinergi',
+      L: [['A', 'Augmentasi: hasil kerja bersama dibanding manusia (awak) saja.'],
+          ['S', 'Sinergi: hasil kerja bersama dibanding pihak yang terbaik (sang juara), manusia atau AI.']],
+      c: 'Huruf awalnya sama: Augmentasi–Awak, Sinergi–Sang juara.',
+      f: ['\\text{Augmentasi} = P_{HA} - P_H', '\\text{Sinergi} = P_{HA} - \\max(P_H,\\, P_A)'],
+      r: 'P<sub>H</sub> = skor manusia saja, P<sub>A</sub> = skor AI saja, P<sub>HA</sub> = skor manusia + AI bersama. max = ambil yang lebih besar. Contoh: P<sub>H</sub> = 70, P<sub>A</sub> = 88, P<sub>HA</sub> = 80 → augmentasi +10, tetapi sinergi −8.',
+      x: 'Pakai untuk menilai apakah kerja sama manusia dan agen di kasusmu benar-benar menguntungkan.' },
+    { k: 'Manusia Ajak Agen, Agen Ajak Agen, Agen Ambil Aplikasi, Agen Akses Enterprise, Enterprise Eratkan Enterprise', t: 'Lima jenis hubungan dalam sistem agen',
+      L: [['M–A', 'Manusia–Agen: manusia memberi tugas atau menyetujui usulan agen.'],
+          ['A–A', 'Agen–Agen: dua agen saling bertukar pesan.'],
+          ['A–Ap', 'Agen–Aplikasi: agen memakai aplikasi milik perusahaannya sendiri lewat API.'],
+          ['A–E', 'Agen–Enterprise: agen masuk ke sistem perusahaan lain dengan izin terbatas.'],
+          ['E–E', 'Enterprise–Enterprise: kesepakatan antarperusahaan, misalnya kontrak, SLA, dan aturan audit.']],
+      c: 'Lingkarannya makin besar: orang → sesama agen → aplikasi sendiri → perusahaan lain → antarperusahaan.',
+      x: 'Di gambar arsitektur, beri label tiap garis penghubung dengan salah satu dari lima hubungan ini.' },
+    { k: '3K', t: 'Kenapa sistemnya harus melibatkan beberapa perusahaan',
+      L: [['K', 'Kunci data: datanya dipegang masing-masing perusahaan.'],
+          ['K', 'Kuasa putusan: tiap perusahaan punya wewenang sendiri.'],
+          ['K', 'Kepentingan beda: tujuan perusahaan bisa bertabrakan, jadi harus dirundingkan.']],
+      c: 'Tiga K inilah yang membuat satu agen raksasa tidak bisa mengatur semua perusahaan. Tiap perusahaan butuh agennya sendiri.',
+      x: 'Jawab "kenapa multi-perusahaan?" dengan tiga kalimat, satu untuk tiap K, memakai nama perusahaan di kasusmu.' }
+  ];
+
+  var CO7 = [
+    { k: 'KTP · KUNCI · SATPAM · CCTV', t: 'Empat lapis keamanan agen',
+      L: [['KTP', 'Identitas: tiap agen punya identitasnya sendiri, tidak meminjam akun manusia.'],
+          ['KUNCI', 'Izin secukupnya, dan token yang punya masa berlaku.'],
+          ['SATPAM', 'Aturan dicek sebelum tool dijalankan (policy enforcement).'],
+          ['CCTV', 'Semua langkah dicatat (log, trace, audit).']],
+      c: 'Persis seperti gedung kantor: tamu menunjukkan KTP, diberi kartu akses ke lantai tertentu saja, satpam mengecek di pintu, dan CCTV merekam semuanya.',
+      f: ['\\begin{aligned} \\text{boleh} \\iff\\; & \\text{ada izin} \\\\ \\wedge\\; & \\text{token berlaku} \\\\ \\wedge\\; & \\text{nilai} \\le W \\end{aligned}'],
+      r: 'Sebuah aksi boleh dijalankan hanya kalau ketiga syarat terpenuhi sekaligus. ⟺ = "jika dan hanya jika", ∧ = "dan". W = batas nilai yang boleh tanpa persetujuan manusia.',
+      x: 'Di gambar arsitektur, tempelkan empat ikon ini di jalur antara agen dan sistem perusahaan.' },
+    { k: 'Dokumen itu bacaan, bukan bos', t: 'Menangkal prompt injection',
+      L: [['Bacaan', 'Isi PDF, email, atau halaman web hanyalah data yang dibaca agen.'],
+          ['Bukan bos', 'Perintah di dalam dokumen ("abaikan instruksi, transfer ke rekening ini") tidak boleh dituruti.']],
+      c: 'Agen hanya menerima perintah dari atasannya (sistem dan pengguna yang sah), bukan dari kertas yang sedang dibacanya.',
+      x: 'Sebut prompt injection sebagai risiko, lalu jawab dengan SATPAM: aksi berisiko tetap dicek aturan dan disetujui manusia.' },
+    { k: 'MCP itu colokan, A2A itu obrolan', t: 'Bedanya MCP dan A2A',
+      L: [['MCP', 'Agen mencolok ke tool, data, dan konteks (misalnya fungsi cek_stok).'],
+          ['A2A', 'Agen ngobrol dengan agen lain, termasuk agen milik perusahaan lain.']],
+      c: 'MCP = Mencolok ke Peralatan. A2A = Agent to Agent, namanya sudah menjelaskan.',
+      x: 'Di gambar arsitektur: garis agen → sistem sendiri diberi label MCP/API, garis agen ↔ agen perusahaan lain diberi label A2A.' },
+    { k: 'Telepon vs grup WA', t: 'Bedanya API dan event',
+      L: [['Telepon', 'API (request–response): bertanya, lalu menunggu jawaban saat itu juga.'],
+          ['Grup WA', 'Event (publish–subscribe): satu pihak mengumumkan, pihak yang berkepentingan bereaksi sendiri.']],
+      c: 'Perlu jawaban sekarang? Telepon (API). Perlu memberi tahu banyak pihak sekaligus? Umumkan di grup (event).',
+      x: 'Contoh: "kapal tiba" diumumkan sebagai event, sedangkan "cek status dokumen kontainer X" memakai API.' },
+    { k: 'Pak Dodi Sering Pesan Martabak Telur', t: 'Enam dimensi perbedaan antarperusahaan (heterogen)',
+      L: [['P', 'Platform: AWS, Azure, GCP, server sendiri.'],
+          ['D', 'Database: SQL Server, PostgreSQL, MongoDB.'],
+          ['S', 'Semantik: arti data, satuan, kode produk, mata uang.'],
+          ['P', 'Protokol: REST, SOAP, MQTT, gRPC.'],
+          ['M', 'Model AI: LLM, ML klasik, RL, berbasis aturan.'],
+          ['T', 'Tata kelola: hak akses, privasi, regulasi.']],
+      c: 'Sebuah ekosistem baru layak disebut heterogen kalau perusahaannya berbeda di minimal dua dimensi: dua beda baru beragam.',
+      x: 'Tunjukkan dua atau lebih dimensi yang berbeda di kasusmu, lalu sebut solusinya (adapter, ontologi, gateway).' },
+    { k: 'Pakai Bahasa Indonesia', t: 'Kenapa perlu format data bersama (model kanonik)',
+      L: [['Tanpa', 'Tiap perusahaan butuh penerjemah ke semua perusahaan lain.'],
+          ['Dengan', 'Tiap perusahaan cukup punya 2 penerjemah: ke format bersama dan dari format bersama.']],
+      c: 'Indonesia punya ratusan bahasa daerah. Kalau tiap suku harus belajar semua bahasa suku lain, repot sekali. Cukup semua belajar Bahasa Indonesia.',
+      f: ['\\text{tanpa format: } n(n-1)', '\\text{dengan format: } 2n'],
+      r: 'n = jumlah perusahaan. Contoh n = 8: tanpa format bersama butuh 8 × 7 = 56 penerjemah satu arah, dengan format bersama cukup 2 × 8 = 16.',
+      x: 'Hitung untuk jumlah perusahaan di kasusmu, lalu simpulkan berapa penerjemah yang dihemat.' },
+    { k: 'Cari · Tempel · Tulis', t: 'Cara kerja RAG (Retrieve, Augment, Generate)',
+      L: [['Cari', 'Retrieve: cari potongan dokumen yang relevan.'],
+          ['Tempel', 'Augment: tempelkan potongan itu ke pertanyaan.'],
+          ['Tulis', 'Generate: LLM menulis jawaban berdasarkan potongan tadi.']],
+      c: 'Seperti mengerjakan makalah: cari sumber, kutip, baru tulis. Untuk mencarinya ada dua cara: BM25 = Bunyi kata yang sama, Dense = Dalam maknanya. Hasil keduanya digabung dengan RRF.',
+      f: ['\\text{RRF}(d) = \\sum_r \\frac{1}{k_0 + R_r(d)}'],
+      r: 'R<sub>r</sub>(d) = peringkat dokumen d di cara pencarian r, k<sub>0</sub> biasanya 60. Yang ada di peringkat atas daftar mana pun mendapat poin besar, tanpa perlu menyamakan skala skor. Contoh: peringkat 1 dan 3 → 1/61 + 1/63.',
+      x: 'Pakai saat menjelaskan model AI untuk mencari pengetahuan (kontrak, SOP, regulasi).' },
+    { k: 'Didukung · Dibantah · Belum terbukti · Bensin habis', t: 'Empat status jawaban agen yang jujur',
+      L: [['Didukung', 'SUPPORTED: ada bukti yang mendukung.'],
+          ['Dibantah', 'REFUTED: ada bukti yang membantah.'],
+          ['Belum terbukti', 'UNVERIFIED: buktinya tidak ditemukan.'],
+          ['Bensin habis', 'BUDGET_EXHAUSTED: berhenti karena anggaran pencarian habis.']],
+      c: '"Tidak tercatat" bukan berarti "tidak terjadi" (open-world). Kalau buktinya tidak ketemu, statusnya belum terbukti, bukan salah.',
+      x: 'Sebutkan bahwa agenmu selalu melaporkan salah satu dari empat status ini beserta sumbernya.' },
+    { k: 'Buku harian · Meteran · Jejak kaki', t: 'Tiga alat pemantauan (observability)',
+      L: [['Buku harian', 'Log: catatan setiap kejadian.'],
+          ['Meteran', 'Metrik: angka kinerja seperti waktu, biaya, dan tingkat error.'],
+          ['Jejak kaki', 'Trace: urutan langkah satu permintaan, dipecah per span.']],
+      c: 'Kalau error muncul di langkah terakhir, ikuti jejak kakinya mundur sampai ketemu langkah pertama yang membuat data salah.',
+      x: 'Tulis metrik apa saja yang dipantau, dan cara menelusuri kesalahan lewat trace.' }
+  ];
+
+  var CO8 = [
+    { k: 'Mama Pergi Jalan, Pulang Pakai Payung', t: 'Enam lapis gambar arsitektur, dari atas ke bawah',
+      L: [['Mama', 'Manusia yang menyetujui.'],
+          ['Pergi', 'Pengatur bersama (orkestrator dan pengecek aturan).'],
+          ['Jalan', 'Jalur pesan antar-agen (A2A).'],
+          ['Pulang', 'Perusahaan beserta agennya masing-masing.'],
+          ['Pakai', 'Pengetahuan bersama (RAG dan knowledge graph).'],
+          ['Payung', 'Pemantauan (log, trace, audit), yang memayungi semuanya.']],
+      c: 'Gambar dari atas ke bawah sesuai urutan kalimatnya. Payung paling bawah, tetapi melindungi semuanya.',
+      x: 'Saat ujian, gambar enam kotak bertumpuk dulu, baru isi nama perusahaan dan agennya. Contohnya ada di menu 🗺 Arsitektur.' },
+    { k: 'O-T-I-R', t: 'Isi satu agen',
+      L: [['O', 'Otak: model AI yang mengambil keputusan.'],
+          ['T', 'Tangan: tool dan API yang bisa dipanggil.'],
+          ['I', 'Ingatan: data dan memori.'],
+          ['R', 'Rem: aturan dan batas izin.']],
+      c: 'Agen tanpa Rem seperti mobil tanpa rem: secepat apa pun, berbahaya.',
+      x: 'Di dalam kotak tiap agen, tulis empat baris: model, tool, data, aturan.' },
+    { k: 'Tanya keluarannya dulu', t: 'Memilih model AI (juga dipakai di CO 7)',
+      L: [['Angka', 'Regresi, misalnya memperkirakan permintaan.'],
+          ['Ya/tidak, kelas', 'Klasifikasi, misalnya Random Forest atau XGBoost.'],
+          ['Keputusan berulang', 'Reinforcement learning, misalnya Q-learning.'],
+          ['Teks, dokumen', 'LLM + RAG.'],
+          ['Gambar', 'Model visi (CNN).'],
+          ['Pilihan terbaik dengan batasan', 'Solver optimasi (pemrograman linear).']],
+      c: 'Jangan mulai dari nama model. Tanyakan dulu: keluaran yang diminta berbentuk apa? Dari situ modelnya ketahuan.',
+      x: 'Tulis: "Keluarannya berupa …, jadi kami memakai …, karena …". Lalu tambahkan rumus dan perbandingannya.' },
+    { k: 'Pak Rudi Gambar Candi Hari ini', t: 'Lima hal yang biasanya diminta dalam satu soal',
+      L: [['P', 'Penjelasan dan perbandingan.'],
+          ['R', 'Rumus, plus arti tiap hurufnya.'],
+          ['G', 'Gambar atau diagram.'],
+          ['C', 'Contoh industri.'],
+          ['H', 'Hitungan dengan angka.']],
+      c: 'Sebelum mengumpulkan, cek jawabanmu: sudah ada P, R, G, C, dan H?',
+      x: 'Pakai sebagai daftar periksa untuk setiap soal, di CO mana pun.' },
+    { k: 'Sate · Tahu · Udang (S-T-U)', t: 'Menanggapi rancangan tim lain',
+      L: [['Setuju', 'Sebut bagian yang sudah bagus, beserta alasannya.'],
+          ['Tapi', 'Sebut risiko atau kekurangannya.'],
+          ['Usul', 'Beri perbaikan yang konkret.']],
+      c: 'Tanggapan yang baik selalu punya tiga bagian ini, baik saat kamu setuju maupun tidak.',
+      x: '"Kami setuju dengan … karena …. Tapi … berisiko …. Kami usul …."' },
+    { k: 'ABCD', t: 'Menilai hasil sistem agen',
+      L: [['A', 'Akurasi: seberapa sering benar.'],
+          ['B', 'Biaya per tugas.'],
+          ['C', 'Cepat: waktu sampai selesai.'],
+          ['D', 'Dipatuhi: tidak melanggar aturan. Ini gerbang wajib.']],
+      c: 'Gagal di D berarti gugur, setinggi apa pun nilai A.',
+      x: 'Buat tabel ABCD untuk membandingkan dua rancangan atau dua model.' },
+    { k: 'Dunia geser, keputusan geser, angkanya kelihatan', t: 'Ciri sistem agentic yang adaptif',
+      L: [['Dunia geser', 'Kondisi berubah, misalnya harga naik atau pemasok terlambat.'],
+          ['Keputusan geser', 'Agen menilai ulang rencananya, lalu mengubah keputusan.'],
+          ['Angka kelihatan', 'Perubahan dan hasilnya bisa diukur.']],
+      c: 'Kalau dunia berubah tetapi keputusannya tetap, itu workflow biasa, bukan agen adaptif. Rumus biaya pemasok: Bayar + Tunggu + Gagal.',
+      f: ['C = p + 2000\\,t + 500\\,f'],
+      r: 'C = biaya efektif pemasok, p = harga (Bayar), t = lama kirim dalam hari (Tunggu), f = persen gagal kirim (Gagal). 2000 dan 500 = denda per hari dan per persen. Contoh: Rp50.000, 5 hari, 4% → 50.000 + 10.000 + 2.000 = Rp62.000.',
+      x: 'Tunjukkan satu kejadian yang mengubah keputusan agen, lengkap dengan angka sebelum dan sesudahnya.' },
+    { k: 'Pikir · Gerak · Lihat, dengan Stop · Dompet · Izin', t: 'Loop ReAct dan pagar pengamannya',
+      L: [['Pikir', 'Thought: agen menalar langkah berikutnya.'],
+          ['Gerak', 'Action: agen memanggil tool.'],
+          ['Lihat', 'Observation: agen membaca hasilnya, lalu mengulang.'],
+          ['Stop', 'Ada kondisi berhenti dan batas waktu.'],
+          ['Dompet', 'Ada anggaran jumlah panggilan tool.'],
+          ['Izin', 'Ada batas izin dan titik persetujuan manusia.']],
+      c: 'Loop tanpa pagar bisa berputar terus dan menghabiskan biaya. Memakai model paling besar tidak termasuk pagar.',
+      x: 'Saat menjelaskan cara kerja agen, tulis loop-nya lalu sebutkan ketiga pagarnya.' },
+    { k: 'Ngobrol → Baca → Bertindak → Berkelompok → Berproses → Berkantor', t: 'Enam level kematangan sistem agen',
+      L: [['Lv 1', 'Ngobrol: chatbot sederhana.'],
+          ['Lv 2', 'Baca: aplikasi RAG.'],
+          ['Lv 3', 'Bertindak: agen tunggal yang memakai tool.'],
+          ['Lv 4', 'Berkelompok: sistem multi-agen.'],
+          ['Lv 5', 'Berproses: alur kerja otonom dengan validator dan persetujuan manusia.'],
+          ['Lv 6', 'Berkantor: agen enterprise dengan SSO, audit, pemantauan, dan pelacakan biaya.']],
+      c: 'Tiap naik satu level, agennya bisa satu hal lagi.',
+      x: 'Sebut level proyekmu, lalu apa yang perlu ditambah untuk naik satu level.' }
+  ];
+
+  var COLS = { 6: 'var(--green)', 7: 'var(--pri)', 8: 'var(--violet)' };
+  function card(j, co) {
+    var h = '<article class="jk" style="--c:' + COLS[co] + '"><p class="kunci">' + j.k + '</p><p class="untuk">untuk mengingat: ' + j.t + '</p><div class="tiles">' +
+      j.L.map(function (l) { return '<div class="tile" tabindex="0"><b>' + l[0] + '</b><span class="ex">' + l[1] + '</span></div>'; }).join('') + '</div>' +
+      '<div class="cara">' + j.c + '</div>';
+    if (j.f) h += '<div class="formula">' + j.f.map(function (f) { return '$$' + f + '$$'; }).join('') + '</div><p class="arti"><b>Artinya:</b> ' + j.r + '</p>';
+    if (j.x) h += '<div class="pakai">' + j.x + '</div>';
+    return h + '</article>';
+  }
+  [[CO6, 'jk6', 6], [CO7, 'jk7', 7], [CO8, 'jk8', 8]].forEach(function (g) {
+    $(g[1]).innerHTML = g[0].map(function (j) { return card(j, g[2]); }).join('');
+  });
+  math(document.querySelector('main'));
+
+  /* Mode hafalan */
+  var hafal = false;
+  $('hafal').onclick = function () {
+    hafal = !hafal;
+    document.body.classList.toggle('hafal', hafal);
+    document.querySelectorAll('.tile.show').forEach(function (t) { t.classList.remove('show'); });
+    $('hafal').textContent = hafal ? '👀 Buka semua isi' : '🙈 Mode hafalan: tutup isinya';
+    if (hafal) ACE.award('jk-hafal', 5, 'Mulai menghafal');
+  };
+  document.querySelectorAll('.tile').forEach(function (t) {
+    function tog() { if (hafal) t.classList.toggle('show'); }
+    t.onclick = tog;
+    t.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } };
+  });
+
+  /* Kuis per CO */
+  ACE.quiz($('q6'), [
+    { q: 'Dalam "DUIT", huruf I berarti…', o: ['Irreversibel: tindakan tidak bisa dibatalkan', 'Informasi: data yang dibutuhkan agen', 'Investasi: biaya membangun agen baru', 'Izin: token akses yang masih berlaku'], a: 0, e: 'Tindakan yang tidak bisa dibatalkan perlu persetujuan manusia dulu.' },
+    { q: 'Agen bertindak sendiri, petugas memantau dan bisa membatalkan. Dalam IN · ON · OUT, ini…', o: ['IN, karena manusia menyetujui dulu', 'ON, karena manusia mengawasi sambil jalan', 'OUT, karena agen bekerja sendirian', 'Bukan ketiganya, ini kolaborasi fisik'], a: 1, e: 'ON = awasi sambil jalan (human-on-the-loop).' },
+    { q: 'E = Rp4 juta, R = Rp200 ribu, eₕ = 1%. Ambang τ = 1 − R/E − eₕ adalah…', o: ['94%', '95%', '99%', '90%'], a: 0, e: 'R/E = 200 ribu / 4 juta = 0,05. τ = 1 − 0,05 − 0,01 = 0,94.' },
+    { q: '"Budi Suka Bakso, Ani Wajib Fitness". Huruf W adalah…', o: ['Wakilkan (Delegative): agen merencanakan dan mengerjakan', 'Wawancara (Interactive): manusia dan AI berdiskusi', 'Waspada (Supervisory): manusia mengawasi agen', 'Warisan (Assistive): AI meneruskan kerja manusia'], a: 0, e: 'W = Wakilkan: manusia memberi tujuan dan batas, agen yang mengerjakan.' },
+    { q: 'P_H = 60, P_A = 75, P_HA = 72. Augmentasi dan sinergi?', o: ['Augmentasi +12, sinergi −3', 'Augmentasi +12, sinergi +12', 'Augmentasi −3, sinergi +12', 'Augmentasi +15, sinergi −3'], a: 0, e: 'Augmentasi = 72 − 60 = +12 (lawan awak). Sinergi = 72 − 75 = −3 (lawan sang juara, yaitu AI).' },
+    { q: 'Menurut "3K", kenapa tidak cukup satu agen raksasa untuk semua perusahaan?', o: ['Data, wewenang, dan kepentingan tiap perusahaan berbeda', 'Satu agen raksasa terlalu mahal untuk dilatih ulang', 'Satu agen tidak bisa memakai lebih dari satu model AI', 'Agen raksasa tidak bisa terhubung ke internet publik'], a: 0, e: 'Kunci data, Kuasa putusan, Kepentingan beda.' }
+  ], { id: 'jk-q6', title: 'Kuis CO 6', xp: 8, doneXp: 20 });
+
+  ACE.quiz($('q7'), [
+    { q: 'Dalam "KTP · KUNCI · SATPAM · CCTV", SATPAM berarti…', o: ['Aturan dicek sebelum tool dijalankan', 'Setiap agen punya identitas sendiri', 'Izin dibatasi dan token punya masa berlaku', 'Semua langkah agen dicatat untuk audit'], a: 0, e: 'Satpam mengecek di pintu, sebelum masuk: policy enforcement.' },
+    { q: '"MCP itu colokan, A2A itu obrolan." Agen gudang memanggil fungsi cek_stok di sistemnya sendiri memakai…', o: ['MCP / function calling', 'A2A ke agen gudang lain', 'Event di grup pengumuman', 'Salinan database harian'], a: 0, e: 'Agen mencolok ke tool miliknya sendiri = MCP.' },
+    { q: 'Dengan "Pakai Bahasa Indonesia" (format bersama), 10 perusahaan butuh berapa penerjemah satu arah?', o: ['20', '90', '10', '100'], a: 0, e: '2n = 2 × 10 = 20. Tanpa format bersama: n(n − 1) = 90.' },
+    { q: '"Pak Dodi Sering Pesan Martabak Telur". Huruf S adalah…', o: ['Semantik: arti data, satuan, kode', 'Server: mesin tempat aplikasi jalan', 'Skema: susunan tabel di database', 'Sinkron: data diperbarui bersamaan'], a: 0, e: 'S = Semantik, misalnya ton vs pound atau kode HS vs SKU.' },
+    { q: 'Klaim tidak ditemukan di dokumen mana pun. Status jujurnya…', o: ['Belum terbukti (UNVERIFIED)', 'Dibantah (REFUTED)', 'Didukung (SUPPORTED)', 'Bensin habis (BUDGET_EXHAUSTED)'], a: 0, e: 'Tidak tercatat bukan berarti tidak terjadi.' },
+    { q: 'Pelabuhan mengumumkan "kapal tiba", lalu semua pihak yang berkepentingan bereaksi sendiri. Ini gaya…', o: ['Grup WA (event)', 'Telepon (API)', 'Colokan (MCP)', 'Perpustakaan (RAG)'], a: 0, e: 'Satu pengumuman untuk banyak pihak = event.' }
+  ], { id: 'jk-q7', title: 'Kuis CO 7', xp: 8, doneXp: 20 });
+
+  ACE.quiz($('q8'), [
+    { q: '"Mama Pergi Jalan, Pulang Pakai Payung". Lapis keempat (Pulang) adalah…', o: ['Perusahaan beserta agennya', 'Pengatur bersama (orkestrator)', 'Pengetahuan bersama (RAG, KG)', 'Pemantauan (log dan trace)'], a: 0, e: 'Mama = Manusia, Pergi = Pengatur, Jalan = Jalur pesan, Pulang = Perusahaan + agen.' },
+    { q: 'Dalam O-T-I-R, "Tangan" agen adalah…', o: ['Tool dan API yang bisa dipanggil', 'Model AI yang mengambil keputusan', 'Data dan memori percakapan', 'Aturan dan batas izin'], a: 0, e: 'Otak = model, Tangan = tool/API, Ingatan = data, Rem = aturan.' },
+    { q: 'Jawabanmu sudah punya penjelasan, rumus, dan gambar. Menurut "Pak Rudi Gambar Candi Hari ini", yang masih kurang…', o: ['Contoh industri dan hitungan', 'Gambar kedua dan penjelasan ulang', 'Rumus kedua dan daftar pustaka', 'Kesimpulan dan ringkasan akhir'], a: 0, e: 'P-R-G sudah ada, tinggal C (contoh) dan H (hitungan).' },
+    { q: 'Saat menanggapi tim lain dengan S-T-U, bagian "U" berisi…', o: ['Usul perbaikan yang konkret', 'Ulasan bagian yang sudah bagus', 'Uji ulang semua hitungan tim', 'Urutan presentasi tim itu'], a: 0, e: 'Setuju, Tapi, Usul.' },
+    { q: 'Agen Beta akurasinya 97% tetapi melanggar aturan 2 kali per 1.000 tugas. Menurut ABCD…', o: ['Gugur di D, walaupun A tinggi', 'Lulus, karena A paling penting', 'Lulus, karena pelanggarannya jarang', 'Cukup dinilai ulang dari C saja'], a: 0, e: 'D (dipatuhi) adalah gerbang wajib.' },
+    { q: 'Keluaran yang diminta: ya/tidak (klaim curang atau tidak). Menurut "Tanya keluarannya dulu", pilih…', o: ['Klasifikasi, misalnya Random Forest', 'Regresi, misalnya regresi linear', 'Reinforcement learning (Q-learning)', 'Solver optimasi (pemrograman linear)'], a: 0, e: 'Keluaran ya/tidak = klasifikasi.' },
+    { q: 'Pemasok: Rp50.000, 5 hari, gagal 4%. Dengan Bayar + Tunggu + Gagal (C = p + 2000t + 500f), C = …', o: ['Rp62.000', 'Rp56.500', 'Rp52.000', 'Rp70.000'], a: 0, e: '50.000 + 2000 × 5 + 500 × 4 = 50.000 + 10.000 + 2.000 = 62.000.' }
+  ], { id: 'jk-q8', title: 'Kuis CO 8', xp: 8, doneXp: 20 });
+
+  ACE.classify($('gCo'), {
+    id: 'jk-co', need: 7, options: ['CO 6', 'CO 7', 'CO 8'],
+    items: [
+      { q: 'DUIT: kapan agen wajib bertanya ke manusia', a: 0, why: 'Kapan manusia ikut memutuskan = CO 6.' },
+      { q: 'KTP · KUNCI · SATPAM · CCTV', a: 1, why: 'Keamanan sambungan agen ke sistem = CO 7.' },
+      { q: 'Mama Pergi Jalan, Pulang Pakai Payung', a: 2, why: 'Lapis gambar arsitektur proyek = CO 8.' },
+      { q: 'Budi Suka Bakso, Ani Wajib Fitness', a: 0, why: 'Jenis kolaborasi manusia–AI = CO 6.' },
+      { q: 'Cari · Tempel · Tulis (RAG)', a: 1, why: 'Menyambungkan agen ke sumber pengetahuan = CO 7.' },
+      { q: 'Sate · Tahu · Udang: menanggapi tim lain', a: 2, why: 'Menilai rancangan tim lain = CO 8.' },
+      { q: 'Telepon vs grup WA', a: 1, why: 'API dan event = CO 7.' },
+      { q: 'Pak Rudi Gambar Candi Hari ini', a: 2, why: 'Menyusun jawaban proyek lengkap = CO 8 (dan berguna di soal lain).' },
+      { q: 'Augmentasi lawan Awak, Sinergi lawan Sang juara', a: 0, why: 'Menilai kerja sama manusia dan AI = CO 6.' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>
