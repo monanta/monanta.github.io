@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 1 — Kenapa LLM Perlu Buku Contekan · RAG dari Nol</title>
+<meta name="description" content="Kenapa LLM butuh RAG: halusinasi, pengetahuan basi, tidak ada sumber, data pribadi. Ujian buku tertutup vs buku terbuka, tiga komponen RAG, dan kapan RAG paling membantu.">
+<link rel="stylesheet" href="assets/rag.css?v=2026121901">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<style>
+  .exam { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 580px) { .exam { grid-template-columns: 1fr; } }
+  .exam .card { text-align: center; }
+  .exam .card .e { font-size: 2.4rem; }
+  .bubble { border-radius: 14px; padding: 11px 14px; font-size: .92rem; margin: 8px 0; }
+  .bubble.u { background: var(--pri-2); margin-left: 18%; }
+  .bubble.b { background: var(--bg-3); border: 1px solid var(--line); margin-right: 10%; }
+  .bubble.b.bad { border-color: var(--red); }
+  .bubble.b.good { border-color: var(--green); }
+  .src { font: .74rem var(--mono); color: var(--teal); display: block; margin-top: 5px; }
+  .seq { display: grid; gap: 7px; }
+  .seq button { text-align: left; font: inherit; font-size: .9rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 9px 12px; cursor: pointer; }
+  .seq button.ok { border-color: var(--green); background: var(--green-2); cursor: default; }
+  .seq button.ok::before { content: attr(data-n) ". "; font-weight: 800; color: var(--green); }
+  .seq button.no { animation: shake .3s; border-color: var(--red); }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+</style>
+</head>
+<body data-mod="r1">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 1 · Kenapa RAG</span>
+  <h1>LLM itu jago mengarang. RAG menyuruhnya buka buku dulu.</h1>
+  <p class="lede">RAG singkatan dari <b>Retrieval-Augmented Generation</b>. Artinya sederhana: sebelum menjawab, model <b>mencari</b> dulu dokumen yang relevan, lalu menjawab <b>berdasarkan</b> dokumen itu.</p>
+  <div class="brief">
+    <div class="who">Ceritanya begini</div>
+    <p>Kamu baru masuk tim IT <b>Koperasi Kopi Lembah Hijau</b> (koperasi fiktif). Chatbot mereka, <b>Si Kopi</b>, ditanya pembeli: "Berapa harga arabika grade A?" Ia menjawab dengan yakin: "Rp80.000 per kg." Padahal daftar harga baru minggu lalu menyebut Rp95.000. Tugasmu: membuat Si Kopi membaca dokumen dulu sebelum menjawab.</p>
+    <ul class="objectives">
+      <li data-obj="r1-book">Bandingkan jawaban buku tertutup dan buku terbuka</li>
+      <li data-obj="r1-pop">Tebak pertanyaan mana yang paling butuh RAG</li>
+      <li data-obj="r1-seq">Susun urutan kerja RAG dengan benar</li>
+      <li data-obj="r1-need">Pilih solusi yang tepat: RAG, fine-tuning, atau cukup prompt</li>
+      <li data-obj="r1-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Masalahnya</p>
+    <h2>Lima penyakit LLM tanpa RAG</h2>
+    <p class="muted narrow">LLM menyimpan pengetahuan di dalam <b>parameter</b>, yaitu angka-angka hasil pelatihan. Cara ini hebat, tapi punya lima kelemahan. Daftar ini muncul di hampir semua slide kuliah RAG yang kami pelajari.</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><div class="ico t-red">🎭</div><h4>Halusinasi</h4><p class="small muted">Model mengarang fakta dengan nada yakin. Contoh di kuliah CMU: diminta daftar paper seorang peneliti, model menyebut paper yang ada tapi bukan karya orang itu, bahkan paper yang tidak pernah ada.</p></div>
+      <div class="card"><div class="ico t-amber">📅</div><h4>Pengetahuan basi</h4><p class="small muted">Model hanya tahu sampai tanggal datanya dikumpulkan. Harga, jabatan, dan aturan yang berubah setelah itu tidak ia ketahui.</p></div>
+      <div class="card"><div class="ico t-violet">❓</div><h4>Tidak ada sumber</h4><p class="small muted">Jawaban tidak bisa dicek karena tidak jelas asalnya dari mana. Sulit dipercaya untuk urusan penting.</p></div>
+      <div class="card"><div class="ico t-pri">🔒</div><h4>Tidak tahu data pribadi</h4><p class="small muted">SOP, kontrak, dan daftar harga internal tidak ada di data pelatihan. Melatih ulang dengan data rahasia juga berisiko.</p></div>
+      <div class="card"><div class="ico t-teal">💸</div><h4>Mahal untuk diperbarui</h4><p class="small muted">Melatih ulang model setiap ada perubahan itu mahal dan lambat. Menghapus pengetahuan dari model juga sulit.</p></div>
+      <div class="card" style="background:var(--teal-2);border-color:transparent"><div class="ico" style="background:var(--bg-2)">💡</div><h4>Ide RAG</h4><p class="small">Jangan paksa model menghafal semuanya. Simpan pengetahuan di <b>gudang dokumen</b> yang bisa diganti kapan saja, lalu ambil yang relevan saat ada pertanyaan.</p></div>
+    </div>
+
+    <div class="analog">
+      <div class="e">📚</div>
+      <div><b class="h">Perumpamaan</b><p><b>LLM biasa = ujian buku tertutup.</b> Kamu hanya mengandalkan hafalan. Kalau lupa, kamu cenderung menebak.<br><b>RAG = ujian buku terbuka.</b> Kamu boleh membuka buku, mencari halaman yang tepat, lalu menulis jawaban sambil menyebut halamannya.</p></div>
+    </div>
+
+    <div class="exam">
+      <div class="card"><div class="e">🧠</div><h4>Ingatan di kepala</h4><p class="small muted">Disebut <b>parametric memory</b>. Ada di dalam bobot model. Cepat, tapi sulit diubah dan tidak bisa dicek.</p></div>
+      <div class="card"><div class="e">🗄️</div><h4>Buku di rak</h4><p class="small muted">Disebut <b>non-parametric memory</b>. Ada di gudang dokumen. Bisa ditambah, dihapus, dan dikutip.</p></div>
+    </div>
+
+    <div class="lab" data-id="r1-book" data-xp="30">
+      <div class="lab-h"><span class="kind">Simulasi</span><h3>Buku tertutup vs buku terbuka</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small muted">Pilih pertanyaan, lalu nyalakan atau matikan "buka buku". Coba ketiga pertanyaan dalam mode buku terbuka.</p>
+        <div class="choice" id="bkQ"></div>
+        <div class="btnrow" style="margin-top:10px"><label class="small" style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="bkOn"> 📖 Buka buku (pakai RAG)</label></div>
+        <div id="bkChat" style="margin-top:8px"></div>
+        <div class="verdict" id="bkV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Cara kerja</p>
+    <h2>Tiga bagian RAG: gudang, pencari, penulis</h2>
+    <p class="muted narrow">Kuliah CMU dan UW menggambar RAG dengan tiga kotak. Hafalkan tiga kotak ini, karena seluruh materi berikutnya hanya membahas cara membuat tiap kotak lebih baik.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 760 250" role="img" aria-label="Diagram RAG: pertanyaan masuk ke retriever, retriever mengambil dokumen dari datastore, dokumen dan pertanyaan masuk ke LLM, LLM memberi jawaban dengan sumber">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/></marker></defs>
+        <rect x="10" y="95" width="120" height="60" rx="12" fill="var(--pri-2)" stroke="var(--pri)"/>
+        <text x="70" y="120" text-anchor="middle" font-size="13" font-weight="700">❓ Pertanyaan</text>
+        <text x="70" y="140" text-anchor="middle" font-size="11" class="mt">x</text>
+        <rect x="175" y="95" width="140" height="60" rx="12" fill="var(--amber-2)" stroke="var(--amber)"/>
+        <text x="245" y="120" text-anchor="middle" font-size="13" font-weight="700">🔎 Retriever</text>
+        <text x="245" y="140" text-anchor="middle" font-size="11" class="mt">si pencari</text>
+        <rect x="175" y="185" width="140" height="56" rx="12" fill="var(--violet-2)" stroke="var(--violet)"/>
+        <text x="245" y="208" text-anchor="middle" font-size="13" font-weight="700">🗄️ Datastore</text>
+        <text x="245" y="227" text-anchor="middle" font-size="11" class="mt">gudang dokumen D</text>
+        <rect x="360" y="70" width="160" height="110" rx="12" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="440" y="92" text-anchor="middle" font-size="12" font-weight="700">top-k potongan z</text>
+        <rect x="375" y="102" width="130" height="18" rx="5" fill="var(--teal-2)"/><text x="440" y="115" text-anchor="middle" font-size="10">[1] Daftar harga Des…</text>
+        <rect x="375" y="125" width="130" height="18" rx="5" fill="var(--teal-2)"/><text x="440" y="138" text-anchor="middle" font-size="10">[2] Grade A = 95 rb…</text>
+        <rect x="375" y="148" width="130" height="18" rx="5" fill="var(--teal-2)"/><text x="440" y="161" text-anchor="middle" font-size="10">[3] Biaya kirim…</text>
+        <rect x="565" y="95" width="80" height="60" rx="12" fill="var(--green-2)" stroke="var(--green)"/>
+        <text x="605" y="120" text-anchor="middle" font-size="13" font-weight="700">✍️ LLM</text>
+        <text x="605" y="140" text-anchor="middle" font-size="11" class="mt">si penulis</text>
+        <rect x="670" y="95" width="82" height="60" rx="12" fill="var(--bg-2)" stroke="var(--green)"/>
+        <text x="711" y="120" text-anchor="middle" font-size="12" font-weight="700">💬 Jawab</text>
+        <text x="711" y="140" text-anchor="middle" font-size="11" class="mt">+ sumber</text>
+        <line x1="130" y1="125" x2="172" y2="125" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="245" y1="155" x2="245" y2="182" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="315" y1="125" x2="357" y2="125" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="520" y1="125" x2="562" y2="125" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="645" y1="125" x2="667" y2="125" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#ar)"/>
+        <path d="M70,95 C70,30 560,30 600,92" fill="none" stroke="var(--pri)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+        <text x="335" y="40" text-anchor="middle" font-size="11" fill="var(--pri)">pertanyaan juga ikut masuk ke LLM</text>
+        <text x="245" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="var(--amber)">① RETRIEVE</text>
+        <text x="440" y="200" text-anchor="middle" font-size="12" font-weight="800" fill="var(--teal)">② AUGMENT</text>
+        <text x="605" y="180" text-anchor="middle" font-size="12" font-weight="800" fill="var(--green)">③ GENERATE</text>
+      </svg>
+      <figcaption>RAG = <b>R</b>etrieve (cari) · <b>A</b>ugment (sisipkan ke prompt) · <b>G</b>enerate (tulis jawaban). Tiga huruf, tiga langkah.</figcaption>
+    </figure>
+
+    <div class="grid g3">
+      <div class="card"><div class="ico t-violet">🗄️</div><h4>Datastore</h4><p class="small muted">Kumpulan dokumen yang sudah dipotong-potong dan diberi indeks. Isinya bisa Wikipedia, SOP, manual, atau kode.</p></div>
+      <div class="card"><div class="ico t-amber">🔎</div><h4>Retriever</h4><p class="small muted">Mesin yang memberi skor kemiripan antara pertanyaan dan tiap potongan, lalu mengambil <b>k</b> teratas.</p></div>
+      <div class="card"><div class="ico t-green">✍️</div><h4>Language model</h4><p class="small muted">Membaca pertanyaan + potongan, lalu menulis jawaban. Idealnya menyebut sumber dan berani berkata "tidak tahu".</p></div>
+    </div>
+
+    <h3 style="margin-top:26px">Dalam bahasa rumus</h3>
+    <div class="formula">Tanpa RAG: y = LM(x) &nbsp;&nbsp;→&nbsp;&nbsp; Dengan RAG: z = Top-k<sub>d∈D</sub> sim(x, d), &nbsp; y = LM(x, z)</div>
+    <p class="muted narrow small">x = pertanyaan, D = gudang dokumen, sim = skor kemiripan, z = k potongan teratas, y = jawaban. Paper asli RAG (Lewis dkk., 2020) menulisnya sebagai peluang: <code>p(y|x) ≈ Σ<sub>z∈top-k</sub> p(z|x) · p(y|x,z)</code>. Artinya: jawaban yang baik adalah gabungan dari "seberapa cocok dokumen z" dikali "seberapa yakin penulis menjawab y kalau membaca z".</p>
+
+    <div class="lab" data-id="r1-seq" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Susun urutan kerja RAG</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small muted">Klik langkah sesuai urutan. Tiga langkah pertama dikerjakan <b>sekali di awal</b> (offline). Sisanya terjadi <b>setiap ada pertanyaan</b> (online).</p>
+        <div class="seq" id="seq"></div>
+        <div class="verdict" id="seqV"></div>
+        <button class="btn ghost" id="seqR" style="margin-top:10px">Acak ulang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kapan paling membantu</p>
+    <h2>RAG paling berguna untuk fakta yang jarang dibahas</h2>
+    <p class="muted narrow">Penelitian Mallen, Asai, dkk. (2023), yang dibahas di kuliah CMU dan UW, menemukan pola menarik. Untuk fakta <b>populer</b> (misalnya ibu kota negara), model sudah hafal, jadi RAG hanya sedikit membantu. Kadang malah mengganggu kalau dokumen yang terambil salah. Untuk fakta <b>langka</b> (long-tail), model sering salah, dan RAG membuat lompatan besar.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 520 230" role="img" aria-label="Grafik ilustrasi: akurasi tanpa RAG naik dari fakta langka ke populer, akurasi dengan RAG tinggi di semua kelompok">
+        <line x1="60" y1="190" x2="500" y2="190" stroke="var(--line)"/>
+        <line x1="60" y1="20" x2="60" y2="190" stroke="var(--line)"/>
+        <text x="30" y="110" font-size="11" class="mt" transform="rotate(-90 30 110)" text-anchor="middle">akurasi</text>
+        <g font-size="12" text-anchor="middle">
+          <rect x="95" y="160" width="40" height="30" fill="var(--ink-3)" opacity=".55"/><rect x="140" y="95" width="40" height="95" fill="var(--teal)"/>
+          <text x="137" y="210">Langka</text>
+          <rect x="235" y="125" width="40" height="65" fill="var(--ink-3)" opacity=".55"/><rect x="280" y="90" width="40" height="100" fill="var(--teal)"/>
+          <text x="277" y="210">Sedang</text>
+          <rect x="375" y="60" width="40" height="130" fill="var(--ink-3)" opacity=".55"/><rect x="420" y="68" width="40" height="122" fill="var(--teal)"/>
+          <text x="417" y="210">Populer</text>
+        </g>
+        <rect x="320" y="20" width="12" height="12" fill="var(--ink-3)" opacity=".55"/><text x="338" y="31" font-size="11">tanpa RAG</text>
+        <rect x="410" y="20" width="12" height="12" fill="var(--teal)"/><text x="428" y="31" font-size="11">dengan RAG</text>
+      </svg>
+      <figcaption>Ilustrasi pola, bukan angka asli. Pesannya: semakin langka faktanya, semakin besar manfaat RAG. Untuk fakta populer, sistem yang cerdas bisa memutuskan <b>tidak perlu mencari</b>. Ide ini dibahas lagi di Misi 6 (Self-RAG).</figcaption>
+    </figure>
+
+    <div class="lab" data-id="r1-pop" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Perlu dicarikan atau model sudah hafal?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="gPop"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Membandingkan</p>
+    <h2>RAG, fine-tuning, atau cukup prompt panjang?</h2>
+    <div class="tw" style="margin-top:12px"><table>
+      <tr><th>Cara</th><th>Cocok untuk</th><th>Kelemahan</th></tr>
+      <tr><td><b>Prompt saja</b></td><td>Pengetahuan umum, tugas menulis, merangkum teks yang ditempel</td><td>Tidak tahu data baru atau data internal</td></tr>
+      <tr><td><b>RAG</b></td><td>Fakta yang sering berubah, dokumen internal, perlu sumber</td><td>Kualitas tergantung pencarian. Kalau dokumen salah terambil, jawaban ikut salah</td></tr>
+      <tr><td><b>Fine-tuning</b></td><td>Mengubah <b>gaya, format, atau keahlian</b> (misalnya selalu menjawab dalam format JSON)</td><td>Mahal, lambat diperbarui, tetap bisa halusinasi, tidak memberi sumber</td></tr>
+      <tr><td><b>Long context</b></td><td>Satu atau beberapa dokumen yang muat semua di prompt</td><td>Mahal per pertanyaan, lambat, dan model bisa melewatkan info di tengah</td></tr>
+    </table></div>
+    <div class="note key"><span class="lbl">Kunci</span>Fine-tuning mengajari model <b>cara</b> bekerja. RAG memberi model <b>bahan</b> untuk dikerjakan. Keduanya bisa digabung.</div>
+    <div class="lab" data-id="r1-need" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Pilih alat yang tepat</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="gNeed"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis Misi 1</h2>
+    <div id="quiz" data-quiz="r1-quiz" style="margin-top:14px"></div>
+
+    <h3 style="margin-top:30px">Ringkasan</h3>
+    <div class="recap">
+      <div>LLM menyimpan pengetahuan di parameter, sehingga bisa halusinasi, basi, tanpa sumber, dan tidak tahu data internal.</div>
+      <div>RAG = Retrieve · Augment · Generate. Cari dulu, sisipkan ke prompt, baru tulis jawaban.</div>
+      <div>Tiga bagian: datastore (gudang), retriever (pencari), LM (penulis).</div>
+      <div>RAG paling membantu untuk fakta langka dan fakta yang sering berubah.</div>
+      <div>Fine-tuning mengubah cara kerja model. RAG memberi bahan. Keduanya tidak saling menggantikan.</div>
+    </div>
+    <div class="finish"><div class="badge-big">📖</div><h3 style="margin:0">Lencana: Pembuka Buku</h3><p class="st small muted" style="margin:6px 0 0"></p></div>
+    <nav class="pnav"><a href="index.html"><div class="d">← Kembali</div><div class="t">Peta misi</div></a><a class="nx" href="02-gudang-dan-potongan.html"><div class="d">Berikutnya →</div><div class="t">Misi 2 · Gudang &amp; Potongan</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">RAG dari Nol · materi belajar terbuka. Koperasi, harga, dan dokumen di dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/rag.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  /* Buku tertutup vs terbuka */
+  var QS = [
+    { q: 'Berapa harga arabika grade A per kg?', closed: 'Harga arabika grade A Rp80.000 per kg.', bad: 'Angka lama dari data pelatihan. Daftar harga sudah berubah.',
+      doc: 'Daftar Harga Desember 2026: Arabika grade A Rp95.000/kg; grade B Rp78.000/kg.', open: 'Rp95.000 per kg, sesuai daftar harga Desember 2026 [1].' },
+    { q: 'Apa arti kode error E-17 di mesin sangrai?', closed: 'E-17 biasanya berarti mesin terlalu panas. Matikan dan tunggu 10 menit.', bad: 'Terdengar masuk akal, tapi dikarang. Manual menyebut arti yang berbeda.',
+      doc: 'Manual Mesin Sangrai MS-2, hlm. 14: E-17 = sensor suhu drum terputus. Periksa kabel sensor.', open: 'E-17 berarti sensor suhu drum terputus, jadi periksa kabel sensornya [1].' },
+    { q: 'Siapa ketua koperasi sekarang?', closed: 'Maaf, saya tidak punya informasi tentang pengurus koperasi itu.', bad: 'Jujur, tapi tidak membantu. Data internal tidak ada di parameter model.',
+      doc: 'Notulen RAT 2026: Ibu Rahma terpilih sebagai ketua periode 2026–2029.', open: 'Ketua koperasi sekarang Ibu Rahma, periode 2026–2029 [1].' }
+  ], cur = 0, seen = {};
+  $('bkQ').innerHTML = QS.map(function (x, k) { return '<button class="chip' + (k ? '' : ' on') + '" data-k="' + k + '">Pertanyaan ' + (k + 1) + '</button>'; }).join('');
+  $('bkQ').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { cur = +c.getAttribute('data-k'); $('bkQ').querySelectorAll('.chip').forEach(function (y) { y.classList.toggle('on', y === c); }); paint(); }; });
+  $('bkOn').onchange = paint;
+  function paint() {
+    var x = QS[cur], on = $('bkOn').checked;
+    $('bkChat').innerHTML = '<div class="bubble u">' + x.q + '</div>' + (on
+      ? '<div class="doc"><span class="id">[1]</span>' + x.doc + '</div><div class="bubble b good">🤖 ' + x.open + '<span class="src">sumber: dokumen [1]</span></div>'
+      : '<div class="bubble b bad">🤖 ' + x.closed + '</div><p class="small muted">⚠️ ' + x.bad + '</p>');
+    if (on) seen[cur] = 1;
+    if (Object.keys(seen).length === 3) { var v = $('bkV'); v.className = 'verdict show ok'; v.innerHTML = '<b>Lihat bedanya.</b> Dengan buku terbuka, jawaban jadi baru, spesifik, dan ada sumbernya. Ingat juga: kalau dokumennya salah, jawaban ikut salah. Itu sebabnya misi berikutnya membahas cara mencari yang benar.'; ACE.done('r1-book', 'Buku terbuka dicoba'); }
+  }
+  paint();
+
+  /* Urutan RAG */
+  var STEPS = ['Kumpulkan dan bersihkan dokumen', 'Potong dokumen jadi potongan kecil (chunk)', 'Buat indeks pencarian dari semua potongan', 'Terima pertanyaan pengguna', 'Ambil k potongan paling mirip', 'Sisipkan potongan ke dalam prompt', 'LLM menulis jawaban beserta sumber'];
+  function seqInit() {
+    var next = 0, wrong = 0, ord = STEPS.map(function (_, k) { return k; }).sort(function () { return Math.random() - .5; });
+    $('seq').innerHTML = ord.map(function (k) { return '<button data-k="' + k + '">' + STEPS[k] + '</button>'; }).join('');
+    $('seqV').className = 'verdict';
+    $('seq').querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () {
+        if (b.classList.contains('ok')) return;
+        var k = +b.getAttribute('data-k');
+        if (k === next) { next++; b.classList.add('ok'); b.setAttribute('data-n', next); b.style.order = next - 10; b.parentNode.style.display = 'flex'; b.parentNode.style.flexDirection = 'column'; }
+        else { wrong++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
+        if (next === STEPS.length) {
+          var v = $('seqV'); v.className = 'verdict show ok';
+          v.innerHTML = '<b>Urutan benar' + (wrong ? ' (salah klik ' + wrong + ' kali)' : ' tanpa salah') + '.</b> Langkah 1–3 disebut <b>indexing</b> dan dikerjakan sekali. Langkah 4–7 terjadi setiap ada pertanyaan.';
+          ACE.done('r1-seq', 'Pipeline RAG tersusun');
+        }
+      };
+    });
+  }
+  $('seqR').onclick = seqInit; seqInit();
+
+  ACE.classify($('gPop'), {
+    id: 'r1-pop', need: 6, options: ['🔎 Perlu dicarikan', '🧠 Model sudah hafal'],
+    items: [
+      { q: 'Apa ibu kota Indonesia saat ini?', a: 1, why: 'Fakta sangat populer, ada di mana-mana dalam data pelatihan.' },
+      { q: 'Berapa stok gabah kopi di gudang koperasi pagi ini?', a: 0, why: 'Data internal dan berubah setiap hari.' },
+      { q: 'Siapa penulis novel lokal yang baru terbit bulan lalu dari penerbit kecil?', a: 0, why: 'Langka dan baru. Model hampir pasti tidak tahu.' },
+      { q: 'Apa rumus luas lingkaran?', a: 1, why: 'Pengetahuan umum yang stabil.' },
+      { q: 'Apa isi pasal 7 kontrak pemasok kopi tahun ini?', a: 0, why: 'Dokumen pribadi organisasi.' },
+      { q: 'Siapa penemu bola lampu yang paling sering disebut di buku sekolah?', a: 1, why: 'Populer dan stabil.' },
+      { q: 'Apa arti kode error E-17 pada mesin sangrai merek kecil?', a: 0, why: 'Fakta long-tail dari manual tertentu.' },
+      { q: 'Berapa kurs rupiah terhadap dolar hari ini?', a: 0, why: 'Berubah setiap hari, pengetahuan model pasti basi.' }
+    ]
+  });
+
+  ACE.classify($('gNeed'), {
+    id: 'r1-need', need: 5, options: ['RAG', 'Fine-tuning', 'Prompt saja'],
+    items: [
+      { q: 'Chatbot harus menjawab soal 2.000 halaman SOP yang diperbarui tiap bulan dan wajib menyebut halaman sumber.', a: 0, why: 'Data banyak, berubah, dan perlu sitasi: inti kegunaan RAG.' },
+      { q: 'Model harus selalu membalas dalam format laporan baku tiga bagian dengan gaya bahasa perusahaan.', a: 1, why: 'Ini soal gaya dan format, bukan fakta baru.' },
+      { q: 'Merangkum satu email yang ditempel pengguna ke dalam tiga poin.', a: 2, why: 'Bahannya sudah ada di prompt. Tidak perlu mencari.' },
+      { q: 'Asisten hukum harus menjawab berdasarkan putusan pengadilan terbaru dan menunjukkan nomor putusannya.', a: 0, why: 'Butuh dokumen terbaru dan sumber yang bisa dicek.' },
+      { q: 'Model kecil harus pandai menulis kueri SQL untuk skema database tetap milik perusahaan.', a: 1, why: 'Mengajari keterampilan yang berulang. RAG juga bisa membantu, tapi fine-tuning lebih tepat.' },
+      { q: 'Menerjemahkan kalimat sehari-hari dari bahasa Indonesia ke bahasa Inggris.', a: 2, why: 'Kemampuan umum model sudah cukup.' }
+    ]
+  });
+
+  ACE.quiz($('quiz'), [
+    { q: 'Apa kepanjangan RAG?', o: ['Retrieval-Augmented Generation', 'Random Answer Generator', 'Reasoning And Grounding', 'Recursive Attention Graph'], a: 0, e: 'Retrieve, Augment, Generate: cari, sisipkan, tulis.' },
+    { q: 'Perumpamaan yang paling pas untuk RAG adalah…', o: ['Ujian buku terbuka: cari halaman lalu tulis jawaban', 'Ujian buku tertutup: hanya mengandalkan hafalan di kepala', 'Les privat: guru melatih ulang murid setiap hari', 'Kerja kelompok: beberapa murid memilih jawaban'], a: 0, e: 'RAG membuka "buku" (datastore) sebelum menjawab.' },
+    { q: 'Pengetahuan yang tersimpan di gudang dokumen disebut…', o: ['Non-parametric memory', 'Parametric memory', 'Attention memory', 'Gradient memory'], a: 0, e: 'Parametric = di bobot model. Non-parametric = di luar model, bisa diganti.' },
+    { q: 'Menurut pola temuan Mallen dkk., RAG paling besar manfaatnya untuk…', o: ['Fakta langka yang jarang dibahas', 'Fakta populer yang sudah dihafal', 'Soal hitungan aritmetika dasar', 'Tugas menulis puisi bebas'], a: 0, e: 'Fakta long-tail jarang ada di data pelatihan, jadi pencarian sangat membantu.' },
+    { q: 'Perusahaan ingin model selalu menjawab dengan format JSON tertentu. Pilihan paling tepat?', o: ['Fine-tuning atau instruksi format', 'Menambah dokumen baru ke datastore', 'Memperbesar nilai k retriever', 'Mengganti indeks BM25 ke dense'], a: 0, e: 'Format dan gaya adalah soal cara kerja, bukan bahan pengetahuan.' },
+    { q: 'Mana yang termasuk langkah offline (sekali di awal)?', o: ['Memotong dokumen dan membuat indeks', 'Menerima pertanyaan dari pengguna', 'Mengambil k potongan teratas dari indeks', 'Menulis jawaban beserta sumber'], a: 0, e: 'Indexing dikerjakan sebelum ada pertanyaan.' },
+    { q: 'RAG sudah dipasang, tapi Si Kopi masih menjawab harga lama. Kemungkinan penyebab paling kuat?', o: ['Dokumen harga baru belum masuk indeks', 'Model terlalu besar untuk RAG', 'Jumlah parameter model terlalu sedikit', 'Pertanyaannya terlalu pendek'], a: 0, e: 'RAG hanya sebaik isi gudangnya. Indeks yang basi = jawaban basi.' }
+  ], { id: 'r1-quiz', title: 'Kuis Misi 1' });
+})();
+</script>
+</body>
+</html>

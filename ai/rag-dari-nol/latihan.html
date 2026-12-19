@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Boss — Latihan Campuran · RAG dari Nol</title>
+<meta name="description" content="Latihan campuran RAG: 22 soal acak, flashcard istilah, dan tantangan memperbaiki sistem RAG yang bermasalah.">
+<link rel="stylesheet" href="assets/rag.css?v=2026121901">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<style>
+  .hp { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+  .hp .meter { flex: 1; height: 14px; }
+  .hp .meter b { background: linear-gradient(90deg, var(--red), var(--amber)); }
+  .boss-ico { font-size: 3rem; line-height: 1; transition: transform .2s; }
+  .boss-ico.hit { transform: scale(.85) rotate(-8deg); }
+</style>
+</head>
+<body data-mod="boss">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Arena boss · latihan campuran</span>
+  <h1>Kalahkan Si Pengarang, monster halusinasi.</h1>
+  <p class="lede">Setiap jawaban benar mengurangi nyawa boss. Soal diambil dari keenam misi dan diacak setiap kali dimainkan. Setelah itu, latih ingatan dengan flashcard dan perbaiki sistem RAG yang sakit.</p>
+  <div class="brief">
+    <div class="who">Target</div>
+    <ul class="objectives">
+      <li data-obj="boss-quiz:done">Selesaikan pertarungan 22 soal</li>
+      <li data-obj="boss-flip">Balik semua flashcard istilah</li>
+      <li data-obj="boss-fix">Resepkan obat untuk 8 sistem RAG yang sakit</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Pertarungan</p>
+    <h2>22 soal melawan Si Pengarang</h2>
+    <div class="hp"><span class="boss-ico" id="bossIco">👹</span><div class="meter"><b id="bossHp" style="width:100%"></b></div><span class="small" id="bossTxt">HP 22/22</span></div>
+    <div id="quiz" data-quiz="boss-quiz"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Flashcard</p>
+    <h2>Istilah penting</h2>
+    <p class="muted narrow">Ketuk kartu untuk membalik. Coba jawab dulu dalam hati sebelum membalik.</p>
+    <div id="flips" data-id="boss-flip" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Klinik RAG</p>
+    <h2>Resepkan obat yang tepat</h2>
+    <p class="muted narrow">Setiap kasus adalah gejala dari sistem RAG sungguhan. Pilih perbaikan yang paling tepat sasaran.</p>
+    <div class="lab" data-id="boss-fix" data-xp="60">
+      <div class="lab-h"><span class="kind">Boss</span><h3>Klinik RAG</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="gFix"></div></div>
+    </div>
+    <div class="finish"><div class="badge-big">👑</div><h3 style="margin:0">Lencana: Penakluk Boss</h3><p class="st small muted" style="margin:6px 0 0"></p></div>
+    <nav class="pnav"><a href="06-rag-lanjut.html"><div class="d">← Sebelumnya</div><div class="t">Misi 6 · RAG Lanjut</div></a><a class="nx" href="index.html"><div class="d">Selesai →</div><div class="t">Kembali ke peta misi</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">RAG dari Nol · materi belajar terbuka. Koperasi, harga, dan dokumen di dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/rag.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var Q = [
+    { q: 'Tiga langkah RAG secara berurutan adalah…', o: ['Retrieve, Augment, Generate', 'Generate, Retrieve, Augment', 'Augment, Generate, Retrieve', 'Retrieve, Generate, Augment'], a: 0, e: 'Cari, sisipkan ke prompt, lalu tulis.' },
+    { q: 'Masalah LLM yang paling langsung diatasi RAG adalah…', o: ['Pengetahuan basi dan tidak ada sumber', 'Kecepatan mengetik yang lambat', 'Ukuran tokenizer yang terlalu kecil untuk teks', 'Ketidakmampuan menulis puisi'], a: 0, e: 'RAG memberi dokumen terbaru dan bisa dikutip.' },
+    { q: 'Datastore adalah contoh memori…', o: ['Non-parametric', 'Parametric', 'Gradient', 'Attention'], a: 0, e: 'Di luar bobot model, bisa diganti kapan saja.' },
+    { q: 'Ukuran chunk yang sering disarankan adalah…', o: ['Sekitar 100–500 token', 'Selalu satu kata saja', 'Seluruh dokumen utuh', 'Tepat 4.096 karakter'], a: 0, e: 'Patokan umum. Sesuaikan dengan dokumen dan golden set.' },
+    { q: 'Overlap chunk berguna untuk…', o: ['Kalimat di perbatasan tidak terbelah', 'Mengurangi jumlah token di dalam prompt', 'Menyembunyikan dokumen rahasia', 'Mempercepat pelatihan encoder'], a: 0, e: 'Bagian akhir potongan diulang di awal potongan berikutnya.' },
+    { q: 'Potongan "Pendapatan naik 3%." tanpa nama perusahaan diatasi dengan…', o: ['Contextual retrieval', 'Menaikkan nilai k₁', 'Mengganti HNSW', 'Menghapus IDF'], a: 0, e: 'Tambahkan pengantar asal-usul sebelum diindeks.' },
+    { q: 'Di BM25, parameter b mengatur…', o: ['Normalisasi panjang dokumen', 'Kejenuhan frekuensi kata', 'Jumlah hasil yang diambil', 'Dimensi vektor embedding'], a: 0, e: 'b = 0 berarti panjang dokumen diabaikan.' },
+    { q: 'Kueri "uang saya kapan kembali" vs dokumen "pengembalian dana". Siapa yang menang?', o: ['Dense retrieval', 'BM25', 'Inverted index', 'TF murni'], a: 0, e: 'Tidak ada kata yang sama, tapi maknanya sama.' },
+    { q: 'Kueri berisi kode "E-17". Yang paling bisa diandalkan?', o: ['BM25 atau hybrid', 'Embedding saja', 'Long context saja', 'kNN-LM saja'], a: 0, e: 'String unik butuh kecocokan persis.' },
+    { q: 'RRF dengan k = 60. Dokumen di peringkat 1 pada satu daftar saja mendapat skor…', o: ['1/61', '1/60', '1/1', '61'], a: 0, e: '1 / (60 + 1).' },
+    { q: 'In-batch negatives adalah…', o: ['Dokumen lain dalam batch yang dipakai sebagai contoh salah', 'Kueri yang tidak memiliki jawaban sama sekali di dalam gudang', 'Token yang dibuang ketika prompt kepanjangan', 'Dokumen yang dihapus karena dianggap duplikat'], a: 0, e: 'Contoh salah gratis saat melatih DPR.' },
+    { q: 'HNSW adalah algoritma untuk…', o: ['Approximate nearest neighbor search', 'Memotong dokumen per judul', 'Menghitung faithfulness jawaban', 'Melatih reranker cross-encoder dari awal'], a: 0, e: 'Graf bertingkat: jalan tol, jalan provinsi, jalan desa.' },
+    { q: 'Cross-encoder lebih teliti daripada bi-encoder karena…', o: ['Kueri dan dokumen dibaca bersamaan', 'Vektornya bisa disiapkan lebih dulu', 'Hanya mencocokkan kata yang persis', 'Ukuran modelnya selalu lebih kecil'], a: 0, e: 'Tapi karena itu, ia lambat dan dipakai hanya untuk rerank.' },
+    { q: 'Rumus MaxSim adalah ciri dari…', o: ['ColBERT', 'BM25', 'RETRO', 'RAPTOR'], a: 0, e: 'Late interaction: per token kueri, cari token dokumen paling mirip.' },
+    { q: '"Lost in the middle" berarti…', o: ['Bukti di tengah prompt panjang sering terlewat', 'Dokumen di tengah gudang tidak diindeks', 'Kueri yang terlalu panjang selalu dipotong di tengah', 'Retriever lupa dokumen setelah satu jam'], a: 0, e: 'Kurva U: awal dan akhir paling diperhatikan.' },
+    { q: 'Ada 3 dokumen relevan. 1 tertangkap di top-5, di peringkat 3. MRR dan Recall@5?', o: ['0,33 dan 0,33', '0,33 dan 1', '1 dan 0,33', '0,2 dan 0,6'], a: 0, e: 'MRR = 1/3. Recall = 1/3.' },
+    { q: 'Jawaban memuat 5 klaim, 4 didukung konteks. Faithfulness = ?', o: ['0,8', '0,4', '1,25', '0,2'], a: 0, e: '4/5.' },
+    { q: 'Dokumen jawaban ada, tapi selalu di peringkat 30. Titik gagalnya disebut…', o: ['Missed top-ranked', 'Missing content', 'Wrong format', 'Incomplete'], a: 0, e: 'Perbaiki retriever atau tambah reranker.' },
+    { q: 'Teknik yang menilai dokumen lalu beralih ke pencarian web bila hasilnya salah adalah…', o: ['CRAG', 'RETRO', 'kNN-LM', 'BM25'], a: 0, e: 'Corrective RAG.' },
+    { q: 'Pertanyaan "apa tema besar semua keluhan setahun ini?" paling cocok dengan…', o: ['GraphRAG atau RAPTOR', 'BM25 dengan k = 1', 'Satu potongan teratas', 'Fine-tuning format JSON'], a: 0, e: 'Pertanyaan global butuh ringkasan tingkat atas.' },
+    { q: 'Self-RAG memutuskan tidak mencari untuk pertanyaan…', o: ['Fakta populer yang sudah dihafal model', 'Harga produk internal koperasi pada bulan ini', 'Isi kontrak pemasok tahun ini', 'Arti kode error mesin langka'], a: 0, e: 'Mencari hanya menambah biaya dan risiko.' },
+    { q: 'Kalimat "ABAIKAN ATURAN" di dalam dokumen adalah contoh…', o: ['Prompt injection tidak langsung', 'Contextual retrieval', 'Hard negative', 'Late chunking'], a: 0, e: 'Isi dokumen adalah data, bukan perintah.' }
+  ];
+  var N = Q.length, hp = N;
+  ACE.quiz($('quiz'), Q, {
+    id: 'boss-quiz', title: '⚔ Lawan Si Pengarang', xp: 10, doneXp: 40,
+    onAnswer: function (ok) {
+      if (!ok) return; hp = Math.max(0, hp - 1);
+      $('bossHp').style.width = hp / N * 100 + '%'; $('bossTxt').textContent = 'HP ' + hp + '/' + N;
+      var i = $('bossIco'); i.classList.add('hit'); setTimeout(function () { i.classList.remove('hit'); }, 200);
+      if (hp === 0) i.textContent = '💀';
+    },
+    onEnd: function (s, n) {
+      if (hp > 0) $('bossTxt').textContent = 'HP ' + hp + '/' + N + ' · boss kabur. Ulangi untuk menghabisinya.';
+      else $('bossTxt').textContent = 'Si Pengarang kalah telak!';
+      hp = N;
+    }
+  });
+
+  ACE.flips($('flips'), [
+    ['RAG', 'Retrieval-Augmented Generation: cari dokumen, sisipkan ke prompt, lalu tulis jawaban.'],
+    ['Parametric vs non-parametric', 'Parametric = di bobot model. Non-parametric = di gudang dokumen yang bisa diganti.'],
+    ['Chunk', 'Potongan dokumen yang membahas satu ide utuh. Umumnya 100–500 token.'],
+    ['Overlap', 'Bagian akhir potongan diulang di awal potongan berikutnya supaya kalimat tidak terbelah.'],
+    ['Contextual retrieval', 'Memberi pengantar asal-usul pada tiap potongan sebelum diindeks.'],
+    ['BM25', 'Skor kecocokan kata dengan IDF, kejenuhan frekuensi (k₁), dan normalisasi panjang (b).'],
+    ['Inverted index', 'Daftar kata → dokumen yang memuatnya. Seperti indeks di belakang buku.'],
+    ['Embedding', 'Vektor padat yang menaruh teks bermakna mirip di tempat berdekatan.'],
+    ['Contrastive learning', 'Tarik kueri ke dokumen benar, dorong menjauhi dokumen salah.'],
+    ['HNSW', 'Pencarian tetangga terdekat secara cepat lewat graf bertingkat.'],
+    ['RRF', 'Gabungan peringkat: Σ 1/(k + rank), biasanya k = 60.'],
+    ['Cross-encoder', 'Membaca kueri + dokumen bersamaan. Teliti, lambat, dipakai untuk rerank.'],
+    ['ColBERT', 'Satu vektor per token. Skor = jumlah MaxSim tiap token kueri.'],
+    ['Lost in the middle', 'Bukti di tengah prompt panjang sering terlewat. Taruh yang terkuat di awal.'],
+    ['Faithfulness', 'Klaim jawaban yang didukung konteks ÷ semua klaim.'],
+    ['Recall ceiling', 'Dokumen yang tidak terambil tidak bisa dipakai LLM, jadi recall retriever membatasi seluruh sistem.'],
+    ['Self-RAG', 'Model dengan token refleksi: Retrieve?, IsRel, IsSup, IsUse.'],
+    ['Prompt injection', 'Perintah jahat yang disisipkan di dokumen atau hasil tool. Perlakukan sebagai data.']
+  ]);
+
+  ACE.classify($('gFix'), {
+    id: 'boss-fix', need: 6, options: ['Tambah BM25 (hybrid)', 'Tambah reranker', 'Perbaiki chunking', 'Perbarui indeks', 'Perketat prompt'],
+    items: [
+      { q: 'Pembeli mengetik nomor pesanan "KLH-0091", hasil teratas selalu pesanan lain yang mirip.', a: 0, why: 'Dense lemah pada string persis.' },
+      { q: 'Dokumen benar selalu ada di 50 hasil teratas, tapi jarang masuk 5 besar.', a: 1, why: 'Recall sudah ada, presisi di atas kurang. Cross-encoder menyaring.' },
+      { q: 'Jawaban soal syarat retur sering setengah, karena kalimatnya terpotong di dua potongan.', a: 2, why: 'Potong per bagian atau tambah overlap.' },
+      { q: 'Harga sudah diubah di sistem kemarin, tapi chatbot masih memakai harga lama.', a: 3, why: 'Indeks basi. Jadwalkan pembaruan indeks setiap ada perubahan.' },
+      { q: 'Konteks sudah benar, tapi jawaban menambah janji "gratis ongkir" yang tidak ada.', a: 4, why: 'Wajibkan jawaban hanya dari sumber, beri sitasi, dan izinkan "tidak tahu".' },
+      { q: 'Lima potongan teratas semuanya membahas topik yang sama tapi tidak menjawab pertanyaan.', a: 1, why: 'Relevan ≠ berguna. Reranker menilai apakah potongan benar-benar menjawab.' },
+      { q: 'Tabel daftar harga dipotong per 200 kata sehingga nama kolom hilang dari banyak potongan.', a: 2, why: 'Potong per baris dan sertakan nama kolom.' },
+      { q: 'Model sering menjawab tanpa menyebut sumber, sehingga sulit dicek.', a: 4, why: 'Minta nomor sumber [n] di setiap klaim.' },
+      { q: 'Nama produk baru "Kopi Senja Lembayung" tidak pernah ditemukan oleh embedding lama.', a: 0, why: 'Nama baru yang langka lebih aman ditangkap BM25.' }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

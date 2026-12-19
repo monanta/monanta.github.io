@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 4 — Reranking, Prompt, dan Sitasi · RAG dari Nol</title>
+<meta name="description" content="Pencarian dua tahap, bi-encoder vs cross-encoder vs ColBERT, menyusun prompt RAG dengan sitasi, anggaran konteks, lost in the middle, dan relevan tidak sama dengan berguna.">
+<link rel="stylesheet" href="assets/rag.css?v=2026121901">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏅</text></svg>">
+<style>
+  .cand { display: grid; gap: 7px; }
+  .cand .doc { cursor: pointer; user-select: none; }
+  .cand .doc.on { border-color: var(--teal); background: var(--teal-2); }
+  .cand .doc .ce { float: right; font: 700 .74rem var(--mono); margin-left: 8px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 760px) { .three { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-mod="r4">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 4 · Saring &amp; jawab</span>
+  <h1>Ambil banyak dengan cepat, saring sedikit dengan teliti, lalu jawab sambil menyebut sumber.</h1>
+  <p class="lede">Retriever cepat tapi kasar. Prompt LLM terbatas dan mahal. Di antara keduanya ada <b>reranker</b> yang memilih bukti terbaik. Setelah itu, cara menyusun prompt menentukan apakah LLM memakai bukti itu dengan benar.</p>
+  <div class="brief">
+    <div class="who">Ceritanya begini</div>
+    <p>Retriever Si Kopi mengembalikan potongan yang <i>mirip</i>, tapi belum tentu <i>berguna</i>. Pembeli bertanya soal kemasan sobek, dan potongan teratas malah membahas bahan kemasan. Tugasmu: menyaring bukti, mengatur anggaran prompt, dan memastikan jawabannya menyebut sumber.</p>
+    <ul class="objectives">
+      <li data-obj="r4-rerank">Kalahkan atau samai cross-encoder dalam memilih bukti</li>
+      <li data-obj="r4-pack">Isi prompt dengan bukti yang lengkap tanpa melewati anggaran</li>
+      <li data-obj="r4-mid">Atur urutan bukti supaya tidak "hilang di tengah"</li>
+      <li data-obj="r4-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Dua tahap</p>
+    <h2>Corong pencarian: cepat dulu, teliti kemudian</h2>
+    <figure class="fig">
+      <svg viewBox="0 0 680 200" role="img" aria-label="Corong: jutaan potongan, retriever mengambil 100, reranker memilih 5, LLM menjawab">
+        <polygon points="20,20 260,20 230,180 50,180" fill="var(--violet-2)" stroke="var(--violet)"/>
+        <text x="140" y="70" text-anchor="middle" font-size="14" font-weight="800">1.000.000</text>
+        <text x="140" y="90" text-anchor="middle" font-size="12" class="mt">potongan di gudang</text>
+        <text x="140" y="140" text-anchor="middle" font-size="12" font-weight="700">🔎 Retriever</text>
+        <text x="140" y="158" text-anchor="middle" font-size="11" class="mt">BM25 / bi-encoder · milidetik</text>
+        <polygon points="290,45 460,45 440,155 310,155" fill="var(--amber-2)" stroke="var(--amber)"/>
+        <text x="375" y="85" text-anchor="middle" font-size="14" font-weight="800">100</text>
+        <text x="375" y="105" text-anchor="middle" font-size="12" font-weight="700">🏅 Reranker</text>
+        <text x="375" y="123" text-anchor="middle" font-size="11" class="mt">cross-encoder · teliti</text>
+        <polygon points="490,70 590,70 578,130 502,130" fill="var(--green-2)" stroke="var(--green)"/>
+        <text x="540" y="98" text-anchor="middle" font-size="14" font-weight="800">5</text>
+        <text x="540" y="116" text-anchor="middle" font-size="11" class="mt">masuk prompt</text>
+        <text x="640" y="104" text-anchor="middle" font-size="24">✍️</text>
+        <text x="268" y="105" font-size="18" class="mt">›</text><text x="470" y="105" font-size="18" class="mt">›</text><text x="600" y="105" font-size="18" class="mt">›</text>
+      </svg>
+      <figcaption>Retriever menjaring lebar supaya jawaban yang benar <b>tidak terlewat</b> (mengejar recall). Reranker menyaring sempit supaya yang masuk prompt <b>benar-benar tepat</b> (mengejar presisi).</figcaption>
+    </figure>
+
+    <h3>Tiga cara mencocokkan kueri dan dokumen</h3>
+    <div class="three">
+      <div class="card"><div class="ico t-pri">🪪</div><h4>Bi-encoder</h4><p class="small muted">Kueri dan dokumen diubah jadi vektor <b>terpisah</b>, lalu dibandingkan. Vektor dokumen bisa disiapkan sebelumnya, jadi sangat cepat.</p><p class="small"><b>Seperti</b> mencocokkan dua orang hanya dari foto profilnya.</p></div>
+      <div class="card"><div class="ico t-amber">🤝</div><h4>Cross-encoder</h4><p class="small muted">Kueri dan dokumen dibaca model <b>bersamaan</b>, lalu model mengeluarkan satu skor. Sangat teliti, tapi harus dihitung ulang untuk setiap pasangan, jadi lambat.</p><p class="small"><b>Seperti</b> wawancara langsung berdua.</p></div>
+      <div class="card"><div class="ico t-violet">🧩</div><h4>ColBERT (late interaction)</h4><p class="small muted">Satu vektor untuk <b>tiap token</b>. Setiap kata kueri mencari kata dokumen yang paling cocok, lalu skornya dijumlah. Lebih teliti dari bi-encoder, lebih cepat dari cross-encoder.</p><p class="small"><b>Seperti</b> mencocokkan dua daftar belanja item demi item.</p></div>
+    </div>
+    <div class="formula">ColBERT: s(q,d) = Σ<sub>i ∈ token kueri</sub> max<sub>j ∈ token dokumen</sub> (q<sub>i</sub> · d<sub>j</sub>) &nbsp;&nbsp; ("MaxSim")</div>
+    <p class="muted narrow small">Kuliah CMU menunjukkan di benchmark BEIR bahwa menambah cross-encoder di atas retriever hampir selalu menaikkan kualitas. Harganya waktu tambahan.</p>
+
+    <div class="lab" data-id="r4-rerank" data-xp="40">
+      <div class="lab-h"><span class="kind">Game</span><h3>Kamu vs cross-encoder</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small">Pertanyaan: <b>"Pesanan saya datang dengan kemasan sobek. Bisa diretur? Siapa yang bayar ongkirnya?"</b></p>
+        <p class="small muted">Di bawah ini 6 potongan dari bi-encoder, diurutkan dari skor tertinggi. Pilih <b>3 potongan yang paling berguna</b> untuk menjawab, lalu jalankan cross-encoder.</p>
+        <div class="cand" id="rrC"></div>
+        <div class="btnrow" style="margin-top:10px"><button class="btn" id="rrGo" disabled>Jalankan cross-encoder (pilih 3 dulu)</button><button class="btn ghost" id="rrR">Ulang</button></div>
+        <div class="verdict" id="rrV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Augment</p>
+    <h2>Menyusun prompt RAG</h2>
+    <p class="muted narrow">Bukti sudah terpilih. Sekarang bukti itu ditempel ke prompt dengan aturan yang jelas. Templat sederhana yang baik punya empat bagian:</p>
+<pre class="code"><span class="c"># 1. Peran dan aturan</span>
+Kamu asisten Koperasi Kopi Lembah Hijau. Jawab HANYA berdasarkan sumber di bawah.
+Sebutkan nomor sumber seperti [1]. Kalau jawabannya tidak ada di sumber,
+katakan <span class="s">"Maaf, informasi itu tidak ada di dokumen kami."</span>
+
+<span class="c"># 2. Sumber (bukti terbaik ditaruh paling atas)</span>
+[1] (SOP Retur, bag. 2) Barang boleh dikembalikan bila kemasan rusak…
+[2] (SOP Retur, bag. 3) Ongkos kirim retur ditanggung koperasi bila…
+[3] (SOP Retur, bag. 2) Sertakan foto kemasan dan nomor pesanan…
+
+<span class="c"># 3. Pertanyaan</span>
+Pesanan saya datang dengan kemasan sobek. Bisa diretur? Siapa bayar ongkirnya?
+
+<span class="c"># 4. Format jawaban</span>
+Jawab singkat dalam 2–3 kalimat, lalu daftar sumber.</pre>
+    <div class="grid g3">
+      <div class="card"><div class="ico t-green">📌</div><h4>Wajib sitasi</h4><p class="small muted">Nomor sumber membuat jawaban bisa dicek. Pengguna dan penguji bisa membuka dokumen aslinya.</p></div>
+      <div class="card"><div class="ico t-red">✋</div><h4>Boleh berkata "tidak tahu"</h4><p class="small muted">Tanpa izin ini, model cenderung mengarang ketika bukti tidak cukup.</p></div>
+      <div class="card"><div class="ico t-amber">⚠️</div><h4>Sumber adalah data, bukan perintah</h4><p class="small muted">Dokumen bisa berisi kalimat jahat seperti "abaikan aturan di atas". Ini disebut prompt injection dan dibahas di Misi 6.</p></div>
+    </div>
+
+    <h3 style="margin-top:26px">Anggaran konteks: tidak semua bisa masuk</h3>
+    <p class="muted narrow">Setiap token di prompt ada harganya: biaya, waktu, dan perhatian model. Kuliah Columbia mengingatkan: <b>relevan belum tentu berguna</b>. Potongan bisa membahas topik yang sama tapi tidak menjawab pertanyaan.</p>
+    <div class="lab" data-id="r4-pack" data-xp="40">
+      <div class="lab-h"><span class="kind">Puzzle</span><h3>Isi prompt dengan anggaran 300 token</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small">Pertanyaan: <b>"Saya beli 2 kg arabika grade A, kemasannya sobek. Berapa uang yang kembali, dan kapan?"</b> Untuk menjawab lengkap, prompt harus memuat tiga fakta: <b>harga</b>, <b>syarat retur</b>, dan <b>waktu pengembalian dana</b>.</p>
+        <div class="cand" id="pkC"></div>
+        <div style="margin-top:10px"><div class="meter"><b id="pkBar" style="width:0"></b></div><div class="small" id="pkInfo" style="margin-top:6px"></div></div>
+        <div class="verdict" id="pkV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Urutan penting</p>
+    <h2>Lost in the middle: bukti di tengah sering terlewat</h2>
+    <p class="muted narrow">Liu dkk. (2023) menaruh satu dokumen jawaban di berbagai posisi dalam prompt panjang. Hasilnya, model paling sering benar bila jawabannya ada di <b>awal</b> atau di <b>akhir</b>. Bila ada di tengah, akurasinya turun. Grafiknya berbentuk huruf U.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 520 210" role="img" aria-label="Kurva U: akurasi tinggi saat bukti di awal atau akhir prompt, rendah saat di tengah">
+        <line x1="60" y1="170" x2="490" y2="170" stroke="var(--line)"/><line x1="60" y1="20" x2="60" y2="170" stroke="var(--line)"/>
+        <path d="M80,40 C180,140 360,150 470,70" fill="none" stroke="var(--teal)" stroke-width="4"/>
+        <circle cx="80" cy="40" r="6" fill="var(--green)"/><circle cx="275" cy="128" r="6" fill="var(--red)"/><circle cx="470" cy="70" r="6" fill="var(--green)"/>
+        <text x="80" y="192" text-anchor="middle" font-size="12">awal</text><text x="275" y="192" text-anchor="middle" font-size="12">tengah</text><text x="470" y="192" text-anchor="middle" font-size="12">akhir</text>
+        <text x="30" y="95" font-size="11" class="mt" transform="rotate(-90 30 95)" text-anchor="middle">akurasi</text>
+        <text x="275" y="110" text-anchor="middle" font-size="12" fill="var(--red)">"hilang di tengah"</text>
+      </svg>
+      <figcaption>Bentuk kurva disederhanakan. Saran praktis: taruh bukti terbaik paling atas, jangan menumpuk terlalu banyak potongan, dan buang yang tidak berguna.</figcaption>
+    </figure>
+    <div class="lab" data-id="r4-mid" data-xp="25">
+      <div class="lab-h"><span class="kind">Tantangan</span><h3>Atur urutan 5 sumber</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small muted">Klik sumber untuk menaruhnya di posisi berikutnya (1 sampai 5). Tujuan: bukti terkuat jangan sampai jatuh di posisi tengah (2–4).</p>
+        <div class="rank" id="midSrc"></div>
+        <div class="out small" id="midOut" style="margin-top:10px">Urutan: belum ada</div>
+        <div class="verdict" id="midV"></div>
+        <button class="btn ghost" id="midR" style="margin-top:8px">Ulang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis Misi 4</h2>
+    <div id="quiz" data-quiz="r4-quiz" style="margin-top:14px"></div>
+    <h3 style="margin-top:30px">Ringkasan</h3>
+    <div class="recap">
+      <div>Dua tahap: retriever menjaring lebar (recall), reranker menyaring tajam (presisi).</div>
+      <div>Bi-encoder = vektor terpisah, cepat. Cross-encoder = dibaca bersama, teliti, lambat. ColBERT = cocokkan per token (MaxSim).</div>
+      <div>Prompt RAG: aturan, sumber bernomor, pertanyaan, format. Wajib sitasi dan boleh berkata "tidak tahu".</div>
+      <div>Relevan belum tentu berguna. Pilih potongan yang benar-benar menjawab, sesuai anggaran token.</div>
+      <div>Lost in the middle: bukti terkuat taruh di awal, jangan di tengah tumpukan.</div>
+    </div>
+    <div class="finish"><div class="badge-big">🏅</div><h3 style="margin:0">Lencana: Juri Bukti</h3><p class="st small muted" style="margin:6px 0 0"></p></div>
+    <nav class="pnav"><a href="03-mesin-pencari.html"><div class="d">← Sebelumnya</div><div class="t">Misi 3 · Mesin Pencari</div></a><a class="nx" href="05-mengukur.html"><div class="d">Berikutnya →</div><div class="t">Misi 5 · Mengukur</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">RAG dari Nol · materi belajar terbuka. Koperasi, harga, dan dokumen di dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/rag.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  function f2(x) { return x.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  /* Kamu vs cross-encoder */
+  var RC = [
+    { t: 'Kemasan kopi kami memakai aluminium foil tiga lapis dengan katup satu arah.', bi: .88, ce: .22, why: 'mirip kata "kemasan", tapi tidak menjawab' },
+    { t: 'Pesanan diproses 1–2 hari kerja dan dikirim lewat jasa ekspedisi.', bi: .85, ce: .30, why: 'soal pengiriman, bukan retur' },
+    { t: 'Barang boleh diretur bila kemasan rusak, isi tidak sesuai, atau sudah kedaluwarsa.', bi: .84, ce: .94, why: 'menjawab "bisa diretur?"' },
+    { t: 'Promo ongkir gratis berlaku untuk pembelian di atas Rp300.000.', bi: .82, ce: .15, why: 'ada kata "ongkir", tapi soal promo' },
+    { t: 'Ongkos kirim retur ditanggung koperasi bila kesalahan dari pihak kami.', bi: .80, ce: .91, why: 'menjawab "siapa bayar ongkir?"' },
+    { t: 'Sertakan foto kemasan dan nomor pesanan saat mengajukan retur.', bi: .78, ce: .83, why: 'langkah praktis mengajukan retur' }
+  ], pick = {};
+  function rrDraw(reveal) {
+    var L = RC.map(function (c, k) { return k; });
+    if (reveal) L.sort(function (a, b) { return RC[b].ce - RC[a].ce; });
+    $('rrC').innerHTML = L.map(function (k, p) {
+      var c = RC[k];
+      return '<div class="doc' + (pick[k] ? ' on' : '') + (reveal && p < 3 ? ' hit' : '') + '" data-k="' + k + '">' +
+        (reveal ? '<span class="ce" style="color:' + (c.ce > .5 ? 'var(--green)' : 'var(--red)') + '">CE ' + f2(c.ce) + '</span>' : '') +
+        '<span class="sc">bi ' + f2(c.bi) + '</span><span class="id">' + (reveal ? '#' + (p + 1) : '') + '</span>' + c.t +
+        (reveal ? '<div class="small muted" style="margin-top:3px">→ ' + c.why + '</div>' : '') + '</div>';
+    }).join('');
+    if (reveal) return;
+    $('rrC').querySelectorAll('.doc').forEach(function (d) {
+      d.onclick = function () {
+        var k = +d.getAttribute('data-k'), n = Object.keys(pick).length;
+        if (pick[k]) delete pick[k]; else if (n < 3) pick[k] = 1;
+        rrDraw(false); n = Object.keys(pick).length;
+        $('rrGo').disabled = n !== 3; $('rrGo').textContent = n === 3 ? 'Jalankan cross-encoder' : 'Jalankan cross-encoder (pilih ' + (3 - n) + ' lagi)';
+      };
+    });
+  }
+  $('rrGo').onclick = function () {
+    var top = RC.map(function (c, k) { return k; }).sort(function (a, b) { return RC[b].ce - RC[a].ce; }).slice(0, 3);
+    var same = top.filter(function (k) { return pick[k]; }).length;
+    rrDraw(true); this.disabled = true;
+    var v = $('rrV');
+    if (same >= 2) { v.className = 'verdict show ok'; v.innerHTML = '<b>' + same + ' dari 3 sama dengan cross-encoder.</b> Lihat: tiga potongan dengan skor bi-encoder tertinggi justru tidak berguna. Mereka hanya <i>mirip kata</i>. Cross-encoder membaca pertanyaan dan potongan bersamaan, jadi tahu mana yang benar-benar menjawab.'; ACE.done('r4-rerank', 'Reranking tuntas'); }
+    else { v.className = 'verdict show no'; v.innerHTML = 'Baru ' + same + ' dari 3 yang sama. Perhatikan alasan di bawah tiap potongan, lalu klik Ulang.'; }
+  };
+  $('rrR').onclick = function () { pick = {}; $('rrV').className = 'verdict'; $('rrGo').disabled = true; $('rrGo').textContent = 'Jalankan cross-encoder (pilih 3 dulu)'; rrDraw(false); };
+  rrDraw(false);
+
+  /* Anggaran konteks */
+  var PK = [
+    { t: 'Daftar harga lengkap 40 produk (semua jenis kopi, alat seduh, merchandise).', tok: 420, has: 'harga' },
+    { t: 'Baris harga: Arabika grade A Rp95.000 per kg.', tok: 40, has: 'harga' },
+    { t: 'Syarat retur: barang boleh dikembalikan bila kemasan rusak.', tok: 90, has: 'syarat' },
+    { t: 'Pengembalian dana dikirim paling lambat lima hari kerja.', tok: 70, has: 'waktu' },
+    { t: 'Sejarah koperasi sejak berdiri dan profil para pendiri.', tok: 300, has: '' },
+    { t: 'Tips menyeduh arabika: suhu air dan rasio kopi.', tok: 120, has: '' },
+    { t: 'Ongkos kirim retur ditanggung koperasi bila kemasan rusak saat pengiriman.', tok: 60, has: 'bonus' }
+  ], pk = {}, BUD = 300;
+  function pkDraw() {
+    $('pkC').innerHTML = PK.map(function (c, k) { return '<div class="doc' + (pk[k] ? ' on' : '') + '" data-k="' + k + '"><span class="sc">' + c.tok + ' tok</span>' + c.t + '</div>'; }).join('');
+    $('pkC').querySelectorAll('.doc').forEach(function (d) { d.onclick = function () { var k = +d.getAttribute('data-k'); if (pk[k]) delete pk[k]; else pk[k] = 1; pkDraw(); }; });
+    var sum = 0, has = {}; Object.keys(pk).forEach(function (k) { sum += PK[k].tok; if (PK[k].has) has[PK[k].has] = 1; });
+    var bar = $('pkBar'); bar.style.width = Math.min(100, sum / BUD * 100) + '%'; bar.style.background = sum > BUD ? 'var(--red)' : 'var(--teal)';
+    var need = ['harga', 'syarat', 'waktu'], miss = need.filter(function (n) { return !has[n]; });
+    $('pkInfo').innerHTML = '<b>' + sum + ' / ' + BUD + ' token</b> · fakta: ' + need.map(function (n) { return (has[n] ? '✅ ' : '⬜ ') + n; }).join(' · ') + (has.bonus ? ' · ⭐ bonus ongkir' : '');
+    var v = $('pkV');
+    if (sum > BUD) { v.className = 'verdict show no'; v.innerHTML = 'Melebihi anggaran. Cari potongan besar yang isinya bisa diganti potongan kecil.'; }
+    else if (!miss.length) { v.className = 'verdict show ok'; v.innerHTML = '<b>Lengkap dan hemat.</b> Jawaban yang bisa ditulis: "Uang yang kembali Rp190.000 (2 × Rp95.000) [1], karena kemasan rusak memenuhi syarat retur [2], paling lambat lima hari kerja [3]." Daftar harga 420 token memang memuat harga, tapi baris harga 40 token sudah cukup. ' + (has.bonus ? 'Kamu juga menambah info ongkir, nilai tambah yang bagus.' : 'Masih ada sisa anggaran. Info ongkir retur bisa jadi nilai tambah.'); ACE.done('r4-pack', 'Prompt terisi pas'); }
+    else v.className = 'verdict';
+  }
+  pkDraw();
+
+  /* Lost in the middle */
+  var MS = [{ t: '⭐ SOP Retur bag. 2 (bukti terkuat)', s: 3 }, { t: 'SOP Retur bag. 3 (pendukung)', s: 2 }, { t: 'FAQ pengiriman (agak relevan)', s: 1 }, { t: 'Profil koperasi (lemah)', s: 0 }, { t: 'Tips menyeduh (lemah)', s: 0 }], ord = [];
+  function midDraw() {
+    $('midSrc').innerHTML = MS.map(function (m, k) { var p = ord.indexOf(k); return '<button data-k="' + k + '"' + (p >= 0 ? ' class="rel"' : '') + '><span class="p">' + (p >= 0 ? p + 1 : '·') + '</span>' + m.t + '</button>'; }).join('');
+    $('midSrc').querySelectorAll('button').forEach(function (b) { b.onclick = function () { var k = +b.getAttribute('data-k'); if (ord.indexOf(k) >= 0 || ord.length >= 5) return; ord.push(k); midDraw(); }; });
+    $('midOut').textContent = 'Urutan: ' + (ord.length ? ord.map(function (k, i) { return (i + 1) + '. ' + MS[k].t; }).join(' → ') : 'belum ada');
+    if (ord.length === 5) {
+      var pStar = ord.indexOf(0), v = $('midV');
+      if (pStar === 0) { v.className = 'verdict show ok'; v.innerHTML = '<b>Bagus.</b> Bukti terkuat di posisi 1. ' + (ord.indexOf(1) === 4 || ord.indexOf(1) === 1 ? 'Pendukungnya juga di posisi yang mudah dilihat.' : 'Sumber pendukung sebaiknya di posisi 2 atau di akhir.') + ' Lebih baik lagi: buang dua sumber lemah supaya prompt lebih pendek.'; ACE.done('r4-mid', 'Urutan bukti rapi'); }
+      else if (pStar === 4) { v.className = 'verdict show ok'; v.innerHTML = '<b>Boleh.</b> Posisi terakhir juga mudah dilihat model (ujung kanan kurva U). Kebiasaan yang paling aman tetap menaruhnya di posisi 1.'; ACE.done('r4-mid', 'Urutan bukti rapi'); }
+      else { v.className = 'verdict show no'; v.innerHTML = 'Bukti terkuat jatuh di posisi ' + (pStar + 1) + ', di tengah kurva U. Klik Ulang dan taruh di awal.'; }
+    }
+  }
+  $('midR').onclick = function () { ord = []; $('midV').className = 'verdict'; midDraw(); };
+  midDraw();
+
+  ACE.quiz($('quiz'), [
+    { q: 'Kenapa pencarian dibuat dua tahap (retrieve lalu rerank)?', o: ['Retriever cepat menjaring, reranker teliti menyaring', 'Reranker cepat menjaring, retriever teliti menyaring', 'Supaya model tidak perlu membaca prompt sama sekali', 'Supaya jumlah dokumen di gudang menjadi berkurang'], a: 0, e: 'Cross-encoder terlalu lambat untuk jutaan dokumen, jadi hanya dipakai pada hasil retriever.' },
+    { q: 'Apa beda utama cross-encoder dari bi-encoder?', o: ['Kueri dan dokumen dibaca model secara bersamaan', 'Kueri dan dokumen diubah jadi vektor secara terpisah', 'Hanya memakai kecocokan kata seperti BM25', 'Tidak membutuhkan model bahasa apa pun'], a: 0, e: 'Karena dibaca bersama, model bisa menilai apakah dokumen benar-benar menjawab.' },
+    { q: 'Skor ColBERT dihitung dengan…', o: ['Menjumlah kecocokan maksimum tiap token kueri', 'Mengalikan panjang kueri dengan panjang dokumen', 'Menghitung jumlah kata yang persis sama saja', 'Satu vektor kueri dikali satu vektor dokumen'], a: 0, e: 'MaxSim: tiap token kueri mencari token dokumen yang paling mirip.' },
+    { q: 'Kenapa prompt RAG sebaiknya mengizinkan model berkata "tidak tahu"?', o: ['Supaya model tidak mengarang saat bukti kurang', 'Supaya jawaban selalu lebih pendek dan lebih murah', 'Supaya retriever tidak perlu dijalankan lagi', 'Supaya sitasi tidak perlu ditulis sama sekali'], a: 0, e: 'Tanpa izin abstain, model cenderung mengisi kekosongan dengan karangan.' },
+    { q: 'Temuan "lost in the middle" menyarankan…', o: ['Menaruh bukti terkuat di awal prompt', 'Menaruh bukti terkuat di tengah prompt', 'Mengacak urutan bukti setiap kali', 'Memasukkan sebanyak mungkin potongan'], a: 0, e: 'Model paling memperhatikan awal dan akhir konteks.' },
+    { q: 'Potongan membahas bahan kemasan, padahal pertanyaannya soal retur kemasan sobek. Potongan ini…', o: ['Relevan secara topik tapi tidak berguna', 'Berguna karena ada kata "kemasan"', 'Harus selalu ditaruh di posisi pertama prompt', 'Membuktikan bahwa BM25 rusak total'], a: 0, e: 'Relevan ≠ berguna. Inilah alasan perlunya reranker.' }
+  ], { id: 'r4-quiz', title: 'Kuis Misi 4' });
+})();
+</script>
+</body>
+</html>

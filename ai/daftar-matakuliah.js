@@ -89,6 +89,19 @@ window.KULIAH = {
       warna: 'biru'
     },
 
+    {
+      folder: 'rag-dari-nol',
+      kode: '',
+      nama: 'RAG dari Nol',
+      bidang: 'Kecerdasan Artifisial',
+      ringkas: 'Enam misi bergaya game tentang Retrieval-Augmented Generation dalam bahasa sehari-hari, disusun dari materi kuliah CMU, Stanford, UW, Princeton, dan Columbia: chunking, BM25 dan embedding, reranking, evaluasi, sampai Self-RAG dan agentic RAG.',
+      topik: ['RAG', 'Chunking', 'Contextual Retrieval', 'BM25', 'Embedding', 'DPR', 'HNSW',
+              'Hybrid Search', 'RRF', 'Cross-Encoder', 'ColBERT', 'Lost in the Middle',
+              'RAGAS', 'Faithfulness', 'Self-RAG', 'CRAG', 'Agentic RAG', 'GraphRAG', 'Prompt Injection'],
+      statistik: { misi: 6, lab: 22, soal: 125, kartu: 18 },
+      warna: 'hijau'
+    },
+
     /* ---- Materi yang sedang disiapkan. ---- */
 
     {

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 3 — Retriever: BM25, Embedding, Hybrid · RAG dari Nol</title>
+<meta name="description" content="Sparse retrieval (TF-IDF, BM25, inverted index), dense retrieval (embedding, cosine, DPR, contrastive learning), pencarian vektor HNSW, dan hybrid search dengan Reciprocal Rank Fusion.">
+<link rel="stylesheet" href="assets/rag.css?v=2026121901">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<style>
+  .duel { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  @media (max-width: 760px) { .duel { grid-template-columns: 1fr; } }
+  .duel h4 { font-size: .86rem; margin: 0 0 6px; }
+  .ix { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: .84rem; }
+  .ix b { font-family: var(--mono); font-size: .8rem; }
+  .vbar { display: grid; grid-template-columns: 70px 1fr; gap: 4px 8px; font-size: .78rem; align-items: center; }
+  .vbar i { display: block; height: 8px; border-radius: 4px; background: var(--teal); }
+</style>
+</head>
+<body data-mod="r3">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 3 · Mesin pencari</span>
+  <h1>Pencari kata vs pencari makna. Yang terbaik: pakai keduanya.</h1>
+  <p class="lede">Retriever memberi skor kemiripan antara pertanyaan dan setiap potongan. Ada dua keluarga besar: <b>sparse</b> (mencocokkan kata) dan <b>dense</b> (mencocokkan makna). Misi ini membuatmu merasakan kekuatan dan kelemahan keduanya.</p>
+  <div class="brief">
+    <div class="who">Ceritanya begini</div>
+    <p>Gudang Si Kopi sekarang berisi enam potongan. Ada dua keluhan pembeli. Yang pertama mengetik "error E-17" dan malah mendapat tips menyalakan mesin. Yang kedua mengetik "uang saya kapan kembali?" dan tidak mendapat apa-apa. Dua keluhan ini punya penyebab yang berbeda.</p>
+    <ul class="objectives">
+      <li data-obj="r3-bm25">Jalankan BM25 dengan kuerimu sendiri</li>
+      <li data-obj="r3-duel">Tebak pemenang duel BM25 vs embedding</li>
+      <li data-obj="r3-rrf">Hitung pemenang Reciprocal Rank Fusion</li>
+      <li data-obj="r3-which">Pilih retriever yang cocok untuk tiap kueri</li>
+      <li data-obj="r3-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Keluarga 1 · Sparse</p>
+    <h2>Mencocokkan kata: TF-IDF dan BM25</h2>
+    <div class="analog">
+      <div class="e">🗂️</div>
+      <div><b class="h">Perumpamaan</b><p>Sparse retrieval seperti <b>indeks di halaman belakang buku</b>. Kamu cari kata "retur", indeks memberi tahu halaman mana saja yang memuat kata itu. Cepat dan tepat untuk kata yang persis sama. Tapi kalau kamu mencari "uang kembali", indeks tidak tahu bahwa itu sama dengan "pengembalian dana".</p></div>
+    </div>
+    <p class="muted narrow">Tiap dokumen diubah jadi vektor panjang. Satu kolom untuk tiap kata di kamus, dan sebagian besar isinya nol. Karena banyak nolnya, vektor ini disebut <b>sparse</b> (jarang).</p>
+    <div class="grid g2">
+      <div class="card"><h4>TF · term frequency</h4><p class="small muted">Seberapa sering kata muncul di dokumen ini. Makin sering, makin relevan.</p><div class="formula" style="font-size:.8rem">TF(t,d) = jumlah t di d / jumlah kata di d</div></div>
+      <div class="card"><h4>IDF · inverse document frequency</h4><p class="small muted">Kata yang muncul di semua dokumen (misalnya "dan", "yang") tidak membedakan apa pun, jadi bobotnya kecil. Kata langka seperti "E-17" bobotnya besar.</p><div class="formula" style="font-size:.8rem">IDF(t) = log( N / n<sub>t</sub> )</div></div>
+    </div>
+    <h3 style="margin-top:22px">BM25: TF-IDF yang lebih bijak</h3>
+    <p class="muted narrow">BM25 masih dipakai luas sampai sekarang (kuliah Stanford menyebutnya "the most widely used, even today"). Ia memperbaiki dua kelemahan TF-IDF yang dibahas di kuliah Columbia:</p>
+    <div class="formula">score(D,Q) = Σ<sub>q∈Q</sub> IDF(q) · f(q,D)·(k₁+1) / ( f(q,D) + k₁·(1 − b + b·|D|/avgdl) )</div>
+    <div class="grid g2">
+      <div class="card"><div class="ico t-amber">📈</div><h4>Jenuh (k₁)</h4><p class="small muted">Di TF-IDF, kata yang muncul 10 kali bernilai 10 kali lipat. Di BM25, nilainya naik lalu <b>melandai</b>. Muncul 3 kali vs 30 kali tidak jauh beda. k₁ (biasanya 1,2–2) mengatur seberapa cepat melandai.</p></div>
+      <div class="card"><div class="ico t-pri">📏</div><h4>Adil terhadap panjang (b)</h4><p class="small muted">Dokumen panjang wajar memuat lebih banyak kata. b (biasanya 0,75) mengurangi skor dokumen yang lebih panjang dari rata-rata (avgdl), supaya tidak menang hanya karena panjang.</p></div>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 170" role="img" aria-label="Inverted index: setiap kata menunjuk ke daftar dokumen yang memuatnya">
+        <text x="20" y="22" font-size="12" font-weight="700" class="mt">INVERTED INDEX (kata → dokumen)</text>
+        <g font-size="12">
+          <rect x="20" y="36" width="90" height="26" rx="6" fill="var(--amber-2)"/><text x="65" y="54" text-anchor="middle" font-family="var(--mono)">retur</text>
+          <rect x="20" y="70" width="90" height="26" rx="6" fill="var(--amber-2)"/><text x="65" y="88" text-anchor="middle" font-family="var(--mono)">e-17</text>
+          <rect x="20" y="104" width="90" height="26" rx="6" fill="var(--amber-2)"/><text x="65" y="122" text-anchor="middle" font-family="var(--mono)">mesin</text>
+          <rect x="20" y="138" width="90" height="26" rx="6" fill="var(--amber-2)"/><text x="65" y="156" text-anchor="middle" font-family="var(--mono)">kopi</text>
+          <text x="125" y="54">→</text><rect x="145" y="38" width="36" height="22" rx="5" fill="var(--teal-2)"/><text x="163" y="54" text-anchor="middle">D3</text>
+          <text x="125" y="88">→</text><rect x="145" y="72" width="36" height="22" rx="5" fill="var(--teal-2)"/><text x="163" y="88" text-anchor="middle">D1</text>
+          <text x="125" y="122">→</text><rect x="145" y="106" width="36" height="22" rx="5" fill="var(--teal-2)"/><text x="163" y="122" text-anchor="middle">D1</text><rect x="187" y="106" width="36" height="22" rx="5" fill="var(--teal-2)"/><text x="205" y="122" text-anchor="middle">D2</text>
+          <text x="125" y="156">→</text><rect x="145" y="140" width="36" height="22" rx="5" fill="var(--teal-2)"/><text x="163" y="156" text-anchor="middle">D5</text><rect x="187" y="140" width="36" height="22" rx="5" fill="var(--teal-2)"/><text x="205" y="156" text-anchor="middle">D6</text>
+        </g>
+        <text x="300" y="70" font-size="13">Kueri "error E-17" → buka baris "e-17" → langsung D1.</text>
+        <text x="300" y="94" font-size="13">Tidak perlu membaca semua dokumen.</text>
+        <text x="300" y="128" font-size="12" class="mt">Seperti indeks di belakang buku. Ini yang membuat</text>
+        <text x="300" y="146" font-size="12" class="mt">BM25 sangat cepat, bahkan untuk jutaan dokumen.</text>
+      </svg>
+    </figure>
+
+    <div class="lab" data-id="r3-bm25" data-xp="35">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Mesin BM25 mini</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small muted">Ketik kueri apa saja, atau klik contoh. Skor dihitung langsung dengan rumus BM25 di atas. Coba minimal tiga kueri berbeda yang menemukan sesuatu.</p>
+        <div class="btnrow"><input type="text" id="bmQ" value="error E-17" style="flex:1;min-width:200px" aria-label="Kueri BM25"></div>
+        <div class="choice" id="bmEx" style="margin-top:8px"></div>
+        <div class="grid g2 ctrl" style="margin-top:12px">
+          <div><label for="bmK">k₁ (jenuh) <output for="bmK"></output></label><input type="range" id="bmK" min="0" max="3" step=".1" value="1.5"></div>
+          <div><label for="bmB">b (normalisasi panjang) <output for="bmB"></output></label><input type="range" id="bmB" min="0" max="1" step=".05" value=".75"></div>
+        </div>
+        <div id="bmOut"></div>
+        <div class="out small" id="bmWhy" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Keluarga 2 · Dense</p>
+    <h2>Mencocokkan makna: embedding</h2>
+    <div class="analog">
+      <div class="e">🗺️</div>
+      <div><b class="h">Perumpamaan</b><p>Embedding menaruh setiap teks di sebuah <b>peta makna</b>. Teks yang artinya mirip ditaruh berdekatan, walaupun kata-katanya berbeda. "Uang kembali" dan "pengembalian dana" ada di kampung yang sama. Mencari berarti melihat titik mana yang paling dekat dengan titik pertanyaan.</p></div>
+    </div>
+    <p class="muted narrow">Sebuah model encoder (misalnya BERT) membaca teks lalu mengeluarkan satu vektor berisi ratusan sampai ribuan angka. Vektornya padat (hampir tidak ada nol), maka disebut <b>dense</b>. Kemiripan diukur dengan <b>cosine similarity</b>, yaitu seberapa searah dua panah.</p>
+    <div class="formula">cos(q, d) = (q · d) / (‖q‖ · ‖d‖) &nbsp;&nbsp; nilai 1 = searah persis, 0 = tidak berhubungan</div>
+
+    <h3 style="margin-top:22px">Bagaimana encoder belajar? (DPR, Karpukhin dkk. 2020)</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 600 200" role="img" aria-label="Contrastive learning: kueri ditarik mendekati dokumen yang benar dan didorong menjauhi dokumen yang salah">
+        <circle cx="300" cy="100" r="16" fill="var(--pri)"/><text x="300" y="105" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">q</text>
+        <circle cx="390" cy="70" r="15" fill="var(--green)"/><text x="390" y="75" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">p⁺</text>
+        <circle cx="160" cy="45" r="14" fill="var(--red)"/><text x="160" y="50" text-anchor="middle" font-size="11" fill="#fff">p⁻</text>
+        <circle cx="150" cy="160" r="14" fill="var(--red)"/><text x="150" y="165" text-anchor="middle" font-size="11" fill="#fff">p⁻</text>
+        <circle cx="470" cy="165" r="14" fill="var(--red)"/><text x="470" y="170" text-anchor="middle" font-size="11" fill="#fff">p⁻</text>
+        <line x1="318" y1="94" x2="370" y2="77" stroke="var(--green)" stroke-width="2.5" marker-end="url(#g)"/>
+        <line x1="284" y1="92" x2="180" y2="52" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="284" y1="108" x2="168" y2="154" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="316" y1="108" x2="452" y2="160" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>
+        <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)"/></marker></defs>
+        <text x="420" y="50" font-size="12" fill="var(--green)">tarik mendekat</text>
+        <text x="30" y="110" font-size="12" fill="var(--red)">dorong menjauh</text>
+      </svg>
+      <figcaption>Contrastive learning: kueri <b>q</b> ditarik ke dokumen jawabannya (<b>p⁺</b>) dan didorong menjauhi dokumen lain (<b>p⁻</b>). Dokumen lain dalam satu batch dipakai sebagai contoh salah gratis (<i>in-batch negatives</i>). Dokumen yang mirip tapi salah, misalnya hasil BM25 yang meleset, dipakai sebagai <i>hard negatives</i>.</figcaption>
+    </figure>
+    <div class="formula">L = −log [ e<sup>sim(q,p⁺)</sup> / ( e<sup>sim(q,p⁺)</sup> + Σ<sub>j</sub> e<sup>sim(q,p⁻<sub>j</sub>)</sup> ) ]</div>
+    <p class="muted narrow small">Artinya: loss kecil kalau skor dokumen benar jauh di atas semua dokumen salah. Menurut paper DPR, cukup sekitar 1.000 pasangan tanya-jawab untuk mulai mengalahkan BM25, dan DPR menang di 4 dari 5 dataset uji.</p>
+
+    <h3 style="margin-top:22px">Mencari tetangga terdekat dengan cepat</h3>
+    <p class="muted narrow">Membandingkan kueri dengan <b>semua</b> N vektor butuh waktu sebanding N × d. Untuk jutaan potongan, itu lambat. Solusinya <b>approximate nearest neighbor</b> (ANN). Hasilnya hampir pasti benar, tapi jauh lebih cepat. Yang paling populer adalah <b>HNSW</b>, tersedia di pustaka seperti FAISS.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 640 210" role="img" aria-label="HNSW bertingkat seperti jalan tol, jalan provinsi, dan jalan desa">
+        <g font-size="12">
+          <text x="10" y="40" font-weight="700">🛣️ Lapis atas</text><text x="10" y="56" class="mt">sedikit titik, lompatan jauh</text>
+          <text x="10" y="110" font-weight="700">🚗 Lapis tengah</text>
+          <text x="10" y="180" font-weight="700">🚶 Lapis bawah</text><text x="10" y="196" class="mt">semua titik</text>
+        </g>
+        <line x1="190" y1="45" x2="600" y2="45" stroke="var(--line)"/><line x1="190" y1="112" x2="600" y2="112" stroke="var(--line)"/><line x1="190" y1="180" x2="600" y2="180" stroke="var(--line)"/>
+        <g fill="var(--ink-3)"><circle cx="220" cy="45" r="6"/><circle cx="520" cy="45" r="6"/>
+          <circle cx="220" cy="112" r="6"/><circle cx="330" cy="112" r="6"/><circle cx="440" cy="112" r="6"/><circle cx="520" cy="112" r="6"/>
+          <circle cx="220" cy="180" r="5"/><circle cx="260" cy="180" r="5"/><circle cx="300" cy="180" r="5"/><circle cx="330" cy="180" r="5"/><circle cx="370" cy="180" r="5"/><circle cx="410" cy="180" r="5"/><circle cx="440" cy="180" r="5"/><circle cx="480" cy="180" r="5"/><circle cx="520" cy="180" r="5"/><circle cx="560" cy="180" r="5"/></g>
+        <path d="M220,45 L520,45 L520,112 L440,112 L440,180 L480,180" fill="none" stroke="var(--teal)" stroke-width="3"/>
+        <circle cx="480" cy="180" r="8" fill="none" stroke="var(--green)" stroke-width="3"/>
+        <text x="490" y="168" font-size="12" fill="var(--green)" font-weight="700">tetangga terdekat</text>
+      </svg>
+      <figcaption>Seperti mencari alamat: lewat jalan tol dulu ke kota yang tepat, turun ke jalan provinsi, lalu jalan desa ke rumahnya. Tidak perlu mengetuk semua rumah.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Duel</p>
+    <h2>BM25 vs embedding: siapa menang?</h2>
+    <p class="muted narrow">Kuliah Stanford merangkumnya dalam satu kalimat: <b>keduanya gagal dengan cara berbeda</b>. BM25 meleset pada parafrasa (kata beda, makna sama). Dense meleset pada kata langka yang harus persis, misalnya kode error, nomor seri, atau nama orang.</p>
+    <div class="lab" data-id="r3-duel" data-xp="40">
+      <div class="lab-h"><span class="kind">Game</span><h3>Tebak pemenangnya</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small muted">Pilih kueri, tebak retriever mana yang menaruh dokumen yang benar di peringkat 1, lalu lihat hasilnya. Embedding di sini hanya 4 angka (mesin, uang/retur, harga, seduh) supaya mudah dilihat. Embedding asli berisi ratusan angka.</p>
+        <div class="choice" id="duQ"></div>
+        <p class="small" id="duAsk" style="margin-top:10px"></p>
+        <div class="choice" id="duG"><button class="chip" data-g="0">BM25 saja</button><button class="chip" data-g="1">Embedding saja</button><button class="chip" data-g="2">Keduanya benar</button></div>
+        <div id="duOut" style="margin-top:12px"></div>
+        <div class="verdict" id="duV"></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px">Hybrid search dan Reciprocal Rank Fusion (RRF)</h3>
+    <p class="muted narrow">Jalankan keduanya, lalu gabungkan peringkatnya. Skor BM25 (misalnya 7,3) dan cosine (misalnya 0,82) tidak bisa dijumlah langsung karena skalanya berbeda. RRF (Cormack dkk., 2009) hanya memakai <b>nomor urut</b>:</p>
+    <div class="formula">RRF(d) = Σ<sub>r</sub> 1 / (k + rank<sub>r</sub>(d)), &nbsp; biasanya k = 60</div>
+    <p class="muted narrow small">Dokumen yang lumayan tinggi di <b>kedua</b> daftar sering mengalahkan dokumen yang juara di satu daftar tapi hilang di daftar lain.</p>
+    <div class="lab" data-id="r3-rrf" data-xp="30">
+      <div class="lab-h"><span class="kind">Hitung</span><h3>Siapa juara gabungan?</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="grid g2">
+          <div class="out small"><b>Peringkat BM25</b><br>1. D3 &nbsp; 2. D1 &nbsp; 3. D5 &nbsp; 4. D2</div>
+          <div class="out small"><b>Peringkat embedding</b><br>1. D4 &nbsp; 2. D1 &nbsp; 3. D3 &nbsp; 4. D6</div>
+        </div>
+        <p class="small" style="margin-top:10px">Dengan k = 60, dokumen mana yang juara RRF?</p>
+        <div class="choice" id="rrfG"><button class="chip" data-x="D3">D3</button><button class="chip" data-x="D1">D1</button><button class="chip" data-x="D4">D4</button><button class="chip" data-x="D5">D5</button></div>
+        <div class="verdict" id="rrfV"></div>
+      </div>
+    </div>
+
+    <div class="tw" style="margin-top:16px"><table>
+      <tr><th>Retriever</th><th>Disiapkan offline</th><th>Unggul di</th><th>Lemah di</th></tr>
+      <tr><td><b>BM25</b> (sparse)</td><td>Inverted index</td><td>Kode, nomor, nama, istilah persis. Tanpa pelatihan.</td><td>Sinonim dan parafrasa</td></tr>
+      <tr><td><b>Dense</b> (DPR, embedding)</td><td>Vektor + indeks ANN</td><td>Makna, parafrasa, beda bahasa</td><td>Kata langka yang harus persis. Perlu model encoder.</td></tr>
+      <tr><td><b>Hybrid + RRF</b></td><td>Keduanya</td><td>Menutup kelemahan masing-masing</td><td>Dua sistem yang harus dirawat</td></tr>
+    </table></div>
+
+    <div class="lab" data-id="r3-which" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Retriever mana yang cocok?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="gWhich"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis Misi 3</h2>
+    <div id="quiz" data-quiz="r3-quiz" style="margin-top:14px"></div>
+    <h3 style="margin-top:30px">Ringkasan</h3>
+    <div class="recap">
+      <div>Sparse (TF-IDF, BM25) mencocokkan kata. Cepat, tanpa pelatihan, jago untuk istilah persis.</div>
+      <div>BM25 = TF yang jenuh (k₁) + adil terhadap panjang dokumen (b) + IDF.</div>
+      <div>Dense memetakan makna ke vektor. Jago untuk parafrasa, lemah untuk kode dan nama langka.</div>
+      <div>Encoder dense dilatih dengan contrastive learning: tarik jawaban benar, dorong yang salah.</div>
+      <div>HNSW mencari tetangga terdekat dengan cepat lewat graf bertingkat.</div>
+      <div>Hybrid + RRF menggabungkan peringkat. Skornya hanya memakai nomor urut, jadi skala skor tidak masalah.</div>
+    </div>
+    <div class="finish"><div class="badge-big">🔎</div><h3 style="margin:0">Lencana: Pemburu Dokumen</h3><p class="st small muted" style="margin:6px 0 0"></p></div>
+    <nav class="pnav"><a href="02-gudang-dan-potongan.html"><div class="d">← Sebelumnya</div><div class="t">Misi 2 · Gudang &amp; Potongan</div></a><a class="nx" href="04-saring-dan-jawab.html"><div class="d">Berikutnya →</div><div class="t">Misi 4 · Saring &amp; Jawab</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">RAG dari Nol · materi belajar terbuka. Koperasi, harga, dan dokumen di dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/rag.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var DOCS = [
+    { id: 'D1', t: 'Manual MS-2: kode error E-17 berarti sensor suhu drum terputus. Periksa kabel sensor.', v: [.80, .05, 0, .15] },
+    { id: 'D2', t: 'Mesin sangrai tidak mau menyala? Pastikan steker terpasang dan sakelar utama mesin aktif.', v: [.97, 0, 0, .08] },
+    { id: 'D3', t: 'SOP retur: barang boleh dikembalikan paling lambat tujuh hari setelah diterima.', v: [0, .92, .12, 0] },
+    { id: 'D4', t: 'Pengembalian dana dikirim ke rekening pembeli dalam lima hari kerja.', v: [0, .85, .32, 0] },
+    { id: 'D5', t: 'Daftar harga: arabika grade A Rp95.000 per kg, robusta Rp60.000 per kg.', v: [0, .08, .96, .1] },
+    { id: 'D6', t: 'Tips menyeduh kopi: gunakan air 92 derajat dan rasio kopi 1 banding 15.', v: [.08, 0, .1, .96] }
+  ];
+  function tok(s) { return (s.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || []); }
+  var DT = DOCS.map(function (d) { return tok(d.t); });
+  var avgdl = DT.reduce(function (s, x) { return s + x.length; }, 0) / DT.length, N = DOCS.length;
+  function idf(t) { var n = DT.filter(function (x) { return x.indexOf(t) >= 0; }).length; return Math.log((N - n + .5) / (n + .5) + 1); }
+  function bm25(q, k1, b) {
+    var qt = tok(q).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    return DOCS.map(function (d, i) {
+      var parts = [], s = 0;
+      qt.forEach(function (t) {
+        var f = DT[i].filter(function (x) { return x === t; }).length; if (!f) return;
+        var c = idf(t) * f * (k1 + 1) / (f + k1 * (1 - b + b * DT[i].length / avgdl)); s += c; parts.push([t, f, idf(t), c]);
+      });
+      return { d: d, s: s, parts: parts };
+    }).sort(function (x, y) { return y.s - x.s; });
+  }
+  function hl(text, q) { var qt = tok(q); return text.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/g, function (w) { return qt.indexOf(w.toLowerCase()) >= 0 ? '<mark>' + w + '</mark>' : w; }); }
+  function f2(x) { return x.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  /* BM25 mini */
+  var tried = {};
+  ['error E-17', 'harga arabika', 'mesin tidak mau menyala', 'uang saya kapan kembali', 'retur kopi'].forEach(function (x) {
+    var b = document.createElement('button'); b.className = 'chip'; b.textContent = x; b.onclick = function () { $('bmQ').value = x; run(); }; $('bmEx').appendChild(b);
+  });
+  function run() {
+    var q = $('bmQ').value, R = bm25(q, +$('bmK').value, +$('bmB').value);
+    $('bmOut').innerHTML = R.map(function (r, k) { return '<div class="doc' + (r.s > 0 && k === 0 ? ' hit' : r.s === 0 ? ' dim' : '') + '"><span class="sc">' + f2(r.s) + '</span><span class="id">' + r.d.id + '</span>' + hl(r.d.t, q) + '</div>'; }).join('');
+    var top = R[0];
+    if (top.s > 0) {
+      $('bmWhy').innerHTML = '<b>Kenapa ' + top.d.id + ' juara?</b> ' + top.parts.map(function (p) { return '"' + p[0] + '": muncul ' + p[1] + '×, IDF ' + f2(p[2]) + ' → +' + f2(p[3]); }).join(' · ') + '. Kata yang langka punya IDF besar.';
+      tried[tok(q).join(' ')] = 1;
+    } else $('bmWhy').innerHTML = '<b>Semua skor nol.</b> Tidak ada satu pun kata kueri yang persis sama dengan kata di dokumen. BM25 tidak tahu bahwa "uang kembali" ≈ "pengembalian dana". Inilah kelemahan sparse retrieval.';
+    if (Object.keys(tried).length >= 3) ACE.done('r3-bm25', 'BM25 sudah dicoba');
+  }
+  $('bmQ').addEventListener('input', run);
+  ACE.bindRange(['bmK', 'bmB'], run);
+
+  /* Duel */
+  var DQ = [
+    { q: 'error E-17 apa artinya', v: [.95, 0, 0, .05], want: 'D1', ans: 0, why: 'BM25 menemukan kata langka "E-17" persis di D1. Embedding hanya menangkap makna "masalah mesin" sehingga D2 (mesin tidak menyala) terlihat lebih dekat. Dense lemah pada kode yang harus persis.' },
+    { q: 'uang saya kapan kembali', v: [0, .8, .4, 0], want: 'D4', ans: 1, why: 'Tidak ada kata yang sama dengan D4, jadi semua skor BM25 nol. Embedding tahu "uang kembali" bermakna "pengembalian dana". Dense unggul pada parafrasa.' },
+    { q: 'harga arabika grade A', v: [0, .05, .97, .08], want: 'D5', ans: 2, why: 'Kata-katanya sama persis dan maknanya juga jelas. Dua-duanya benar.' }
+  ], cq = 0, guessed = {}, score = 0;
+  function cos(a, b) { var d = 0, x = 0, y = 0; for (var i = 0; i < a.length; i++) { d += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i]; } return x && y ? d / Math.sqrt(x * y) : 0; }
+  $('duQ').innerHTML = DQ.map(function (x, k) { return '<button class="chip' + (k ? '' : ' on') + '" data-k="' + k + '">"' + x.q + '"</button>'; }).join('');
+  $('duQ').querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { cq = +c.getAttribute('data-k'); $('duQ').querySelectorAll('.chip').forEach(function (y) { y.classList.toggle('on', y === c); }); duAsk(); }; });
+  function duAsk() {
+    var x = DQ[cq];
+    $('duAsk').innerHTML = 'Dokumen yang benar: <b>' + x.want + '</b>. Siapa yang menaruhnya di peringkat 1?';
+    $('duG').querySelectorAll('.chip').forEach(function (c) { c.classList.remove('right', 'wrong'); c.disabled = !!guessed[cq]; });
+    if (guessed[cq]) duShow(); else { $('duOut').innerHTML = ''; $('duV').className = 'verdict'; }
+  }
+  function duShow() {
+    var x = DQ[cq], B = bm25(x.q, 1.5, .75), E = DOCS.map(function (d) { return { d: d, s: cos(x.v, d.v) }; }).sort(function (a, b) { return b.s - a.s; });
+    var F = {}; B.forEach(function (r, k) { if (r.s > 0) F[r.d.id] = (F[r.d.id] || 0) + 1 / (60 + k + 1); }); E.forEach(function (r, k) { F[r.d.id] = (F[r.d.id] || 0) + 1 / (60 + k + 1); });
+    var FR = Object.keys(F).sort(function (a, b) { return F[b] - F[a]; });
+    function col(t, L, fmt) { return '<div><h4>' + t + '</h4>' + L.slice(0, 3).map(function (r, k) { return '<div class="doc' + (r.id === x.want ? ' hit' : '') + '"><span class="sc">' + fmt(r) + '</span><span class="id">' + (k + 1) + '. ' + r.id + '</span></div>'; }).join('') + '</div>'; }
+    $('duOut').innerHTML = '<div class="duel">' +
+      col('🗂️ BM25', B.map(function (r) { return { id: r.d.id, s: r.s }; }), function (r) { return r.s ? f2(r.s) : '0 ✗'; }) +
+      col('🗺️ Embedding (cosine)', E.map(function (r) { return { id: r.d.id, s: r.s }; }), function (r) { return f2(r.s); }) +
+      col('🤝 Hybrid (RRF)', FR.map(function (id) { return { id: id, s: F[id] }; }), function (r) { return r.s.toFixed(4).replace('.', ','); }) + '</div>' +
+      '<div class="vbar" style="margin-top:10px"><span>kueri</span><span>' + ['mesin', 'uang/retur', 'harga', 'seduh'].map(function (n, i) { return n + ' ' + f2(x.v[i]); }).join(' · ') + '</span></div>';
+  }
+  $('duG').querySelectorAll('.chip').forEach(function (c) {
+    c.onclick = function () {
+      if (guessed[cq]) return; guessed[cq] = 1;
+      var x = DQ[cq], ok = +c.getAttribute('data-g') === x.ans; if (ok) score++;
+      c.classList.add(ok ? 'right' : 'wrong'); $('duG').querySelector('[data-g="' + x.ans + '"]').classList.add('right');
+      $('duG').querySelectorAll('.chip').forEach(function (y) { y.disabled = true; });
+      duShow(); var v = $('duV'); v.className = 'verdict show ' + (ok ? 'ok' : 'no'); v.innerHTML = '<b>' + (ok ? 'Tepat.' : 'Belum tepat.') + '</b> ' + x.why + ' Perhatikan kolom Hybrid: dokumen benar tetap naik ke atas.';
+      if (Object.keys(guessed).length === 3) { if (score >= 2) ACE.done('r3-duel', 'Duel dimenangkan ' + score + '/3'); else ACE.toast('Benar ' + score + '/3. Muat ulang halaman untuk mencoba lagi.'); }
+    };
+  });
+  duAsk();
+
+  /* RRF */
+  $('rrfG').querySelectorAll('.chip').forEach(function (c) {
+    c.onclick = function () {
+      var x = c.getAttribute('data-x'), v = $('rrfV');
+      $('rrfG').querySelectorAll('.chip').forEach(function (y) { y.classList.remove('right', 'wrong'); });
+      var t = 'D3 (peringkat 1 dan 3) = 1/61 + 1/63 = 0,016393 + 0,015873 = <b>0,032266</b>. D1 (peringkat 2 dan 2) = 1/62 + 1/62 = 0,032258. Jadi <b>D3 menang tipis sekali</b>. D4 hanya 1/61 = 0,016393 karena tidak ada di daftar BM25.';
+      if (x === 'D3') { c.classList.add('right'); v.className = 'verdict show ok'; v.innerHTML = '<b>Tepat, padahal selisihnya tipis sekali.</b> ' + t + ' Pelajarannya: tinggi di dua daftar itu kuat, sedangkan juara di satu daftar saja (D4) kalah jauh.'; ACE.done('r3-rrf', 'RRF dihitung'); }
+      else { c.classList.add('wrong'); v.className = 'verdict show no'; v.innerHTML = x === 'D4' ? 'D4 juara di embedding, tapi tidak muncul di BM25. Skornya cuma 1/61. Hitung D1 dan D3.' : x === 'D5' ? 'D5 hanya peringkat 3 di satu daftar.' : 'Hampir! Hitung dengan 6 angka di belakang koma: 1/61 + 1/63 dibanding 1/62 + 1/62.'; }
+    };
+  });
+
+  ACE.classify($('gWhich'), {
+    id: 'r3-which', need: 5, options: ['BM25', 'Embedding', 'Hybrid'],
+    items: [
+      { q: 'Mencari nomor faktur "INV-2026-00817" di arsip.', a: 0, why: 'Nomor unik harus cocok persis. Ini wilayah BM25.' },
+      { q: '"Kopi saya rasanya asam sekali, kenapa ya?" padahal dokumen menulis "tingkat keasaman tinggi akibat sangrai terlalu muda".', a: 1, why: 'Kata berbeda, makna sama. Embedding menangkapnya.' },
+      { q: 'Chatbot umum untuk ribuan pertanyaan pembeli yang campur aduk: ada kode produk, ada keluhan dengan bahasa bebas.', a: 2, why: 'Kebutuhannya campuran, jadi gabungkan keduanya.' },
+      { q: 'Pengguna bertanya dalam bahasa Inggris, dokumen ditulis dalam bahasa Indonesia.', a: 1, why: 'Embedding multibahasa memetakan makna lintas bahasa. BM25 butuh kata yang sama.' },
+      { q: 'Mencari nama fungsi "hitungOngkir" di repositori kode.', a: 0, why: 'Nama persis. Dense sering meleset untuk nama seperti ini.' },
+      { q: 'Mesin pencari internal perusahaan yang harus kuat untuk nama produk dan juga pertanyaan bebas.', a: 2, why: 'Praktik yang disarankan di kuliah: hybrid + RRF, lalu rerank.' },
+      { q: 'Tidak ada data latih dan tidak ada GPU. Butuh sesuatu yang jalan hari ini.', a: 0, why: 'BM25 tidak perlu pelatihan maupun GPU.' }
+    ]
+  });
+
+  ACE.quiz($('quiz'), [
+    { q: 'Kenapa vektor TF-IDF disebut "sparse"?', o: ['Kebanyakan isinya nol', 'Isinya selalu acak', 'Ukurannya sangat kecil', 'Hanya memuat angka satu'], a: 0, e: 'Satu kolom per kata di kamus, dan satu dokumen hanya memuat sedikit kata.' },
+    { q: 'Apa fungsi IDF?', o: ['Menurunkan bobot kata yang ada di semua dokumen', 'Menaikkan bobot kata yang sering di semua dokumen', 'Menghitung panjang rata-rata seluruh dokumen', 'Mengubah kata menjadi vektor makna padat'], a: 0, e: 'Kata umum seperti "yang" tidak membedakan dokumen, jadi bobotnya kecil.' },
+    { q: 'Parameter k₁ di BM25 mengatur…', o: ['Seberapa cepat skor frekuensi kata menjadi jenuh', 'Seberapa kuat hukuman untuk dokumen yang panjang', 'Jumlah dokumen yang diambil sebagai top-k', 'Jumlah dimensi pada vektor embedding'], a: 0, e: 'b mengatur panjang dokumen. k₁ mengatur kejenuhan frekuensi.' },
+    { q: 'Kueri "nomor seri SN-88412" paling aman dicari dengan…', o: ['BM25 atau hybrid', 'Embedding saja', 'Cosine 2 dimensi', 'Pencarian acak'], a: 0, e: 'Dense sering meleset untuk string unik yang harus persis.' },
+    { q: 'Dalam contrastive learning, "hard negative" adalah…', o: ['Dokumen yang mirip tapi bukan jawabannya', 'Dokumen yang sama sekali tidak berhubungan', 'Dokumen jawaban yang benar untuk kueri', 'Kueri yang tidak punya jawaban apa pun'], a: 0, e: 'Contoh salah yang menipu memaksa encoder belajar perbedaan halus.' },
+    { q: 'Kenapa RRF tidak langsung menjumlahkan skor BM25 dan cosine?', o: ['Skalanya berbeda, jadi yang dipakai hanya urutan', 'Skor cosine selalu lebih besar dari BM25', 'BM25 tidak menghasilkan skor angka', 'Agar hasilnya selalu sama dengan BM25'], a: 0, e: 'BM25 bisa 7,3 dan cosine 0,82. Nomor urut membuat keduanya setara.' },
+    { q: 'HNSW dipakai untuk…', o: ['Mencari tetangga terdekat dengan cepat', 'Melatih encoder dengan pasangan tanya-jawab', 'Memotong dokumen menjadi potongan kecil', 'Menghitung IDF dari setiap kata'], a: 0, e: 'Approximate nearest neighbor lewat graf bertingkat.' }
+  ], { id: 'r3-quiz', title: 'Kuis Misi 3' });
+})();
+</script>
+</body>
+</html>

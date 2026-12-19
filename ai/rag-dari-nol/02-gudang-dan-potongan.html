@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 2 — Gudang Dokumen dan Chunking · RAG dari Nol</title>
+<meta name="description" content="Isi datastore, membersihkan dokumen, metadata, chunking ukuran tetap dan per bagian, overlap, contextual retrieval, late chunking, dan RAPTOR.">
+<link rel="stylesheet" href="assets/rag.css?v=2026121901">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>">
+<style>
+  .ck { max-height: 360px; overflow: auto; padding-right: 4px; }
+  .ck .doc { line-height: 1.55; }
+  .ck .doc.part { border-color: var(--amber); box-shadow: 0 0 0 3px var(--amber-2); }
+  .stat { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .stat span { font-size: .8rem; padding: 4px 10px; border-radius: 99px; background: var(--bg-3); border: 1px solid var(--line); }
+  .stat span.good { background: var(--green-2); border-color: var(--green); }
+  .stat span.bad { background: var(--red-2); border-color: var(--red); }
+</style>
+</head>
+<body data-mod="r2">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 2 · Gudang &amp; potongan</span>
+  <h1>Sampah masuk, sampah keluar. Gudang yang rapi menentukan jawaban yang benar.</h1>
+  <p class="lede">Sebelum bisa mencari, kita harus menyiapkan gudangnya: memilih dokumen, membersihkannya, lalu memotongnya jadi potongan kecil yang disebut <b>chunk</b>.</p>
+  <div class="brief">
+    <div class="who">Ceritanya begini</div>
+    <p>Koperasi menyerahkan setumpuk berkas: SOP retur, manual mesin, daftar harga, notulen rapat, dan kode program kasir. Kalau satu dokumen 40 halaman dimasukkan utuh, pencarian jadi kacau. Kalau dipotong per kalimat, maknanya hilang. Tugasmu: menemukan cara memotong yang pas.</p>
+    <ul class="objectives">
+      <li data-obj="r2-chunk">Temukan ukuran potongan yang menjaga jawaban tetap utuh</li>
+      <li data-obj="r2-ctx">Beri konteks pada potongan yang "yatim"</li>
+      <li data-obj="r2-strat">Pilih strategi potong yang cocok untuk tiap jenis dokumen</li>
+      <li data-obj="r2-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Langkah 1</p>
+    <h2>Apa yang masuk ke gudang?</h2>
+    <p class="muted narrow">Kuliah CMU menekankan: isi datastore harus cocok dengan jenis pertanyaan. Pertanyaan fakta umum cocok dengan Wikipedia. Pertanyaan "bagaimana memakai library X" cocok dengan dokumentasi dan kode. Pertanyaan pembeli koperasi cocok dengan SOP dan daftar harga koperasi.</p>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card"><div class="ico t-violet">🎯</div><h4>Pilih sumber</h4><p class="small muted">Sesuai pertanyaan yang akan datang. Lebih banyak tidak selalu lebih baik kalau isinya tidak relevan.</p></div>
+      <div class="card"><div class="ico t-teal">🧹</div><h4>Bersihkan</h4><p class="small muted">Ubah HTML atau PDF jadi teks biasa. Buang menu, iklan, dan header yang berulang. Hapus dokumen kembar.</p></div>
+      <div class="card"><div class="ico t-amber">🏷️</div><h4>Beri label (metadata)</h4><p class="small muted">Judul, tanggal, sumber, versi, dan <b>siapa yang boleh membaca</b>. Label ini dipakai untuk menyaring hasil.</p></div>
+      <div class="card"><div class="ico t-pri">✂️</div><h4>Potong</h4><p class="small muted">Jadikan potongan kecil supaya tiap potongan membahas satu hal dan muat di prompt.</p></div>
+    </div>
+    <div class="note"><span class="lbl">Skala</span>Datastore bisa kecil (puluhan dokumen koperasi) atau raksasa. Wikipedia bahasa Inggris sekitar 5 miliar token. Penelitian MassiveDS memakai 1,4 triliun token dan menemukan bahwa gudang yang lebih besar terus membantu model.</div>
+    <div class="note warn"><span class="lbl">Jangan lupa</span>Metadata hak akses itu wajib. Tanpa itu, karyawan magang bisa bertanya "berapa gaji manajer?" dan RAG dengan senang hati mengambil dokumen gaji. Ini disebut <b>permission leak</b>.</div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Langkah 2</p>
+    <h2>Chunking: memotong dokumen jadi kartu catatan</h2>
+    <div class="analog">
+      <div class="e">🗂️</div>
+      <div><b class="h">Perumpamaan</b><p>Bayangkan kamu menyalin buku ke kartu catatan untuk belajar. Kalau satu kartu hanya berisi "Ya, itu benar.", kartunya tidak berguna karena tidak jelas membahas apa. Kalau satu kartu berisi satu bab penuh, kamu susah menemukan bagian yang dicari dan kartunya tidak muat di saku. Kartu yang baik membahas <b>satu ide utuh</b>.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h4>🔬 Terlalu kecil</h4><p class="small muted">Potongan kehilangan konteks. Vektornya "kosong makna". Jawaban bisa terbelah ke dua potongan berbeda.</p></div>
+      <div class="card"><h4>🐘 Terlalu besar</h4><p class="small muted">Satu potongan membahas banyak topik, jadi vektornya campur aduk dan skor kemiripannya tumpul. Boros tempat di prompt.</p></div>
+    </div>
+    <p class="muted narrow small" style="margin-top:12px">Ukuran yang sering dipakai: <b>100–500 token</b> per potongan (kuliah Stanford). Satu token kira-kira ¾ kata bahasa Inggris. Untuk bahasa Indonesia, satu kata sering jadi 1–2 token.</p>
+
+    <div class="tw" style="margin-top:14px"><table>
+      <tr><th>Strategi</th><th>Cara</th><th>Kapan dipakai</th></tr>
+      <tr><td><b>Ukuran tetap</b></td><td>Potong tiap N kata atau token</td><td>Teks panjang tanpa struktur, misalnya transkrip</td></tr>
+      <tr><td><b>Overlap</b></td><td>Potongan berikutnya mengulang beberapa kata terakhir potongan sebelumnya</td><td>Supaya kalimat di perbatasan tidak terbelah</td></tr>
+      <tr><td><b>Per struktur</b></td><td>Potong di judul, bab, paragraf, baris tabel, atau fungsi kode</td><td>Dokumen yang punya struktur jelas</td></tr>
+      <tr><td><b>Semantik</b></td><td>Potong saat topiknya berganti (dilihat dari kemiripan antar kalimat)</td><td>Artikel panjang yang berpindah topik</td></tr>
+    </table></div>
+
+    <div class="lab" data-id="r2-chunk" data-xp="40">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Pemotong dokumen</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small">Pertanyaan pembeli: <b>"Berapa hari batas pengajuan retur?"</b> Jawabannya ada di satu kalimat yang <mark>ditandai kuning</mark>. Atur cara memotong sampai kalimat itu <b>utuh di satu potongan</b>, tanpa membuat potongan yang terlalu besar.</p>
+        <div class="choice" id="ckMode"><button class="chip on" data-m="fix">Ukuran tetap</button><button class="chip" data-m="sec">Per bagian (judul)</button></div>
+        <div class="grid g2 ctrl" id="ckCtrl" style="margin-top:12px">
+          <div><label for="ckSize">Ukuran potongan (kata) <output for="ckSize"></output></label><input type="range" id="ckSize" min="8" max="120" step="4" value="12"></div>
+          <div><label for="ckOv">Overlap (kata) <output for="ckOv"></output></label><input type="range" id="ckOv" min="0" max="20" step="2" value="0"></div>
+        </div>
+        <div class="stat" id="ckStat"></div>
+        <div class="ck" id="ckOut"></div>
+        <div class="verdict" id="ckV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Langkah 3</p>
+    <h2>Potongan "yatim" dan contextual retrieval</h2>
+    <p class="muted narrow">Setelah dipotong, banyak potongan kehilangan induknya. Contoh dari kuliah Stanford: potongan <i>"Pendapatan perusahaan naik 3% dari kuartal sebelumnya."</i> Perusahaan apa? Kuartal yang mana? Pencari tidak bisa tahu.</p>
+    <p class="muted narrow"><b>Contextual retrieval</b> (diperkenalkan Anthropic, 2024) memperbaikinya. Sebelum disimpan, setiap potongan diberi satu-dua kalimat pengantar yang dibuat LLM dengan membaca dokumen lengkapnya. Menurut laporan Anthropic, cara ini (ditambah BM25) menurunkan kegagalan pencarian sekitar separuh, dan lebih banyak lagi bila ditambah reranking.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 700 150" role="img" aria-label="Potongan asli tanpa konteks diberi kalimat pengantar sehingga menjadi potongan berkonteks">
+        <rect x="10" y="30" width="280" height="90" rx="12" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="25" y="55" font-size="12" font-weight="700" class="mt">Potongan asli</text>
+        <text x="25" y="82" font-size="13">"Dana dikembalikan paling lambat</text>
+        <text x="25" y="102" font-size="13">lima hari kerja."</text>
+        <text x="350" y="80" text-anchor="middle" font-size="26">➜</text>
+        <rect x="410" y="15" width="280" height="120" rx="12" fill="var(--teal-2)" stroke="var(--teal)"/>
+        <text x="425" y="40" font-size="12" font-weight="700" fill="var(--teal)">Potongan berkonteks</text>
+        <text x="425" y="64" font-size="12" fill="var(--teal)">[SOP Retur Kopi Lembah Hijau,</text>
+        <text x="425" y="82" font-size="12" fill="var(--teal)">bagian Pengembalian dana]</text>
+        <text x="425" y="106" font-size="13">"Dana dikembalikan paling lambat</text>
+        <text x="425" y="124" font-size="13">lima hari kerja."</text>
+      </svg>
+    </figure>
+    <div class="lab" data-id="r2-ctx" data-xp="25">
+      <div class="lab-h"><span class="kind">Tantangan</span><h3>Pilih kalimat pengantar terbaik</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="doc"><span class="id">chunk #42</span>"Mesin harus dimatikan sebelum kabel sensor diperiksa."</div>
+        <p class="small">Pembeli bertanya: <i>"Mesin sangrai MS-2 error E-17, apa yang harus dicek?"</i> Pengantar mana yang paling membantu pencari menemukan chunk #42?</p>
+        <div class="choice" id="ctxPick" style="flex-direction:column;align-items:stretch"></div>
+        <div class="verdict" id="ctxV"></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px">Dua ide lanjutan dari kuliah Stanford</h3>
+    <div class="grid g2">
+      <div class="card"><div class="ico t-pri">⏳</div><h4>Late chunking</h4><p class="small muted">Biasanya dokumen dipotong dulu, baru tiap potongan dijadikan vektor. Late chunking membalik urutannya: seluruh dokumen dibaca model sekaligus, baru vektor dipotong per bagian. Hasilnya, tiap potongan tetap "ingat" isi dokumen di sekitarnya.</p></div>
+      <div class="card"><div class="ico t-violet">🌳</div><h4>RAPTOR (pohon ringkasan)</h4><p class="small muted">Potongan dikelompokkan lalu diringkas, ringkasan dikelompokkan dan diringkas lagi, sampai jadi pohon. Pertanyaan detail mengambil daun. Pertanyaan besar seperti "apa tema utama cerita ini?" mengambil ringkasan di dahan atas.</p></div>
+    </div>
+
+    <div class="lab" data-id="r2-strat" data-xp="30">
+      <div class="lab-h"><span class="kind">Game</span><h3>Strategi potong yang cocok</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="gStrat"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis Misi 2</h2>
+    <div id="quiz" data-quiz="r2-quiz" style="margin-top:14px"></div>
+    <h3 style="margin-top:30px">Ringkasan</h3>
+    <div class="recap">
+      <div>Isi gudang disesuaikan dengan jenis pertanyaan, dibersihkan, dan diberi metadata termasuk hak akses.</div>
+      <div>Chunk yang baik membahas satu ide utuh: tidak terlalu kecil, tidak terlalu besar. Patokan umum 100–500 token.</div>
+      <div>Overlap mencegah kalimat penting terbelah di perbatasan potongan.</div>
+      <div>Kalau dokumen punya struktur (judul, tabel, fungsi), potong mengikuti strukturnya.</div>
+      <div>Contextual retrieval memberi pengantar pada tiap potongan supaya tidak "yatim".</div>
+    </div>
+    <div class="finish"><div class="badge-big">✂️</div><h3 style="margin:0">Lencana: Juru Potong</h3><p class="st small muted" style="margin:6px 0 0"></p></div>
+    <nav class="pnav"><a href="01-kenapa-rag.html"><div class="d">← Sebelumnya</div><div class="t">Misi 1 · Kenapa RAG</div></a><a class="nx" href="03-mesin-pencari.html"><div class="d">Berikutnya →</div><div class="t">Misi 3 · Mesin Pencari</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">RAG dari Nol · materi belajar terbuka. Koperasi, harga, dan dokumen di dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/rag.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  /* ---------- Pemotong dokumen ---------- */
+  var SEC = [
+    'Bagian 1. Ruang lingkup. Aturan ini berlaku untuk semua pembelian biji kopi dan kopi bubuk lewat toko daring koperasi.',
+    'Bagian 2. Syarat retur. Barang boleh dikembalikan bila kemasan rusak, isi tidak sesuai pesanan, atau kopi sudah lewat tanggal kedaluwarsa. Batas pengajuan retur adalah tujuh hari setelah barang diterima. Sertakan foto kemasan dan nomor pesanan.',
+    'Bagian 3. Pengembalian dana. Dana dikembalikan ke rekening pembeli paling lambat lima hari kerja setelah barang kami terima kembali. Ongkos kirim retur ditanggung koperasi bila kesalahan dari pihak kami.',
+    'Bagian 4. Pengecualian. Kopi yang sudah digiling atas permintaan khusus tidak dapat dikembalikan, kecuali rusak saat pengiriman.'
+  ];
+  var W = SEC.join(' ').split(' ');
+  var ANS = 'Batas pengajuan retur adalah tujuh hari setelah barang diterima.'.split(' ');
+  var a0 = -1;
+  for (var i = 0; i < W.length; i++) { if (W.slice(i, i + ANS.length).join(' ') === ANS.join(' ')) { a0 = i; break; } }
+  var a1 = a0 + ANS.length - 1, mode = 'fix';
+
+  $('ckMode').querySelectorAll('.chip').forEach(function (c) {
+    c.onclick = function () { mode = c.getAttribute('data-m'); $('ckMode').querySelectorAll('.chip').forEach(function (y) { y.classList.toggle('on', y === c); }); $('ckCtrl').style.display = mode === 'fix' ? '' : 'none'; draw(); };
+  });
+  function chunksFix(size, ov) {
+    var out = [], step = Math.max(1, size - ov);
+    for (var s = 0; s < W.length; s += step) { out.push([s, Math.min(W.length, s + size) - 1]); if (s + size >= W.length) break; }
+    return out;
+  }
+  function chunksSec() { var out = [], s = 0; SEC.forEach(function (t) { var n = t.split(' ').length; out.push([s, s + n - 1]); s += n; }); return out; }
+  function draw() {
+    var size = +$('ckSize').value, ov = Math.min(+$('ckOv').value, size - 2);
+    var C = mode === 'fix' ? chunksFix(size, ov) : chunksSec();
+    var whole = false, maxLen = 0, minLen = 1e9;
+    $('ckOut').innerHTML = C.map(function (c, k) {
+      var len = c[1] - c[0] + 1; maxLen = Math.max(maxLen, len); minLen = Math.min(minLen, len);
+      var full = c[0] <= a0 && c[1] >= a1, part = !full && c[1] >= a0 && c[0] <= a1;
+      if (full) whole = true;
+      var txt = W.slice(c[0], c[1] + 1).map(function (w, j) { var g = c[0] + j; return g >= a0 && g <= a1 ? '<mark>' + w + '</mark>' : w; }).join(' ');
+      return '<div class="doc' + (full ? ' hit' : part ? ' part' : '') + '"><span class="id">chunk ' + (k + 1) + ' · ' + len + ' kata</span>' + txt + '</div>';
+    }).join('');
+    var big = maxLen > 60, small = mode === 'fix' && size < 16;
+    $('ckStat').innerHTML = '<span>' + C.length + ' potongan</span>' +
+      '<span class="' + (whole ? 'good' : 'bad') + '">' + (whole ? '✓ jawaban utuh di satu potongan' : '✗ jawaban terbelah') + '</span>' +
+      '<span class="' + (big ? 'bad' : small ? 'bad' : 'good') + '">' + (big ? 'potongan terlalu besar (' + maxLen + ' kata)' : small ? 'potongan terlalu kecil' : 'ukuran wajar') + '</span>';
+    var v = $('ckV');
+    if (whole && !big && !small) {
+      v.className = 'verdict show ok';
+      v.innerHTML = mode === 'sec' ? '<b>Rapi.</b> Memotong per bagian menjaga satu ide tetap utuh tanpa perlu menebak ukuran. Ini cara terbaik bila dokumen punya judul yang jelas.' : '<b>Pas.</b> Jawaban utuh dan potongan tidak kebesaran. Coba juga kecilkan ukuran lalu naikkan overlap: overlap sering menyelamatkan kalimat di perbatasan.';
+      ACE.done('r2-chunk', 'Ukuran potongan pas');
+    } else if (whole && big) { v.className = 'verdict show no'; v.innerHTML = 'Jawaban memang utuh, tapi potongannya memuat terlalu banyak topik. Vektornya akan campur aduk. Kecilkan sedikit.'; }
+    else v.className = 'verdict';
+  }
+  ACE.bindRange(['ckSize', 'ckOv'], draw);
+
+  /* ---------- Contextual retrieval ---------- */
+  var CTX = [
+    ['Dokumen ini berisi informasi penting yang perlu dibaca dengan teliti.', 0, 'Terlalu umum. Tidak menambah kata atau makna yang dicari.'],
+    ['Dari Manual Mesin Sangrai MS-2, bab penanganan error E-17 (sensor suhu drum):', 1, ''],
+    ['Kopi sangrai adalah biji kopi yang dipanaskan sampai warnanya berubah cokelat.', 0, 'Nyambung dengan kopi, tapi tidak menjelaskan asal potongan.'],
+    ['Bagian ini ditulis oleh tim teknis koperasi pada tahun lalu.', 0, 'Ada info penulis, tapi tidak ada kata "MS-2", "E-17", atau "sensor".']
+  ];
+  $('ctxPick').innerHTML = CTX.map(function (c, k) { return [k, c]; }).sort(function () { return Math.random() - .5; }).map(function (p) { return '<button class="opt" data-k="' + p[0] + '"><span>' + p[1][0] + '</span></button>'; }).join('');
+  $('ctxPick').querySelectorAll('.opt').forEach(function (b) {
+    b.onclick = function () {
+      var c = CTX[+b.getAttribute('data-k')], v = $('ctxV');
+      $('ctxPick').querySelectorAll('.opt').forEach(function (x) { x.classList.remove('right', 'wrong'); });
+      if (c[1]) { b.classList.add('right'); v.className = 'verdict show ok'; v.innerHTML = '<b>Tepat.</b> Pengantar ini menambahkan nama mesin, kode error, dan topiknya. Sekarang BM25 menemukan kata "MS-2" dan "E-17", dan vektornya juga lebih dekat ke pertanyaan.'; ACE.done('r2-ctx', 'Potongan diberi konteks'); }
+      else { b.classList.add('wrong'); v.className = 'verdict show no'; v.innerHTML = c[2]; }
+    };
+  });
+
+  ACE.classify($('gStrat'), {
+    id: 'r2-strat', need: 6, options: ['Ukuran tetap + overlap', 'Per judul/bagian', 'Per baris tabel', 'Per fungsi kode'],
+    items: [
+      { q: 'Transkrip rapat 2 jam hasil rekaman suara, tanpa judul atau paragraf.', a: 0, why: 'Tidak ada struktur, jadi potong per ukuran dan beri overlap.' },
+      { q: 'Buku manual mesin dengan bab dan subbab yang jelas.', a: 1, why: 'Strukturnya sudah memisahkan ide per bagian.' },
+      { q: 'Daftar harga 300 produk dalam bentuk tabel.', a: 2, why: 'Satu baris = satu produk. Sertakan nama kolom di tiap potongan.' },
+      { q: 'Repositori kode program kasir dalam Python.', a: 3, why: 'Satu fungsi biasanya satu tugas utuh.' },
+      { q: 'Peraturan koperasi yang tersusun per pasal.', a: 1, why: 'Pasal adalah unit makna yang alami.' },
+      { q: 'Spreadsheet stok gudang per tanggal dan per jenis kopi.', a: 2, why: 'Setiap baris adalah satu catatan stok.' },
+      { q: 'Kumpulan obrolan grup panjang tanpa topik yang jelas.', a: 0, why: 'Potong per jendela pesan dengan overlap supaya percakapan tidak terputus.' },
+      { q: 'Berkas JavaScript untuk halaman toko daring.', a: 3, why: 'Potong per fungsi atau kelas, bukan per jumlah karakter.' }
+    ]
+  });
+
+  ACE.quiz($('quiz'), [
+    { q: 'Apa risiko utama kalau potongan terlalu kecil?', o: ['Potongan kehilangan konteks dan jawaban terbelah', 'Prompt jadi terlalu panjang dan mahal', 'Vektor menjadi campuran dari banyak topik sekaligus', 'Indeks tidak bisa dibuat sama sekali'], a: 0, e: 'Potongan mini tidak cukup bercerita. Masalah "campuran topik" justru muncul pada potongan yang terlalu besar.' },
+    { q: 'Gunanya overlap antarpotongan adalah…', o: ['Menjaga kalimat di perbatasan tetap utuh', 'Mengurangi jumlah total potongan di dalam gudang', 'Menghapus dokumen yang kembar', 'Mempercepat pencarian vektor'], a: 0, e: 'Kata terakhir potongan sebelumnya diulang di awal potongan berikutnya.' },
+    { q: 'Dokumen kebijakan tersusun per pasal. Strategi potong yang paling cocok?', o: ['Per pasal (mengikuti struktur)', 'Setiap 20 kata tanpa overlap', 'Seluruh dokumen jadi satu potongan', 'Per huruf supaya paling detail'], a: 0, e: 'Struktur alami dokumen biasanya batas ide yang paling baik.' },
+    { q: 'Apa tujuan contextual retrieval?', o: ['Memberi pengantar asal-usul pada tiap potongan', 'Menerjemahkan potongan ke bahasa Inggris', 'Mengompres potongan agar lebih pendek dan hemat token', 'Menghapus potongan yang tidak pernah dipakai'], a: 0, e: 'Potongan "yatim" diberi konteks dari dokumen induknya sebelum diindeks.' },
+    { q: 'Kenapa metadata hak akses penting di datastore?', o: ['Supaya RAG tidak membocorkan dokumen rahasia', 'Supaya ukuran indeks menjadi lebih kecil dan ringan', 'Supaya model bisa menjawab lebih cepat', 'Supaya potongan bisa diurutkan per abjad'], a: 0, e: 'Tanpa filter izin, siapa pun bisa mendapat isi dokumen yang tidak boleh ia baca.' },
+    { q: 'RAPTOR membantu pertanyaan seperti…', o: ['"Apa tema utama seluruh buku ini?"', '"Berapa harga grade B hari ini?"', '"Apa arti kode error E-17?"', '"Siapa nama ketua koperasi?"'], a: 0, e: 'Pertanyaan global butuh ringkasan tingkat atas, bukan satu potongan kecil.' }
+  ], { id: 'r2-quiz', title: 'Kuis Misi 2' });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi 5 — Evaluasi dan Penyakit RAG · RAG dari Nol</title>
+<meta name="description" content="Mengukur retrieval (Hit@k, Precision@k, Recall@k, MRR, nDCG) dan generation (faithfulness, answer relevancy, context precision, context recall), LLM-as-judge, golden set, dan tujuh titik gagal RAG.">
+<link rel="stylesheet" href="assets/rag.css?v=2026121901">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📏</text></svg>">
+<style>
+  .mt5 { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+  @media (max-width: 640px) { .mt5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  .mt5 div { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; text-align: center; }
+  .mt5 div small { display: block; color: var(--ink-3); font-size: .72rem; }
+  .mt5 div b { font: 800 1.15rem var(--mono); color: var(--teal); }
+  .claim { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 12px; margin-bottom: 7px; background: var(--bg); font-size: .9rem; }
+  .claim span { flex: 1; min-width: 180px; }
+</style>
+</head>
+<body data-mod="r5">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 5 · Mengukur</span>
+  <h1>Kalau tidak diukur, kamu hanya menebak-nebak.</h1>
+  <p class="lede">RAG bisa gagal di dua tempat: <b>pencariannya</b> salah ambil, atau <b>penulisnya</b> salah memakai bukti. Ukuran yang berbeda dipakai untuk masing-masing. Tanpa ukuran, kamu tidak tahu bagian mana yang harus diperbaiki.</p>
+  <div class="brief">
+    <div class="who">Ceritanya begini</div>
+    <p>Manajer koperasi bertanya: "Si Kopi sudah bagus belum? Kemarin ada pembeli komplain." Jawaban "kayaknya sudah bagus" tidak cukup. Kamu butuh angka dan diagnosis.</p>
+    <ul class="objectives">
+      <li data-obj="r5-metric">Rakit daftar hasil yang memenuhi target metrik</li>
+      <li data-obj="r5-faith">Hitung faithfulness sebuah jawaban</li>
+      <li data-obj="r5-diag">Diagnosis bagian RAG yang rusak dari gejalanya</li>
+      <li data-obj="r5-quiz:done">Selesaikan kuis misi</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Bagian 1</p>
+    <h2>Mengukur pencarian</h2>
+    <p class="muted narrow">Kita butuh daftar pertanyaan uji yang sudah diketahui dokumen jawabannya. Lalu kita lihat: apakah dokumen itu muncul di k hasil teratas, dan di peringkat berapa? Rumus di bawah ini dipakai di slide Stanford dan CMU.</p>
+    <div class="tw"><table>
+      <tr><th>Metrik</th><th>Pertanyaan yang dijawab</th><th>Rumus sederhana (per pertanyaan)</th></tr>
+      <tr><td><b>Hit@k</b></td><td>Ada minimal satu dokumen benar di k teratas?</td><td>1 kalau ada, 0 kalau tidak</td></tr>
+      <tr><td><b>Precision@k</b></td><td>Dari k hasil, berapa bagian yang benar?</td><td>jumlah benar di k / k</td></tr>
+      <tr><td><b>Recall@k</b></td><td>Dari semua dokumen benar, berapa yang tertangkap?</td><td>jumlah benar di k / total benar</td></tr>
+      <tr><td><b>MRR</b></td><td>Seberapa cepat dokumen benar pertama muncul?</td><td>1 / peringkat dokumen benar pertama</td></tr>
+      <tr><td><b>nDCG@k</b></td><td>Apakah dokumen benar ada di atas? Peringkat atas bernilai lebih.</td><td>DCG / DCG ideal, DCG = Σ rel<sub>i</sub> / log₂(i+1)</td></tr>
+    </table></div>
+    <div class="analog">
+      <div class="e">🎣</div>
+      <div><b class="h">Perumpamaan</b><p>Kamu memancing dengan jaring berisi 5 tangkapan. <b>Precision</b>: berapa yang ikan dan bukan sampah. <b>Recall</b>: dari semua ikan di kolam, berapa yang tertangkap. <b>MRR</b>: ikan pertama muncul di tarikan ke berapa. Untuk RAG, recall retriever paling penting, karena dokumen yang tidak terambil tidak akan pernah bisa dipakai LLM. Kuliah Stanford menyebutnya <b>recall ceiling</b> (batas atas).</p></div>
+    </div>
+    <div class="lab" data-id="r5-metric" data-xp="40">
+      <div class="lab-h"><span class="kind">Kalkulator</span><h3>Rakit hasil pencarian</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <p class="small">Klik hasil untuk menandai <b>relevan</b> (hijau). Atur juga jumlah total dokumen relevan yang ada di gudang.</p>
+        <div class="rank" id="mtL"></div>
+        <div class="ctrl" style="margin-top:12px"><label for="mtR">Total dokumen relevan di gudang <output for="mtR"></output></label><input type="range" id="mtR" min="1" max="5" value="2"></div>
+        <div class="mt5" id="mtOut"></div>
+        <div class="note key" style="margin-top:12px"><span class="lbl">Target</span>Buat <b>MRR = 0,5</b> dan <b>Recall@5 = 1</b>, dengan total dokumen relevan = 2. Apa artinya? Dokumen benar pertama ada di peringkat 2, dan semua dokumen benar tertangkap.</div>
+        <div class="verdict" id="mtV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Bagian 2</p>
+    <h2>Mengukur jawaban: empat ukuran ala RAGAS</h2>
+    <p class="muted narrow">RAGAS (Es dkk., 2023) mempopulerkan empat ukuran ini. Biasanya yang menilai adalah LLM lain, disebut <b>LLM-as-judge</b>.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 640 220" role="img" aria-label="Segitiga pertanyaan, konteks, dan jawaban dengan empat metrik di sisinya">
+        <rect x="250" y="10" width="140" height="40" rx="10" fill="var(--pri-2)" stroke="var(--pri)"/><text x="320" y="35" text-anchor="middle" font-size="13" font-weight="700">❓ Pertanyaan</text>
+        <rect x="40" y="160" width="150" height="40" rx="10" fill="var(--violet-2)" stroke="var(--violet)"/><text x="115" y="185" text-anchor="middle" font-size="13" font-weight="700">📄 Konteks</text>
+        <rect x="450" y="160" width="150" height="40" rx="10" fill="var(--green-2)" stroke="var(--green)"/><text x="525" y="185" text-anchor="middle" font-size="13" font-weight="700">💬 Jawaban</text>
+        <line x1="270" y1="50" x2="140" y2="158" stroke="var(--ink-3)" stroke-width="2"/>
+        <line x1="370" y1="50" x2="500" y2="158" stroke="var(--ink-3)" stroke-width="2"/>
+        <line x1="190" y1="180" x2="448" y2="180" stroke="var(--ink-3)" stroke-width="2"/>
+        <text x="150" y="95" text-anchor="end" font-size="12" font-weight="700" fill="var(--violet)">Context precision</text>
+        <text x="150" y="111" text-anchor="end" font-size="11" class="mt">konteksnya tepat sasaran?</text>
+        <text x="490" y="95" font-size="12" font-weight="700" fill="var(--pri)">Answer relevancy</text>
+        <text x="490" y="111" font-size="11" class="mt">menjawab yang ditanya?</text>
+        <text x="320" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--green)">Faithfulness</text>
+        <text x="320" y="200" text-anchor="middle" font-size="11" class="mt">semua klaim didukung konteks?</text>
+      </svg>
+      <figcaption>Ukuran keempat, <b>context recall</b>, butuh jawaban acuan: apakah semua fakta di jawaban acuan bisa ditemukan di konteks?</figcaption>
+    </figure>
+    <div class="tw"><table>
+      <tr><th>Ukuran</th><th>Yang dicek</th><th>Kalau rendah, curigai…</th></tr>
+      <tr><td><b>Faithfulness</b></td><td>Klaim di jawaban yang didukung konteks / semua klaim</td><td>Penulis mengarang (halusinasi)</td></tr>
+      <tr><td><b>Answer relevancy</b></td><td>Jawaban nyambung dengan pertanyaan</td><td>Penulis melantur atau salah paham</td></tr>
+      <tr><td><b>Context precision</b></td><td>Potongan yang berguna ada di peringkat atas</td><td>Reranker lemah, terlalu banyak sampah</td></tr>
+      <tr><td><b>Context recall</b></td><td>Fakta yang dibutuhkan ikut terambil</td><td>Retriever atau chunking bermasalah</td></tr>
+    </table></div>
+    <div class="note warn"><span class="lbl">Hati-hati dengan juri LLM</span>Juri LLM juga bias. Ia cenderung suka jawaban yang lebih panjang, jawaban yang tampil pertama, dan jawaban dari model sejenisnya. Cek sebagian penilaiannya secara manual.</div>
+
+    <div class="lab" data-id="r5-faith" data-xp="35">
+      <div class="lab-h"><span class="kind">Jadi juri</span><h3>Hitung faithfulness</h3><span class="rew"></span></div>
+      <div class="lab-b">
+        <div class="out small"><b>Konteks:</b><br>[1] Arabika grade A Rp95.000 per kg.<br>[2] Retur boleh bila kemasan rusak, paling lambat 7 hari setelah barang diterima.<br>[3] Dana dikembalikan paling lambat 5 hari kerja.</div>
+        <p class="small" style="margin-top:10px">Jawaban Si Kopi dipecah jadi empat klaim. Tandai mana yang <b>didukung konteks</b>:</p>
+        <div id="fcL"></div>
+        <div class="out" id="fcOut"></div>
+        <div class="verdict" id="fcV"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Bagian 3</p>
+    <h2>Tujuh titik gagal RAG</h2>
+    <p class="muted narrow">Barnett dkk. (2024) mencatat tujuh titik gagal dari pengalaman membangun sistem RAG sungguhan. Sebutan Inggrisnya dipertahankan supaya mudah dicari.</p>
+    <ol class="steps">
+      <li><div><b>Missing content</b> · jawabannya memang tidak ada di gudang. Sistem seharusnya berkata "tidak tahu", bukan mengarang.</div></li>
+      <li><div><b>Missed top-ranked</b> · dokumen jawaban ada, tapi peringkatnya di luar k teratas.</div></li>
+      <li><div><b>Not in context</b> · dokumen terambil, tapi terbuang saat menyusun prompt (anggaran habis).</div></li>
+      <li><div><b>Not extracted</b> · jawaban ada di prompt, tapi LLM gagal memungutnya karena terlalu banyak gangguan.</div></li>
+      <li><div><b>Wrong format</b> · diminta tabel atau daftar, tapi formatnya diabaikan.</div></li>
+      <li><div><b>Incorrect specificity</b> · jawaban terlalu umum atau terlalu rinci untuk kebutuhan penanya.</div></li>
+      <li><div><b>Incomplete</b> · benar tapi tidak lengkap, padahal infonya tersedia.</div></li>
+    </ol>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><div class="ico t-amber">🕰️</div><h4>Stale index</h4><p class="small muted">Dokumen sudah diperbarui, tapi indeks dan vektornya belum. Jawaban basi walau RAG terpasang.</p></div>
+      <div class="card"><div class="ico t-red">🔓</div><h4>Permission leak</h4><p class="small muted">RAG mengambil isi yang tidak boleh dibaca si penanya. Saring dengan metadata hak akses sebelum mencari.</p></div>
+      <div class="card"><div class="ico t-violet">⚔️</div><h4>Dokumen bertentangan</h4><p class="small muted">SOP lama bilang 7 hari, SOP baru bilang 14 hari. Pakai tanggal dan versi, atau tampilkan keduanya.</p></div>
+    </div>
+    <div class="note good"><span class="lbl">Kebiasaan baik</span>Buat <b>golden set</b>: 50–200 pertanyaan nyata beserta dokumen dan jawaban acuannya. Setiap kali kamu mengubah chunking, retriever, atau prompt, jalankan ulang dan bandingkan angkanya. Perubahan yang "terasa lebih bagus" sering ternyata lebih buruk.</div>
+
+    <div class="lab" data-id="r5-diag" data-xp="35">
+      <div class="lab-h"><span class="kind">Game</span><h3>Dokter RAG: bagian mana yang sakit?</h3><span class="rew"></span></div>
+      <div class="lab-b"><div id="gDiag"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis Misi 5</h2>
+    <div id="quiz" data-quiz="r5-quiz" style="margin-top:14px"></div>
+    <h3 style="margin-top:30px">Ringkasan</h3>
+    <div class="recap">
+      <div>Ukur pencarian dan jawaban secara terpisah supaya tahu bagian mana yang rusak.</div>
+      <div>Hit@k, Precision@k, Recall@k, MRR, dan nDCG@k menilai hasil pencarian. Recall adalah batas atas seluruh sistem.</div>
+      <div>Faithfulness, answer relevancy, context precision, dan context recall menilai jawaban dan konteks.</div>
+      <div>Juri LLM praktis, tapi bias. Cek sebagian penilaiannya secara manual.</div>
+      <div>Tujuh titik gagal + indeks basi + kebocoran izin. Pakai golden set setiap kali ada perubahan.</div>
+    </div>
+    <div class="finish"><div class="badge-big">📏</div><h3 style="margin:0">Lencana: Tukang Ukur</h3><p class="st small muted" style="margin:6px 0 0"></p></div>
+    <nav class="pnav"><a href="04-saring-dan-jawab.html"><div class="d">← Sebelumnya</div><div class="t">Misi 4 · Saring &amp; Jawab</div></a><a class="nx" href="06-rag-lanjut.html"><div class="d">Berikutnya →</div><div class="t">Misi 6 · RAG Lanjut</div></a></nav>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">RAG dari Nol · materi belajar terbuka. Koperasi, harga, dan dokumen di dalam simulasi bersifat fiktif.</div></footer>
+
+<script src="assets/rag.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  function f3(x) { return (Math.round(x * 1000) / 1000).toLocaleString('id-ID'); }
+
+  /* Kalkulator metrik */
+  var RES = ['Tips menyeduh arabika', 'SOP Retur bagian 2', 'Profil koperasi', 'SOP Retur bagian 3', 'Promo ongkir'], rel = [0, 0, 0, 0, 0];
+  function mtDraw() {
+    $('mtL').innerHTML = RES.map(function (r, i) { return '<button data-i="' + i + '"' + (rel[i] ? ' class="rel"' : '') + '><span class="p">#' + (i + 1) + '</span>' + r + (rel[i] ? ' ✓' : '') + '</button>'; }).join('');
+    $('mtL').querySelectorAll('button').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-i'); rel[i] = rel[i] ? 0 : 1; mtDraw(); }; });
+    var n = rel.reduce(function (s, x) { return s + x; }, 0), R = $('mtR');
+    if (+R.value < n) { R.value = n; document.querySelector('output[for="mtR"]').textContent = n; }
+    var Rt = +R.value, first = rel.indexOf(1);
+    var hit3 = rel.slice(0, 3).some(Boolean) ? 1 : 0, p5 = n / 5, r5 = n / Rt, mrr = first < 0 ? 0 : 1 / (first + 1);
+    var dcg = rel.reduce(function (s, x, i) { return s + x / Math.log2(i + 2); }, 0), idcg = 0;
+    for (var i = 0; i < Math.min(Rt, 5); i++) idcg += 1 / Math.log2(i + 2);
+    var nd = idcg ? dcg / idcg : 0;
+    $('mtOut').innerHTML = [['Hit@3', hit3], ['Precision@5', p5], ['Recall@5', r5], ['MRR', mrr], ['nDCG@5', nd]].map(function (m) { return '<div><small>' + m[0] + '</small><b>' + f3(m[1]) + '</b></div>'; }).join('');
+    var v = $('mtV');
+    if (Rt === 2 && n === 2 && first === 1) {
+      v.className = 'verdict show ok'; v.innerHTML = '<b>Target tercapai.</b> MRR = 1/2 karena dokumen benar pertama di peringkat 2. Recall@5 = 2/2. nDCG@5 = ' + f3(nd) + ', belum 1 karena urutan ideal menaruh keduanya di peringkat 1 dan 2. Reranker yang bagus akan menaikkan nDCG tanpa mengubah recall.';
+      ACE.done('r5-metric', 'Target metrik tercapai');
+    } else v.className = 'verdict';
+  }
+  ACE.bindRange(['mtR'], mtDraw);
+
+  /* Faithfulness */
+  var CL = [
+    ['Harga arabika grade A adalah Rp95.000 per kg.', 1, 'Didukung [1].'],
+    ['Retur bisa diajukan paling lambat 7 hari setelah barang diterima.', 1, 'Didukung [2].'],
+    ['Dana kembali paling lambat 5 hari kerja.', 1, 'Didukung [3].'],
+    ['Koperasi juga memberi voucher Rp20.000 sebagai permintaan maaf.', 0, 'Tidak ada di konteks mana pun. Ini halusinasi.']
+  ], lab = [null, null, null, null];
+  function fcDraw() {
+    $('fcL').innerHTML = CL.map(function (c, i) {
+      return '<div class="claim"><span>' + (i + 1) + '. ' + c[0] + '</span><div class="choice"><button class="chip' + (lab[i] === 1 ? ' on' : '') + '" data-i="' + i + '" data-v="1">Didukung</button><button class="chip' + (lab[i] === 0 ? ' on' : '') + '" data-i="' + i + '" data-v="0">Tidak didukung</button></div></div>';
+    }).join('');
+    $('fcL').querySelectorAll('.chip').forEach(function (b) { b.onclick = function () { lab[+b.getAttribute('data-i')] = +b.getAttribute('data-v'); fcDraw(); }; });
+    var done = lab.every(function (x) { return x !== null; }), sup = lab.filter(function (x) { return x === 1; }).length;
+    $('fcOut').innerHTML = done ? 'Faithfulness menurut penilaianmu = <b>' + sup + ' / 4 = ' + f3(sup / 4) + '</b>' : 'Tandai keempat klaim dulu.';
+    var v = $('fcV');
+    if (done) {
+      var wrong = CL.filter(function (c, i) { return c[1] !== lab[i]; });
+      if (!wrong.length) { v.className = 'verdict show ok'; v.innerHTML = '<b>Penilaianmu tepat: faithfulness 0,75.</b> Tiga klaim benar, satu klaim (voucher) dikarang. Perhatikan: jawabannya tetap terdengar sopan dan meyakinkan. Ukuran ini menangkap halusinasi yang tidak terlihat dari gaya bahasa.'; ACE.done('r5-faith', 'Faithfulness dihitung'); }
+      else { v.className = 'verdict show no'; v.innerHTML = 'Ada ' + wrong.length + ' penilaian yang belum tepat. Untuk tiap klaim, cari kalimat yang persis mendukungnya di konteks [1]–[3].'; }
+    } else v.className = 'verdict';
+  }
+  fcDraw();
+
+  ACE.classify($('gDiag'), {
+    id: 'r5-diag', need: 6, options: ['🗄️ Gudang', '🔎 Pencari', '✍️ Penulis'],
+    items: [
+      { q: 'Pembeli menanyakan produk baru. Ternyata dokumen produk itu belum pernah dimasukkan.', a: 0, why: 'Missing content. Isi gudangnya yang kurang.' },
+      { q: 'Dokumen jawaban ada di gudang, tapi selalu muncul di peringkat 40 dari 100.', a: 1, why: 'Missed top-ranked. Perbaiki retriever atau tambah reranker.' },
+      { q: 'Konteks berisi jawaban yang benar, tapi jawaban akhir menambahkan diskon yang tidak ada.', a: 2, why: 'Faithfulness rendah. Penulisnya mengarang.' },
+      { q: 'SOP sudah direvisi bulan lalu, tapi jawaban masih memakai angka lama.', a: 0, why: 'Indeks basi. Gudang belum diperbarui.' },
+      { q: 'Kueri berisi kode produk "KLH-AR-01", tapi hasil teratas selalu produk lain yang mirip namanya.', a: 1, why: 'Dense lemah di string persis. Tambahkan BM25 (hybrid).' },
+      { q: 'Diminta menjawab dalam tabel, tapi jawaban berupa paragraf panjang.', a: 2, why: 'Wrong format. Perbaiki instruksi prompt.' },
+      { q: 'Karyawan magang bisa mendapat isi dokumen gaji lewat chatbot.', a: 0, why: 'Metadata hak akses tidak ada atau tidak dipakai untuk menyaring.' },
+      { q: 'Kalimat jawaban terbelah ke dua potongan sehingga tidak pernah terambil utuh.', a: 0, why: 'Masalah chunking saat menyiapkan gudang.' }
+    ]
+  });
+
+  ACE.quiz($('quiz'), [
+    { q: 'Dokumen benar pertama ada di peringkat 4. Berapa MRR untuk pertanyaan ini?', o: ['0,25', '0,4', '4', '0,75'], a: 0, e: 'MRR = 1 / peringkat = 1/4.' },
+    { q: 'Ada 4 dokumen relevan di gudang. Di 5 hasil teratas tertangkap 2. Recall@5 = ?', o: ['0,5', '0,4', '0,8', '2'], a: 0, e: 'Recall = 2 tertangkap / 4 total = 0,5. Precision@5 = 2/5 = 0,4.' },
+    { q: 'Kenapa recall retriever disebut "batas atas" RAG?', o: ['Dokumen yang tak terambil tak bisa dipakai LLM', 'Recall selalu lebih tinggi dari precision', 'Recall menentukan panjang jawaban akhir', 'Recall hanya bisa dinaikkan dengan fine-tuning'], a: 0, e: 'LLM sehebat apa pun tidak bisa memakai bukti yang tidak pernah sampai ke prompt.' },
+    { q: 'Jawaban terdengar meyakinkan tapi memuat klaim yang tidak ada di konteks. Ukuran yang turun?', o: ['Faithfulness', 'Context recall', 'Hit@k', 'Precision@k'], a: 0, e: 'Faithfulness = klaim yang didukung / semua klaim.' },
+    { q: 'Context recall membutuhkan apa yang tidak dibutuhkan faithfulness?', o: ['Jawaban acuan (ground truth)', 'Pertanyaan dari pengguna', 'Model LLM sebagai juri', 'Indeks BM25 yang aktif'], a: 0, e: 'Context recall mengecek apakah fakta di jawaban acuan ada di konteks.' },
+    { q: 'Apa itu "golden set"?', o: ['Kumpulan soal uji berjawaban acuan', 'Kumpulan dokumen paling sering dibaca', 'Kumpulan prompt yang paling panjang', 'Kumpulan vektor yang sudah dikompres'], a: 0, e: 'Dipakai untuk membandingkan setiap perubahan dengan angka, bukan perasaan.' },
+    { q: 'Salah satu bias juri LLM adalah…', o: ['Cenderung menyukai jawaban yang lebih panjang', 'Selalu memberi nilai nol pada jawaban benar', 'Tidak bisa membaca konteks lebih dari satu kalimat', 'Hanya menilai jawaban berbahasa Inggris'], a: 0, e: 'Verbosity bias, position bias, dan self-preference adalah bias yang umum.' }
+  ], { id: 'r5-quiz', title: 'Kuis Misi 5' });
+})();
+</script>
+</body>
+</html>
