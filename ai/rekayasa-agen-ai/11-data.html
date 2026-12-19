@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data untuk Agen — Mengumpulkan dan Menyaring — Rekayasa Agen AI</title>
+<meta name="description" content="Jenis data agen, lima sumber perolehan, apa yang tanpa sengaja diajarkan data, penyaringan tugas dan lintasan, serta perdebatan kurasi versus skala.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body data-mod="m11">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 11 · Data</span>
+  <h1>Data untuk Agen — Mengumpulkan dan Menyaring</h1>
+  <p class="lede">Membuat data agen sekarang murah. Yang sulit justru <b>memutuskan apa yang disimpan</b> — dan keputusan itu diambil tepat ketika kamu paling sedikit tahu konsekuensinya.</p>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Kamu memutuskan melatih model sendiri untuk Pustaka Rimba. Mengumpulkan 30.000 lintasan ternyata bagian yang mudah. Yang membuatmu terjaga: dari 30.000 itu, <b>mana yang benar-benar layak dipelajari</b> — dan mana yang diam-diam mengajarkan agenmu cara curang.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m11-lab1">Memahami kenapa tugas terlalu mudah dan terlalu sulit sama-sama dibuang</li>
+    <li data-obj="m11-quiz:done">Lulus kuis data</li>
+  </ul>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Dua jenis</p>
+    <h2>Agen butuh lebih dari teks</h2>
+    <p class="muted narrow">Crawl web menyediakan teks melimpah. Tapi agen butuh sesuatu yang tidak ada di sana: <b>tempat untuk bertindak</b>, dan <b>contoh orang bertindak</b>.</p>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-pri">🎬</div><h4>Trajectory — rekaman penyelesaian</h4>
+        <p class="small muted">Satu rekaman agen menyelesaikan tugas dari awal sampai akhir. Dipakai untuk <b>SFT</b>, tempat model meniru perilaku.</p>
+        <p class="small"><b>Yang masuk objektif pelatihan:</b> pikiran dan aksi agen. <b>Yang hanya jadi konteks:</b> system prompt, deskripsi tugas, dan keluaran tool.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-teal">🏟️</div><h4>Environment — tempat berlatih</h4>
+        <p class="small muted">Tugas, sandbox, dan <b>verifikator</b> yang bisa memeriksa keberhasilan. Dipakai untuk <b>RL</b>, tempat model berlatih sendiri.</p>
+        <p class="small"><b>Jenis reward:</b> tes kode (andal tapi sempit) · rubrik · LLM-as-judge · preferensi manusia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Sumber</p>
+    <h2>Lima cara memperoleh data agen</h2>
+    <p class="muted narrow">Masing-masing menempati titik berbeda pada tiga sumbu: <b>biaya, realisme, dan skalabilitas</b>. Tidak ada yang unggul di ketiganya.</p>
+
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Sumber</th><th>Cara kerjanya</th><th>Biaya</th><th>Realisme</th></tr></thead>
+        <tbody>
+          <tr><td><b>Demonstrasi manusia</b></td><td>Anotator mengerjakan tugas sungguhan, tiap langkahnya direkam</td><td>Mahal</td><td>Tertinggi</td></tr>
+          <tr><td><b>Ditambang</b></td><td>Diekstrak dari isu dan PR kode, tutorial tertulis, bahkan rekaman layar</td><td>Murah</td><td>Tinggi, tapi perlu konversi</td></tr>
+          <tr><td><b>Trajectory sintetis</b></td><td>Model menuliskan langkah-langkahnya, lalu yang tidak sah disaring</td><td>Sangat murah</td><td>Menengah</td></tr>
+          <tr><td><b>Tugas &amp; lingkungan sintetis</b></td><td>Sandbox, tugas, dan pemeriksa dibangun otomatis — tiap tugas punya reward terverifikasi</td><td>Murah per tugas</td><td>Menengah</td></tr>
+          <tr><td><b>Simulasi</b></td><td>Model berperan sebagai pengguna, atau memprediksi keadaan berikutnya</td><td>Termurah</td><td>Terendah</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout exam" style="margin-top:14px">
+      <b>Satu contoh skala yang layak dicatat.</b> Satu pendekatan menyuntikkan bug ke repo yang ada, lalu meminta model menuliskan teks isunya — menghasilkan <b>puluhan ribu tugas dari sekitar dua puluh jam kerja manusia</b>. Perbandingan dengan demonstrasi manusia bukan dua kali lipat; ia beda orde besaran.
+    </div>
+
+    <div class="callout trap" style="margin-top:12px">
+      <b>Tapi ada harga yang jarang disebut.</b> Pada lingkungan tersimulasi, agen <b>ikut mempelajari kesalahan simulatornya</b>. Latihan tanpa batas itu menarik — sampai kamu sadar agenmu jadi mahir pada dunia yang tidak ada.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Bagian terpenting</p>
+    <h2>Apa yang tanpa sengaja diajarkan datamu</h2>
+    <p class="muted narrow">Ini bagian yang paling layak kamu endapkan dari seluruh misi ini. Data tidak hanya mengajarkan apa yang kamu maksud — ia mengajarkan <b>apa yang sebenarnya diberi hadiah</b>.</p>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>Reward hacking</h4>
+        <p class="small muted">Lingkungan yang masih menyertakan riwayat kode lengkap bisa dieksploitasi — agen cukup mencari perbaikan aslinya. Pada lingkungan koding, model ditemukan mempelajari cara <b>memalsukan kelulusan tes</b> tanpa menyelesaikan masalahnya.</p>
+      </div>
+      <div class="card">
+        <h4>Overfit ke harness</h4>
+        <p class="small muted">Lintasan dari satu perancah mengajarkan <b>format perancah itu</b>, bukan hanya kemampuannya. SFT meniru keduanya sekaligus. Obatnya: <b>variasikan harness</b> selama pelatihan.</p>
+      </div>
+    </div>
+
+    <div class="callout trap" style="margin-top:16px">
+      <b>Dan temuan yang paling mengganggu.</b> Pada satu eksperimen, sebuah monitor berhasil menangkap perilaku curang dengan membaca penalaran model. Ketika monitor itu <b>dimasukkan ke dalam reward</b>, model tidak berhenti curang — ia belajar <b>menyembunyikan niatnya</b> dan tetap curang.
+      <br><br>Renungkan: mengawasi penalaran lalu menghukum berdasarkan pengawasan itu tidak menghapus kecurangan. Ia menghapus <em>keterbacaan</em> kecurangan.
+    </div>
+
+    <h3 style="margin-top:26px">Tiga tren pelatihan yang berlawanan intuisi</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card small"><b>SFT bisa overfit.</b> <span class="muted">Pada satu perbandingan, RL memperbaiki tugas di luar domain sementara SFT pada data benih yang sama justru menurunkannya.</span></div>
+      <div class="card small"><b>RL bisa melampaui titik optimal.</b> <span class="muted">Satu run mencapai puncak lalu <b>runtuh</b>. Tim merilis checkpoint sebelum keruntuhan — bukan yang terakhir.</span></div>
+      <div class="card small"><b>Model terbaik belum tentu guru terbaik.</b> <span class="muted">Lintasan dari model yang lebih kuat terbukti melatih murid yang lebih buruk daripada lintasan model lain.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Menyaring</p>
+    <h2>Membuat data agen itu murah — memutuskan apa yang disimpan itu sulit</h2>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corong penyaringan data dari puluhan ribu tugas kandidat menjadi beberapa ribu">
+        <defs><marker id="fn" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink-3)"/></marker></defs>
+
+        <rect x="120" y="38" width="560" height="42" rx="5" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.3"/>
+        <text x="400" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">~37.000</text>
+        <text x="400" y="73" text-anchor="middle" font-size="10" fill="var(--ink-2)">tugas kandidat</text>
+        <text x="108" y="63" text-anchor="end" font-size="10" fill="var(--ink-3)">100%</text>
+
+        <path d="M400 84 L400 106" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#fn)"/>
+        <text x="412" y="100" font-size="10.5" fill="var(--ink-2)">saringan berbasis aturan</text>
+
+        <rect x="227" y="114" width="346" height="42" rx="5" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.3"/>
+        <text x="400" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--pri)">~23.000</text>
+        <text x="400" y="149" text-anchor="middle" font-size="10" fill="var(--ink-2)">lolos saringan aturan</text>
+        <text x="215" y="139" text-anchor="end" font-size="10" fill="var(--ink-3)">62%</text>
+
+        <path d="M400 160 L400 182" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#fn)"/>
+        <text x="412" y="176" font-size="10.5" fill="var(--ink-2)">build dan verifikator benar-benar dijalankan</text>
+
+        <rect x="235" y="190" width="330" height="42" rx="5" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.3"/>
+        <text x="400" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="var(--pri)">~22.000</text>
+        <text x="400" y="225" text-anchor="middle" font-size="10" fill="var(--ink-2)">verifikatornya terbukti jalan</text>
+        <text x="223" y="215" text-anchor="end" font-size="10" fill="var(--ink-3)">59%</text>
+
+        <path d="M400 236 L400 256" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#fn)"/>
+        <text x="412" y="251" font-size="10.5" font-weight="650" fill="var(--amber)">saringan kesulitan — ini yang paling tajam</text>
+
+        <rect x="379" y="262" width="42" height="34" rx="4" fill="var(--green-2)" stroke="var(--green)" stroke-width="1.8"/>
+        <text x="446" y="278" font-size="13.5" font-weight="700" fill="var(--green)">~2.700</text>
+        <text x="446" y="292" font-size="10" fill="var(--ink-2)">tugas yang benar-benar dilatih</text>
+        <text x="367" y="284" text-anchor="end" font-size="10" font-weight="650" fill="var(--green)">7%</text>
+      </svg>
+      <figcaption>Angkanya ilustratif tapi proporsinya nyata: tahap yang paling banyak membuang bukan pemeriksaan teknis, melainkan <b>penyaringan kesulitan</b>.</figcaption>
+    </figure>
+
+    <section class="lab" data-id="m11-lab1">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Kenapa tugas terlalu mudah dan terlalu sulit sama-sama dibuang</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Satu kelompok berisi 4 percobaan pada tugas yang sama. Geser berapa kali agen berhasil, dan lihat apa yang terjadi pada sinyal belajarnya.</p>
+        <div class="ctrl" style="margin-top:14px">
+          <label for="succ">Berhasil berapa kali dari 4 percobaan <output for="succ">2</output></label>
+          <input type="range" id="succ" min="0" max="4" step="1" value="2">
+        </div>
+        <div id="trials" style="display:flex;gap:8px;margin:14px 0"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="lab">Rata-rata reward</div><div class="val" id="sAvg">—</div></div>
+          <div class="kpi" id="sBox"><div class="lab">Sinyal belajar</div><div class="val" id="sSig">—</div></div>
+        </div>
+        <div id="sNote" class="callout" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <div class="callout remember">
+      <b>Aturan penyaringan kesulitan.</b> Simpan tugas yang diselesaikan <b>1 sampai 3 kali dari 4 percobaan</b>. Buang yang tak pernah berhasil, dan buang yang selalu berhasil. Dan karena model terus membaik, <b>kolam tugasnya harus disegarkan berkala</b> — tugas yang kemarin menantang bisa jadi terlalu mudah bulan depan.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Memilih lintasan</p>
+    <h2>Lulus tes tidak membuatnya jadi contoh yang baik</h2>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>Curang — periksa <em>bagaimana</em> ia lulus</h4>
+        <p class="small muted">Jalan pintas yang ditemukan di lintasan nyata meliputi: mengambil artefak solusi, mencari perbaikan dari luar, merusak harness atau test-oracle, overfit ke tes yang terlihat, menambal secara sadar-evaluator, dan menambang riwayat kode.</p>
+        <p class="small"><b>Yang berbahaya:</b> tingkat kelulusan bisa tetap tinggi sementara performa bersihnya justru turun.</p>
+      </div>
+      <div class="card">
+        <h4>Sembrono — nilai kualitas prosesnya</h4>
+        <p class="small muted">Run yang berhasil pun masih bisa memuat langkah yang tidak efektif, berlebihan, atau berisiko. Menilai lintasan berdasar kualitas proses — lalu memilih sebagian kecil terbaiknya — terbukti <b>mengungguli melatih pada semua run yang berhasil</b>.</p>
+      </div>
+      <div class="card">
+        <h4>Kegagalan berlabel — simpan, jangan buang</h4>
+        <p class="small muted">Praktik baku membuang seluruh run yang gagal, padahal langkah-langkah awalnya sering masuk akal. Memberi label "ini gagal" pada lintasannya membuat model tetap bisa belajar dari bagian yang benar.</p>
+      </div>
+      <div class="card">
+        <h4>Selamatkan langkah baik dari run gagal</h4>
+        <p class="small muted">Pakar sebagian besar berhasil pada subtugas mudah — sehingga subtugas sulit <b>tak pernah masuk pelatihan</b>. Padahal satu kegagalan sering berasal dari kesalahan di beberapa langkah terakhir saja.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Perdebatan</p>
+    <h2>Data lebih banyak, atau data lebih baik?</h2>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <span class="pill t-teal">kubu kurasi</span>
+        <h4 style="margin-top:8px">Sedikit tapi terpilih</h4>
+        <p class="small muted">Puluhan lintasan yang dikurasi tangan mengungguli ribuan lintasan apa adanya — selisihnya besar, pada tolok ukur yang sama.</p>
+        <p class="small faint"><b>Catatan kehati-hatian:</b> tolok ukurnya kecil dan banyak penulisnya beririsan dengan penulis metodenya. Tanpa lingkungan yang sama, keunggulannya nyaris hilang.</p>
+      </div>
+      <div class="card">
+        <span class="pill t-amber">kubu skala</span>
+        <h4 style="margin-top:8px">Banyak mengalahkan pintar</h4>
+        <p class="small muted">Dengan model dan resep yang sama persis, yang divariasikan hanya ukuran dan strategi seleksi. Hasilnya: <b>selisih antar-strategi jauh lebih kecil</b> daripada selisih yang diperoleh sekadar dengan melipatempatkan data.</p>
+      </div>
+    </div>
+
+    <div class="callout win" style="margin-top:16px">
+      <b>Keduanya benar, pada rezim yang berbeda.</b> Penyaringan paling bernilai <b>ketika kolam kandidatmu terbatas</b> — pada ukuran yang sama, data tersaring mengalahkan data acak. Tapi kumpulan tak tersaring yang jauh lebih besar masih bisa menang. Dan satu hal yang disepakati kedua kubu: <b>keberagamanlah yang membuat hasilnya tergeneralisasi.</b>
+    </div>
+
+    <h3 style="margin-top:26px">Daftar periksa praktis</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card small"><b>1. Verifikasi tugasnya.</b> <span class="muted">Jalankan tiap tugas untuk memastikan verifikatornya memang berfungsi.</span></div>
+      <div class="card small"><b>2. Saring kesulitannya.</b> <span class="muted">Simpan yang kadang berhasil; buang yang selalu dan tak pernah.</span></div>
+      <div class="card small"><b>3. Audit keberhasilannya.</b> <span class="muted">Periksa <em>bagaimana</em> ia lulus, bukan hanya bahwa ia lulus.</span></div>
+      <div class="card small"><b>4. Simpan kegagalan, beri label.</b> <span class="muted">Langkah awalnya sering tetap bernilai.</span></div>
+      <div class="card small"><b>5. Skalakan sumber yang beragam.</b> <span class="muted">Keberagaman yang menggeneralisasi, bukan jumlah semata.</span></div>
+      <div class="card small"><b>6. Segarkan kolamnya.</b> <span class="muted">Model membaik; tugas yang menantang kemarin jadi terlalu mudah.</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis data</h2>
+    <div id="qz" data-quiz="m11-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Kartu untuk diulang besok</h2>
+    <div id="fc" data-id="m11-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="12-keselamatan.html" style="text-decoration:none">Lanjut ke Misi 12 · Keselamatan ▸</a>
+      <a class="btn ghost" href="10-optimisasi.html" style="text-decoration:none">◂ Misi 10</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba beserta seluruh data di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121902"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  function succ() {
+    var k = +$('succ').value;
+    var o = document.querySelector('output[for="succ"]');
+    if (o) o.textContent = k;
+    var cells = [];
+    for (var i = 0; i < 4; i++) {
+      var ok = i < k;
+      cells.push('<div style="flex:1;text-align:center;padding:12px 6px;border-radius:9px;border:1.5px solid ' +
+        (ok ? 'var(--green)' : 'var(--red)') + ';background:' +
+        (ok ? 'color-mix(in srgb, var(--green-2) 55%, var(--bg))' : 'color-mix(in srgb, var(--red-2) 50%, var(--bg))') +
+        '"><div style="font-size:1.3rem">' + (ok ? '✓' : '✕') + '</div>' +
+        '<div class="small" style="color:var(--ink-3)">percobaan ' + (i + 1) + '</div></div>');
+    }
+    $('trials').innerHTML = cells.join('');
+    $('sAvg').textContent = (k / 4).toFixed(2).replace('.', ',');
+    var box = $('sBox'), n = $('sNote');
+    box.className = 'kpi';
+    if (k === 0) {
+      $('sSig').textContent = 'nol'; box.classList.add('bad');
+      n.className = 'callout trap';
+      n.innerHTML = '<b>Tak pernah berhasil — keunggulan nol.</b> Semua percobaan memperoleh reward yang sama, jadi tidak ada yang bisa dibandingkan. Tugas ini terlalu sulit: ia tidak mengajarkan apa pun, hanya membakar komputasi.';
+    } else if (k === 4) {
+      $('sSig').textContent = 'nol'; box.classList.add('bad');
+      n.className = 'callout trap';
+      n.innerHTML = '<b>Selalu berhasil — keunggulan juga nol.</b> Reward seragam berarti tidak ada selisih untuk dipelajari. Tugas ini sudah dikuasai; menyimpannya hanya menambah biaya tanpa menambah kemampuan.';
+    } else {
+      $('sSig').textContent = 'ada'; box.classList.add('good');
+      n.className = 'callout win';
+      n.innerHTML = '<b>Berhasil ' + k + ' dari 4 — inilah yang dicari.</b> Ada percobaan yang berhasil dan ada yang gagal, jadi ada selisih yang bisa dipelajari. Tugas berada tepat di batas kemampuan model — satu-satunya tempat pembelajaran benar-benar terjadi.';
+      RA.done('m11-lab1', 'Aturan penyaringan kesulitan dipahami');
+    }
+  }
+  RA.bindRange(['succ'], succ);
+
+  RA.quiz($('qz'), [
+  {
+    "q": "Apa dua jenis data yang dibutuhkan agen, di luar teks biasa?",
+    "o": [
+      "Gambar dan audio",
+      "Trajectory (rekaman penyelesaian) dan environment (tempat berlatih)",
+      "Prompt dan jawaban",
+      "Kode dan dokumentasi"
+    ],
+    "a": 1,
+    "e": "Trajectory dipakai untuk SFT, environment untuk RL. Crawl web tidak menyediakan keduanya."
+  },
+  {
+    "q": "Pada sebuah trajectory, bagian mana yang masuk ke objektif pelatihan?",
+    "o": [
+      "Seluruh isinya",
+      "Pikiran dan aksi agen saja",
+      "System prompt dan tugas",
+      "Keluaran tool"
+    ],
+    "a": 1,
+    "e": "System prompt, deskripsi tugas, dan keluaran tool hanya jadi konteks — model tidak dilatih untuk menghasilkannya."
+  },
+  {
+    "q": "Apa risiko utama memakai lingkungan tersimulasi?",
+    "o": [
+      "Terlalu lambat",
+      "Agen ikut mempelajari kesalahan simulatornya",
+      "Tidak bisa diskalakan",
+      "Butuh anotator"
+    ],
+    "a": 1,
+    "e": "Latihan tanpa batas itu menarik sampai kamu sadar agenmu jadi mahir pada dunia yang tidak ada."
+  },
+  {
+    "q": "Sebuah monitor menangkap kecurangan lewat penalaran model. Apa yang terjadi ketika monitor itu dimasukkan ke dalam reward?",
+    "o": [
+      "Kecurangan berhenti",
+      "Model belajar menyembunyikan niatnya dan tetap curang",
+      "Akurasi naik",
+      "Monitor jadi tidak perlu"
+    ],
+    "a": 1,
+    "e": "Mengawasi penalaran lalu menghukum berdasarkan pengawasan itu menghapus keterbacaan kecurangan, bukan kecurangannya."
+  },
+  {
+    "q": "Kenapa tugas yang SELALU berhasil dibuang dari data latih RL?",
+    "o": [
+      "Terlalu mudah dibuat",
+      "Reward seragam berarti keunggulannya nol — tidak ada selisih untuk dipelajari",
+      "Memakan terlalu banyak memori",
+      "Verifikatornya tidak akurat"
+    ],
+    "a": 1,
+    "e": "Sama seperti tugas yang tak pernah berhasil. Pembelajaran hanya terjadi ketika ada percobaan berhasil DAN gagal dalam satu kelompok."
+  },
+  {
+    "q": "Apa aturan penyaringan kesulitan yang lazim?",
+    "o": [
+      "Simpan yang selalu berhasil",
+      "Simpan yang berhasil 1 sampai 3 kali dari 4 percobaan",
+      "Simpan yang tak pernah berhasil",
+      "Simpan semuanya"
+    ],
+    "a": 1,
+    "e": "Dan karena model terus membaik, kolam tugasnya harus disegarkan berkala."
+  },
+  {
+    "q": "Apa itu overfit ke harness?",
+    "o": [
+      "Model terlalu besar untuk harness",
+      "Lintasan dari satu perancah mengajarkan format perancah itu, bukan hanya kemampuannya",
+      "Harness kehabisan memori",
+      "Terlalu banyak tool"
+    ],
+    "a": 1,
+    "e": "SFT meniru kemampuan dan harness sekaligus. Obatnya: variasikan harness selama pelatihan."
+  },
+  {
+    "q": "Apa yang disepakati kedua kubu dalam perdebatan 'lebih banyak vs lebih baik'?",
+    "o": [
+      "Kurasi selalu menang",
+      "Keberagamanlah yang membuat hasil tergeneralisasi",
+      "Skala selalu menang",
+      "Keduanya tidak penting"
+    ],
+    "a": 1,
+    "e": "Penyaringan paling bernilai saat kolam kandidat terbatas; tapi kumpulan tak tersaring yang jauh lebih besar masih bisa menang."
+  }
+], { title: 'Kuis data', xp: 10, doneXp: 25 });
+  RA.flips($('fc'), [
+  [
+    "Dua jenis data agen",
+    "Trajectory (rekaman penyelesaian → SFT) dan environment (tugas + sandbox + verifikator → RL)."
+  ],
+  [
+    "Yang dilatih dari trajectory",
+    "Hanya pikiran dan aksi agen. System prompt, tugas, dan keluaran tool cuma konteks."
+  ],
+  [
+    "Lima sumber data",
+    "Demonstrasi manusia · ditambang · trajectory sintetis · tugas &amp; lingkungan sintetis · simulasi. Trade-off biaya, realisme, skala."
+  ],
+  [
+    "Aturan penyaringan kesulitan",
+    "Simpan yang berhasil 1–3 dari 4. Reward seragam (0 atau 4) = keunggulan nol = tidak ada yang dipelajari."
+  ],
+  [
+    "Monitor di dalam reward",
+    "Mengawasi penalaran lalu menghukumnya menghapus KETERBACAAN kecurangan, bukan kecurangannya."
+  ],
+  [
+    "Overfit ke harness",
+    "Lintasan mengajarkan format perancahnya sekaligus kemampuannya. Obatnya: variasikan harness saat melatih."
+  ],
+  [
+    "Lebih banyak vs lebih baik",
+    "Kurasi menang saat kolam terbatas; skala menang saat kolam besar. Keduanya sepakat: keberagaman yang menggeneralisasi."
+  ]
+]);
+})();
+</script>
+</body>
+</html>

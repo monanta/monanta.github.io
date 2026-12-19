@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rekayasa Agen AI — Materi Interaktif</title>
-<meta name="description" content="Belajar merekayasa sistem agen AI lewat enam misi interaktif: fondasi, RAG, tool use, memori, multi-agen, dan evaluasi. Dengan simulator, game, kuis, dan kartu ingatan.">
+<meta name="description" content="Belajar merekayasa sistem agen AI lewat 14 misi interaktif: fondasi, RAG, tool use, memori, multi-agen, evaluasi, internal LLM, framework, pola desain, optimisasi, data, keselamatan, agen koding, dan agen proaktif.">
 <link rel="stylesheet" href="assets/ra.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
 <style>
@@ -23,6 +23,9 @@
   .mcard .thumb { position: relative; aspect-ratio: 7 / 3; overflow: hidden; background: var(--bg-3); border-bottom: 1px solid var(--line); }
   .mcard .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.55) brightness(.82); transition: filter .25s, transform .25s; }
   .mcard:hover .thumb img, .mcard.done .thumb img { filter: none; transform: scale(1.03); }
+  .mcard .thumb.noimg { display: grid; place-items: center; background: linear-gradient(140deg, var(--bg-3), color-mix(in srgb, var(--pri) 14%, var(--bg-3))); }
+  .mcard .thumb.noimg .glyph { font-size: 2.6rem; filter: grayscale(.5); opacity: .55; transition: filter .25s, opacity .25s, transform .25s; }
+  .mcard:hover .thumb.noimg .glyph, .mcard.done .thumb.noimg .glyph { filter: none; opacity: 1; transform: scale(1.08); }
   .mcard .body { padding: 16px 18px 18px; }
   .mcard .bd { position: absolute; left: 12px; bottom: 10px; font-size: 1.7rem; line-height: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,.7)); }
   .mcard.done .bd { filter: none; opacity: 1; }
@@ -47,7 +50,7 @@
     <div>
       <span class="mission-tag">Materi belajar terbuka · interaktif</span>
       <h1>Rekayasa Agen AI</h1>
-      <p class="lede">Membangun sistem AI yang <b>bertindak</b>, bukan sekadar menjawab. Enam misi, dari memilih antara workflow dan agen sampai mengukur apakah hasilnya benar-benar bisa diandalkan. Kamu bekerja untuk <b>Pustaka Rimba</b>, toko buku daring fiktif dengan 40.000 judul dan 2.000 pertanyaan pelanggan per hari.</p>
+      <p class="lede">Membangun sistem AI yang <b>bertindak</b>, bukan sekadar menjawab. Empat belas misi, dari memilih antara workflow dan agen sampai agen yang memutuskan sendiri kapan angkat bicara. Kamu bekerja untuk <b>Pustaka Rimba</b>, toko buku daring fiktif dengan 40.000 judul dan 2.000 pertanyaan pelanggan per hari.</p>
       <div class="btnrow" style="margin-top:16px">
         <a class="btn" id="cta" href="01-fondasi.html" style="text-decoration:none">Mulai Misi 1</a>
         <a class="btn ghost" href="#cara" style="text-decoration:none">Cara mainnya</a>
@@ -58,7 +61,7 @@
       <div style="display:flex;align-items:baseline;gap:12px;margin-top:4px"><span class="lvn" id="pLv">1</span><b id="pTitle" style="font-size:1.1rem">Pemagang Agen</b></div>
       <div class="bar"><b id="pBar" style="width:0"></b></div>
       <div class="small" style="opacity:.8" id="pNext"></div>
-      <div class="row"><span>XP <b id="pXp">0</b></span><span>Misi selesai <b id="pDone">0/6</b></span><span>Streak <b id="pStr">0</b> hari</span></div>
+      <div class="row"><span>XP <b id="pXp">0</b></span><span>Misi selesai <b id="pDone">0/14</b></span><span>Streak <b id="pStr">0</b> hari</span></div>
     </div>
   </div>
 </section>
@@ -66,8 +69,8 @@
 <section class="blk">
   <div class="wrap">
     <p class="eyebrow">Peta misi</p>
-    <h2>Enam misi, satu benang merah</h2>
-    <p class="muted narrow">Urutannya bertingkat, tetapi tiap misi berdiri sendiri. Masing-masing punya simulator atau game yang memberi XP, kuis, kartu ingatan, dan satu lencana.</p>
+    <h2>Empat belas misi, satu benang merah</h2>
+    <p class="muted narrow">Urutannya bertingkat, tetapi tiap misi berdiri sendiri. Masing-masing punya simulator atau game yang memberi XP, kuis, kartu ingatan, dan satu lencana. Seluruhnya mencakup 17 sesi kuliah CS&nbsp;329Z.</p>
     <div class="map" id="map" style="margin-top:16px"></div>
   </div>
 </section>
@@ -97,7 +100,7 @@
     <p class="eyebrow">Cara main</p>
     <h2>Supaya belajarnya tidak membosankan</h2>
     <div class="grid g4" style="margin-top:14px">
-      <div class="card"><div class="ico t-amber">⭐</div><h4>XP dan level</h4><p class="small muted">Lab selesai, jawaban benar, dan lencana memberi XP. Tujuh level, dari Pemagang Agen sampai Legenda Agentic.</p></div>
+      <div class="card"><div class="ico t-amber">⭐</div><h4>XP dan level</h4><p class="small muted">Lab selesai, jawaban benar, dan lencana memberi XP. Delapan level, dari Pemagang Agen sampai Legenda Agentic.</p></div>
       <div class="card"><div class="ico t-red">🔥</div><h4>Streak harian</h4><p class="small muted">Buka satu misi tiap hari supaya apinya menyala. Sedikit tapi rutin lebih menempel daripada sekali banyak.</p></div>
       <div class="card"><div class="ico t-violet">🧪</div><h4>Main dulu, baca kemudian</h4><p class="small muted">Kalau penjelasan terasa abstrak, langsung mainkan simulatornya. Salah di simulator justru membuat konsepnya menempel.</p></div>
       <div class="card"><div class="ico t-teal">💾</div><h4>Tersimpan otomatis</h4><p class="small muted">Progres disimpan di peramban ini saja. Tidak ada akun, tidak ada data yang dikirim ke mana pun.</p></div>
@@ -119,7 +122,7 @@
 </main>
 <footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka untuk umum. Pustaka Rimba beserta seluruh data, tarif, dan pelanggan di dalamnya bersifat fiktif dan ilustratif.</div></footer>
 
-<script src="assets/ra.js?v=2026121901"></script>
+<script src="assets/ra.js?v=2026121902"></script>
 <script>
 (function () {
   var S = RA.state(), L = RA.levelOf(S.xp), $ = function (i) { return document.getElementById(i); };
@@ -128,12 +131,20 @@
     m4: 'm4-memori.webp', m5: 'm5-multi-agen.webp', m6: 'm6-evaluasi.webp'
   };
   var DESC = {
-    m1: 'Workflow vs agen, lima komponen, lingkaran aksi-observasi, dan jurang antara bisa dan bisa diandalkan.',
-    m2: 'Kenapa retrieval perlu, pipeline tiga tahap, simulator chunking, BM25 vs vektor, dan langit-langit recall.',
-    m3: 'Kenapa model butuh tangan, empat tahap panggilan tool, REST sampai MCP, dan seni menolak memanggil.',
-    m4: 'Empat jenis memori, hierarki bertingkat, apa yang layak diingat, dan bahaya terlalu mengingat.',
-    m5: 'Simulator biaya koordinasi, empat pola orkestrasi, kutukan koordinasi, dan kenapa satu agen sering menang.',
-    m6: 'pass@k vs pass^k dengan kalkulator, jenis penilai, bias LLM-as-judge, dan empat syarat skor dipercaya.'
+    m1: 'Workflow vs agen, lima komponen, sejarah agen, tiga pilar, pola penalaran, dan jurang antara bisa dan bisa diandalkan.',
+    m2: 'Pipeline RAG, simulator chunking, BM25 vs vektor, HNSW berlapis, RAPTOR, metrik retriever, reranking, dan agentic RAG.',
+    m3: 'Empat tahap panggilan tool, cara model belajar memanggil, REST sampai MCP, alur tools/list dan tools/call, serta evaluasinya.',
+    m4: 'Empat jenis memori, hierarki bertingkat, pustaka keterampilan, empat aksi pemeliharaan, tolok ukur, dan bahaya terlalu mengingat.',
+    m5: 'Simulator biaya koordinasi, empat pola orkestrasi, handoff vs agent-as-tool, protokol A2A, dan kenapa satu agen sering menang.',
+    m6: 'pass@k vs pass^k, jenis penilai, daur hidup benchmark, cara menulis eval sendiri, mencegah reward hacking, dan bias LLM-as-judge.',
+    m7: 'Dekoding dan temperature, biaya kuadratik konteks, tahapan pelatihan, prefill vs decode, dan context engineering.',
+    m8: 'Spektrum kendali, DSPy dan LangGraph, perbandingan harness, eksekusi tahan-lama, dan praktik terbaik.',
+    m9: 'Lima pola workflow, enam pola penalaran dari ReAct sampai LLMCompiler, lima pola manajemen konteks, dan studi kasus Pi.',
+    m10: 'Dampak susunan kata, optimisasi konteks dan bobot, OPRO sampai GEPA, GRPO, agen pengoptimal, dan cara memilihnya.',
+    m11: 'Jenis data agen, lima sumber perolehan, apa yang tanpa sengaja diajarkan data, penyaringan tugas, dan kurasi versus skala.',
+    m12: 'Pemodelan ancaman, prompt injection, kecelakaan dan serangan, pertahanan berdasar desain, dan masalah yang masih terbuka.',
+    m13: 'Anatomi agen koding, pergeseran cara evaluasi, evolusi arsitektur dari RAG ke ReAct, dan lanskap benchmark koding.',
+    m14: 'Reaktif vs proaktif, silsilah pemodelan pengguna, aturan keputusan menyela, prediksi aksi, dan ketegangan privasi.'
   };
   $('pLv').textContent = L.n; $('pTitle').textContent = L.title; $('pBar').style.width = L.pct + '%';
   $('pNext').textContent = (L.next - S.xp) + ' XP lagi menuju level ' + (L.n + 1);
@@ -145,7 +156,9 @@
     if (isDone) done++; else if (!first) first = m;
     var st = isDone ? '✓ Selesai · lencana ' + m.bname : req.length ? got + ' dari ' + req.length + ' tantangan' : 'Belum dimulai';
     return '<a class="mcard' + (isDone ? ' done' : '') + '" href="' + m.file + '"><span class="n">MISI ' + (k + 1) + '</span>' +
-      '<div class="thumb"><img src="assets/img/' + IMG[m.id] + '" alt="" loading="lazy" decoding="async"><span class="bd">' + m.badge + '</span></div>' +
+      (IMG[m.id]
+        ? '<div class="thumb"><img src="assets/img/' + IMG[m.id] + '" alt="" loading="lazy" decoding="async"><span class="bd">' + m.badge + '</span></div>'
+        : '<div class="thumb noimg"><span class="glyph">' + m.badge + '</span></div>') +
       '<div class="body"><h3>' + m.title + '</h3><p>' + DESC[m.id] + '</p>' +
       '<div class="meter"><b style="width:' + (isDone ? 100 : req.length ? got / req.length * 100 : 0) + '%"></b></div><div class="st">' + st + '</div></div></a>';
   }).join('');

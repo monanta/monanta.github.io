@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pola Desain &amp; Manajemen Konteks — Rekayasa Agen AI</title>
+<meta name="description" content="Lima pola workflow, enam pola penalaran dari ReAct sampai LLMCompiler, lima pola manajemen konteks, dan studi kasus harness Pi.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+</head>
+<body data-mod="m9">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 9 · Pola Desain</span>
+  <h1>Pola Desain &amp; Manajemen Konteks</h1>
+  <p class="lede">Setelah tahu kapan memakai workflow dan kapan memakai agen, pertanyaan berikutnya: <b>bentuk apa</b>. Ada lima pola workflow dan enam pola penalaran yang jadi kosakata bersama — plus lima cara menjaga konteks tidak membengkak.</p>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Agen Pustaka Rimba sudah berjalan, tapi pada percakapan panjang ia mulai melupakan batasan yang disebut di awal, mengulang panggilan tool yang sama, dan biayanya naik tajam di giliran-giliran akhir. Semua gejalanya menunjuk satu arah: <b>konteks yang tidak dikelola</b>.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m9-lab1">Mengenali pola workflow yang tepat untuk tiap masalah</li>
+    <li data-obj="m9-lab2">Memilih pola manajemen konteks sesuai gejalanya</li>
+    <li data-obj="m9-quiz:done">Lulus kuis pola desain</li>
+  </ul>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Lima pola workflow</p>
+    <h2>Kosakata dasar yang dipakai semua orang</h2>
+    <p class="muted narrow">Hampir semua sistem produksi tersusun dari lima pola ini — sendiri-sendiri atau digabung. Mengenalinya membuatmu bisa membaca arsitektur orang lain, dan menamai yang kamu bangun sendiri.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lima pola desain workflow">
+        <defs><marker id="p9" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="var(--ink-3)"/></marker></defs>
+
+        <rect x="18" y="30" width="244" height="160" rx="10" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="140" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">1 · Prompt chaining</text>
+        <rect x="40" y="88" width="56" height="28" rx="5" fill="var(--pri-2)" stroke="var(--pri)"/>
+        <rect x="112" y="88" width="56" height="28" rx="5" fill="var(--pri-2)" stroke="var(--pri)"/>
+        <rect x="184" y="88" width="56" height="28" rx="5" fill="var(--pri-2)" stroke="var(--pri)"/>
+        <path d="M98 102 L109 102" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#p9)"/>
+        <path d="M170 102 L181 102" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#p9)"/>
+        <text x="140" y="146" text-anchor="middle" font-size="10" fill="var(--ink-2)">Pecah jadi langkah berurutan.</text>
+        <text x="140" y="162" text-anchor="middle" font-size="10" fill="var(--ink-3)">Menukar latensi demi akurasi.</text>
+
+        <rect x="278" y="30" width="244" height="160" rx="10" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="400" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">2 · Routing</text>
+        <rect x="296" y="88" width="48" height="28" rx="5" fill="var(--bg-2)" stroke="var(--line)"/>
+        <rect x="360" y="88" width="52" height="28" rx="5" fill="var(--amber-2)" stroke="var(--amber)"/>
+        <rect x="432" y="72" width="72" height="18" rx="4" fill="var(--bg-2)" stroke="var(--line)"/>
+        <rect x="432" y="94" width="72" height="18" rx="4" fill="var(--bg-2)" stroke="var(--line)"/>
+        <rect x="432" y="116" width="72" height="18" rx="4" fill="var(--bg-2)" stroke="var(--line)"/>
+        <path d="M346 102 L357 102" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#p9)"/>
+        <path d="M414 102 L424 102 L424 81 L429 81" stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#p9)"/>
+        <path d="M414 102 L429 102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#p9)"/>
+        <path d="M414 102 L424 102 L424 125 L429 125" stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#p9)"/>
+        <text x="400" y="152" text-anchor="middle" font-size="10" fill="var(--ink-2)">Klasifikasi lalu salurkan.</text>
+        <text x="400" y="168" text-anchor="middle" font-size="10" fill="var(--ink-3)">Kasus mudah ke model lebih murah.</text>
+
+        <rect x="538" y="30" width="244" height="160" rx="10" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="660" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">3 · Parallelization</text>
+        <rect x="552" y="88" width="44" height="28" rx="5" fill="var(--bg-2)" stroke="var(--line)"/>
+        <rect x="614" y="72" width="56" height="18" rx="4" fill="var(--violet-2)" stroke="var(--violet)"/>
+        <rect x="614" y="94" width="56" height="18" rx="4" fill="var(--violet-2)" stroke="var(--violet)"/>
+        <rect x="614" y="116" width="56" height="18" rx="4" fill="var(--violet-2)" stroke="var(--violet)"/>
+        <rect x="692" y="88" width="62" height="28" rx="5" fill="var(--amber-2)" stroke="var(--amber)"/>
+        <path d="M598 102 L608 102 L608 81 L611 81" stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#p9)"/>
+        <path d="M598 102 L611 102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#p9)"/>
+        <path d="M598 102 L608 102 L608 125 L611 125" stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#p9)"/>
+        <path d="M672 81 L682 81 L682 102 L688 102" stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#p9)"/>
+        <path d="M672 102 L688 102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#p9)"/>
+        <path d="M672 125 L682 125 L682 102 L688 102" stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#p9)"/>
+        <text x="660" y="152" text-anchor="middle" font-size="10" fill="var(--ink-2)">Sectioning (tugas beda) atau</text>
+        <text x="660" y="168" text-anchor="middle" font-size="10" fill="var(--ink-3)">voting (tugas sama, berkali-kali).</text>
+
+        <rect x="148" y="214" width="244" height="170" rx="10" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="270" y="238" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">4 · Orchestrator-workers</text>
+        <rect x="224" y="264" width="92" height="30" rx="6" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.5"/>
+        <text x="270" y="283" text-anchor="middle" font-size="10" fill="var(--amber)">orkestrator</text>
+        <rect x="170" y="322" width="56" height="24" rx="5" fill="var(--bg-2)" stroke="var(--line)"/>
+        <rect x="242" y="322" width="56" height="24" rx="5" fill="var(--bg-2)" stroke="var(--line)"/>
+        <rect x="314" y="322" width="56" height="24" rx="5" fill="var(--bg-2)" stroke="var(--line)"/>
+        <path d="M246 296 L204 318" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#p9)"/>
+        <path d="M270 296 L270 318" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#p9)"/>
+        <path d="M294 296 L336 318" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#p9)"/>
+        <text x="270" y="368" text-anchor="middle" font-size="10" fill="var(--ink-2)">Subtugas dibuat dinamis — untuk</text>
+        <text x="270" y="378" text-anchor="middle" font-size="10" fill="var(--ink-3)">kasus yang tak bisa diramalkan.</text>
+
+        <rect x="408" y="214" width="244" height="170" rx="10" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="530" y="238" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">5 · Evaluator-optimizer</text>
+        <rect x="428" y="276" width="80" height="34" rx="6" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.4"/>
+        <text x="468" y="297" text-anchor="middle" font-size="10" fill="var(--pri)">generator</text>
+        <rect x="552" y="276" width="80" height="34" rx="6" fill="var(--red-2)" stroke="var(--red)" stroke-width="1.4"/>
+        <text x="592" y="297" text-anchor="middle" font-size="10" fill="var(--red)">evaluator</text>
+        <path d="M510 286 L548 286" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#p9)"/>
+        <path d="M548 302 L512 302" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#p9)"/>
+        <text x="530" y="344" text-anchor="middle" font-size="10" fill="var(--ink-2)">Butuh umpan balik yang jelas DAN</text>
+        <text x="530" y="358" text-anchor="middle" font-size="10" fill="var(--ink-3)">generator yang mampu memakainya.</text>
+        <text x="530" y="374" text-anchor="middle" font-size="10" fill="var(--red)">Tanpa keduanya: cuma membakar token.</text>
+      </svg>
+      <figcaption>Sistem nyata menggabungkan beberapa pola sekaligus. Ada pula kerangka pencarian arsitektur yang menelusuri ruang komposisi ini secara otomatis.</figcaption>
+    </figure>
+
+    <section class="lab" data-id="m9-lab1">
+      <div class="lab-h"><span class="kind">Game</span><h3>Pola mana untuk masalah ini?</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Enam kebutuhan. Butuh 4 benar.</p>
+        <div id="l1" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Pola penalaran</p>
+    <h2>Enam cara agen menalar dan bertindak</h2>
+    <p class="muted narrow">Semuanya berangkat dari ReAct, dan semuanya bergerak ke arah yang sama: <b>mengurangi ketergantungan pada introspeksi model</b>.</p>
+
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Pola</th><th>Gagasan intinya</th><th>Yang diperbaiki</th></tr></thead>
+        <tbody>
+          <tr><td><b>ReAct</b></td><td>Menalar sebelum bertindak, berselang-seling dengan observasi</td><td>Pola induk — semua yang lain menanggapi ini</td></tr>
+          <tr><td><b>Reflexion</b></td><td>Ubah evaluasi dan refleksi jadi memori bagi percobaan berikutnya</td><td>Belajar dari kegagalan, bukan mengulanginya</td></tr>
+          <tr><td><b>CRITIC</b></td><td>Beri verifikator akses ke tool eksternal</td><td>Verifikasi tidak lagi bergantung pada pendapat model</td></tr>
+          <tr><td><b>CodeAct</b></td><td>Kode sebagai format aksi, bukan JSON</td><td>Tingkat keberhasilan lebih tinggi dengan giliran lebih sedikit</td></tr>
+          <tr><td><b>ReWOO</b></td><td>Rencanakan seluruh urutan dulu, baru eksekusi</td><td>Akurasi lebih tinggi dengan token lebih sedikit</td></tr>
+          <tr><td><b>LLMCompiler</b></td><td>ReWOO ditambah eksekusi paralel dan perencanaan ulang</td><td>Kecepatan, tanpa kehilangan kemampuan beradaptasi</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout trap" style="margin-top:14px">
+      <b>Batas refleksi-diri, sekali lagi.</b> Meminta model menilai jawabannya sendiri <em>bisa menurunkan</em> performa — ia cenderung membenarkan apa yang sudah ditulisnya. Reflexion bekerja justru karena memakai <b>umpan balik dari lingkungan</b>: tes yang gagal, galat tool, data yang bertentangan. Perhatikan bahwa CRITIC melangkah ke arah yang sama, lebih jauh lagi.
+    </div>
+
+    <div class="callout exam" style="margin-top:12px">
+      <b>Kenapa ReWOO menghemat token.</b> Pada ReAct, setiap observasi perantara masuk ke konteks dan ikut dibawa ke langkah berikutnya. Pada ReWOO, rencananya disusun sekali di depan, sehingga observasi tidak membengkakkan konteks di tengah jalan. Hubungkan dengan kurva kuadratik di Misi 7 — penghematannya bukan linear.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Manajemen konteks</p>
+    <h2>Dua prinsip yang saling tarik-menarik</h2>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><div class="ico t-pri">🎯</div><h4>Fokuskan konteks</h4><p class="small muted">Simpan hanya yang dibutuhkan tugas saat ini. Informasi berlebih adalah <b>context bloat</b> — dan seperti yang kamu lihat di Misi 7, ia aktif merusak, bukan cuma mahal.</p></div>
+      <div class="card"><div class="ico t-amber">🧵</div><h4>Jaga kontinuitas</h4><p class="small muted">Pertahankan kebutuhan, tujuan, batasan, dan kemajuan tetap utuh. Secara praktis ini juga berarti <b>menjaga KV cache</b> tidak dibatalkan.</p></div>
+    </div>
+
+    <div class="callout remember" style="margin-top:14px">
+      <b>Keduanya bertentangan, dan itu disengaja.</b> Memfokuskan berarti membuang; menjaga kontinuitas berarti menyimpan. Lima pola berikut adalah cara-cara berbeda menegosiasikan ketegangan itu — bukan jawaban yang saling menggantikan.
+    </div>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card small"><b>Persistent event log.</b> <span class="muted">Simpan semuanya secara hanya-tambah dan tak dapat diubah. Tiap masukan model dibangun ulang dari log. Bonusnya: log itu juga jadi tempat memasang pemantauan.</span></div>
+      <div class="card small"><b>Memory offloading.</b> <span class="muted">Tulis pengetahuan ke memori atau berkas, supaya konteks bisa dipangkas — persis mekanisme berjenjang di Misi 4.</span></div>
+      <div class="card small"><b>Compaction.</b> <span class="muted">Minta model meringkas penalaran, aksi, dan observasi terdahulu. Prosesnya sendiri bisa dibuat agentik.</span></div>
+      <div class="card small"><b>Observation masking.</b> <span class="muted">Potong atau sembunyikan keluaran tool lama alih-alih meringkasnya. Terutama berguna untuk agen koding, yang observasinya panjang-panjang.</span></div>
+      <div class="card small" style="grid-column:1/-1"><b>Context isolation.</b> <span class="muted">Pakai sub-agen untuk tugas tertentu, dan sertakan hanya yang dibutuhkan masing-masing. <b>Progressive disclosure</b> — misalnya berkas skill — memuat tool dan konteks hanya ketika benar-benar diperlukan.</span></div>
+    </div>
+
+    <section class="lab" data-id="m9-lab2">
+      <div class="lab-h"><span class="kind">Game</span><h3>Konteksnya membengkak — apa yang kamu lakukan?</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Lima situasi. Pilih pola manajemen konteks yang paling tepat. Butuh 3 benar.</p>
+        <div id="l2" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Studi kasus</p>
+    <h2>Pi — harness yang sengaja dibuat minimal</h2>
+    <p class="muted narrow">Berguna dipelajari justru karena pilihannya ekstrem: apa yang terjadi kalau hampir semua fitur <em>tidak</em> ada?</p>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>Yang ada</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Empat tool: <code>read</code>, <code>write</code>, <code>edit</code>, <code>bash</code></li>
+          <li>System prompt di bawah seribu token</li>
+          <li>Lingkaran bergaya ReAct</li>
+          <li><b>Konteks disimpan sebagai pohon</b> — bisa kembali ke cabang lain</li>
+          <li>Event log, progressive disclosure, compaction</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Yang sengaja tidak ada</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Sub-agen</li>
+          <li>Pemeriksaan izin</li>
+          <li>Mode rencana</li>
+          <li>Daftar tugas</li>
+          <li>Bash latar belakang</li>
+        </ul>
+        <p class="small" style="margin-top:8px"><b>Filosofinya:</b> sesuaikan harness dengan alur kerjamu, bukan sebaliknya.</p>
+      </div>
+    </div>
+
+    <div class="callout trap" style="margin-top:14px">
+      <b>Dan konsekuensi keselamatannya, dinyatakan terbuka.</b> Pi berjalan dengan izin yang sama dengan prosesnya, dan tidak punya prompt izin sama sekali. Perlakukan ia sebagai sesuatu yang <b>selalu dalam mode otomatis tanpa pelindung apa pun</b>. Misi 12 membahas kenapa itu bukan sekadar catatan kaki.
+    </div>
+
+    <div class="callout exam" style="margin-top:12px">
+      <b>Satu gagasan yang layak dicuri.</b> Menyimpan konteks sebagai <b>pohon</b>, bukan daftar linear. Ketika agen menempuh jalan buntu, kamu tidak perlu mengulang dari awal — cukup kembali ke percabangan terakhir yang masih sehat. Sederhana, dan jarang dipakai.
+    </div>
+  </div>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis pola desain</h2>
+    <div id="qz" data-quiz="m9-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Kartu untuk diulang besok</h2>
+    <div id="fc" data-id="m9-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="10-optimisasi.html" style="text-decoration:none">Lanjut ke Misi 10 · Optimisasi ▸</a>
+      <a class="btn ghost" href="08-framework.html" style="text-decoration:none">◂ Misi 8</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba beserta seluruh data di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121902"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  RA.classify($('l1'), {
+    id: 'm9-lab1', need: 4,
+    options: ['Prompt chaining', 'Routing', 'Parallelization', 'Orchestrator-workers', 'Evaluator-optimizer'],
+    items: [
+      { q: 'Pertanyaan pelanggan masuk; yang sederhana cukup ditangani model kecil, yang rumit perlu model besar.', a: 1,
+        why: 'Klasifikasi lalu salurkan. Keuntungan utamanya biaya — kasus mudah tidak perlu membayar model mahal.' },
+      { q: 'Deskripsi buku harus ditulis, lalu diperiksa gaya bahasanya, lalu dipadatkan jadi 60 kata.', a: 0,
+        why: 'Langkah berurutan yang masing-masing menyempit. Menukar latensi demi akurasi.' },
+      { q: 'Satu naskah perlu diperiksa dari tiga sisi sekaligus: plagiarisme, kesesuaian umur, dan kualitas bahasa.', a: 2,
+        why: 'Sectioning — tiga pemeriksaan independen berjalan serentak, hasilnya digabung di akhir.' },
+      { q: 'Draf materi promosi ditulis, dinilai, diperbaiki, dinilai lagi, sampai memenuhi standar.', a: 4,
+        why: 'Lingkaran generator-evaluator. Syaratnya: kriterianya harus bisa diartikulasikan dengan jelas.' },
+      { q: 'Menangani keluhan yang isinya tak terduga — jumlah dan jenis langkahnya baru ketahuan setelah ditelusuri.', a: 3,
+        why: 'Subtugas harus dibuat dinamis. Inilah yang membedakan orchestrator-workers dari parallelization biasa.' },
+      { q: 'Satu soal matematika dijawab lima kali, lalu diambil jawaban yang paling sering muncul.', a: 2,
+        why: 'Voting — varian kedua dari parallelization. Masukan sama, dijalankan berulang, agregator memutuskan.' }
+    ]
+  });
+
+  RA.classify($('l2'), {
+    id: 'm9-lab2', need: 3,
+    options: ['Compaction', 'Observation masking', 'Context isolation', 'Memory offloading'],
+    items: [
+      { q: 'Agen koding sudah menjalankan 40 perintah, dan keluaran terminal lama memenuhi konteks — padahal isinya tidak lagi relevan.', a: 1,
+        why: 'Keluaran tool yang panjang dan usang cukup dipotong atau disembunyikan. Meringkasnya justru membuang biaya model untuk sesuatu yang tidak akan dipakai.' },
+      { q: 'Percakapan sudah 80 giliran, dan agen mulai melupakan batasan yang disebut di awal.', a: 0,
+        why: 'Compaction: ringkas penalaran dan aksi terdahulu jadi padat, supaya tujuan dan batasan tetap terbawa.' },
+      { q: 'Satu tugas besar punya tiga bagian yang hampir tidak berbagi informasi sama sekali.', a: 2,
+        why: 'Beri tiap bagian konteksnya sendiri lewat sub-agen. Tidak ada gunanya bagian A menanggung konteks bagian C.' },
+      { q: 'Ada 200 halaman kebijakan perusahaan yang sesekali dibutuhkan, tapi jarang.', a: 3,
+        why: 'Taruh di luar konteks, ambil saat diperlukan. Memuat semuanya terus-menerus adalah context bloat dalam bentuk paling murni.' },
+      { q: 'Agen punya 40 tool, tapi tugas tertentu hanya butuh tiga di antaranya.', a: 2,
+        why: 'Progressive disclosure — bagian dari context isolation. Muat tool hanya ketika benar-benar relevan.' }
+    ]
+  });
+
+  RA.quiz($('qz'), [
+  {
+    "q": "Apa dua prasyarat agar pola evaluator-optimizer bekerja?",
+    "o": [
+      "Model besar dan konteks panjang",
+      "Umpan balik yang jelas, dan generator yang mampu memakainya",
+      "Dua model berbeda",
+      "Data latih yang banyak"
+    ],
+    "a": 1,
+    "e": "Tanpa keduanya, lingkaran itu hanya membakar token tanpa memperbaiki apa pun."
+  },
+  {
+    "q": "Kenapa ReWOO bisa lebih hemat token daripada ReAct?",
+    "o": [
+      "Memakai model lebih kecil",
+      "Rencana disusun sekali di depan, sehingga observasi perantara tidak membengkakkan konteks",
+      "Tidak memanggil tool",
+      "Jawabannya lebih pendek"
+    ],
+    "a": 1,
+    "e": "Hubungkan dengan kurva kuadratik: karena biaya atensi tumbuh O(n²), penghematan konteks tidak bersifat linear."
+  },
+  {
+    "q": "Kenapa refleksi-diri murni bisa menurunkan performa?",
+    "o": [
+      "Terlalu lambat",
+      "Model cenderung membenarkan apa yang sudah ditulisnya",
+      "Menghabiskan konteks",
+      "Butuh tool tambahan"
+    ],
+    "a": 1,
+    "e": "Reflexion bekerja karena memakai umpan balik lingkungan — tes gagal, galat tool — bukan introspeksi murni. CRITIC melangkah lebih jauh ke arah itu."
+  },
+  {
+    "q": "Agen koding punya keluaran terminal lama yang panjang dan tak relevan. Pola apa yang tepat?",
+    "o": [
+      "Compaction",
+      "Observation masking",
+      "Context isolation",
+      "Memory offloading"
+    ],
+    "a": 1,
+    "e": "Cukup potong atau sembunyikan. Meringkasnya membuang biaya model untuk sesuatu yang tidak akan dipakai lagi."
+  },
+  {
+    "q": "Apa ketegangan inti dalam manajemen konteks?",
+    "o": [
+      "Kecepatan vs akurasi",
+      "Memfokuskan berarti membuang, menjaga kontinuitas berarti menyimpan",
+      "Biaya vs latensi",
+      "Model besar vs kecil"
+    ],
+    "a": 1,
+    "e": "Lima pola manajemen konteks adalah cara berbeda menegosiasikan ketegangan ini — bukan jawaban yang saling menggantikan."
+  },
+  {
+    "q": "Apa gagasan Pi yang paling layak ditiru?",
+    "o": [
+      "System prompt pendek",
+      "Menyimpan konteks sebagai pohon sehingga bisa kembali ke percabangan terakhir yang sehat",
+      "Hanya empat tool",
+      "Tanpa sistem izin"
+    ],
+    "a": 1,
+    "e": "Ketika agen menempuh jalan buntu, tidak perlu mengulang dari awal. Sederhana, dan jarang dipakai."
+  },
+  {
+    "q": "Apa catatan keselamatan tentang Pi?",
+    "o": [
+      "Hanya bisa dipakai lokal",
+      "Berjalan dengan izin yang sama dengan prosesnya, tanpa prompt izin sama sekali",
+      "Tidak bisa mengakses internet",
+      "Semua aksi dicatat"
+    ],
+    "a": 1,
+    "e": "Perlakukan sebagai sesuatu yang selalu dalam mode otomatis tanpa pelindung. Misi 12 menjelaskan kenapa itu serius."
+  },
+  {
+    "q": "CodeAct mengganti format aksi JSON dengan apa, dan apa hasilnya?",
+    "o": [
+      "XML; lebih mudah diurai",
+      "Kode; tingkat keberhasilan lebih tinggi dengan giliran lebih sedikit",
+      "Bahasa alami; lebih fleksibel",
+      "Tabel; lebih terstruktur"
+    ],
+    "a": 1,
+    "e": "Kode lebih ekspresif daripada satu panggilan JSON — satu aksi bisa memuat logika, perulangan, dan penanganan galat sekaligus."
+  }
+], { title: 'Kuis pola desain', xp: 10, doneXp: 25 });
+  RA.flips($('fc'), [
+  [
+    "Lima pola workflow",
+    "Prompt chaining · routing · parallelization (sectioning/voting) · orchestrator-workers · evaluator-optimizer."
+  ],
+  [
+    "Syarat evaluator-optimizer",
+    "Umpan balik harus jelas DAN generator harus mampu memakainya. Tanpa keduanya cuma membakar token."
+  ],
+  [
+    "Enam pola penalaran",
+    "ReAct → Reflexion → CRITIC → CodeAct → ReWOO → LLMCompiler. Semua mengurangi ketergantungan pada introspeksi model."
+  ],
+  [
+    "Dua prinsip konteks",
+    "Fokuskan (buang yang tak perlu) vs jaga kontinuitas (pertahankan tujuan dan KV cache). Saling bertentangan."
+  ],
+  [
+    "Lima pola manajemen konteks",
+    "Event log · memory offloading · compaction · observation masking · context isolation."
+  ],
+  [
+    "Masking vs compaction",
+    "Masking: potong keluaran tool lama. Compaction: ringkas penalaran. Masking lebih murah untuk observasi panjang."
+  ],
+  [
+    "Konteks sebagai pohon",
+    "Gagasan dari Pi: saat buntu, kembali ke percabangan terakhir yang sehat — bukan mengulang dari awal."
+  ]
+]);
+})();
+</script>
+</body>
+</html>

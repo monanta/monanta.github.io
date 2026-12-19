@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agen Proaktif — Membantu Tanpa Diminta — Rekayasa Agen AI</title>
+<meta name="description" content="Reaktif vs proaktif, silsilah pemodelan pengguna, empat tahap, aturan keputusan menyela, prediksi aksi, dan ketegangan privasi.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+</head>
+<body data-mod="m14">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 14 · Proaktif</span>
+  <h1>Agen Proaktif — Membantu Tanpa Diminta</h1>
+  <p class="lede">Semua agen di tiga belas misi sebelumnya menunggu diminta. Misi terakhir ini soal agen yang <b>memutuskan sendiri kapan angkat bicara</b> — dan kenapa keputusan itu jauh lebih sulit daripada kelihatannya.</p>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Pustaka Rimba ingin agennya membantu <em>sebelum</em> pelanggan bertanya: melihat seseorang bolak-balik mencari tanpa hasil, lalu menawarkan bantuan. Terdengar bagus di rapat. Tapi tawaran yang meleset terasa mengganggu — dan sesudahnya, saran yang benar pun ikut diabaikan.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m14-lab1">Menghitung kapan menyela lebih baik daripada diam</li>
+    <li data-obj="m14-quiz:done">Lulus kuis agen proaktif</li>
+  </ul>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Pergeseran</p>
+    <h2>Dari menunggu diminta, ke mengantisipasi</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-teal">⏳</div><h4>Agen reaktif</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Menunggu instruksi eksplisit</li>
+          <li>Pengguna harus menyatakan segalanya</li>
+          <li>Model penggunanya terbatas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico t-violet">🔮</div><h4>Agen proaktif</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Mengantisipasi kebutuhan</li>
+          <li>Mengisi tujuan dan preferensi yang tak dinyatakan</li>
+          <li>Model penggunanya <b>terus berkembang</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px">Lima hal yang membuat ini mungkin sekarang</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card small"><b>Model lebih memahami maksud.</b> <span class="muted">Menebak niat dari perilaku tidak lagi mustahil.</span></div>
+      <div class="card small"><b>Tugas berhorizon panjang layak dikerjakan.</b> <span class="muted">Agen bisa menyelesaikan sesuatu yang butuh banyak langkah.</span></div>
+      <div class="card small"><b>Inferensi latar belakang murah.</b> <span class="muted">Mengamati terus-menerus tidak lagi membakar anggaran.</span></div>
+      <div class="card small"><b>Tool dan protokol memberi akses.</b> <span class="muted">Surel, kalender, berkas — semuanya bisa dijangkau.</span></div>
+      <div class="card small"><b>Memori membawa konteks lintas sesi.</b> <span class="muted">Tanpa Misi 4, proaktivitas mustahil.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Silsilah</p>
+    <h2>Lima dekade pemodelan pengguna</h2>
+    <p class="muted narrow">Agen proaktif terasa sangat baru. Teorinya tidak.</p>
+
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Masa</th><th>Gagasannya</th></tr></thead>
+        <tbody>
+          <tr><td><b>1970-an</b></td><td><b>Teorema Good Regulator</b> — sistem yang mengatur sesuatu <b>harus memuat model dari apa yang diaturnya</b>. Konsekuensinya: agen yang hendak membantumu wajib punya model tentangmu.</td></tr>
+          <tr><td><b>1980-an</b></td><td>Pemodelan bagaimana seorang pakar mencapai tujuannya — langkah demi langkah, lengkap dengan perkiraan waktunya.</td></tr>
+          <tr><td><b>1990-an</b></td><td><b>Interface agent</b> — belajar dari aksi pengguna terdahulu, dan memakai <b>tingkat keyakinan</b> untuk memutuskan apakah menyarankan atau langsung bertindak.</td></tr>
+          <tr><td><b>1990-an</b></td><td><b>Mixed-initiative</b> — keputusan agen diformalkan sebagai <b>p(tujuan | bukti)</b>, lalu ditimbang terhadap biaya dan manfaat menyela.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout remember" style="margin-top:14px">
+      <b>Dua belas prinsip mixed-initiative masih jadi kerangka terbaik hari ini.</b> Di antaranya: otomasi yang <em>menambah nilai</em>, ketidakpastian tentang tujuan, perhatian dan pengaturan waktu, <b>meminimalkan biaya tebakan yang buruk</b>, menyesuaikan presisi dengan tingkat ketidakpastian, perilaku yang pantas secara sosial, ingatan atas interaksi terkini, dan belajar lewat pengamatan. Yang berubah sejak 1999 bukan teorinya — melainkan tersedianya komponen untuk menjalankannya.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Arsitektur</p>
+    <h2>Empat tahap yang berputar terus</h2>
+    <figure class="fig">
+      <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lingkaran empat tahap agen proaktif">
+        <defs><marker id="pa" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--violet)"/></marker></defs>
+        <rect x="30" y="92" width="158" height="64" rx="10" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.7"/>
+        <text x="109" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--teal)">Perceive</text>
+        <text x="109" y="138" text-anchor="middle" font-size="10" fill="var(--ink-2)">amati layar, aplikasi, kalender</text>
+        <rect x="222" y="92" width="158" height="64" rx="10" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.7"/>
+        <text x="301" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--pri)">Model</text>
+        <text x="301" y="138" text-anchor="middle" font-size="10" fill="var(--ink-2)">simpulkan preferensi dan tujuan</text>
+        <rect x="414" y="92" width="158" height="64" rx="10" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.7"/>
+        <text x="493" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--violet)">Predict</text>
+        <text x="493" y="138" text-anchor="middle" font-size="10" fill="var(--ink-2)">antisipasi aksi berikutnya</text>
+        <rect x="606" y="92" width="164" height="64" rx="10" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.7"/>
+        <text x="688" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--amber)">Act</text>
+        <text x="688" y="138" text-anchor="middle" font-size="10" fill="var(--ink-2)">apakah, kapan, dan bagaimana</text>
+        <path d="M192 124 L218 124" stroke="var(--violet)" stroke-width="1.8" marker-end="url(#pa)"/>
+        <path d="M384 124 L410 124" stroke="var(--violet)" stroke-width="1.8" marker-end="url(#pa)"/>
+        <path d="M576 124 L602 124" stroke="var(--violet)" stroke-width="1.8" marker-end="url(#pa)"/>
+        <path d="M688 88 C 688 42, 109 42, 109 88" stroke="var(--violet)" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#pa)"/>
+        <text x="400" y="34" text-anchor="middle" font-size="11.5" fill="var(--violet)">saran yang diterima atau ditolak memperbarui model penggunanya</text>
+        <text x="400" y="200" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--ink-2)">Yang membedakan dari agen biasa: tidak ada prompt yang memulai lingkaran ini.</text>
+        <text x="400" y="220" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--ink-2)">Pemicunya adalah peristiwa atau jadwal — bukan permintaan.</text>
+      </svg>
+      <figcaption>Komponen tambahannya satu: <b>interrupt gate</b> — yang memutuskan apakah dan kapan angkat bicara. Di situlah seluruh kesulitannya berada.</figcaption>
+    </figure>
+
+    <h3 style="margin-top:22px">Tiga rancangan selalu-aktif</h3>
+    <div class="tw" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Rancangan</th><th>Bangun karena</th><th>Mengingat lewat</th><th>Bertindak lewat</th></tr></thead>
+        <tbody>
+          <tr><td><b>Berbasis pesan</b></td><td>Pesan masuk + otomasi terjadwal</td><td>Berkas Markdown</td><td>Skill dan server tool</td></tr>
+          <tr><td><b>Berbasis peristiwa</b></td><td>Peristiwa + pengatur waktu</td><td>Berkas memori</td><td>Tool di dalam batas izin</td></tr>
+          <tr><td><b>Berbasis pengamatan</b></td><td><b>Apa yang dilakukan pengguna di layar</b></td><td><b>Proposisi ber-skor keyakinan</b></td><td>Saran</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout exam" style="margin-top:14px">
+      <b>Yang ketiga paling berbeda.</b> Alih-alih menyimpan fakta mentah, ia menyimpan <b>proposisi</b> tentang pengguna — masing-masing dengan skor keyakinan. Langkahnya empat: amati dan audit (termasuk <b>penaksiran privasi</b>), ambil proposisi serupa yang sudah ada, usulkan yang baru, lalu revisi — lewati, gabungkan, atau perbarui. Perhatikan: itu persis empat aksi pemeliharaan memori dari Misi 4.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Keputusan inti</p>
+    <h2>Kapan boleh menyela?</h2>
+    <p class="muted narrow">Ini pertanyaan yang membedakan agen proaktif yang membantu dari yang mengganggu. Dan jawabannya bisa dirumuskan.</p>
+
+    <div class="formula">Utilitas menyela = P(berguna) × Manfaat − (1 − P(berguna)) × Biaya&#8323;&#8323;&#8320; salah-sela</div>
+    <div class="formula">Utilitas diam = − P(berguna) × Biaya melewatkan</div>
+    <p class="small muted">Sela hanya kalau yang pertama melebihi yang kedua.</p>
+
+    <section class="lab" data-id="m14-lab1">
+      <div class="lab-h"><span class="kind">Kalkulator</span><h3>Haruskah agen angkat bicara?</h3><span class="rew">+35 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Agen Pustaka Rimba mendeteksi pelanggan tampak kesulitan mencari buku. Haruskah ia menawarkan bantuan?</p>
+        <div class="grid g2" style="margin-top:14px;align-items:start">
+          <div>
+            <div class="ctrl">
+              <label for="pconf">Keyakinan saran ini berguna <output for="pconf">60</output></label>
+              <input type="range" id="pconf" min="5" max="95" step="5" value="60" data-fmt="pct">
+            </div>
+            <div class="ctrl">
+              <label for="ben">Manfaat kalau tepat <output for="ben">5</output></label>
+              <input type="range" id="ben" min="1" max="10" step="1" value="5">
+            </div>
+            <div class="ctrl">
+              <label for="cfp">Biaya mengganggu kalau keliru <output for="cfp">4</output></label>
+              <input type="range" id="cfp" min="1" max="10" step="1" value="4">
+            </div>
+            <div class="ctrl">
+              <label for="cfn">Biaya diam padahal dibutuhkan <output for="cfn">3</output></label>
+              <input type="range" id="cfn" min="1" max="10" step="1" value="3">
+            </div>
+          </div>
+          <div>
+            <div class="kpis">
+              <div class="kpi" id="bSela"><div class="lab">Utilitas menyela</div><div class="val" id="uSela">—</div></div>
+              <div class="kpi" id="bDiam"><div class="lab">Utilitas diam</div><div class="val" id="uDiam">—</div></div>
+            </div>
+            <div id="uNote" class="callout" style="margin-top:14px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout trap">
+      <b>Yang paling sering salah dinilai perancang: biaya mengganggu.</b> Saran yang meleset bukan cuma tidak berguna — ia merusak kepercayaan, dan sesudahnya pengguna cenderung mengabaikan saran yang benar sekalipun. Biaya salah-sela hampir selalu lebih besar daripada yang diperkirakan.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Memprediksi &amp; mengukur</p>
+    <h2>Aksi berikutnya ternyata bisa dipelajari</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>Prediksi aksi berikutnya</h4>
+        <p class="small muted">Model memprediksi peristiwa mendatang dari beberapa peristiwa terakhir. Varian berkonteks panjang <b>membangkitkan kueri pencarian dulu</b>, mengambil bagian relevan dari masa lalu pengguna, baru memprediksi.</p>
+        <p class="small"><b>Yang elegan:</b> labelnya gratis. Cukup <em>menonton dan menunggu</em> — apa yang benar-benar dilakukan pengguna berikutnya adalah jawabannya.</p>
+      </div>
+      <div class="card">
+        <h4>Lima dimensi menilai proaktivitas</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li><b>Timing</b> — kapan bicara, kapan diam</li>
+          <li><b>Boundaries</b> — apa yang <em>tidak</em> boleh disarankan</li>
+          <li><b>Contextual integrity</b> — apakah konteksnya pantas</li>
+          <li><b>Relevance</b> — apa yang disarankan</li>
+          <li><b>Outcome</b> — tugas selesai dan pengguna puas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout win" style="margin-top:14px">
+      <b>Temuan yang paling berguna untuk perancang.</b> <b>Sebagian pengguna jauh lebih dapat diprediksi daripada yang lain.</b> Artinya: proaktivitas sebaiknya tidak seragam. Untuk pengguna dengan pola jelas, agen boleh lebih berani. Untuk yang pola perilakunya acak, lebih baik diam dan menunggu diminta.
+    </div>
+
+    <h3 style="margin-top:26px">Dan personalisasi memang terukur</h3>
+    <p class="muted narrow">Pada satu studi lapangan berdurasi seminggu dengan sepuluh pengguna, arsitektur dua-agen — satu pengamat yang selalu aktif belajar <em>kapan</em> memicu bantuan, satu pelaksana yang berjalan sesuai permintaan — menunjukkan <b>kepatutan waktu meningkat sekitar dua setengah kali lipat</b> setelah personalisasi. Sinyal belajarnya dua: reaksi pengguna (jempol, diabaikan, disunting) dan analisis alur kerja (mengulang operasi yang sama, terjebak macet).</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Privasi</p>
+    <h2>Lebih banyak konteks berarti bantuan lebih baik — dan paparan lebih besar</h2>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>Enam isu</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li><b>Privasi kontekstual</b> — aliran informasi harus cocok dengan konteksnya</li>
+          <li>Pengamatan selalu-aktif: layar, pesan, kalender, lokasi</li>
+          <li><b>Data pihak ketiga</b> — pesan dan surel orang lain ikut terlihat</li>
+          <li>Inferensi sensitif: kesehatan, keuangan</li>
+          <li>Pengungkapan tak diminta — aksi atau penerima yang salah</li>
+          <li>Prompt injection, dengan permukaan yang jauh lebih luas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Enam mitigasi</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Pemeriksaan integritas kontekstual</li>
+          <li>Penangkapan data <b>minimal, di perangkat, atau lokal</b></li>
+          <li>Redaksi pihak ketiga</li>
+          <li><b>Opt-in</b> untuk topik sensitif</li>
+          <li>Konfirmasi sebelum membagikan</li>
+          <li>Isolasi konten tak tepercaya</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout win" style="margin-top:16px">
+      <b>Dan kabar baiknya: keduanya tidak harus saling meniadakan.</b> Pengukuran pada perangkat kelas workstation menunjukkan model terbuka berukuran menengah sanggup memenuhi kebutuhan waktu-nyata agen pengamat — dengan waktu ke token pertama beberapa detik. Artinya <b>satu GPU lokal bisa menjalankan agen pengamat sekaligus terus melatihnya dari umpan balik</b>, tanpa satu byte pun meninggalkan perangkat.
+    </div>
+
+    <h3 style="margin-top:28px">Pertanyaan yang masih terbuka</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card small"><b>Kapan waktu yang tepat menyela?</b></div>
+      <div class="card small"><b>Bagaimana kita tahu bantuannya berguna?</b></div>
+      <div class="card small"><b>Apa yang harus disimpan, dilupakan, atau tidak pernah dipakai?</b></div>
+      <div class="card small"><b>Apakah agen selalu-aktif terjangkau — dan bagi siapa?</b></div>
+      <div class="card small"><b>Agen siapa ini sebenarnya?</b> <span class="muted">Insentif platform bisa berbenturan dengan kepentingan pengguna.</span></div>
+      <div class="card small"><b>Efek bystander.</b> <span class="muted">Orang di dalam obrolan, kalender, dan layar pengguna juga ikut diamati — tanpa pernah menyetujuinya.</span></div>
+    </div>
+
+    <div class="callout exam" style="margin-top:18px">
+      <b>Dan di sini empat belas misi menutup lingkarannya.</b> Kamu mulai dari pertanyaan "workflow atau agen" — soal siapa yang memutuskan langkah berikutnya. Kamu berakhir pada pertanyaan yang jauh lebih besar: <b>siapa yang memutuskan apakah agen boleh bertindak sama sekali, dan untuk kepentingan siapa.</b> Keterampilan teknisnya terbawa; pertanyaan yang kedua tidak punya jawaban teknis.
+    </div>
+  </div>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis proaktif</h2>
+    <div id="qz" data-quiz="m14-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Kartu untuk diulang besok</h2>
+    <div id="fc" data-id="m14-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn ghost" href="13-agen-koding.html" style="text-decoration:none">◂ Misi 13</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba beserta seluruh data di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121902"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  function util() {
+    var p = +$('pconf').value / 100, B = +$('ben').value, CFP = +$('cfp').value, CFN = +$('cfn').value;
+    var sela = p * B - (1 - p) * CFP;
+    var diam = -p * CFN;
+    $('uSela').textContent = sela.toFixed(2).replace('.', ',');
+    $('uDiam').textContent = diam.toFixed(2).replace('.', ',');
+    $('bSela').className = 'kpi ' + (sela > diam ? 'good' : 'bad');
+    $('bDiam').className = 'kpi ' + (diam >= sela ? 'good' : '');
+    var n = $('uNote');
+    if (sela > diam) {
+      n.className = 'callout win';
+      n.innerHTML = '<b>Sela.</b> Utilitas menyela (' + sela.toFixed(2).replace('.', ',') + ') melebihi utilitas diam (' +
+        diam.toFixed(2).replace('.', ',') + '). Manfaat yang diharapkan sepadan dengan risiko mengganggu.';
+    } else {
+      n.className = 'callout trap';
+      n.innerHTML = '<b>Diam saja.</b> Utilitas menyela (' + sela.toFixed(2).replace('.', ',') + ') tidak melebihi utilitas diam (' +
+        diam.toFixed(2).replace('.', ',') + '). Naikkan keyakinan atau turunkan biaya mengganggu — dan perhatikan betapa cepat keputusannya berbalik ketika biaya salah-sela dinaikkan sedikit saja.';
+    }
+    if (p >= 0.8 || CFP >= 8) RA.done('m14-lab1', 'Aturan keputusan menyela dipahami');
+  }
+  RA.bindRange(['pconf', 'ben', 'cfp', 'cfn'], util);
+
+  RA.quiz($('qz'), [
+  {
+    "q": "Apa konsekuensi Teorema Good Regulator bagi agen proaktif?",
+    "o": [
+      "Agen harus lebih cepat",
+      "Sistem yang mengatur sesuatu harus memuat model dari apa yang diaturnya — agen wajib punya model tentangmu",
+      "Agen harus punya banyak tool",
+      "Model harus besar"
+    ],
+    "a": 1,
+    "e": "Dirumuskan pada 1970-an, dan masih jadi dasar kenapa personalisasi bukan fitur tambahan melainkan syarat."
+  },
+  {
+    "q": "Kapan agen proaktif sebaiknya menyela?",
+    "o": [
+      "Setiap kali punya saran",
+      "Ketika utilitas harapan menyela melebihi utilitas harapan diam",
+      "Hanya saat diminta",
+      "Setiap jam sekali"
+    ],
+    "a": 1,
+    "e": "Keputusannya menimbang keyakinan, manfaat, biaya salah-sela, dan biaya melewatkan — bukan sekadar 'apakah saya bisa membantu'."
+  },
+  {
+    "q": "Apa yang paling sering salah dinilai perancang agen proaktif?",
+    "o": [
+      "Kecepatan model",
+      "Biaya mengganggu ketika saran meleset",
+      "Ukuran memori",
+      "Jumlah tool"
+    ],
+    "a": 1,
+    "e": "Saran yang meleset merusak kepercayaan, dan sesudahnya pengguna mengabaikan saran yang benar sekalipun."
+  },
+  {
+    "q": "Kenapa label untuk prediksi aksi berikutnya bisa gratis?",
+    "o": [
+      "Anotator murah",
+      "Cukup menonton dan menunggu — apa yang benar-benar dilakukan pengguna berikutnya adalah jawabannya",
+      "Model membuat labelnya sendiri",
+      "Labelnya tidak diperlukan"
+    ],
+    "a": 1,
+    "e": "Waktu yang menyediakan kebenarannya. Tidak perlu anotator sama sekali."
+  },
+  {
+    "q": "Apa temuan yang paling berguna bagi perancang soal keterprediksian pengguna?",
+    "o": [
+      "Semua pengguna sama saja",
+      "Sebagian pengguna jauh lebih dapat diprediksi daripada yang lain",
+      "Pengguna baru paling mudah diprediksi",
+      "Keterprediksian tidak terukur"
+    ],
+    "a": 1,
+    "e": "Artinya proaktivitas sebaiknya tidak seragam: berani pada pengguna berpola jelas, diam pada yang acak."
+  },
+  {
+    "q": "Apa yang dimaksud efek bystander pada agen proaktif?",
+    "o": [
+      "Pengguna lain melihat layar",
+      "Orang di dalam obrolan, kalender, dan layar pengguna ikut diamati tanpa pernah menyetujuinya",
+      "Agen mengganggu orang di sekitar",
+      "Data disimpan di awan"
+    ],
+    "a": 1,
+    "e": "Persetujuan penggunamu tidak mencakup orang-orang yang kebetulan muncul dalam datanya."
+  },
+  {
+    "q": "Bagaimana privasi dan proaktivitas bisa tidak saling meniadakan?",
+    "o": [
+      "Dengan mengenkripsi data",
+      "Dengan menjalankan agen pengamat secara lokal di perangkat, tanpa data meninggalkannya",
+      "Dengan mengurangi fitur",
+      "Dengan meminta izin tiap kali"
+    ],
+    "a": 1,
+    "e": "Satu GPU lokal sanggup menjalankan agen pengamat sekaligus terus melatihnya dari umpan balik."
+  },
+  {
+    "q": "Empat langkah pemeliharaan proposisi pengguna menggemakan konsep dari misi mana?",
+    "o": [
+      "Misi 2, tentang retrieval",
+      "Misi 4, tentang empat aksi pemeliharaan memori",
+      "Misi 6, tentang evaluasi",
+      "Misi 9, tentang pola desain"
+    ],
+    "a": 1,
+    "e": "Amati, ambil yang serupa, usulkan baru, lalu revisi — lewati, gabungkan, atau perbarui. Persis pola ADD/UPDATE/DELETE/NOOP."
+  }
+], { title: 'Kuis proaktif', xp: 10, doneXp: 25 });
+  RA.flips($('fc'), [
+  [
+    "Reaktif vs proaktif",
+    "Reaktif menunggu instruksi eksplisit. Proaktif mengantisipasi, mengisi yang tak dinyatakan, dan terus memperbarui model penggunanya."
+  ],
+  [
+    "Teorema Good Regulator",
+    "Sistem yang mengatur sesuatu harus memuat model dari apa yang diaturnya. Dasar kenapa agen wajib punya model tentangmu."
+  ],
+  [
+    "Empat tahap",
+    "Perceive → Model → Predict → Act. Komponen pembedanya: interrupt gate, yang memutuskan apakah dan kapan angkat bicara."
+  ],
+  [
+    "Aturan keputusan menyela",
+    "Sela bila P(berguna)×Manfaat − (1−P)×Biaya salah-sela melebihi −P×Biaya melewatkan."
+  ],
+  [
+    "Yang paling sering salah dinilai",
+    "Biaya mengganggu. Saran meleset merusak kepercayaan, dan sesudahnya saran benar pun diabaikan."
+  ],
+  [
+    "Label gratis dari waktu",
+    "Prediksi aksi berikutnya dilatih dengan menonton dan menunggu — apa yang dilakukan pengguna berikutnya adalah jawabannya."
+  ],
+  [
+    "Lima dimensi proaktivitas",
+    "Timing · boundaries · contextual integrity · relevance · outcome."
+  ],
+  [
+    "Efek bystander",
+    "Orang dalam obrolan, kalender, dan layar pengguna ikut terpantau tanpa pernah menyetujuinya."
+  ]
+]);
+})();
+</script>
+</body>
+</html>

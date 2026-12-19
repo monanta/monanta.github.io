@@ -10,11 +10,19 @@
     { id: 'm3', file: '03-tool-use.html', nav: '3 · Tool Use', title: 'Tool Use — Tangan dan Kaki Agen', badge: '🔧', bname: 'Tukang Perkakas' },
     { id: 'm4', file: '04-memori.html', nav: '4 · Memori', title: 'Memori — Agen yang Tidak Lupa', badge: '🧠', bname: 'Penjaga Ingatan' },
     { id: 'm5', file: '05-multi-agen.html', nav: '5 · Multi-Agen', title: 'Multi-Agen — Ketika Satu Tidak Cukup', badge: '🐝', bname: 'Pengatur Gerombolan' },
-    { id: 'm6', file: '06-evaluasi.html', nav: '6 · Evaluasi', title: 'Evaluasi — Bagaimana Tahu Ini Berhasil', badge: '📏', bname: 'Juri Adil' }
+    { id: 'm6', file: '06-evaluasi.html', nav: '6 · Evaluasi', title: 'Evaluasi — Bagaimana Tahu Ini Berhasil', badge: '📏', bname: 'Juri Adil' },
+    { id: 'm7', file: '07-llm-internal.html', nav: '7 · Dalam LLM', title: 'Di Dalam LLM — yang Perlu Diketahui Pembangun', badge: '🔬', bname: 'Pembedah Model' },
+    { id: 'm8', file: '08-framework.html', nav: '8 · Framework', title: 'Framework & Orkestrasi', badge: '🏗️', bname: 'Perakit Sistem' },
+    { id: 'm9', file: '09-pola-desain.html', nav: '9 · Pola Desain', title: 'Pola Desain & Manajemen Konteks', badge: '🧩', bname: 'Perancang Pola' },
+    { id: 'm10', file: '10-optimisasi.html', nav: '10 · Optimisasi', title: 'Optimisasi — Menyetel Prompt dan Bobot', badge: '📈', bname: 'Penyetel Ulung' },
+    { id: 'm11', file: '11-data.html', nav: '11 · Data', title: 'Data untuk Agen — Mengumpulkan dan Menyaring', badge: '🗃️', bname: 'Kurator Data' },
+    { id: 'm12', file: '12-keselamatan.html', nav: '12 · Keselamatan', title: 'Keselamatan Agen & Guardrails', badge: '🛡️', bname: 'Penjaga Gerbang' },
+    { id: 'm13', file: '13-agen-koding.html', nav: '13 · Koding', title: 'Agen Koding & Perangkat Lunak', badge: '💻', bname: 'Insinyur Koding' },
+    { id: 'm14', file: '14-agen-proaktif.html', nav: '14 · Proaktif', title: 'Agen Proaktif — Membantu Tanpa Diminta', badge: '🔮', bname: 'Pembaca Niat' }
   ];
   var LEVELS = [
-    [0, 'Pemagang Agen'], [110, 'Perakit Pipeline'], [260, 'Insinyur Agen'], [450, 'Arsitek Sistem'],
-    [700, 'Penyetel Evaluasi'], [1000, 'Insinyur Senior'], [1360, 'Legenda Agentic']
+    [0, 'Pemagang Agen'], [150, 'Perakit Pipeline'], [400, 'Insinyur Agen'], [750, 'Arsitek Sistem'],
+    [1150, 'Penyetel Evaluasi'], [1600, 'Insinyur Senior'], [2150, 'Arsitek Agentic'], [2800, 'Legenda Agentic']
   ];
 
   var KEY = 'ra:v1';

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Framework &amp; Orkestrasi — Rekayasa Agen AI</title>
+<meta name="description" content="Spektrum kendali, DSPy dan LangGraph, perbandingan harness, eksekusi tahan-lama, observabilitas, dan praktik terbaik.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+</head>
+<body data-mod="m8">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 8 · Framework</span>
+  <h1>Framework &amp; Orkestrasi</h1>
+  <p class="lede">Framework itu seperti PyTorch bagi <em>backpropagation</em>: ia menyembunyikan detail supaya kamu bisa bergerak cepat. Berguna — sampai tiba saatnya kamu harus tahu persis apa yang disembunyikannya.</p>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Agen Pustaka Rimba sudah bekerja, tapi kodenya berantakan: panggilan model tersebar, tidak ada yang tahu kenapa suatu run gagal, dan ketika prosesnya mati di tengah pengerjaan katalog, semuanya diulang dari nol. Misi ini soal merapikan semua itu.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m8-lab1">Memilih tingkat kendali paling hemat yang masih cukup</li>
+    <li data-obj="m8-quiz:done">Lulus kuis framework</li>
+  </ul>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Peta lanskap</p>
+    <h2>Satu spektrum, bukan dua kubu</h2>
+    <p class="muted narrow">Framework agen tersebar di sepanjang satu sumbu: <b>seberapa banyak kendali alur yang kamu serahkan ke model</b>. Memahami posisi sebuah framework di sumbu ini lebih berguna daripada menghafal namanya.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spektrum kendali dari panggilan model sampai sistem multi-agen">
+        <defs><marker id="sp" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/></marker></defs>
+        <line x1="60" y1="150" x2="744" y2="150" stroke="var(--ink-3)" stroke-width="2.4" marker-end="url(#sp)"/>
+
+        <rect x="42" y="86" width="132" height="46" rx="8" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.6"/>
+        <text x="108" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal)">Panggilan model</text>
+        <text x="108" y="122" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">satu masuk, satu keluar</text>
+
+        <rect x="208" y="86" width="150" height="46" rx="8" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.6"/>
+        <text x="283" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--pri)">Workflow</text>
+        <text x="283" y="122" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">langkah ditentukan program</text>
+
+        <rect x="392" y="86" width="150" height="46" rx="8" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.6"/>
+        <text x="467" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--violet)">Agen</text>
+        <text x="467" y="122" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">langkah ditentukan model</text>
+
+        <rect x="576" y="86" width="150" height="46" rx="8" fill="var(--red-2)" stroke="var(--red)" stroke-width="1.6"/>
+        <text x="651" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--red)">Multi-agen</text>
+        <text x="651" y="122" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">banyak model, saling koordinasi</text>
+
+        <text x="108" y="182" text-anchor="middle" font-size="10" fill="var(--ink-3)">paling bisa ditebak</text>
+        <text x="108" y="196" text-anchor="middle" font-size="10" fill="var(--ink-3)">paling murah</text>
+        <text x="651" y="182" text-anchor="middle" font-size="10" fill="var(--ink-3)">paling luwes</text>
+        <text x="651" y="196" text-anchor="middle" font-size="10" fill="var(--ink-3)">paling sulit dilacak</text>
+
+        <text x="400" y="42" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Makin ke kanan, makin banyak kendali diserahkan ke model</text>
+        <text x="400" y="228" text-anchor="middle" font-size="11" fill="var(--ink-3)">Pertanyaan rekayasanya bukan "yang mana paling canggih", melainkan "paling kiri mana yang masih sanggup menyelesaikan masalahku"</text>
+      </svg>
+      <figcaption>Di bawah seluruh spektrum ini ada lapisan yang sering dilupakan: perkakas keandalan dan observabilitas — tanpanya, apa pun yang kamu pilih sulit diperbaiki.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Dua abstraksi</p>
+    <h2>DSPy dan LangGraph memandang masalah secara berbeda</h2>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>DSPy — program yang bisa dikompilasi</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0 0 10px">
+          <li><b>Signature</b> — kontrak masukan/keluaran bertipe untuk model</li>
+          <li><b>Module</b> — menyusun signature jadi program yang bisa dipanggil</li>
+          <li><b>Optimizer</b> — memperbaiki prompt atau bobot terhadap data dan metrik</li>
+        </ul>
+        <p class="small"><b>Yang khas:</b> optimizer dijadikan warga kelas satu. Program LLM diperlakukan sebagai sesuatu yang <em>dikompilasi terhadap data</em>, bukan sekadar dirangkai dengan tangan.</p>
+      </div>
+      <div class="card">
+        <h4>LangGraph — program sebagai graf</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0 0 10px">
+          <li><b>State</b> — ruang kerja bersama yang dibaca dan ditulis</li>
+          <li><b>Node</b> — fungsi yang mengubah state</li>
+          <li><b>Edge</b> — alur kendali; sebagian bersyarat untuk percabangan</li>
+        </ul>
+        <p class="small"><b>Yang khas:</b> alurnya eksplisit dan bisa digambar. Mudah ditelusuri — dan mudah pula menjadi rumit kalau grafnya dibiarkan tumbuh.</p>
+      </div>
+    </div>
+
+    <div class="callout remember" style="margin-top:14px">
+      <b>Benang merahnya.</b> Framework mana pun yang kamu pilih, <b>perbaikan tetap menuntut data dan evaluasi</b>. DSPy membuat ini eksplisit lewat optimizer-nya; framework lain menyerahkannya kepadamu. Tapi tidak ada yang bisa melewatinya.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Harness</p>
+    <h2>Perancah yang membungkus model — dan kenapa ia menentukan hasil</h2>
+    <p class="muted narrow">Harness adalah kumpulan keputusan: tool apa yang tersedia, bagaimana memori diurus, bagaimana konteks dikelola, bagaimana eksekusinya berjalan. Empat contoh berikut sengaja dipilih karena filosofinya berbeda tajam.</p>
+
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Harness</th><th>Tool</th><th>Riwayat</th><th>Ciri khasnya</th></tr></thead>
+        <tbody>
+          <tr><td><b>Mini SWE-Agent</b></td><td>Hanya <code>bash</code></td><td>Linear penuh</td><td>Seminimal mungkin — tiap perintah dijalankan terpisah</td></tr>
+          <tr><td><b>OpenHands</b></td><td>Lebih luas</td><td>Tiap langkah jadi peristiwa JSON</td><td>Terminal persisten, plus pendeteksi kemacetan yang menghentikan run yang berputar</td></tr>
+          <tr><td><b>Pi</b></td><td><code>read</code> <code>write</code> <code>edit</code> <code>bash</code></td><td><b>Pohon</b> — bisa bercabang</td><td>System prompt di bawah seribu token; tanpa sistem izin sama sekali</td></tr>
+          <tr><td><b>OpenClaw</b></td><td>Lewat skill dan server MCP</td><td>Berkas Markdown</td><td>Selalu aktif dengan denyut berkala; memori dikonsolidasi tiap malam</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout trap" style="margin-top:14px">
+      <b>Klaim yang perlu kamu bawa ke proyekmu.</b> Harness <b>sangat memengaruhi hasil</b> — ia bukan sekadar pembungkus. Dua tim dengan model yang sama persis bisa memperoleh angka yang berbeda jauh semata-mata karena keputusan harness. Maka <b>melaporkan harness adalah bagian dari melaporkan metode</b>, dan membandingkan dua sistem tanpa menyamakan harness-nya tidak berarti apa-apa.
+    </div>
+
+    <section class="lab" data-id="m8-lab1">
+      <div class="lab-h"><span class="kind">Game</span><h3>Pilih tingkat kendali yang tepat</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Enam kebutuhan Pustaka Rimba. Pilih posisi paling kiri di spektrum yang masih sanggup menyelesaikannya. Butuh 4 benar.</p>
+        <div id="l1" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Orkestrasi</p>
+    <h2>Agen berjalan lama, jadi infrastrukturnya harus tahan</h2>
+    <p class="muted narrow">Satu panggilan model selesai dalam detik. Satu tugas agen bisa berjalan berjam-jam, melewati puluhan panggilan tool yang masing-masing bisa gagal. Itu masalah rekayasa sistem terdistribusi klasik — dan sudah ada jawabannya.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Model eksekusi tahan-lama: klien, server, antrean, worker, penyimpanan">
+        <defs><marker id="du" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink-3)"/></marker></defs>
+
+        <rect x="30" y="100" width="124" height="54" rx="9" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="92" y="124" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--ink)">Kode klien</text>
+        <text x="92" y="141" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">memulai workflow</text>
+
+        <rect x="196" y="100" width="124" height="54" rx="9" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.6"/>
+        <text x="258" y="124" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--pri)">Server</text>
+        <text x="258" y="141" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">mengatur antrean</text>
+
+        <rect x="362" y="64" width="124" height="44" rx="8" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="424" y="91" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">antrean workflow</text>
+        <rect x="362" y="146" width="124" height="44" rx="8" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="424" y="173" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">antrean aktivitas</text>
+
+        <rect x="528" y="100" width="124" height="54" rx="9" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.6"/>
+        <text x="590" y="124" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--teal)">Worker</text>
+        <text x="590" y="141" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">menjalankan aktivitas</text>
+
+        <rect x="672" y="100" width="106" height="54" rx="9" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.6"/>
+        <text x="725" y="120" text-anchor="middle" font-size="11" font-weight="650" fill="var(--amber)">Penyimpanan</text>
+        <text x="725" y="137" text-anchor="middle" font-size="9" fill="var(--ink-2)">riwayat + state</text>
+
+        <path d="M158 127 L192 127" stroke="var(--ink-3)" stroke-width="1.6" marker-end="url(#du)"/>
+        <path d="M324 118 L358 92" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#du)"/>
+        <path d="M324 136 L358 164" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#du)"/>
+        <path d="M490 92 L524 118" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#du)"/>
+        <path d="M490 164 L524 136" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#du)"/>
+        <path d="M656 127 L668 127" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#du)"/>
+
+        <text x="400" y="34" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Riwayat eksekusi dipersistenkan — itu kuncinya</text>
+        <text x="400" y="222" text-anchor="middle" font-size="11" fill="var(--ink-2)">Aktivitas boleh gagal dan diulang tanpa mengulang seluruh workflow dari awal.</text>
+        <text x="400" y="242" text-anchor="middle" font-size="11" fill="var(--ink-2)">Kalau prosesnya mati di tengah jalan, ia bisa dilanjutkan dari titik terakhir.</text>
+      </svg>
+      <figcaption>Gagasan intinya tua dan terbukti: pisahkan <em>apa yang harus terjadi</em> dari <em>percobaan menjalankannya</em>, lalu persistenkan yang pertama.</figcaption>
+    </figure>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card small"><b>Lacak semuanya.</b> <span class="muted">Panggilan model, panggilan tool, perubahan state, dan galat. Tanpa jejak, kegagalan agen mustahil diatribusikan.</span></div>
+      <div class="card small"><b>Pasang batas.</b> <span class="muted">Timeout, batas percobaan ulang, dan <b>anggaran eksekusi</b>. Agen tanpa anggaran bisa membakar biaya tanpa batas.</span></div>
+      <div class="card small"><b>Pantau state sistem.</b> <span class="muted">Perkakas observabilitas untuk LLM sudah tersedia — pakai sejak awal, bukan setelah ada insiden.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Praktik</p>
+    <h2>Empat nasihat yang bertahan</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><div class="ico t-green">1</div><h4>Jaga tetap sederhana</h4><p class="small muted">Seringkali workflow sudah cukup. Pilih perkakas secara selektif, dan optimalkan secara menyeluruh hanya bila datanya memungkinkan.</p></div>
+      <div class="card"><div class="ico t-amber">2</div><h4>Rancang untuk kegagalan</h4><p class="small muted">Buat kegagalan terlihat dan dapat dipulihkan. Agen akan gagal — pertanyaannya hanya apakah kamu bisa tahu kenapa.</p></div>
+      <div class="card"><div class="ico t-pri">3</div><h4>Evaluasi dengan metrik nyata</h4><p class="small muted">Akurasi, biaya, latensi — pada tugas representatif <b>dan kasus tepi</b>.</p></div>
+      <div class="card"><div class="ico t-violet">4</div><h4>Pahami sistemnya</h4><p class="small muted">Abstraksi menyembunyikan detail, dan itu berguna sampai saatnya tidak lagi. Ketika harus men-debug, kamu butuh tahu apa yang disembunyikan.</p></div>
+    </div>
+
+    <div class="callout exam" style="margin-top:16px">
+      <b>Dan satu nasihat yang mungkin mengejutkan.</b> Untuk sistemmu sendiri, <b>benchmark koding standar tidak dianjurkan</b> — kecuali kamu memang sedang membangun harness serba-guna. Yang kamu butuhkan adalah eval domain buatan sendiri, tentang Pustaka Rimba, bukan tentang repo Python orang lain. Misi 6 menjelaskan cara membuatnya.
+    </div>
+  </div>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis framework</h2>
+    <div id="qz" data-quiz="m8-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Kartu untuk diulang besok</h2>
+    <div id="fc" data-id="m8-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="09-pola-desain.html" style="text-decoration:none">Lanjut ke Misi 9 · Pola Desain ▸</a>
+      <a class="btn ghost" href="07-llm-internal.html" style="text-decoration:none">◂ Misi 7</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba beserta seluruh data di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121902"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  RA.classify($('l1'), {
+    id: 'm8-lab1', need: 4,
+    options: ['Panggilan model', 'Workflow', 'Agen', 'Multi-agen'],
+    items: [
+      { q: 'Menerjemahkan satu deskripsi buku ke bahasa Inggris.', a: 0,
+        why: 'Satu masukan, satu keluaran. Tidak ada alur yang perlu diatur sama sekali.' },
+      { q: 'Tiap email komplain diklasifikasi ke salah satu dari lima jenis, lalu dibalas dengan template yang sesuai.', a: 1,
+        why: 'Langkahnya tetap dan diketahui di muka. Workflow memberi keterprediksian dengan biaya paling rendah.' },
+      { q: 'Menelusuri kenapa satu paket hilang — tiap langkah bergantung pada temuan langkah sebelumnya, dan jumlah langkahnya tak diketahui.', a: 2,
+        why: 'Jalurnya hanya bisa diputuskan sambil berjalan. Inilah kasus yang memang menuntut agen.' },
+      { q: 'Menyiapkan katalog Ramadan: kurasi, deskripsi, harga, dan materi pemasaran, dengan satu pihak menjaga konsistensinya.', a: 3,
+        why: 'Pembagian kerja nyata dengan kebutuhan koordinasi eksplisit. Tapi ingat Misi 5 — ukur dulu apakah biayanya terbayar.' },
+      { q: 'Meringkas 50 ulasan jadi satu laporan tiap malam.', a: 1,
+        why: 'Urutannya tetap: kumpulkan, ringkas, susun. Menyerahkan alur ke model di sini hanya menambah ketidakpastian.' },
+      { q: 'Mengubah format tanggal pada halaman ekspor dari DD/MM menjadi YYYY-MM-DD.', a: 0,
+        why: 'Jebakan: ini bahkan tidak butuh model sama sekali — cukup kode biasa. Pertanyaan paling kiri selalu layak ditanyakan lebih dulu.' }
+    ]
+  });
+
+  RA.quiz($('qz'), [
+  {
+    "q": "Apa pertanyaan rekayasa yang tepat saat memilih posisi di spektrum kendali?",
+    "o": [
+      "Yang mana paling canggih",
+      "Paling kiri mana yang masih sanggup menyelesaikan masalahku",
+      "Yang mana paling populer",
+      "Yang mana paling banyak fiturnya"
+    ],
+    "a": 1,
+    "e": "Makin ke kanan makin luwes, tapi makin mahal dan makin sulit dilacak. Keluwesan yang tidak dipakai adalah biaya murni."
+  },
+  {
+    "q": "Apa yang membedakan DSPy dari framework lain?",
+    "o": [
+      "Hanya mendukung satu model",
+      "Optimizer dijadikan warga kelas satu — program dikompilasi terhadap data dan metrik",
+      "Tidak butuh prompt",
+      "Grafnya bisa digambar"
+    ],
+    "a": 1,
+    "e": "Program LLM diperlakukan sebagai sesuatu yang disetel terhadap data, bukan sekadar dirangkai dengan tangan."
+  },
+  {
+    "q": "Pada LangGraph, apa peran state?",
+    "o": [
+      "Menyimpan bobot model",
+      "Ruang kerja bersama yang dibaca dan ditulis node",
+      "Mengatur temperature",
+      "Menyimpan kredensial"
+    ],
+    "a": 1,
+    "e": "Node adalah fungsi yang mengubah state; edge menentukan alurnya, sebagian bersyarat untuk percabangan."
+  },
+  {
+    "q": "Kenapa harness harus dilaporkan bersama hasil evaluasi?",
+    "o": [
+      "Supaya terlihat profesional",
+      "Karena harness sangat memengaruhi hasil — dua tim dengan model sama bisa dapat angka jauh berbeda",
+      "Karena diminta reviewer",
+      "Supaya mudah direplikasi secara hukum"
+    ],
+    "a": 1,
+    "e": "Membandingkan dua sistem tanpa menyamakan harness-nya tidak berarti apa-apa — selisihnya bisa sepenuhnya berasal dari perancah."
+  },
+  {
+    "q": "Apa kunci dari model eksekusi tahan-lama untuk agen berjalan lama?",
+    "o": [
+      "Memakai GPU lebih cepat",
+      "Riwayat eksekusi dipersistenkan, sehingga aktivitas bisa diulang tanpa mengulang seluruh workflow",
+      "Menjalankan semuanya paralel",
+      "Mengurangi jumlah tool"
+    ],
+    "a": 1,
+    "e": "Pisahkan apa yang harus terjadi dari percobaan menjalankannya, lalu persistenkan yang pertama. Proses yang mati bisa dilanjutkan."
+  },
+  {
+    "q": "Kenapa anggaran eksekusi penting?",
+    "o": [
+      "Supaya agen lebih cepat",
+      "Agen tanpa anggaran bisa membakar biaya tanpa batas",
+      "Supaya log lebih rapi",
+      "Karena diwajibkan framework"
+    ],
+    "a": 1,
+    "e": "Bersama timeout dan batas percobaan ulang, anggaran adalah pengaman terakhir terhadap agen yang berputar tanpa henti."
+  },
+  {
+    "q": "Untuk mengevaluasi sistem agenmu sendiri, apa yang dianjurkan?",
+    "o": [
+      "Benchmark koding standar",
+      "Eval domain buatan sendiri yang sesuai kasusmu",
+      "Hanya metrik latensi",
+      "Perbandingan dengan model terbesar"
+    ],
+    "a": 1,
+    "e": "Benchmark umum menguji kemampuan umum. Kecuali kamu membangun harness serba-guna, yang kamu butuhkan adalah eval tentang domainmu sendiri."
+  }
+], { title: 'Kuis framework', xp: 10, doneXp: 25 });
+  RA.flips($('fc'), [
+  [
+    "Spektrum kendali",
+    "Panggilan model → workflow → agen → multi-agen. Makin ke kanan makin luwes, makin mahal, makin sulit dilacak."
+  ],
+  [
+    "Tiga abstraksi DSPy",
+    "Signature (kontrak masukan/keluaran) · Module (program yang bisa dipanggil) · Optimizer (menyetel terhadap data dan metrik)."
+  ],
+  [
+    "Tiga abstraksi LangGraph",
+    "State (ruang kerja bersama) · Node (fungsi pengubah state) · Edge (alur kendali, sebagian bersyarat)."
+  ],
+  [
+    "Harness menentukan hasil",
+    "Dua tim dengan model sama bisa dapat angka jauh berbeda. Melaporkan harness adalah bagian dari melaporkan metode."
+  ],
+  [
+    "Eksekusi tahan-lama",
+    "Riwayat eksekusi dipersistenkan. Aktivitas boleh gagal dan diulang tanpa mengulang seluruh workflow."
+  ],
+  [
+    "Empat nasihat yang bertahan",
+    "Jaga sederhana · rancang untuk kegagalan · evaluasi dengan metrik nyata · pahami apa yang disembunyikan abstraksi."
+  ]
+]);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Di Dalam LLM — yang Perlu Diketahui Pembangun — Rekayasa Agen AI</title>
+<meta name="description" content="Dekoding dan temperature, arsitektur Transformer, biaya kuadratik konteks, tahapan pelatihan, inferensi, dan context engineering.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+</head>
+<body data-mod="m7">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 7 · Dalam LLM</span>
+  <h1>Di Dalam LLM — yang Perlu Diketahui Pembangun</h1>
+  <p class="lede">Kamu tidak perlu bisa melatih model dari nol. Tapi kamu perlu tahu kenapa konteks panjang mahal, kenapa <code>temperature</code> rendah penting untuk panggilan tool, dan kenapa menambah konteks kadang justru merusak.</p>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Agen Pustaka Rimba kadang menghasilkan JSON yang gagal diurai, kadang melantur pada percakapan panjang, dan biayanya meledak tanpa jelas sebabnya. Ketiganya berakar pada hal yang sama: <b>bagaimana model bekerja di dalam</b>. Misi ini membuka kotak hitamnya secukupnya.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m7-lab1">Memahami apa yang dilakukan temperature pada distribusi</li>
+    <li data-obj="m7-lab2">Menghitung biaya kuadratik konteks panjang</li>
+    <li data-obj="m7-quiz:done">Lulus kuis dalam LLM</li>
+  </ul>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Dasar</p>
+    <h2>Model bahasa itu, pada intinya, mesin penebak kata berikutnya</h2>
+    <p class="muted narrow">Peluang sebuah kalimat adalah hasil kali peluang tiap katanya, dengan syarat kata-kata sebelumnya. Sesederhana itu — dan semua yang lain tumbuh dari sini.</p>
+    <div class="formula">P(kalimat) = P(kata&#8321;) × P(kata&#8322; | kata&#8321;) × P(kata&#8323; | kata&#8321;,kata&#8322;) × …</div>
+    <p class="small muted">Dalam praktik dipakai <b>jumlah logaritma</b>, bukan hasil kali. Mengalikan ribuan bilangan kecil akan menghasilkan nol karena keterbatasan presisi komputer.</p>
+
+    <div class="callout remember" style="margin-top:14px">
+      <b>Kenapa ini penting bagimu sebagai pembangun.</b> Model bahasa bersifat <b>generatif</b> — ia memodelkan distribusi, bukan sekadar memisahkan kelas. Justru karena itulah ia bisa <em>disampel</em>. Dan karena bisa disampel, kamu punya kendali yang akan kita bahas berikutnya.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kendali pertama</p>
+    <h2>Dekoding: cara memilih kata berikutnya</h2>
+    <p class="muted narrow">Model memberimu distribusi peluang atas seluruh kosakata. Strategi dekoding menentukan bagaimana satu kata dipilih dari distribusi itu — dan ini keputusan rekayasa, bukan sifat bawaan model.</p>
+
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card"><h4>Greedy</h4><p class="small muted">Selalu ambil yang tertinggi. Deterministik, tapi cenderung datar dan berulang.</p></div>
+      <div class="card"><h4>Top-k</h4><p class="small muted">Sampel dari k kandidat teratas. Membuang ekor yang aneh.</p></div>
+      <div class="card"><h4>Top-p / nucleus</h4><p class="small muted">Sampel dari kandidat teratas yang peluang kumulatifnya mencapai p. Jumlah kandidatnya menyesuaikan sendiri.</p></div>
+      <div class="card"><h4>Beam search</h4><p class="small muted">Pelihara beberapa kandidat kalimat sekaligus. Lebih mahal dalam waktu dan memori.</p></div>
+    </div>
+
+    <section class="lab" data-id="m7-lab1">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Rasakan apa yang dilakukan temperature</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Agen Pustaka Rimba sedang melanjutkan kalimat <em>"Buku ini sangat ___"</em>. Geser temperature dan perhatikan distribusinya berubah bentuk.</p>
+        <div class="ctrl" style="margin-top:14px">
+          <label for="temp">Temperature <output for="temp">1,0</output></label>
+          <input type="range" id="temp" min="1" max="25" step="1" value="10">
+        </div>
+        <div id="tokens" style="display:grid;gap:7px;margin-top:14px"></div>
+        <div id="tNote" class="callout" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <div class="tw" style="margin-top:4px">
+      <table>
+        <thead><tr><th>Tugas</th><th>Temperature</th><th>Alasannya</th></tr></thead>
+        <tbody>
+          <tr><td>Hitung total pesanan</td><td><b>Rendah</b></td><td>Jawaban benarnya cuma satu. Keberagaman murni merugikan.</td></tr>
+          <tr><td>Panggilan tool dan keluaran terstruktur</td><td><b>Rendah</b></td><td>Formatnya harus persis supaya bisa diurai.</td></tr>
+          <tr><td>Tulis deskripsi buku yang menarik</td><td><b>Lebih tinggi</b></td><td>Banyak jawaban bagus; keberagaman justru bernilai.</td></tr>
+          <tr><td>Self-consistency (banyak jalur penalaran)</td><td><b>Lebih tinggi</b></td><td>Butuh jalur yang berbeda-beda supaya suara mayoritasnya bermakna.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Arsitektur</p>
+    <h2>Kenapa konteks panjang mahal</h2>
+    <p class="muted narrow">Satu sifat arsitektur Transformer menjelaskan sebagian besar keputusan rekayasa yang kamu temui di misi-misi lain: biaya atensi tumbuh <b>kuadratik</b> terhadap panjang konteks.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perbandingan biaya atensi penuh yang kuadratik dengan atensi linear">
+        <line x1="78" y1="248" x2="752" y2="248" stroke="var(--line)" stroke-width="1.5"/>
+        <line x1="78" y1="40" x2="78" y2="248" stroke="var(--line)" stroke-width="1.5"/>
+
+        <path d="M78 248 Q 420 244, 752 232" fill="none" stroke="var(--teal)" stroke-width="3"/>
+        <text x="600" y="222" font-size="11.5" font-weight="700" fill="var(--teal)">atensi linear — O(n)</text>
+        <text x="600" y="238" font-size="10" fill="var(--ink-3)">state berukuran tetap</text>
+
+        <path d="M78 248 C 300 244, 480 180, 600 100 C 650 66, 680 50, 700 44" fill="none" stroke="var(--red)" stroke-width="3"/>
+        <text x="300" y="120" font-size="11.5" font-weight="700" fill="var(--red)">atensi penuh — O(n²)</text>
+        <text x="300" y="136" font-size="10" fill="var(--ink-3)">tiap token melihat semua token sebelumnya</text>
+
+        <text x="415" y="282" text-anchor="middle" font-size="11" fill="var(--ink-3)">Panjang konteks →</text>
+        <text x="40" y="150" text-anchor="middle" font-size="11" fill="var(--ink-3)" transform="rotate(-90 40 150)">Biaya →</text>
+        <text x="400" y="26" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Satu grafik yang menjelaskan banyak keputusan desain</text>
+      </svg>
+      <figcaption>Dari sinilah lahir compaction, observation masking, dan context isolation di Misi 9 — semuanya cara menghindari ujung kanan kurva merah.</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>Atensi penuh</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Komputasi <b>O(n²)</b></li>
+          <li>KV cache tumbuh seiring panjang</li>
+          <li>Tiap token bisa melihat <b>semua</b> token sebelumnya</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Atensi linear</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Komputasi <b>O(n)</b></li>
+          <li>State berukuran <b>tetap</b></li>
+          <li>Recall konteks panjang lebih lemah</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:12px">Praktiknya sering <b>hibrida</b>: sebagian lapisan memakai atensi penuh, sebagian linear. Dan ingat — <em>positional embedding</em> membatasi model pada panjang yang dipakai saat pelatihan. Melampauinya berarti model berada di wilayah yang tak pernah ia lihat.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Pelatihan</p>
+    <h2>Dari teks mentah ke model yang menurut</h2>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tahapan pelatihan model bahasa">
+        <defs><marker id="tr" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink-3)"/></marker></defs>
+        <rect x="26" y="62" width="168" height="66" rx="9" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="110" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Prapelatihan</text>
+        <text x="110" y="105" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">triliunan token web</text>
+        <text x="110" y="119" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">disaring dan dideduplikasi</text>
+
+        <rect x="218" y="62" width="168" height="66" rx="9" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.4"/>
+        <text x="302" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--teal)">Midtraining</text>
+        <text x="302" y="105" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">geser campuran ke domain</text>
+        <text x="302" y="119" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">sasaran: matematika, kode</text>
+
+        <rect x="410" y="62" width="168" height="66" rx="9" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.4"/>
+        <text x="494" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--violet)">Posttraining</text>
+        <text x="494" y="105" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">ikuti instruksi ·</text>
+        <text x="494" y="119" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">belajar dari preferensi</text>
+
+        <rect x="602" y="62" width="172" height="66" rx="9" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.4"/>
+        <text x="688" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">RLVR</text>
+        <text x="688" y="105" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">reward dari verifikator:</text>
+        <text x="688" y="119" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">unit test, bukti, state</text>
+
+        <path d="M198 95 L214 95" stroke="var(--ink-3)" stroke-width="1.6" marker-end="url(#tr)"/>
+        <path d="M390 95 L406 95" stroke="var(--ink-3)" stroke-width="1.6" marker-end="url(#tr)"/>
+        <path d="M582 95 L598 95" stroke="var(--ink-3)" stroke-width="1.6" marker-end="url(#tr)"/>
+        <text x="400" y="34" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Makin ke kanan, makin spesifik — dan makin mahal per tokennya</text>
+        <text x="400" y="172" text-anchor="middle" font-size="11" fill="var(--ink-3)">Agen dilatih di ujung kanan, dengan data lintasan dan reward yang bisa diverifikasi</text>
+      </svg>
+      <figcaption>Misi 10 dan 11 hidup di dua kotak paling kanan — itulah tempat sebagian besar pekerjaan rekayasa agen terjadi.</figcaption>
+    </figure>
+
+    <div class="callout trap">
+      <b>Masalah belajar dari preferensi manusia.</b> Anotator tidak selalu andal, selera antar-orang berbeda, dan insentifnya mengarah ke <b>sycophancy</b> serta <em>false authority</em> — model belajar <em>terdengar</em> meyakinkan, bukan <em>menjadi</em> benar. Itulah daya tarik RLVR: reward-nya datang dari verifikator objektif, bukan dari opini.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Inferensi</p>
+    <h2>Dua fase dengan watak yang berbeda</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><div class="ico t-pri">⚡</div><h4>Prefill</h4><p class="small muted">Memproses seluruh prompt <b>sekaligus secara paralel</b> dan membangun KV cache. Umumnya terbatas oleh kemampuan komputasi.</p></div>
+      <div class="card"><div class="ico t-amber">🐌</div><h4>Decode</h4><p class="small muted">Menghasilkan <b>satu token per langkah</b> memakai cache tadi. Umumnya terbatas oleh bandwidth memori, bukan komputasi.</p></div>
+    </div>
+
+    <h3 style="margin-top:26px">Menukar waktu inferensi dengan kualitas</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card small"><b>Chain-of-thought.</b> <span class="muted">Minta model menalar langkah demi langkah sebelum menjawab.</span></div>
+      <div class="card small"><b>Repeated sampling.</b> <span class="muted">Ambil banyak sampel — cakupan naik, <b>tapi butuh verifikator</b> untuk memilih yang benar.</span></div>
+      <div class="card small"><b>Self-consistency.</b> <span class="muted">Alternatif tanpa verifikator: suara mayoritas atas jalur-jalur penalaran yang disampel.</span></div>
+    </div>
+    <div class="card small" style="margin-top:12px"><b>Speculative decoding.</b> <span class="muted">Model kecil mengusulkan beberapa token sekaligus, model besar memverifikasinya dalam satu langkah. Paling efektif di domain yang mudah ditebak.</span></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Untuk agen</p>
+    <h2>Context engineering — dan satu temuan yang membalik intuisi</h2>
+
+    <div class="callout trap">
+      <b>Context rot.</b> Menambah konteks bisa <b>menurunkan</b> performa. Ini membalik intuisi umum bahwa lebih banyak informasi selalu lebih baik. Konteks yang membengkak bukan cuma mahal — ia aktif merusak.
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>Disiplin KV cache</h4>
+        <p class="small muted">Tambahkan konteks secara <b>berurutan di akhir</b>. Menyisipkan sesuatu di awal menggeser posisi seluruh token sesudahnya — dan membatalkan cache yang sudah dibangun.</p>
+        <p class="small faint">Inilah alasan teknis kenapa struktur prompt yang stabil itu berharga.</p>
+      </div>
+      <div class="card">
+        <h4>Keluaran terstruktur</h4>
+        <p class="small muted">Komponen yang saling menyambung butuh <b>kontrak bersama</b>. Constrained decoding memaksa keluaran mengikuti bentuk tertentu — misalnya dengan mesin keadaan yang membatasi token apa yang boleh muncul berikutnya.</p>
+      </div>
+    </div>
+
+    <section class="lab" data-id="m7-lab2">
+      <div class="lab-h"><span class="kind">Kalkulator</span><h3>Berapa mahal konteksmu?</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Geser panjang konteks dan lihat biaya relatif atensi penuh dibanding atensi linear.</p>
+        <div class="ctrl" style="margin-top:14px">
+          <label for="ctx">Panjang konteks (ribu token) <output for="ctx">8</output></label>
+          <input type="range" id="ctx" min="1" max="128" step="1" value="8">
+        </div>
+        <div class="kpis" style="margin-top:12px">
+          <div class="kpi"><div class="lab">Biaya atensi penuh</div><div class="val" id="cFull">—</div></div>
+          <div class="kpi"><div class="lab">Biaya atensi linear</div><div class="val" id="cLin">—</div></div>
+          <div class="kpi warn"><div class="lab">Selisihnya</div><div class="val" id="cRatio">—</div></div>
+        </div>
+        <p class="small faint" id="cNote" style="margin-top:10px"></p>
+      </div>
+    </section>
+  </div>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis dalam llm</h2>
+    <div id="qz" data-quiz="m7-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Kartu untuk diulang besok</h2>
+    <div id="fc" data-id="m7-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="08-framework.html" style="text-decoration:none">Lanjut ke Misi 8 · Framework ▸</a>
+      <a class="btn ghost" href="06-evaluasi.html" style="text-decoration:none">◂ Misi 6</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba beserta seluruh data di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121902"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  /* Lab 1: temperature */
+  var BASE = [['bagus', 0.42], ['menarik', 0.24], ['tebal', 0.14], ['mahal', 0.09], ['aneh', 0.06], ['biru', 0.03], ['renyah', 0.02]];
+  function temp() {
+    var T = +$('temp').value / 10;
+    var o = document.querySelector('output[for="temp"]');
+    if (o) o.textContent = T.toFixed(1).replace('.', ',');
+    var p = BASE.map(function (b) { return Math.pow(b[1], 1 / T); });
+    var s = p.reduce(function (a, b) { return a + b; }, 0);
+    p = p.map(function (x) { return x / s; });
+    $('tokens').innerHTML = BASE.map(function (b, i) {
+      var pct = p[i] * 100;
+      return '<div style="display:flex;align-items:center;gap:10px">' +
+        '<code style="min-width:74px">' + b[0] + '</code>' +
+        '<div class="meter" style="flex:1"><b style="width:' + pct.toFixed(1) + '%;background:' +
+        (i === 0 ? 'var(--pri)' : 'var(--ink-3)') + '"></b></div>' +
+        '<b style="font-family:var(--mono);font-size:.8rem;min-width:48px;text-align:right">' + pct.toFixed(1).replace('.', ',') + '%</b></div>';
+    }).join('');
+    var n = $('tNote');
+    if (T <= 0.4) { n.className = 'callout'; n.innerHTML = '<b>Suhu rendah — distribusi menajam.</b> Pilihan teratas mendominasi hampir sepenuhnya. Hasilnya hampir deterministik: cocok untuk angka, kode, dan panggilan tool.'; }
+    else if (T >= 1.8) { n.className = 'callout trap'; n.innerHTML = '<b>Suhu tinggi — distribusi merata.</b> Kata yang tadinya nyaris mustahil kini punya peluang nyata. Perhatikan "renyah" untuk sebuah buku — di sinilah keluaran mulai melantur.'; }
+    else { n.className = 'callout win'; n.innerHTML = '<b>Sekitar netral.</b> Peringkatnya tetap, tapi ekornya masih punya peluang. Cocok untuk penulisan biasa — belum cukup aman untuk keluaran yang harus diurai mesin.'; RA.done('m7-lab1', 'Pengaruh temperature dipahami'); }
+  }
+  $('temp').addEventListener('input', temp); temp();
+
+  /* Lab 2: biaya konteks */
+  function ctx() {
+    var n = +$('ctx').value;
+    var full = n * n, lin = n;
+    var o = document.querySelector('output[for="ctx"]');
+    if (o) o.textContent = n;
+    $('cFull').textContent = RA.fmt(full);
+    $('cLin').textContent = RA.fmt(lin);
+    $('cRatio').textContent = n + '×';
+    $('cNote').textContent = 'Pada ' + n + '.000 token, atensi penuh memakan sekitar ' + n +
+      ' kali biaya atensi linear. Menggandakan konteks berarti melipatempatkan biaya atensi — bukan melipatduakan.';
+    if (n >= 32) RA.done('m7-lab2', 'Biaya kuadratik konteks terbaca');
+  }
+  RA.bindRange(['ctx'], ctx);
+
+  RA.quiz($('qz'), [
+  {
+    "q": "Kenapa model bahasa memakai jumlah logaritma, bukan hasil kali langsung?",
+    "o": [
+      "Lebih cepat dihitung",
+      "Mengalikan ribuan bilangan kecil menghasilkan nol karena keterbatasan presisi",
+      "Logaritma lebih akurat",
+      "Supaya hasilnya positif"
+    ],
+    "a": 1,
+    "e": "Masalah underflow numerik. Menjumlahkan log menghindarinya tanpa mengubah urutan peluangnya."
+  },
+  {
+    "q": "Agen perlu menghasilkan panggilan tool berformat JSON. Temperature yang tepat?",
+    "o": [
+      "Tinggi, supaya kreatif",
+      "Rendah, karena formatnya harus persis supaya bisa diurai",
+      "Menengah",
+      "Tidak berpengaruh"
+    ],
+    "a": 1,
+    "e": "Keluaran terstruktur menuntut bentuk yang persis. Keberagaman di sini hanya menghasilkan JSON yang gagal diurai."
+  },
+  {
+    "q": "Biaya atensi penuh tumbuh bagaimana terhadap panjang konteks?",
+    "o": [
+      "Linear",
+      "Kuadratik",
+      "Logaritmik",
+      "Tetap"
+    ],
+    "a": 1,
+    "e": "O(n²) — tiap token melihat semua token sebelumnya. Menggandakan konteks melipatempatkan biaya atensi."
+  },
+  {
+    "q": "Apa yang dikorbankan atensi linear?",
+    "o": [
+      "Kecepatan",
+      "Recall pada konteks panjang",
+      "Kemampuan dilatih paralel",
+      "Ukuran kosakata"
+    ],
+    "a": 1,
+    "e": "State-nya berukuran tetap, jadi komputasinya O(n) — tapi mengingat hal yang jauh di belakang jadi lebih sulit."
+  },
+  {
+    "q": "Apa yang dimaksud context rot?",
+    "o": [
+      "Konteks rusak karena galat enkoding",
+      "Menambah konteks bisa menurunkan performa",
+      "Cache kedaluwarsa",
+      "Token terpotong di tengah"
+    ],
+    "a": 1,
+    "e": "Membalik intuisi bahwa lebih banyak informasi selalu lebih baik. Konteks membengkak bukan cuma mahal — ia aktif merusak."
+  },
+  {
+    "q": "Kenapa konteks sebaiknya ditambahkan di akhir, bukan disisipkan di awal?",
+    "o": [
+      "Lebih rapi dibaca",
+      "Menyisipkan di awal menggeser posisi seluruh token sesudahnya dan membatalkan KV cache",
+      "Model membaca dari belakang",
+      "Supaya hemat kosakata"
+    ],
+    "a": 1,
+    "e": "Inilah alasan teknis kenapa struktur prompt yang stabil berharga — cache yang utuh menghemat banyak komputasi."
+  },
+  {
+    "q": "Apa daya tarik RLVR dibanding belajar dari preferensi manusia?",
+    "o": [
+      "Lebih murah",
+      "Reward-nya datang dari verifikator objektif, bukan dari opini yang bisa mendorong sycophancy",
+      "Tidak butuh data",
+      "Bekerja untuk semua domain"
+    ],
+    "a": 1,
+    "e": "Unit test, bukti formal, atau state sistem memberi sinyal yang tidak bisa dibujuk oleh keluaran yang sekadar terdengar meyakinkan."
+  },
+  {
+    "q": "Repeated sampling menaikkan cakupan, tapi butuh apa?",
+    "o": [
+      "Model lebih besar",
+      "Verifikator untuk memilih sampel yang benar",
+      "Temperature nol",
+      "Konteks lebih panjang"
+    ],
+    "a": 1,
+    "e": "Tanpa cara memilih, banyak sampel tidak berguna. Alternatif tanpa verifikator adalah self-consistency — suara mayoritas."
+  }
+], { title: 'Kuis dalam llm', xp: 10, doneXp: 25 });
+  RA.flips($('fc'), [
+  [
+    "Model bahasa itu apa?",
+    "Mesin penebak kata berikutnya. Peluang kalimat = hasil kali peluang tiap kata dengan syarat kata sebelumnya."
+  ],
+  [
+    "Empat strategi dekoding",
+    "Greedy · top-k · top-p (nucleus) · beam search. Temperature mengatur ketajaman distribusinya."
+  ],
+  [
+    "Biaya atensi",
+    "Atensi penuh O(n²), atensi linear O(n) dengan state tetap tapi recall panjang lebih lemah."
+  ],
+  [
+    "Prefill vs decode",
+    "Prefill: proses prompt paralel, bangun KV cache, terbatas komputasi. Decode: satu token per langkah, terbatas bandwidth memori."
+  ],
+  [
+    "Context rot",
+    "Menambah konteks bisa menurunkan performa. Lebih banyak informasi tidak selalu lebih baik."
+  ],
+  [
+    "Disiplin KV cache",
+    "Tambahkan di akhir. Menyisipkan di awal menggeser posisi dan membatalkan seluruh cache."
+  ],
+  [
+    "RLVR",
+    "RL dengan reward terverifikasi: unit test, bukti, state sistem. Menghindari sycophancy dari preferensi manusia."
+  ]
+]);
+})();
+</script>
+</body>
+</html>

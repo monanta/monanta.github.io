@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agen Koding &amp; Perangkat Lunak — Rekayasa Agen AI</title>
+<meta name="description" content="Anatomi agen koding, pergeseran cara evaluasi, evolusi arsitektur dari RAG ke ReAct, dan lanskap benchmark koding.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+</head>
+<body data-mod="m13">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 13 · Koding</span>
+  <h1>Agen Koding &amp; Perangkat Lunak</h1>
+  <p class="lede">Agen koding adalah kategori agen yang paling matang hari ini — dan justru karena itu ia jadi laboratorium terbaik untuk melihat apakah semua prinsip di misi-misi sebelumnya benar-benar bekerja.</p>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Pustaka Rimba butuh fitur baru: filter pencarian berdasar rentang harga. Sederhana, tapi antrean pengembangnya penuh. Pertanyaannya: bisakah agen mengerjakannya sendiri — dan kalau ya, <b>perancah seperti apa</b> yang membuatnya berhasil ketimbang merusak basis kode?</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m13-lab1">Memilih antara pipeline tetap dan agen penuh</li>
+    <li data-obj="m13-quiz:done">Lulus kuis agen koding</li>
+  </ul>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Definisi</p>
+    <h2>Agen koding, dibongkar</h2>
+    <p class="muted narrow">Arsitekturnya mengejutkan sederhana — dan itu justru pelajarannya.</p>
+
+    <div class="callout remember">
+      <b>Agen koding adalah perwujudan spesifik dari pola ReAct</b>, dengan dua kekhususan: <b>lingkungannya adalah terminal</b>, dan <b>ruang aksinya adalah bash</b>. Lingkarannya: tulis kode → terima keluaran CLI → ulangi.
+    </div>
+
+    <p class="muted narrow" style="margin-top:14px">Perhatikan betapa sedikit yang khusus di sini. Hampir seluruh kemampuan agen koding berasal dari <b>pilihan lingkungan</b>, bukan dari arsitektur agen yang berbeda. Inilah yang menjelaskan kenapa Misi 8 menekankan bahwa harness sangat menentukan.</p>
+
+    <h3 style="margin-top:26px">Silsilah: mesin yang mengoding</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Garis waktu dari kompiler sampai agen koding">
+        <line x1="54" y1="120" x2="748" y2="120" stroke="var(--line)" stroke-width="2.2"/>
+        <circle cx="110" cy="120" r="7" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-width="2"/>
+        <text x="110" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">1950-an</text>
+        <text x="110" y="148" text-anchor="middle" font-size="10" fill="var(--ink-2)">kompiler</text>
+        <circle cx="270" cy="120" r="7" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-width="2"/>
+        <text x="270" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">1960-an</text>
+        <text x="270" y="148" text-anchor="middle" font-size="10" fill="var(--ink-2)">sintesis induktif</text>
+        <text x="270" y="162" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">dari contoh masukan/keluaran</text>
+        <circle cx="430" cy="120" r="7" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-width="2"/>
+        <text x="430" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">1980-an</text>
+        <text x="430" y="148" text-anchor="middle" font-size="10" fill="var(--ink-2)">sintesis deduktif</text>
+        <circle cx="590" cy="120" r="7" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="2.2"/>
+        <text x="590" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--teal)">2010-an</text>
+        <text x="590" y="148" text-anchor="middle" font-size="10" fill="var(--ink-2)">bahasa alami</text>
+        <text x="590" y="162" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">sebagai spesifikasi</text>
+        <circle cx="720" cy="120" r="9" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="2.6"/>
+        <text x="720" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="var(--pri)">kini</text>
+        <text x="720" y="148" text-anchor="middle" font-size="10" fill="var(--ink-2)">agen</text>
+        <text x="400" y="42" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Tiap lompatan abstraksi dijanjikan akan mengakhiri pemrograman</text>
+        <text x="400" y="62" text-anchor="middle" font-size="11" fill="var(--ink-3)">Tiap kali, yang terjadi justru pemrograman berpindah ke lapisan baru. Agen adalah lompatan berikutnya dalam deret itu.</text>
+      </svg>
+      <figcaption>Laporan awal tentang bahasa aras tinggi pernah meramalkan bahwa koding dan <em>debugging</em> akan lenyap. Tujuh dekade kemudian, keduanya masih ada — hanya pindah tempat.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Cara mengukur</p>
+    <h2>Tiga klaim yang menggeser cara menilai kode</h2>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <span class="pill t-pri">klaim 1</span>
+        <h4 style="margin-top:8px">Kemiripan kode tidak penting</h4>
+        <p class="small muted">Metrik awal mengukur seberapa <em>mirip</em> kode hasil dengan jawaban acuan. Diganti dengan <b>eksekusi unit test</b>: yang diukur bukan apakah kodenya tampak benar, melainkan apakah ia <b>berjalan</b> benar.</p>
+      </div>
+      <div class="card">
+        <span class="pill t-amber">klaim 2</span>
+        <h4 style="margin-top:8px">Koding itu interaktif</h4>
+        <p class="small muted">Koding dibingkai ulang sebagai lingkungan dengan umpan balik eksekusi. Temuannya: model <b>membaik ketika bisa menulis dan men-debug di dalam terminal</b>, bukan sekadar menuliskan jawaban sekali jadi.</p>
+      </div>
+      <div class="card">
+        <span class="pill t-red">klaim 3</span>
+        <h4 style="margin-top:8px">Tugas nyata jauh lebih sulit</h4>
+        <p class="small muted">Pasangan isu dan <em>pull request</em> dari repo sungguhan diubah jadi tugas uji — dan model kewalahan. Jarak antara soal buatan dan pekerjaan nyata ternyata lebar sekali.</p>
+      </div>
+    </div>
+
+    <div class="callout exam" style="margin-top:16px">
+      <b>Lintasannya dalam satu baris.</b> Dari mengukur <em>kemiripan semantik</em> → menjadi menjalankan <b>unit test tersembunyi di dalam terminal</b>. Perhatikan bahwa ini persis pola yang kamu lihat di Misi 6: penilaian bergeser dari apa yang <em>tampak</em> ke apa yang <em>terjadi</em>.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Evolusi arsitektur</p>
+    <h2>Dari RAG ke ReAct — dan kembali lagi, sebagian</h2>
+
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Sistem</th><th>Pendekatannya</th><th>Yang bisa dipelajari</th></tr></thead>
+        <tbody>
+          <tr><td><b>Baseline RAG</b></td><td>Ambil potongan kode relevan, lalu minta model menuliskan tambalannya</td><td>Berorientasi workflow — langkahnya tetap</td></tr>
+          <tr><td><b>SWE-agent</b></td><td>Memperkenalkan <b>antarmuka agen-komputer</b> — antarmuka yang dirancang khusus supaya agen bisa beroperasi</td><td>Ditemukan <b>kegagalan berantai</b>; membuang aksi keliru dari riwayat ternyata membantu</td></tr>
+          <tr><td><b>AutoCodeRover</b></td><td>Pencarian terbatas pada struktur kode</td><td>Membatasi ruang pencarian mengurangi tersesat</td></tr>
+          <tr><td><b>OpenHands</b></td><td>Perkakas lebih luas, terminal persisten</td><td>Pendeteksi kemacetan menghentikan run yang berputar</td></tr>
+          <tr><td><b>Agentless</b></td><td>Pipeline <b>tetap</b>: lokalisasi → perbaikan → validasi</td><td>Tetap kompetitif tanpa keotonoman sama sekali</td></tr>
+          <tr><td><b>SWE-Search</b></td><td>Pencarian pohon dengan penelusuran balik</td><td>Jalan buntu tidak harus berarti mengulang dari nol</td></tr>
+          <tr><td><b>mini-SWE-agent</b></td><td>Perancah sekitar seratus baris, hanya bash</td><td>Seberapa jauh kesederhanaan bisa dibawa</td></tr>
+          <tr><td><b>live-SWE-agent</b></td><td><b>Mensintesis tool-nya sendiri</b> saat berjalan</td><td>Ruang aksi tak harus ditetapkan di muka</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout trap" style="margin-top:14px">
+      <b>Temuan kecil bermuatan besar.</b> Pada SWE-agent, <b>membuang aksi yang keliru dari riwayat ternyata membantu</b>. Artinya konteks bukan sekadar wadah informasi — aksi salah yang tetap tinggal di riwayat <b>secara aktif merusak</b> langkah berikutnya. Inilah dasar empiris untuk <em>observation masking</em> yang kamu pelajari di Misi 9.
+    </div>
+
+    <div class="callout win" style="margin-top:12px">
+      <b>Dan perhatikan Agentless dalam daftar itu.</b> Sebuah pipeline <em>tetap</em>, tanpa keotonoman apa pun, tetap bersaing dengan agen penuh. Ini gema langsung dari Misi 1: workflow bukan versi primitif dari agen. Kadang ia memang jawabannya.
+    </div>
+
+    <section class="lab" data-id="m13-lab1">
+      <div class="lab-h"><span class="kind">Game</span><h3>Pipeline tetap, atau agen penuh?</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Lima tugas rekayasa di Pustaka Rimba. Butuh 3 benar.</p>
+        <div id="l1" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Ko-evolusi</p>
+    <h2>Evaluasi dan agen tumbuh bersama</h2>
+    <figure class="fig">
+      <svg viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lingkaran ko-evolusi antara evaluasi, lingkungan, model, dan evaluasi yang lebih sulit">
+        <defs><marker id="ce" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--pri)"/></marker></defs>
+        <rect x="40" y="88" width="148" height="54" rx="9" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.6"/>
+        <text x="114" y="110" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--teal)">Eval menemukan</text>
+        <text x="114" y="127" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--teal)">tugas sulit</text>
+        <rect x="236" y="88" width="148" height="54" rx="9" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="310" y="110" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--ink)">Lingkungan</text>
+        <text x="310" y="127" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--ink)">dibangun</text>
+        <rect x="432" y="88" width="148" height="54" rx="9" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.6"/>
+        <text x="506" y="110" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--violet)">Model dilatih</text>
+        <text x="506" y="127" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--violet)">di atasnya</text>
+        <rect x="628" y="88" width="148" height="54" rx="9" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.6"/>
+        <text x="702" y="110" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--amber)">Eval lama</text>
+        <text x="702" y="127" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--amber)">jadi terlalu mudah</text>
+        <path d="M192 115 L232 115" stroke="var(--pri)" stroke-width="1.8" marker-end="url(#ce)"/>
+        <path d="M388 115 L428 115" stroke="var(--pri)" stroke-width="1.8" marker-end="url(#ce)"/>
+        <path d="M584 115 L624 115" stroke="var(--pri)" stroke-width="1.8" marker-end="url(#ce)"/>
+        <path d="M702 84 C 702 40, 114 40, 114 84" stroke="var(--pri)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#ce)"/>
+        <text x="408" y="32" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--pri)">dan siklusnya berulang, makin sulit tiap putaran</text>
+        <text x="400" y="186" text-anchor="middle" font-size="11" fill="var(--ink-3)">Inilah daur hidup benchmark dari Misi 6, dilihat dari sisi yang membangun agennya</text>
+      </svg>
+      <figcaption>Evaluasi yang lebih sulit melahirkan agen yang lebih baik, yang pada gilirannya menuntut evaluasi yang lebih sulit lagi.</figcaption>
+    </figure>
+
+    <h3 style="margin-top:22px">Lanskap benchmark koding sekarang</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card small"><b>Menyunting repositori.</b> <span class="muted">Turunan-turunan SWE-bench — menambal isu di repo nyata.</span></div>
+      <div class="card small"><b>Tugas terminal umum.</b> <span class="muted">Terminal-Bench — kerja nyata di baris perintah, tiap tugas berkontainer sendiri.</span></div>
+      <div class="card small"><b>Melatih model.</b> <span class="muted">Agen diminta menjalankan eksperimen machine learning dari ide sampai hasil.</span></div>
+      <div class="card small"><b>Membangun dari nol.</b> <span class="muted">Bukan menambal, tapi menulis seluruh basis kode dari spesifikasi.</span></div>
+      <div class="card small"><b>Keamanan siber.</b> <span class="muted">Menemukan dan mengeksploitasi kerentanan dalam lingkungan terkendali.</span></div>
+      <div class="card small"><b>Penemuan bug.</b> <span class="muted">Bukan memperbaiki yang dilaporkan, tapi menemukan yang belum dilaporkan.</span></div>
+    </div>
+
+    <div class="callout exam" style="margin-top:16px">
+      <b>Perhatikan perluasannya.</b> Dari "perbaiki satu isu" menjadi "bangun seluruh repo", "latih sebuah model", dan "temukan kerentanan". Ruang tugas yang dianggap layak diukur telah meluas jauh melampaui penambalan bug — dan tiap perluasan itu lahir karena kategori sebelumnya mulai jenuh.
+    </div>
+  </div>
+</section>
+
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis koding</h2>
+    <div id="qz" data-quiz="m13-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Kartu untuk diulang besok</h2>
+    <div id="fc" data-id="m13-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="14-agen-proaktif.html" style="text-decoration:none">Lanjut ke Misi 14 · Proaktif ▸</a>
+      <a class="btn ghost" href="12-keselamatan.html" style="text-decoration:none">◂ Misi 12</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba beserta seluruh data di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121902"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+
+  RA.classify($('l1'), {
+    id: 'm13-lab1', need: 3,
+    options: ['Pipeline tetap', 'Agen penuh'],
+    items: [
+      { q: 'Mengganti nama satu fungsi di 40 berkas, dengan pola yang sudah jelas.', a: 0,
+        why: 'Langkahnya tetap dan diketahui: cari, ganti, uji. Memberi model kendali alur di sini hanya menambah ketidakpastian — dan sebagian tugas seperti ini bahkan tidak butuh model sama sekali.' },
+      { q: 'Isu melaporkan ongkir salah hitung di beberapa kondisi, tapi tidak jelas modul mana yang bermasalah.', a: 1,
+        why: 'Penyebabnya harus ditelusuri dulu, dan langkah berikutnya bergantung pada temuan sebelumnya. Jumlah langkahnya tidak diketahui di muka.' },
+      { q: 'Menambahkan uji unit untuk fungsi yang strukturnya sudah jelas dan konsisten.', a: 0,
+        why: 'Lokalisasi, tulis tes, jalankan, validasi — alur tetap. Pipeline Agentless menunjukkan pola ini tetap kompetitif.' },
+      { q: 'Memigrasikan basis kode ke versi pustaka baru yang mengubah API di banyak tempat dengan cara berbeda-beda.', a: 1,
+        why: 'Tiap tempat butuh keputusan berbeda, dan sebagian baru ketahuan setelah kompilasi gagal. Butuh lingkaran amati-putuskan.' },
+      { q: 'Memformat ulang seluruh berkas agar sesuai panduan gaya.', a: 0,
+        why: 'Jebakannya: ini pekerjaan untuk formatter otomatis, bukan untuk agen maupun model. Pertanyaan "apakah ini butuh AI sama sekali" selalu layak ditanyakan lebih dulu.' }
+    ]
+  });
+
+  RA.quiz($('qz'), [
+  {
+    "q": "Apa arsitektur dasar agen koding?",
+    "o": [
+      "Arsitektur khusus yang berbeda dari agen lain",
+      "Pola ReAct dengan terminal sebagai lingkungan dan bash sebagai ruang aksi",
+      "Pipeline RAG",
+      "Multi-agen dengan orkestrator"
+    ],
+    "a": 1,
+    "e": "Hampir seluruh kemampuannya berasal dari pilihan lingkungan, bukan dari arsitektur agen yang berbeda."
+  },
+  {
+    "q": "Metrik kemiripan kode diganti dengan apa, dan kenapa?",
+    "o": [
+      "Penilaian manusia; lebih akurat",
+      "Eksekusi unit test; yang diukur apakah kodenya BERJALAN benar, bukan tampak benar",
+      "Jumlah baris; lebih objektif",
+      "Waktu eksekusi; lebih cepat"
+    ],
+    "a": 1,
+    "e": "Pola yang sama dengan Misi 6: penilaian bergeser dari apa yang tampak ke apa yang terjadi."
+  },
+  {
+    "q": "Apa temuan dari SWE-agent tentang riwayat aksi?",
+    "o": [
+      "Riwayat harus selengkap mungkin",
+      "Membuang aksi yang keliru dari riwayat ternyata membantu",
+      "Riwayat tidak berpengaruh",
+      "Riwayat harus diringkas tiap langkah"
+    ],
+    "a": 1,
+    "e": "Aksi salah yang tetap tinggal di riwayat secara aktif merusak langkah berikutnya. Ini dasar empiris untuk observation masking."
+  },
+  {
+    "q": "Apa yang menarik dari Agentless tetap kompetitif?",
+    "o": [
+      "Ia memakai model terbesar",
+      "Pipeline tetap tanpa keotonoman masih bersaing dengan agen penuh",
+      "Ia paling cepat",
+      "Ia tidak butuh tes"
+    ],
+    "a": 1,
+    "e": "Gema langsung dari Misi 1: workflow bukan versi primitif dari agen. Kadang ia memang jawabannya."
+  },
+  {
+    "q": "Apa yang dimaksud lingkaran ko-evolusi?",
+    "o": [
+      "Dua agen saling melatih",
+      "Eval sulit melahirkan agen lebih baik, yang menuntut eval lebih sulit lagi",
+      "Model dan data tumbuh bersama",
+      "Agen menulis benchmark sendiri"
+    ],
+    "a": 1,
+    "e": "Ini daur hidup benchmark dari Misi 6, dilihat dari sisi yang membangun agennya."
+  },
+  {
+    "q": "Apa yang khas dari live-SWE-agent?",
+    "o": [
+      "Berjalan di cloud",
+      "Mensintesis tool-nya sendiri saat berjalan",
+      "Memakai dua model",
+      "Tidak memakai bash"
+    ],
+    "a": 1,
+    "e": "Ruang aksi tidak harus ditetapkan seluruhnya di muka — agen bisa membuat perkakas yang ia butuhkan."
+  },
+  {
+    "q": "Apa pola yang terlihat dari perluasan benchmark koding?",
+    "o": [
+      "Semuanya jadi lebih mudah",
+      "Meluas dari menambal bug ke membangun repo, melatih model, dan menemukan kerentanan",
+      "Hanya fokus pada Python",
+      "Benchmark makin sedikit"
+    ],
+    "a": 1,
+    "e": "Tiap perluasan lahir karena kategori sebelumnya mulai jenuh — persis daur hidup benchmark."
+  }
+], { title: 'Kuis koding', xp: 10, doneXp: 25 });
+  RA.flips($('fc'), [
+  [
+    "Agen koding itu apa?",
+    "Pola ReAct dengan terminal sebagai lingkungan dan bash sebagai ruang aksi. Kemampuannya datang dari lingkungan, bukan arsitektur khusus."
+  ],
+  [
+    "Tiga klaim yang menggeser evaluasi",
+    "Kemiripan kode tidak penting · koding itu interaktif · tugas nyata jauh lebih sulit."
+  ],
+  [
+    "Temuan riwayat SWE-agent",
+    "Membuang aksi keliru dari riwayat membantu. Aksi salah yang tertinggal aktif merusak langkah berikutnya."
+  ],
+  [
+    "Agentless",
+    "Pipeline tetap: lokalisasi → perbaikan → validasi. Tanpa keotonoman, tetap kompetitif."
+  ],
+  [
+    "Antarmuka agen-komputer",
+    "Antarmuka yang dirancang khusus supaya agen bisa beroperasi di komputer — bukan antarmuka manusia yang dipakai ulang."
+  ],
+  [
+    "Lingkaran ko-evolusi",
+    "Eval sulit → lingkungan dibangun → model dilatih → eval lama jadi mudah → ulangi."
+  ]
+]);
+})();
+</script>
+</body>
+</html>
