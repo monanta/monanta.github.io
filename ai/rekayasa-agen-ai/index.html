@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekayasa Agen AI — Materi Interaktif</title>
+<meta name="description" content="Belajar merekayasa sistem agen AI lewat enam misi interaktif: fondasi, RAG, tool use, memori, multi-agen, dan evaluasi. Dengan simulator, game, kuis, dan kartu ingatan.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<style>
+  .hero-x { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 24px; align-items: center; }
+  @media (max-width: 820px) { .hero-x { grid-template-columns: 1fr; } }
+  .pcard { background: linear-gradient(150deg, #16233f, #1f3a63 55%, #0c5f57); color: #fff; border-radius: 18px; padding: 22px; box-shadow: var(--sh-lg); }
+  .pcard .lvn { font: 800 3rem var(--mono); line-height: 1; background: var(--xp); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pcard .bar { height: 10px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+  .pcard .bar b { display: block; height: 100%; background: var(--xp); }
+  .pcard .row { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; opacity: .9; margin-top: 10px; }
+  .pcard .row b { font-family: var(--mono); }
+  .map { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .mcard { position: relative; display: block; text-decoration: none; color: inherit; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; box-shadow: var(--sh); transition: transform .15s, box-shadow .15s; overflow: hidden; }
+  .mcard:hover { transform: translateY(-3px); box-shadow: var(--sh-lg); }
+  .mcard { padding: 0; }
+  .mcard .thumb { position: relative; aspect-ratio: 7 / 3; overflow: hidden; background: var(--bg-3); border-bottom: 1px solid var(--line); }
+  .mcard .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.55) brightness(.82); transition: filter .25s, transform .25s; }
+  .mcard:hover .thumb img, .mcard.done .thumb img { filter: none; transform: scale(1.03); }
+  .mcard .body { padding: 16px 18px 18px; }
+  .mcard .bd { position: absolute; left: 12px; bottom: 10px; font-size: 1.7rem; line-height: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,.7)); }
+  .mcard.done .bd { filter: none; opacity: 1; }
+  .mcard .n { position: absolute; top: 12px; right: 14px; z-index: 2; padding: 2px 8px; border-radius: 99px; background: rgba(10,16,28,.72); color: #e8edf7; font: 800 .72rem var(--mono); color: var(--ink-3); }
+  .mcard h3 { margin: 0 0 4px; font-size: 1.02rem; }
+  .mcard p { font-size: .86rem; color: var(--ink-2); margin: 0 0 10px; }
+  .mcard .st { font-size: .76rem; color: var(--ink-3); margin-top: 6px; }
+  .mcard.done { border-color: color-mix(in srgb, var(--green) 50%, var(--line)); }
+  .cab { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  .cab div { text-align: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 8px; font-size: .78rem; }
+  .cab div span { display: block; font-size: 1.8rem; filter: grayscale(1); opacity: .35; margin-bottom: 4px; }
+  .cab div.on span { filter: none; opacity: 1; }
+  .cab div.on { border-color: var(--amber); }
+</style>
+</head>
+<body data-mod="">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <div class="hero-x">
+    <div>
+      <span class="mission-tag">Materi belajar terbuka · interaktif</span>
+      <h1>Rekayasa Agen AI</h1>
+      <p class="lede">Membangun sistem AI yang <b>bertindak</b>, bukan sekadar menjawab. Enam misi, dari memilih antara workflow dan agen sampai mengukur apakah hasilnya benar-benar bisa diandalkan. Kamu bekerja untuk <b>Pustaka Rimba</b>, toko buku daring fiktif dengan 40.000 judul dan 2.000 pertanyaan pelanggan per hari.</p>
+      <div class="btnrow" style="margin-top:16px">
+        <a class="btn" id="cta" href="01-fondasi.html" style="text-decoration:none">Mulai Misi 1</a>
+        <a class="btn ghost" href="#cara" style="text-decoration:none">Cara mainnya</a>
+      </div>
+    </div>
+    <div class="pcard" aria-live="polite">
+      <div class="small" style="opacity:.8">Profil insinyur</div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:4px"><span class="lvn" id="pLv">1</span><b id="pTitle" style="font-size:1.1rem">Pemagang Agen</b></div>
+      <div class="bar"><b id="pBar" style="width:0"></b></div>
+      <div class="small" style="opacity:.8" id="pNext"></div>
+      <div class="row"><span>XP <b id="pXp">0</b></span><span>Misi selesai <b id="pDone">0/6</b></span><span>Streak <b id="pStr">0</b> hari</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Peta misi</p>
+    <h2>Enam misi, satu benang merah</h2>
+    <p class="muted narrow">Urutannya bertingkat, tetapi tiap misi berdiri sendiri. Masing-masing punya simulator atau game yang memberi XP, kuis, kartu ingatan, dan satu lencana.</p>
+    <div class="map" id="map" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Benang merahnya</p>
+    <h2>Satu pertanyaan yang kembali di tiap misi</h2>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><div class="ico t-pri">1</div><h4>Apa yang paling sederhana?</h4><p class="small muted">Workflow sering cukup. Satu agen sering mengalahkan empat. Satu retriever sering lebih baik daripada tiga yang digabung asal-asalan.</p></div>
+      <div class="card"><div class="ico t-amber">2</div><h4>Apa yang dibayar?</h4><p class="small muted">Keluwesan dibayar dengan keandalan. Paralelisme dibayar dengan koordinasi. Memori dibayar dengan risiko privasi.</p></div>
+      <div class="card"><div class="ico t-teal">3</div><h4>Bagaimana tahu ini berhasil?</h4><p class="small muted">Tanpa evaluasi yang jujur, semua keputusan di atas cuma selera. Itu sebabnya Misi 6 menutup rangkaian ini.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Lemari lencana</p>
+    <h2>Koleksi lencanamu</h2>
+    <div class="cab" id="cab" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section class="blk" id="cara">
+  <div class="wrap">
+    <p class="eyebrow">Cara main</p>
+    <h2>Supaya belajarnya tidak membosankan</h2>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card"><div class="ico t-amber">⭐</div><h4>XP dan level</h4><p class="small muted">Lab selesai, jawaban benar, dan lencana memberi XP. Tujuh level, dari Pemagang Agen sampai Legenda Agentic.</p></div>
+      <div class="card"><div class="ico t-red">🔥</div><h4>Streak harian</h4><p class="small muted">Buka satu misi tiap hari supaya apinya menyala. Sedikit tapi rutin lebih menempel daripada sekali banyak.</p></div>
+      <div class="card"><div class="ico t-violet">🧪</div><h4>Main dulu, baca kemudian</h4><p class="small muted">Kalau penjelasan terasa abstrak, langsung mainkan simulatornya. Salah di simulator justru membuat konsepnya menempel.</p></div>
+      <div class="card"><div class="ico t-teal">💾</div><h4>Tersimpan otomatis</h4><p class="small muted">Progres disimpan di peramban ini saja. Tidak ada akun, tidak ada data yang dikirim ke mana pun.</p></div>
+    </div>
+    <p class="small faint" style="margin-top:18px">Ingin mulai dari nol? <button class="btn ghost" id="reset" style="padding:4px 12px;font-size:.8rem">Hapus progres</button></p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Latar</p>
+    <h2>Dari mana materi ini</h2>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card small muted">Rangkaian ini disusun ulang dari catatan kuliah <b>CS 329Z: Engineering AI Agents</b> (Stanford, Fall 2026) — penjelasan, analogi, diagram, simulator, dan soal ditulis sendiri dalam bahasa Indonesia, bukan terjemahan slide.</div>
+      <div class="card small muted">Rujukan yang dibahas di dalamnya antara lain: Lewis dkk. (2020) <em>RAG</em> · Karpukhin dkk. (2020) <em>DPR</em> · Khattab &amp; Zaharia (2020) <em>ColBERT</em> · Schick dkk. (2023) <em>Toolformer</em> · Yao dkk. (2023) <em>ReAct</em> · Packer dkk. (2023) <em>MemGPT</em> · Sumers dkk. (2024) <em>CoALA</em> · Wu dkk. (2024) <em>AutoGen</em> · Zheng dkk. (2023) <em>MT-Bench</em> · spesifikasi <em>Model Context Protocol</em>.</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka untuk umum. Pustaka Rimba beserta seluruh data, tarif, dan pelanggan di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121901"></script>
+<script>
+(function () {
+  var S = RA.state(), L = RA.levelOf(S.xp), $ = function (i) { return document.getElementById(i); };
+  var IMG = {
+    m1: 'm1-fondasi.webp', m2: 'm2-rag.webp', m3: 'm3-tool-use.webp',
+    m4: 'm4-memori.webp', m5: 'm5-multi-agen.webp', m6: 'm6-evaluasi.webp'
+  };
+  var DESC = {
+    m1: 'Workflow vs agen, lima komponen, lingkaran aksi-observasi, dan jurang antara bisa dan bisa diandalkan.',
+    m2: 'Kenapa retrieval perlu, pipeline tiga tahap, simulator chunking, BM25 vs vektor, dan langit-langit recall.',
+    m3: 'Kenapa model butuh tangan, empat tahap panggilan tool, REST sampai MCP, dan seni menolak memanggil.',
+    m4: 'Empat jenis memori, hierarki bertingkat, apa yang layak diingat, dan bahaya terlalu mengingat.',
+    m5: 'Simulator biaya koordinasi, empat pola orkestrasi, kutukan koordinasi, dan kenapa satu agen sering menang.',
+    m6: 'pass@k vs pass^k dengan kalkulator, jenis penilai, bias LLM-as-judge, dan empat syarat skor dipercaya.'
+  };
+  $('pLv').textContent = L.n; $('pTitle').textContent = L.title; $('pBar').style.width = L.pct + '%';
+  $('pNext').textContent = (L.next - S.xp) + ' XP lagi menuju level ' + (L.n + 1);
+  $('pXp').textContent = S.xp; $('pStr').textContent = S.streak.n || 0;
+
+  var done = 0, first = null;
+  $('map').innerHTML = RA.MODS.map(function (m, k) {
+    var req = S.req[m.id] || [], got = req.filter(function (r) { return S.got[r]; }).length, isDone = !!S.done[m.id];
+    if (isDone) done++; else if (!first) first = m;
+    var st = isDone ? '✓ Selesai · lencana ' + m.bname : req.length ? got + ' dari ' + req.length + ' tantangan' : 'Belum dimulai';
+    return '<a class="mcard' + (isDone ? ' done' : '') + '" href="' + m.file + '"><span class="n">MISI ' + (k + 1) + '</span>' +
+      '<div class="thumb"><img src="assets/img/' + IMG[m.id] + '" alt="" loading="lazy" decoding="async"><span class="bd">' + m.badge + '</span></div>' +
+      '<div class="body"><h3>' + m.title + '</h3><p>' + DESC[m.id] + '</p>' +
+      '<div class="meter"><b style="width:' + (isDone ? 100 : req.length ? got / req.length * 100 : 0) + '%"></b></div><div class="st">' + st + '</div></div></a>';
+  }).join('');
+  $('pDone').textContent = done + '/' + RA.MODS.length;
+  if (first && Object.keys(S.got).length) { $('cta').href = first.file; $('cta').textContent = 'Lanjutkan: ' + first.title; }
+
+  $('cab').innerHTML = RA.MODS.map(function (m) { return '<div class="' + (S.done[m.id] ? 'on' : '') + '"><span>' + m.badge + '</span>' + m.bname + '</div>'; }).join('');
+  $('reset').onclick = function () { if (confirm('Hapus semua XP, lencana, dan progres di peramban ini?')) RA.reset(); };
+})();
+</script>
+</body>
+</html>

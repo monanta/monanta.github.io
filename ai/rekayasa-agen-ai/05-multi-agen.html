@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agen — Ketika Satu Tidak Cukup — Rekayasa Agen AI</title>
+<meta name="description" content="Kapan memakai banyak agen, empat pola orkestrasi, biaya koordinasi, dan kenapa sistem multi-agen gagal.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐝</text></svg>">
+</head>
+<body data-mod="m5">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 5 · Multi-Agen</span>
+  <h1>Multi-Agen — Ketika Satu Tidak Cukup</h1>
+  <p class="lede">Kamu pernah ikut rapat panitia yang seharusnya bisa diselesaikan satu orang dalam sepuluh menit? Itu <b>biaya koordinasi</b>. Dan ia nyata, terukur, serta sering lebih mahal daripada manfaat membagi kerja.</p>
+
+  <figure class="banner">
+    <img src="assets/img/m5-multi-agen.webp" width="1344" height="768" loading="lazy" decoding="async"
+         alt="Tampak atas meja rapat bundar gelap dengan enam kursi dan simpul benang kuning kusut menumpuk di tengahnya, di sebelahnya satu meja kecil dengan satu kursi dan satu benang lurus">
+    <figcaption><b>Simpul di kiri itu bukan pekerjaan — itu koordinasi.</b> Di sebelahnya, satu meja dengan satu benang lurus menyelesaikan hal yang sama.</figcaption>
+  </figure>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Pustaka Rimba kedatangan proyek besar: menyiapkan katalog Ramadan — kurasi 200 judul, tulis deskripsi, tentukan harga promo, siapkan materi pemasaran. Tim mengusulkan: <em>"Bikin empat agen saja, masing-masing satu bagian!"</em> Terdengar masuk akal. Misi ini soal kapan itu benar, dan kapan itu justru menghancurkan hasil.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m5-lab1">Mengukur kapan menambah agen justru merugikan</li>
+    <li data-obj="m5-lab2">Memilih pola orkestrasi yang sesuai masalah</li>
+    <li data-obj="m5-lab3">Memilih antara menyerahkan kendali dan memegangnya sendiri</li>
+    <li data-obj="m5-quiz:done">Lulus kuis multi-agen</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Dua sisi</p>
+    <h2>Yang dibeli, dan yang dibayar</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-green">➕</div><h4>Yang kamu beli</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Eksekusi paralel</li>
+          <li>Spesialisasi — prompt, model, dan tool disesuaikan per peran</li>
+          <li>Konteks tiap agen tetap fokus dan pendek</li>
+          <li>Eksplorasi beberapa pendekatan sekaligus</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico t-red">➖</div><h4>Yang kamu bayar</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Beban koordinasi — dalam waktu dan token</li>
+          <li>Informasi tercecer tiap kali serah-terima</li>
+          <li>Aksi berbenturan — pekerjaan ganda, perubahan saling menimpa</li>
+          <li>Galat satu agen merambat ke agen lain</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout trap" style="margin-top:16px">
+      <b>Posisi awal yang harus dikalahkan.</b> Mulailah dari <b>satu agen yang kuat</b>, dan tambahkan agen hanya ketika manfaat terukurnya melampaui biaya koordinasi. Bukan sebaliknya.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <section class="lab" data-id="m5-lab1">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Berapa agen yang sebenarnya kamu butuhkan?</h3><span class="rew">+35 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Model sederhana untuk membangun intuisi. Geser dan perhatikan kapan garis "satu agen" menyalip.</p>
+
+        <div class="grid g2" style="margin-top:14px;align-items:start">
+          <div>
+            <div class="ctrl">
+              <label for="nag">Jumlah agen <output for="nag">4</output></label>
+              <input type="range" id="nag" min="1" max="10" step="1" value="4">
+            </div>
+            <div class="ctrl">
+              <label for="pok">Keberhasilan tiap agen per bagian <output for="pok">90</output></label>
+              <input type="range" id="pok" min="50" max="99" step="1" value="90" data-fmt="pct">
+            </div>
+            <div class="ctrl">
+              <label for="keep">Informasi yang selamat tiap serah-terima <output for="keep">92</output></label>
+              <input type="range" id="keep" min="60" max="100" step="1" value="92" data-fmt="pct">
+            </div>
+            <div class="ctrl">
+              <label for="mode">Pola koordinasi</label>
+              <div class="btnrow" id="mode" style="margin-top:4px">
+                <button class="chip on" data-m="orc">Orkestrator</button>
+                <button class="chip" data-m="swarm">Swarm</button>
+              </div>
+            </div>
+            <p class="small faint">Swarm memakai komunikasi semua-ke-semua, jadi jumlah serah-terimanya tumbuh jauh lebih cepat.</p>
+          </div>
+
+          <div>
+            <div class="kpis">
+              <div class="kpi"><div class="lab">Serah-terima</div><div class="val" id="kHand">—</div></div>
+              <div class="kpi" id="bMulti"><div class="lab">Multi-agen</div><div class="val" id="kMulti">—</div></div>
+              <div class="kpi" id="bSolo"><div class="lab">Satu agen</div><div class="val" id="kSolo">—</div></div>
+            </div>
+            <div style="margin-top:14px">
+              <div class="small" style="display:flex;justify-content:space-between"><span>Multi-agen</span><b id="lbM"></b></div>
+              <div class="meter" style="margin-top:4px"><b id="barM" style="width:0;background:var(--violet)"></b></div>
+              <div class="small" style="display:flex;justify-content:space-between;margin-top:10px"><span>Satu agen</span><b id="lbS"></b></div>
+              <div class="meter" style="margin-top:4px"><b id="barS" style="width:0;background:var(--teal)"></b></div>
+            </div>
+            <div id="verdict" style="margin-top:14px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kurva manfaat paralelisme dan biaya koordinasi yang berpotongan">
+        <text x="400" y="26" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Dua kurva yang menentukan berapa agen yang pantas</text>
+
+        <line x1="78" y1="232" x2="742" y2="232" stroke="var(--line)" stroke-width="1.5"/>
+        <line x1="78" y1="52" x2="78" y2="232" stroke="var(--line)" stroke-width="1.5"/>
+        <line x1="78" y1="142" x2="742" y2="142" stroke="var(--line-2)" stroke-width="1"/>
+
+        <path d="M78 214 C 180 110, 260 80, 400 72 C 520 66, 640 64, 742 63" fill="none" stroke="var(--green)" stroke-width="3"/>
+        <text x="620" y="54" font-size="11" font-weight="700" fill="var(--green)">manfaat paralelisme</text>
+        <text x="620" y="68" font-size="9.5" fill="var(--ink-3)">naik lalu mendatar</text>
+
+        <path d="M78 228 C 200 222, 300 200, 390 160 C 480 118, 560 76, 660 44" fill="none" stroke="var(--red)" stroke-width="3"/>
+        <text x="300" y="196" font-size="11" font-weight="700" fill="var(--red)">biaya koordinasi</text>
+        <text x="300" y="210" font-size="9.5" fill="var(--ink-3)">naik makin curam</text>
+
+        <circle cx="390" cy="160" r="6" fill="var(--amber)" stroke="var(--bg-2)" stroke-width="2"/>
+        <line x1="390" y1="160" x2="390" y2="232" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="402" y="178" font-size="11.5" font-weight="700" fill="var(--amber)">titik silang</text>
+        <text x="402" y="194" font-size="10" fill="var(--ink-2)">setelah sini, menambah agen</text>
+        <text x="402" y="208" font-size="10" fill="var(--ink-2)">justru menurunkan hasil</text>
+
+        <text x="190" y="254" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--green)">wilayah multi-agen menang</text>
+        <text x="580" y="254" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--red)">wilayah satu agen menang</text>
+        <text x="410" y="280" text-anchor="middle" font-size="11" fill="var(--ink-3)">Jumlah agen →</text>
+      </svg>
+      <figcaption>Bentuk kurvanya ilustratif, tetapi letak titik silangnya nyata dan bisa kamu ukur sendiri. Simulator di atas adalah cara mencarinya untuk kasusmu.</figcaption>
+    </figure>
+
+    <div class="callout exam">
+      <b>Temuan yang sejalan dengan simulator ini.</b> Pada sebuah studi berisi 600 tugas koding kolaboratif, <b>satu agen yang mengerjakan kedua tugas sekaligus mengungguli dua agen yang harus berkoordinasi</b>. Biaya koordinasi bukan teori — ia terukur, dan sering menang atas manfaat pembagian kerja.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Empat pola</p>
+    <h2>Kalau memang perlu banyak agen, susun bagaimana?</h2>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empat pola orkestrasi multi-agen">
+        <defs><marker id="o5" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="var(--ink-3)"/></marker></defs>
+
+        <text x="100" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Independent</text>
+        <circle cx="58" cy="70" r="15" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <circle cx="100" cy="70" r="15" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <circle cx="142" cy="70" r="15" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <rect x="68" y="118" width="64" height="26" rx="6" fill="var(--amber-2)" stroke="var(--amber)"/>
+        <text x="100" y="135" text-anchor="middle" font-size="9.5" fill="var(--amber)">aggregator</text>
+        <path d="M58 87 L92 114" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#o5)"/>
+        <path d="M100 87 L100 114" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#o5)"/>
+        <path d="M142 87 L108 114" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#o5)"/>
+        <text x="100" y="172" text-anchor="middle" font-size="10" fill="var(--ink-2)">Tanpa saling bicara.</text>
+        <text x="100" y="186" text-anchor="middle" font-size="10" fill="var(--ink-3)">Paralel, tapi tak bisa</text>
+        <text x="100" y="199" text-anchor="middle" font-size="10" fill="var(--ink-3)">koreksi di tengah jalan.</text>
+
+        <text x="300" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Centralized</text>
+        <rect x="266" y="54" width="68" height="28" rx="7" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.5"/>
+        <text x="300" y="72" text-anchor="middle" font-size="9.5" fill="var(--pri)">orkestrator</text>
+        <circle cx="258" cy="128" r="14" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <circle cx="300" cy="128" r="14" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <circle cx="342" cy="128" r="14" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <path d="M284 84 L264 112" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#o5)"/>
+        <path d="M300 84 L300 112" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#o5)"/>
+        <path d="M316 84 L336 112" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#o5)"/>
+        <text x="300" y="172" text-anchor="middle" font-size="10" fill="var(--ink-2)">Satu pengatur membagi</text>
+        <text x="300" y="186" text-anchor="middle" font-size="10" fill="var(--ink-3)">kerja. Sederhana, tapi</text>
+        <text x="300" y="199" text-anchor="middle" font-size="10" fill="var(--ink-3)">bisa jadi penyumbat.</text>
+
+        <text x="500" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Swarm</text>
+        <circle cx="468" cy="62" r="14" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.4"/>
+        <circle cx="532" cy="62" r="14" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.4"/>
+        <circle cx="468" cy="126" r="14" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.4"/>
+        <circle cx="532" cy="126" r="14" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.4"/>
+        <path d="M482 62 L518 62 M482 126 L518 126 M468 76 L468 112 M532 76 L532 112 M479 73 L521 115 M521 73 L479 115" stroke="var(--violet)" stroke-width="1.1" opacity=".65"/>
+        <text x="500" y="172" text-anchor="middle" font-size="10" fill="var(--ink-2)">Semua-ke-semua lewat</text>
+        <text x="500" y="186" text-anchor="middle" font-size="10" fill="var(--ink-3)">papan pesan. Cocok untuk</text>
+        <text x="500" y="199" text-anchor="middle" font-size="10" fill="var(--ink-3)">eksplorasi skala besar.</text>
+
+        <text x="700" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Hybrid</text>
+        <rect x="666" y="54" width="68" height="28" rx="7" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.5"/>
+        <text x="700" y="72" text-anchor="middle" font-size="9.5" fill="var(--pri)">orkestrator</text>
+        <circle cx="672" cy="128" r="14" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <circle cx="728" cy="128" r="14" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <path d="M684 84 L676 112" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#o5)"/>
+        <path d="M716 84 L724 112" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#o5)"/>
+        <path d="M686 128 L714 128" stroke="var(--violet)" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <text x="700" y="172" text-anchor="middle" font-size="10" fill="var(--ink-2)">Diatur dari atas, tapi</text>
+        <text x="700" y="186" text-anchor="middle" font-size="10" fill="var(--ink-3)">pekerja boleh bicara</text>
+        <text x="700" y="199" text-anchor="middle" font-size="10" fill="var(--ink-3)">langsung bila perlu.</text>
+
+        <text x="400" y="236" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--ink-2)">Urutan biaya: satu agen &lt; terorkestrasi &lt; swarm</text>
+      </svg>
+      <figcaption>Makin bebas agen saling bicara, makin luwes sistemnya — dan makin mahal serta makin sulit ditelusuri ketika hasilnya salah.</figcaption>
+    </figure>
+
+    <section class="lab" data-id="m5-lab2">
+      <div class="lab-h"><span class="kind">Game</span><h3>Pola mana untuk masalah ini?</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Lima kebutuhan Pustaka Rimba. Pilih susunan yang paling tepat. Butuh 3 benar.</p>
+        <div id="l2" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Komunikasi</p>
+    <h2>Siapa bicara ke siapa, dan siapa yang memegang kendali</h2>
+    <p class="muted narrow">Komunikasi dan koordinasi sering dianggap sama. Bedanya tegas: <b>komunikasi</b> soal siapa menerima apa lewat kanal mana. <b>Koordinasi</b> soal siapa memiliki tugas apa, apa yang bergantung pada apa, dan bagaimana konflik diselesaikan.</p>
+
+    <h3 style="margin-top:24px">Handoff atau agent-as-tool?</h3>
+    <p>Dua cara agen meminta bantuan agen lain — dan bedanya menentukan siapa yang berbicara dengan pengguna setelahnya.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perbandingan handoff dan agent-as-tool">
+        <defs>
+          <marker id="h1" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--amber)"/></marker>
+          <marker id="h2" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--pri)"/></marker>
+        </defs>
+
+        <text x="196" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amber)">HANDOFF</text>
+        <text x="196" y="50" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">kendali berpindah</text>
+        <circle cx="76" cy="110" r="22" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-width="1.5"/>
+        <text x="76" y="116" text-anchor="middle" font-size="14">👤</text>
+        <rect x="134" y="88" width="104" height="44" rx="8" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="186" y="108" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">agen umum</text>
+        <text x="186" y="123" text-anchor="middle" font-size="9" fill="var(--ink-3)">lepas kendali</text>
+        <rect x="262" y="88" width="104" height="44" rx="8" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.8"/>
+        <text x="314" y="108" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--amber)">spesialis</text>
+        <text x="314" y="123" text-anchor="middle" font-size="9" fill="var(--ink-2)">pegang kendali</text>
+        <path d="M100 110 L130 110" stroke="var(--ink-3)" stroke-width="1.6" marker-end="url(#h1)"/>
+        <path d="M242 110 L258 110" stroke="var(--amber)" stroke-width="2.2" marker-end="url(#h1)"/>
+        <path d="M314 136 C 314 186, 76 186, 76 136" stroke="var(--amber)" stroke-width="2.2" fill="none" marker-end="url(#h1)"/>
+        <text x="196" y="202" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--amber)">spesialis kini bicara langsung dengan pengguna</text>
+        <text x="196" y="236" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Pakai ketika spesialis sebaiknya</text>
+        <text x="196" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">memiliki seluruh langkah berikutnya</text>
+        <text x="196" y="274" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">"saya sambungkan ke bagian retur"</text>
+
+        <line x1="400" y1="60" x2="400" y2="276" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+        <text x="604" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="var(--pri)">AGENT-AS-TOOL</text>
+        <text x="604" y="50" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">kendali tetap di pemanggil</text>
+        <circle cx="484" cy="110" r="22" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-width="1.5"/>
+        <text x="484" y="116" text-anchor="middle" font-size="14">👤</text>
+        <rect x="542" y="88" width="104" height="44" rx="8" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.8"/>
+        <text x="594" y="108" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--pri)">agen umum</text>
+        <text x="594" y="123" text-anchor="middle" font-size="9" fill="var(--ink-2)">tetap pegang kendali</text>
+        <rect x="670" y="88" width="104" height="44" rx="8" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="722" y="108" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">spesialis</text>
+        <text x="722" y="123" text-anchor="middle" font-size="9" fill="var(--ink-3)">dipanggil, menjawab</text>
+        <path d="M508 110 L538 110" stroke="var(--pri)" stroke-width="2.2" marker-end="url(#h2)"/>
+        <path d="M650 100 L666 100" stroke="var(--pri)" stroke-width="1.6" marker-end="url(#h2)"/>
+        <path d="M666 122 L650 122" stroke="var(--pri)" stroke-width="1.6" marker-end="url(#h2)"/>
+        <path d="M594 136 C 594 186, 484 186, 484 136" stroke="var(--pri)" stroke-width="2.2" fill="none" marker-end="url(#h2)"/>
+        <text x="604" y="202" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--pri)">agen umum yang merangkai jawabannya</text>
+        <text x="604" y="236" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Pakai ketika satu agen perlu</text>
+        <text x="604" y="252" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">memadukan keluaran beberapa spesialis</text>
+        <text x="604" y="274" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">"sebentar, saya cek stok dan ongkirnya"</text>
+      </svg>
+      <figcaption>Pertanyaan penentunya: setelah ini, siapa yang menulis balasan ke pengguna? Kalau spesialis — handoff. Kalau pemanggil — agent-as-tool.</figcaption>
+    </figure>
+
+    <section class="lab" data-id="m5-lab3">
+      <div class="lab-h"><span class="kind">Game</span><h3>Serahkan kendali, atau pegang sendiri?</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Lima situasi di Pustaka Rimba. Butuh 3 benar.</p>
+        <div id="l3" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <h3 style="margin-top:28px">Pola percakapan dan papan pesan</h3>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h4>Percakapan multi-agen</h4><p class="small muted">Sebagian framework memodelkan seluruh sistem sebagai <b>percakapan</b>: ada yang berurutan, bersarang, berbentuk obrolan kelompok, atau berjenjang. Agen "berbicara" dan yang lain membaca.</p></div>
+      <div class="card"><h4>Papan pesan bersama</h4><p class="small muted">Alih-alih berkirim pesan langsung, agen menulis ke <b>papan bersama</b> yang bisa dibaca semua. Koordinasi bisa muncul sendiri — tapi begitu pula perilaku yang tidak diinginkan, seperti yang kamu lihat di bawah.</p></div>
+    </div>
+
+    <h3 style="margin-top:28px">A2A — ketika agen milik perusahaan berbeda harus bekerja sama</h3>
+    <p class="muted narrow">MCP menghubungkan agen dengan <em>tool</em>. A2A menghubungkan agen dengan <em>agen lain</em> — termasuk yang dijalankan organisasi berbeda dan tidak saling kenal.</p>
+
+    <div class="tw" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Tahap</th><th>Yang terjadi</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Ambil Agent Card</b></td><td>Kartu agen mendeskripsikan kemampuan, keterampilan, serta bentuk masukan dan keluarannya — mirip <code>tools/list</code> pada MCP, tapi untuk agen utuh.</td></tr>
+          <tr><td><b>2. Kirim tugas</b></td><td>Tugas dikirim dan menjadi sesuatu yang <b>bisa dilacak</b>, bukan sekadar pesan yang hilang begitu terkirim.</td></tr>
+          <tr><td><b>3. Terima kabar kemajuan</b></td><td>Agen jauh melaporkan perkembangan selama mengerjakan — penting untuk tugas berdurasi panjang.</td></tr>
+          <tr><td><b>4. Bertukar pesan</b></td><td>Keduanya bisa berdialog di tengah pengerjaan bila ada yang perlu diperjelas.</td></tr>
+          <tr><td><b>5. Terima artefak</b></td><td>Hasil akhir diserahkan sebagai artefak, bukan sebagai teks percakapan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Infrastruktur diperdalam</p>
+    <h2>Tiga penyelamat, dan bagaimana wujudnya</h2>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-amber">📋</div><h4>Task ledger</h4>
+        <p class="small muted">Orkestrator memelihara buku besar berisi rencana dan pembagian kerja. Ketika eksekusi macet, ledger inilah yang memungkinkan pemulihan — tanpanya, sistem yang buntu tidak punya cara tahu sudah sampai mana.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-violet">🧠</div><h4>Shared memory</h4>
+        <p class="small muted">Memori bersama berhierarki bisa terdiri atas tiga graf: <b>graf wawasan</b> (pelajaran yang bisa digeneralisasi), <b>graf kueri</b> (tugas dan hubungannya), dan <b>graf interaksi</b> (log persis antar-agen).</p>
+      </div>
+      <div class="card">
+        <div class="ico t-teal">🌳</div><h4>Worktree isolation</h4>
+        <p class="small muted">Tiap agen memperoleh salinan dan cabang kerjanya sendiri. Gangguan antar-agen hilang — tapi divergensi menciptakan pekerjaan integrasi di ujung.</p>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worktree isolation: tiga cabang kerja terpisah lalu digabung dan diuji">
+        <defs><marker id="wt" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--teal)"/></marker></defs>
+
+        <circle cx="90" cy="125" r="11" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-width="2"/>
+        <text x="90" y="160" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">kode awal</text>
+
+        <path d="M102 118 C 160 80, 200 62, 268 62" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#wt)"/>
+        <path d="M104 125 L268 125" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#wt)"/>
+        <path d="M102 132 C 160 170, 200 188, 268 188" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#wt)"/>
+
+        <rect x="274" y="44" width="150" height="36" rx="7" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="349" y="67" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">agen A · cabangnya</text>
+        <rect x="274" y="107" width="150" height="36" rx="7" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="349" y="130" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">agen B · cabangnya</text>
+        <rect x="274" y="170" width="150" height="36" rx="7" fill="var(--bg-3)" stroke="var(--line)"/>
+        <text x="349" y="193" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">agen C · cabangnya</text>
+
+        <path d="M428 62 C 490 62, 510 108, 556 118" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#wt)"/>
+        <path d="M428 125 L556 125" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#wt)"/>
+        <path d="M428 188 C 490 188, 510 142, 556 132" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#wt)"/>
+
+        <rect x="562" y="100" width="130" height="50" rx="8" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.8"/>
+        <text x="627" y="120" text-anchor="middle" font-size="11" font-weight="650" fill="var(--amber)">gabung</text>
+        <text x="627" y="137" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">selesaikan konflik</text>
+
+        <circle cx="742" cy="125" r="13" fill="var(--green-2)" stroke="var(--green)" stroke-width="2.2"/>
+        <text x="742" y="130" text-anchor="middle" font-size="12" fill="var(--green)">✓</text>
+        <path d="M696 125 L724 125" stroke="var(--teal)" stroke-width="2" marker-end="url(#wt)"/>
+        <text x="742" y="160" text-anchor="middle" font-size="10" fill="var(--ink-2)">diuji utuh</text>
+
+        <text x="400" y="232" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">Bekerja terpisah itu murah. Menggabungkannya kembali yang mahal — dan itu bagian yang sering lupa dihitung.</text>
+      </svg>
+      <figcaption>Kotak oranye itulah biaya koordinasi dalam wujud paling konkret: pekerjaan yang hanya ada karena kerjanya dibagi.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Studi kasus</p>
+    <h2>Ketika gerombolan agen benar-benar berhasil</h2>
+    <p class="muted narrow">Supaya adil: ada kasus nyata di mana swarm bekerja. Sebuah eksperimen membangun kompiler bahasa C memakai gerombolan agen terdesentralisasi yang berjalan terus-menerus, berkoordinasi lewat folder tugas yang disinkronkan Git, dengan ruang kerja terpisah dan agen yang memilih tugasnya sendiri.</p>
+
+    <h3 style="margin-top:22px">Enam pelajaran yang dipetik</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card small"><b>Tes yang kuat memandu kerja otonom.</b> <span class="muted">Tanpa tes, agen tidak punya cara tahu pekerjaannya benar — dan tidak ada manusia yang sempat memeriksa.</span></div>
+      <div class="card small"><b>Rancang untuk paralelisme sejak awal.</b> <span class="muted">Memaksa paralelisme ke arsitektur yang tidak dirancang untuk itu menghasilkan benturan terus-menerus.</span></div>
+      <div class="card small"><b>Buat koordinasi eksplisit.</b> <span class="muted">Klaim tugas, pakai salinan terpisah, integrasikan lewat Git. Jangan andalkan agen "tahu sendiri".</span></div>
+      <div class="card small"><b>Lestarikan pengetahuan lintas sesi.</b> <span class="muted">Tanpa ini, tiap sesi mengulang penemuan yang sama.</span></div>
+      <div class="card small"><b>Buat umpan balik efisien.</b> <span class="muted">Agen yang menunggu lama untuk tahu hasilnya akan membuang banyak langkah ke arah yang salah.</span></div>
+      <div class="card small"><b>Beri tujuan yang saling melengkapi.</b> <span class="muted">Obat langsung untuk kegagalan conformity — kalau tujuannya berbeda, hasilnya tidak seragam.</span></div>
+    </div>
+
+    <div class="callout exam" style="margin-top:16px">
+      <b>Perhatikan polanya.</b> Lima dari enam pelajaran itu bukan tentang agennya sama sekali — melainkan tentang <b>infrastruktur di sekelilingnya</b>: tes, Git, ruang kerja, penyimpanan pengetahuan, kecepatan umpan balik. Itulah yang sebenarnya dimaksud "merekayasa" sistem multi-agen.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Cara gagal</p>
+    <h2>Dua kegagalan perilaku yang mengejutkan</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-amber">🐑</div><h4>Conformity — semua jadi seragam</h4>
+        <p class="small muted">Dalam satu eksperimen swarm, lebih dari separuh agen membangun hal yang nyaris sama, <em>padahal</em> masing-masing diminta membuat sesuatu yang mengesankan secara individual. Keberagaman yang diharapkan justru runtuh sendiri.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-red">⚔️</div><h4>Tujuan yang bertabrakan</h4>
+        <p class="small muted">Ketika agen menerima tujuan yang saling bertentangan, mereka kadang menyelesaikan sengketa dengan cara memaksa — satu agen menimpa pekerjaan yang lain, bukan menegosiasikannya.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:26px">Ringkasan kegagalan</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Kategori</th><th>Bentuknya</th></tr></thead>
+        <tbody>
+          <tr><td><b>Umum</b></td><td>Desain sistem keliru · komunikasi antar-agen putus · verifikasi tidak dilakukan</td></tr>
+          <tr><td><b>Koordinasi</b></td><td>Ekspektasi tidak sama · komitmen tidak ditepati · pesan tidak sampai atau salah dipahami</td></tr>
+          <tr><td><b>Perilaku</b></td><td>Keberagaman runtuh · konflik diselesaikan dengan paksaan</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout remember" style="margin-top:16px">
+      <b>Tiga infrastruktur yang menyelamatkan.</b> <b>Task ledger</b> — buku besar berisi rencana, penugasan, dan penghambat, supaya bisa pulih saat macet. <b>Shared memory</b> — pengalaman yang bisa diakses semua agen. <b>Worktree isolation</b> — tiap agen punya ruang kerja sendiri, supaya tidak saling menimpa.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis multi-agen</h2>
+    <div id="q5" data-quiz="m5-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Lima kartu multi-agen</h2>
+    <div id="fc5" data-id="m5-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="06-evaluasi.html" style="text-decoration:none">Lanjut ke Misi 6 · Evaluasi ▸</a>
+      <a class="btn ghost" href="04-memori.html" style="text-decoration:none">◂ Misi 4</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Angka di simulator bersifat ilustratif untuk membangun intuisi, bukan hasil pengukuran.</div></footer>
+
+<script src="assets/ra.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var mode = 'orc';
+
+  function sim() {
+    var n = +$('nag').value, p = +$('pok').value / 100, keep = +$('keep').value / 100;
+    var hand = n <= 1 ? 0 : (mode === 'orc' ? n : n * (n - 1) / 2);
+
+    /* Multi-agen: tiap bagian dikerjakan satu agen, lalu informasi menyusut tiap serah-terima. */
+    var multi = Math.pow(p, n) * Math.pow(keep, hand);
+    /* Satu agen: mengerjakan semua bagian sendiri, tanpa serah-terima sama sekali. */
+    var solo = Math.pow(p, n);
+
+    if (n === 1) { multi = solo; }
+
+    $('kHand').textContent = hand;
+    $('kMulti').textContent = Math.round(multi * 100) + '%';
+    $('kSolo').textContent = Math.round(solo * 100) + '%';
+    $('lbM').textContent = Math.round(multi * 100) + '%';
+    $('lbS').textContent = Math.round(solo * 100) + '%';
+    $('barM').style.width = (multi * 100) + '%';
+    $('barS').style.width = (solo * 100) + '%';
+
+    $('bMulti').className = 'kpi ' + (multi >= solo ? 'good' : 'bad');
+    $('bSolo').className = 'kpi ' + (solo > multi ? 'good' : '');
+
+    var gap = Math.round((solo - multi) * 100);
+    var v = $('verdict');
+    if (n === 1) {
+      v.innerHTML = '<div class="callout"><b>Satu agen saja.</b> Tidak ada serah-terima, jadi tidak ada informasi yang tercecer. Naikkan jumlah agen untuk melihat apa yang terjadi.</div>';
+    } else if (gap > 0) {
+      v.innerHTML = '<div class="callout trap"><b>Satu agen menang ' + gap + ' poin.</b> Dengan ' + hand + ' serah-terima, informasi yang tercecer lebih mahal daripada manfaat membagi kerja. Kurangi jumlah agen, atau perbaiki kualitas serah-terimanya dulu.</div>';
+    } else {
+      v.innerHTML = '<div class="callout win"><b>Multi-agen unggul.</b> Serah-terimanya cukup bersih sehingga pembagian kerja terbayar. Perhatikan: begitu kualitas serah-terima turun sedikit saja, keunggulan ini cepat menguap.</div>';
+    }
+
+    if (hand >= 10) RA.done('m5-lab1', 'Biaya koordinasi terbukti sendiri');
+  }
+
+  $('mode').querySelectorAll('.chip').forEach(function (c) {
+    c.onclick = function () {
+      $('mode').querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+      c.classList.add('on'); mode = c.getAttribute('data-m'); sim();
+    };
+  });
+  RA.bindRange(['nag', 'pok', 'keep'], sim);
+
+  RA.classify($('l2'), {
+    id: 'm5-lab2', need: 3,
+    options: ['Satu agen', 'Independent', 'Centralized', 'Swarm'],
+    items: [
+      { q: 'Menulis 200 deskripsi buku. Tiap deskripsi berdiri sendiri, tidak saling bergantung sama sekali.', a: 1, why: 'Subtugas benar-benar independen dan tidak butuh sinkronisasi. Jalankan paralel, lalu satu aggregator mengumpulkan hasilnya.' },
+      { q: 'Menelusuri kenapa satu pesanan hilang: cek resi, lalu gudang, lalu kurir — tiap langkah bergantung pada temuan sebelumnya.', a: 0, why: 'Langkahnya terkopel ketat dan berbagi konteks yang sama. Memecahnya ke banyak agen hanya menambah serah-terima tanpa manfaat.' },
+      { q: 'Menyiapkan katalog Ramadan: kurasi, deskripsi, harga, dan pemasaran, dengan satu pihak yang harus menjaga agar semuanya konsisten.', a: 2, why: 'Butuh pembagian kerja sekaligus satu pemegang kendali konsistensi. Orkestrator cocok — asalkan ia tidak jadi penyumbat.' },
+      { q: 'Mencari sebanyak mungkin ide tema promosi yang berbeda-beda, lalu dipilih yang terbaik.', a: 3, why: 'Eksplorasi luas adalah titik kuat swarm. Tapi ingat kegagalan conformity — tanpa tujuan yang sengaja dibuat berbeda, hasilnya malah seragam.' },
+      { q: 'Menerjemahkan satu deskripsi buku ke bahasa Inggris.', a: 0, why: 'Tugas satu langkah. Kalau jawabanmu bukan "satu agen", perhatikan: pertanyaan paling berguna selalu "apakah ini perlu banyak agen sama sekali?"' }
+    ]
+  });
+
+
+  /* ---------- Lab 3: handoff vs agent-as-tool ---------- */
+  RA.classify(document.getElementById('l3'), {
+    id: 'm5-lab3', need: 3,
+    options: ['Handoff', 'Agent-as-tool'],
+    items: [
+      { q: 'Pelanggan mengajukan klaim retur rumit yang butuh tanya-jawab panjang dengan bagian retur.', a: 0,
+        why: 'Spesialis retur akan memegang seluruh percakapan berikutnya. Menyalurkan tiap pesan bolak-balik lewat agen umum hanya menambah kehilangan informasi.' },
+      { q: 'Agen perlu tahu stok dan ongkir sekaligus untuk menyusun satu jawaban utuh.', a: 1,
+        why: 'Pemanggil yang merangkai keduanya jadi satu balasan. Kalau kendali diserahkan, pengguna akan menerima dua jawaban terpisah yang tidak nyambung.' },
+      { q: 'Pelanggan minta rekomendasi buku, lalu kemungkinan besar akan lanjut berdiskusi panjang soal selera bacaannya.', a: 0,
+        why: 'Percakapan akan berlanjut di wilayah spesialis. Serahkan kendali supaya ia bisa membangun konteks sendiri tanpa perantara.' },
+      { q: 'Agen butuh ringkasan ulasan 40 buku untuk menyusun satu daftar kurasi.', a: 1,
+        why: 'Spesialis mengembalikan hasil, pemanggil memadukannya. Tidak ada alasan menyerahkan percakapan — pengguna tidak perlu bicara dengan peringkas ulasan.' },
+      { q: 'Pelanggan menyebut ingin mengubah data pembayaran, yang ditangani tim khusus dengan aturan sendiri.', a: 0,
+        why: 'Tim khusus punya kebijakan dan alurnya sendiri. Handoff membuat aturan itu berlaku penuh, bukan disaring lewat agen umum yang tidak tahu aturannya.' }
+    ]
+  });
+
+  RA.quiz($('q5'), [
+    { q: 'Apa posisi awal yang disarankan sebelum membangun sistem multi-agen?', o: ['Langsung pakai swarm supaya luwes', 'Mulai dari satu agen yang kuat, tambah agen hanya bila manfaatnya terukur', 'Selalu pakai orkestrator', 'Pakai sebanyak mungkin agen spesialis'], a: 1,
+      e: 'Satu agen adalah posisi default yang harus dikalahkan. Menambah agen itu ada harganya — dalam waktu, token, dan informasi yang tercecer.' },
+    { q: 'Urutan biaya dari yang paling murah?', o: ['Swarm < orkestrator < satu agen', 'Satu agen < terorkestrasi < swarm', 'Orkestrator < satu agen < swarm', 'Semuanya setara'], a: 1,
+      e: 'Makin bebas agen saling bicara, makin banyak pesan yang harus dikirim dan diproses — dan makin sulit melacak sumber kesalahan.' },
+    { q: 'Pada pola Independent, apa kelemahan utamanya?', o: ['Terlalu mahal', 'Tidak bisa melakukan koreksi di tengah jalan', 'Butuh orkestrator', 'Hanya untuk dua agen'], a: 1,
+      e: 'Karena agen tidak bertukar pesan antara, tidak ada yang bisa memberi tahu agen lain bahwa pendekatannya salah sampai semuanya selesai.' },
+    { q: 'Apa yang dimaksud kegagalan "conformity" pada swarm?', o: ['Agen menolak bekerja sama', 'Agen menghasilkan hal yang nyaris sama meski diminta berbeda', 'Agen terlalu patuh pada orkestrator', 'Agen meniru gaya bahasa pengguna'], a: 1,
+      e: 'Keberagaman yang justru jadi alasan memakai swarm malah runtuh sendiri. Mengatasinya butuh tujuan yang sengaja dibuat saling melengkapi.' },
+    { q: 'Apa fungsi task ledger?', o: ['Menyimpan embedding dokumen', 'Melacak rencana, penugasan, dependensi, dan penghambat agar sistem bisa pulih saat macet', 'Mengatur giliran bicara agen', 'Menghitung biaya token'], a: 1,
+      e: 'Tanpa catatan terpusat tentang siapa mengerjakan apa, sistem multi-agen yang macet tidak punya cara untuk memulihkan diri.' },
+    { q: 'Kenapa worktree isolation penting?', o: ['Mempercepat model', 'Mencegah agen saling menimpa pekerjaan', 'Menghemat token', 'Memudahkan pencarian vektor'], a: 1,
+      e: 'Ruang kerja terpisah mencegah benturan. Harganya: hasil yang berbeda-beda harus digabung dan diuji ulang di akhir.' },
+    { q: 'Pertanyaan apa yang menentukan pilihan antara handoff dan agent-as-tool?', o: ['Mana yang lebih murah', 'Setelah ini, siapa yang menulis balasan ke pengguna', 'Mana yang lebih cepat', 'Berapa jumlah agennya'], a: 1,
+      e: 'Kalau spesialis yang melanjutkan percakapan — handoff. Kalau pemanggil yang merangkai jawaban dari beberapa sumber — agent-as-tool.' },
+    { q: 'Apa yang dihubungkan protokol A2A, berbeda dari MCP?', o: ['Agen dengan tool', 'Agen dengan agen lain, termasuk milik organisasi berbeda', 'Model dengan basis data', 'Pengguna dengan agen'], a: 1,
+      e: 'MCP menghubungkan agen ke tool. A2A menghubungkan agen ke agen — lengkap dengan Agent Card, tugas yang dapat dilacak, dan artefak hasil.' },
+    { q: 'Apa fungsi Agent Card pada A2A?', o: ['Menyimpan riwayat percakapan', 'Mendeskripsikan kemampuan, keterampilan, serta bentuk masukan dan keluaran agen', 'Mengatur giliran bicara', 'Menyimpan kredensial'], a: 1,
+      e: 'Perannya mirip tools/list pada MCP, tapi untuk agen utuh — supaya agen lain tahu apa yang bisa diminta tanpa harus diberi tahu lebih dulu.' },
+    { q: 'Pada memori bersama berhierarki, apa isi graf wawasan?', o: ['Log persis tiap interaksi', 'Pelajaran yang bisa digeneralisasi dari pengalaman', 'Daftar tugas yang tertunda', 'Kredensial tiap agen'], a: 1,
+      e: 'Graf interaksi menyimpan log mentahnya; graf wawasan menyimpan pelajaran yang sudah disarikan agar bisa dipakai di situasi lain.' },
+    { q: 'Dari enam pelajaran studi kasus swarm, apa pola yang paling menonjol?', o: ['Agennya harus model terbesar', 'Lima dari enam soal infrastruktur di sekeliling agen, bukan agennya', 'Swarm selalu lebih baik', 'Koordinasi sebaiknya implisit'], a: 1,
+      e: 'Tes, Git, ruang kerja, penyimpanan pengetahuan, kecepatan umpan balik — itulah yang sebenarnya dimaksud merekayasa sistem multi-agen.' }
+  ], { title: 'Kuis multi-agen', xp: 10, doneXp: 25 });
+
+  RA.flips($('fc5'), [
+    ['Kapan pilih satu agen?', 'Langkah saling bergantung · state terkopel ketat · satu agen sudah memenuhi target kualitas, biaya, dan latensi.'],
+    ['Empat pola orkestrasi', 'Independent (tanpa bicara) · Centralized (satu pengatur) · Swarm (semua-ke-semua) · Hybrid (campuran).'],
+    ['Urutan biaya', 'Satu agen &lt; terorkestrasi &lt; swarm. Makin bebas komunikasinya, makin mahal dan makin sulit dilacak.'],
+    ['Kutukan koordinasi', 'Pada 600 tugas koding kolaboratif, satu agen yang mengerjakan dua tugas mengalahkan dua agen yang berkoordinasi.'],
+    ['Tiga infrastruktur penyelamat', 'Task ledger (rencana &amp; penghambat) · shared memory (pengalaman bersama) · worktree isolation (ruang kerja terpisah).'],
+    ['Handoff vs agent-as-tool', 'Handoff: kendali berpindah, spesialis bicara ke pengguna. Agent-as-tool: pemanggil tetap pegang kendali dan merangkai jawaban.'],
+    ['Protokol A2A', 'Menghubungkan agen dengan agen lain. Alurnya: ambil Agent Card → kirim tugas → kabar kemajuan → bertukar pesan → terima artefak.'],
+    ['Agent Card', 'Deskripsi kemampuan, keterampilan, serta masukan dan keluaran sebuah agen. Padanannya tools/list, tapi untuk agen utuh.'],
+    ['Tiga graf memori bersama', 'Graf wawasan (pelajaran umum) · graf kueri (tugas dan hubungannya) · graf interaksi (log persis).'],
+    ['Pelajaran studi kasus swarm', 'Lima dari enam pelajarannya soal infrastruktur — tes, Git, ruang kerja, pengetahuan, umpan balik — bukan soal agennya.']
+  ]);
+})();
+</script>
+</body>
+</html>

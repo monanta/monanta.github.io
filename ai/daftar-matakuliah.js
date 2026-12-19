@@ -74,6 +74,19 @@ window.KULIAH = {
       warna: 'jingga'
     },
 
+    {
+      folder: 'rekayasa-agen-ai',
+      kode: '',
+      nama: 'Rekayasa Agen AI',
+      bidang: 'Kecerdasan Artifisial',
+      ringkas: 'Enam misi membangun sistem AI yang bertindak: workflow vs agen, RAG, tool use dan MCP, arsitektur memori, sistem multi-agen, sampai evaluasi pass@k dan pass^k.',
+      topik: ['Agentic AI', 'Workflow vs Agen', 'RAG', 'Chunking', 'BM25', 'Tool Use',
+              'Function Calling', 'MCP', 'Agent Memory', 'MemGPT', 'Multi-Agent',
+              'Orkestrasi', 'LLM-as-Judge', 'pass@k'],
+      statistik: { misi: 6, lab: 12, soal: 36, kartu: 32 },
+      warna: 'biru'
+    },
+
     /* ---- Materi yang sedang disiapkan. ---- */
 
     {

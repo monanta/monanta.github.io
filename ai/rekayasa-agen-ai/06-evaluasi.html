@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluasi — Bagaimana Tahu Ini Berhasil — Rekayasa Agen AI</title>
+<meta name="description" content="pass@k vs pass^k, jenis penilai, bias LLM-as-judge, dan empat syarat skor yang layak dipercaya.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📏</text></svg>">
+</head>
+<body data-mod="m6">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 6 · Evaluasi</span>
+  <h1>Evaluasi — Bagaimana Tahu Ini Berhasil</h1>
+  <p class="lede">Dua agen punya rata-rata keberhasilan sama persis: 50%. Yang satu layak dipakai melayani pelanggan, yang satu lagi berbahaya. Rata-rata tidak memberitahumu yang mana.</p>
+
+  <figure class="banner">
+    <img src="assets/img/m6-evaluasi.webp" width="1344" height="768" loading="lazy" decoding="async"
+         alt="Tampak atas alat ukur presisi di atas permukaan batu tulis gelap: neraca kuningan yang sedikit miring, jangka sorong, penggaris baja, dan dua arloji ukur, disorot cahaya menyamping">
+    <figcaption><b>Neraca itu sedikit miring, dan itu disengaja.</b> Mengukur dengan jujur berarti mengakui ketika angkanya belum seimbang.</figcaption>
+  </figure>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Agenmu sudah jalan. Atasan bertanya: <em>"Jadi ini sudah bagus belum?"</em> Kamu menjawab "akurasinya 87%". Ia balik bertanya: <em>"87% dari apa? Diuji berapa kali? Kalau dijalankan lagi besok, angkanya sama?"</em> Misi terakhir ini soal menjawab pertanyaan-pertanyaan itu dengan jujur.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m6-lab1">Membaca selisih pass@k dan pass^k, dan tahu kapan pakai yang mana</li>
+    <li data-obj="m6-lab2">Memilih jenis penilai yang sesuai</li>
+    <li data-obj="m6-lab3">Mengenali rancangan eval yang bisa diakali agen</li>
+    <li data-obj="m6-quiz:done">Lulus kuis evaluasi</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Dua lapis</p>
+    <h2>Benchmark bukan cuma soal, tapi juga aturan mainnya</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <span class="pill t-pri">lapis 1</span>
+        <h4 style="margin-top:8px">Formulasi tugas</h4>
+        <p class="small muted">Apa tugasnya. Tiga bagian: <b>pernyataan masalah</b> (apa yang diminta dan hasilnya apa), <b>lingkungan</b> (di mana agen bekerja, aset awalnya apa), <b>verifikasi</b> (bagaimana dinilai).</p>
+      </div>
+      <div class="card">
+        <span class="pill t-amber">lapis 2</span>
+        <h4 style="margin-top:8px">Protokol evaluasi</h4>
+        <p class="small muted">Bagaimana dijalankan. Berapa percobaan per tugas, kapan dihentikan, setelan model, harness apa, boleh akses internet atau tidak, dan bagaimana hasilnya diagregasi.</p>
+      </div>
+    </div>
+
+    <div class="callout trap" style="margin-top:16px">
+      <b>Kenapa pembedaan ini penting.</b> Dua tim bisa memakai benchmark yang <em>sama persis</em> dan tetap menghasilkan angka yang tidak sebanding — karena protokolnya berbeda. Satu menjalankan 1 percobaan, satu lagi 10 lalu melaporkan yang terbaik.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Inti misi ini</p>
+    <h2>Dua angka yang memisahkan "bisa" dari "bisa diandalkan"</h2>
+    <p class="muted narrow">Ingat jurang kemampuan–keandalan dari Misi 1? Inilah alat untuk mengukurnya.</p>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4><code>pass@k</code> — minimal satu berhasil</h4><p class="small muted">Peluang <b>setidaknya satu</b> dari k percobaan berhasil. Mengukur apakah agen <em>bisa</em>.</p><div class="formula" style="margin:8px 0 0">pass@k = 1 − (1 − p)^k</div></div>
+      <div class="card"><h4><code>pass^k</code> — semua berhasil</h4><p class="small muted">Peluang <b>seluruh</b> k percobaan berhasil. Mengukur apakah agen <em>bisa diandalkan</em>.</p><div class="formula" style="margin:8px 0 0">pass^k = p^k</div></div>
+    </div>
+
+    <section class="lab" data-id="m6-lab1" style="margin-top:20px">
+      <div class="lab-h"><span class="kind">Kalkulator</span><h3>Lihat sendiri jaraknya melebar</h3><span class="rew">+35 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Geser keberhasilan per percobaan dan jumlah percobaan. Perhatikan kedua angka bergerak ke arah <b>berlawanan</b>.</p>
+
+        <div class="grid g2" style="margin-top:14px;align-items:start">
+          <div>
+            <div class="ctrl">
+              <label for="pp">Keberhasilan per percobaan (p) <output for="pp">70</output></label>
+              <input type="range" id="pp" min="10" max="99" step="1" value="70" data-fmt="pct">
+            </div>
+            <div class="ctrl">
+              <label for="kk">Jumlah percobaan (k) <output for="kk">3</output></label>
+              <input type="range" id="kk" min="1" max="10" step="1" value="3">
+            </div>
+            <div class="kpis">
+              <div class="kpi good"><div class="lab">pass@k</div><div class="val" id="kAt">—</div></div>
+              <div class="kpi bad"><div class="lab">pass^k</div><div class="val" id="kPow">—</div></div>
+              <div class="kpi warn"><div class="lab">Selisih</div><div class="val" id="kGap">—</div></div>
+            </div>
+            <p class="small faint" style="margin-top:10px" id="ppNote"></p>
+          </div>
+          <div>
+            <svg id="chart" viewBox="0 0 380 240" style="width:100%;height:auto" role="img" aria-label="Grafik pass@k dan pass^k terhadap jumlah percobaan"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout remember">
+      <b>Aturan memilihnya.</b> Pakai <b>pass@k</b> kalau percobaan ulang memang mungkin <em>dan</em> ada pemeriksa yang memilih mana yang benar — misalnya menulis kode yang diuji unit test. Pakai <b>pass^k</b> kalau <em>setiap</em> percobaan menjangkau pengguna atau mengubah dunia — membalas pelanggan, membuat pesanan, mengirim surel. Di Pustaka Rimba, hampir semuanya masuk kategori kedua.
+    </div>
+
+    <div class="callout exam" style="margin-top:12px">
+      <b>Dan selalu laporkan k serta jumlah percobaan n.</b> Angka "87%" tanpa keduanya praktis tidak bisa dibaca orang lain.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Siapa yang menilai</p>
+    <h2>Tiga jenis penilai, tiga kompromi</h2>
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Penilai</th><th>Biaya</th><th>Keandalan</th><th>Nuansa</th><th>Cocok untuk</th></tr></thead>
+        <tbody>
+          <tr><td><b>Kode</b><br><span class="small faint">unit test, cek state</span></td><td>Murah</td><td>Tinggi</td><td>Rendah</td><td>Hasil yang bisa diperiksa persis: stok benar, pesanan tercatat, total cocok</td></tr>
+          <tr><td><b>LLM</b><br><span class="small faint">LLM-as-a-judge</span></td><td>Sedang</td><td>Sedang</td><td>Sedang</td><td>Hal yang tidak punya satu jawaban benar: apakah balasan sopan dan menjawab pertanyaan</td></tr>
+          <tr><td><b>Manusia</b><br><span class="small faint">pakar atau pengguna</span></td><td>Mahal</td><td>Sedang</td><td>Tinggi</td><td>Keputusan akhir dan kalibrasi penilai lain</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Posisi penilai kode, LLM, dan manusia pada sumbu biaya dan nuansa">
+        <text x="400" y="26" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Tidak ada penilai yang unggul di semua sumbu</text>
+
+        <defs><marker id="ev" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--ink-3)"/></marker></defs>
+        <line x1="108" y1="248" x2="724" y2="248" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ev)"/>
+        <line x1="108" y1="248" x2="108" y2="54" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#ev)"/>
+        <text x="420" y="278" text-anchor="middle" font-size="11" font-weight="650" fill="var(--ink-2)">Biaya dan kelambatan →</text>
+        <text x="-150" y="80" transform="rotate(-90 0 0)" text-anchor="middle" font-size="11" font-weight="650" fill="var(--ink-2)">Nuansa yang tertangkap →</text>
+
+        <line x1="108" y1="150" x2="724" y2="150" stroke="var(--line-2)" stroke-width="1"/>
+        <line x1="416" y1="54" x2="416" y2="248" stroke="var(--line-2)" stroke-width="1"/>
+
+        <circle cx="186" cy="214" r="30" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="2"/>
+        <text x="186" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal)">Kode</text>
+        <text x="186" y="226" text-anchor="middle" font-size="9" fill="var(--ink-2)">unit test</text>
+        <text x="186" y="166" text-anchor="middle" font-size="10" fill="var(--ink-3)">murah, pasti,</text>
+        <text x="186" y="179" text-anchor="middle" font-size="10" fill="var(--ink-3)">tapi buta nuansa</text>
+
+        <circle cx="416" cy="150" r="30" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="2"/>
+        <text x="416" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--violet)">LLM</text>
+        <text x="416" y="162" text-anchor="middle" font-size="9" fill="var(--ink-2)">as-a-judge</text>
+        <text x="416" y="102" text-anchor="middle" font-size="10" fill="var(--ink-3)">jalan tengah —</text>
+        <text x="416" y="115" text-anchor="middle" font-size="10" fill="var(--ink-3)">tapi harus dikalibrasi</text>
+
+        <circle cx="646" cy="86" r="30" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="2"/>
+        <text x="646" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--amber)">Manusia</text>
+        <text x="646" y="98" text-anchor="middle" font-size="9" fill="var(--ink-2)">pakar</text>
+        <text x="646" y="142" text-anchor="middle" font-size="10" fill="var(--ink-3)">paling peka,</text>
+        <text x="646" y="155" text-anchor="middle" font-size="10" fill="var(--ink-3)">paling mahal</text>
+
+        <path d="M214 196 C 300 180, 350 170, 388 160" stroke="var(--ink-3)" stroke-width="1.3" fill="none" stroke-dasharray="4 3"/>
+        <path d="M444 132 C 520 118, 570 104, 618 96" stroke="var(--ink-3)" stroke-width="1.3" fill="none" stroke-dasharray="4 3"/>
+      </svg>
+      <figcaption>Strateginya bukan memilih satu, melainkan menyusun bertingkat: kode menyaring yang bisa dipastikan, LLM menangani sisanya, manusia memeriksa apakah LLM-nya masih waras.</figcaption>
+    </figure>
+
+    <div class="callout remember" style="margin-top:14px">
+      <b>Resep praktisnya:</b> pakai <b>kode bila bisa</b>, LLM bila perlu, manusia secukupnya — terutama untuk memeriksa apakah penilai LLM-mu masih sejalan dengan penilaian manusia.
+    </div>
+
+    <h3 style="margin-top:26px">Keterbatasan penilai berbasis kode</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card small"><b>Preskriptif.</b> <span class="muted">Menuntut bentuk jawaban tertentu, padahal jawaban benar bisa lebih dari satu bentuk.</span></div>
+      <div class="card small"><b>Statis.</b> <span class="muted">Tesnya tidak ikut berkembang saat sistemnya berkembang.</span></div>
+      <div class="card small"><b>Reduktif.</b> <span class="muted">Perilaku yang tidak tercakup tes otomatis dihitung lulus — termasuk yang buruk.</span></div>
+    </div>
+
+    <section class="lab" data-id="m6-lab2" style="margin-top:20px">
+      <div class="lab-h"><span class="kind">Game</span><h3>Penilai mana untuk ini?</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Enam hal yang ingin diukur di Pustaka Rimba. Butuh 4 benar.</p>
+        <div id="l2" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Dasar</p>
+    <h2>Benchmark itu apa, sebenarnya?</h2>
+    <p class="muted narrow">Rumusnya sederhana: <b>benchmark = soal + metrik</b>. Yang membedakan satu dari yang lain cuma tiga hal — jenis tugasnya, bentuk jawaban yang diharapkan, dan cara menilainya.</p>
+
+    <h3 style="margin-top:24px">Empat keluarga, menanjak seiring menguatnya model</h3>
+    <div class="grid g4" style="margin-top:12px">
+      <div class="card"><div class="ico t-pri">📝</div><h4>Ujian</h4><p class="small muted">Pengetahuan lintas bidang, pilihan ganda. Tiap generasi dibuat lebih sulit karena yang lama jadi terlalu mudah.</p></div>
+      <div class="card"><div class="ico t-teal">💬</div><h4>Percakapan</h4><p class="small muted">Dinilai lewat tingkat kemenangan atau peringkat Elo, sebagian dari prompt pengguna sungguhan.</p></div>
+      <div class="card"><div class="ico t-red">🛡️</div><h4>Keselamatan</h4><p class="small muted">Mengukur seberapa sering serangan berhasil memancing respons berbahaya, dan apakah model menolak yang seharusnya ditolak.</p></div>
+      <div class="card"><div class="ico t-violet">🤖</div><h4>Agen</h4><p class="small muted">Menilai apakah sistem sanggup <b>menyelesaikan tugas dengan bertindak</b> di lingkungan selama banyak giliran.</p></div>
+    </div>
+
+    <h3 style="margin-top:28px">Kenapa benchmark penting — dan kenapa berbahaya</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card small"><b>Pengukuran.</b> <span class="muted">Kamu bisa menguji model, prompt, dan scaffold secara empiris, bukan dengan perasaan.</span></div>
+      <div class="card small"><b>Arah.</b> <span class="muted">Satu bidang jadi selaras mengerjakan masalah yang sama, sehingga kemajuannya terakumulasi.</span></div>
+      <div class="card small"><b>Komunikasi.</b> <span class="muted">Ada bahasa bersama, sehingga peningkatan bisa dibandingkan antar-tim dan antar-paper.</span></div>
+    </div>
+
+    <div class="callout trap" style="margin-top:16px">
+      <b>Hukum Goodhart.</b> Ketika sebuah ukuran menjadi target, ia berhenti menjadi ukuran yang baik. Contoh yang paling gampang dicerna: nilai esai berdasarkan panjangnya, dan kamu akan menerima esai-esai panjang — belum tentu esai yang bagus. Setiap benchmark yang kamu pakai untuk <em>mengejar angka</em> sedang dalam proses rusak.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Lanskap</p>
+    <h2>Benchmark agen yang perlu kamu kenal</h2>
+    <p class="muted narrow">Semuanya punya pola sama — tugas, lingkungan, verifikasi — tapi cara menilainya berbeda-beda, dan itulah bagian yang menarik.</p>
+
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Benchmark</th><th>Lingkungannya</th><th>Dinilai dari</th></tr></thead>
+        <tbody>
+          <tr><td><b>SWE-bench</b></td><td>Isu GitHub nyata di repo Python populer</td><td>Unit test milik repo itu sendiri</td></tr>
+          <tr><td><b>Terminal-Bench</b></td><td>Tugas terminal sulit dari alur kerja nyata, tiap tugas punya kontainer sendiri</td><td>Tes per tugas</td></tr>
+          <tr><td><b>WebArena</b></td><td>Salinan swa-hos situs nyata: belanja, forum, repositori kode, peta</td><td>Hasil akhir</td></tr>
+          <tr><td><b>OSWorld</b></td><td>Tugas desktop lintas aplikasi di OS penuh, bekerja dari tangkapan layar</td><td>State akhir sistem</td></tr>
+          <tr><td><b>&tau;-bench</b></td><td>Layanan pelanggan dengan pengguna tersimulasi dan aturan kebijakan</td><td>State akhir basis data</td></tr>
+          <tr><td><b>WebShop</b></td><td>Situs e-niaga simulasi</td><td>Kecocokan produk dengan instruksi</td></tr>
+          <tr><td><b>BrowseComp</b></td><td>Fakta yang sulit ditemukan, butuh penjelajahan gigih</td><td>Mudah diverifikasi begitu ketemu</td></tr>
+          <tr><td><b>VendingBench</b></td><td>Bisnis mesin penjual otomatis berhari-hari: inventaris, harga, pemasok</td><td>Kekayaan bersih akhir</td></tr>
+          <tr><td><b>ALFWorld</b></td><td>Tugas rumah tangga sebagai gim teks yang mencerminkan simulator 3D</td><td>Penyelesaian tugas</td></tr>
+          <tr><td><b>CodeClash</b></td><td>Agen memperbaiki basis kode lintas ronde, lalu bertanding langsung</td><td>Diberi tujuan, bukan instruksi langkah demi langkah</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout exam" style="margin-top:14px">
+      <b>Perhatikan kolom paling kanan.</b> Benchmark agen yang serius hampir selalu menilai dari <b>keadaan dunia setelah agen bekerja</b> — state basis data, state sistem, kekayaan akhir — bukan dari apa yang <em>dikatakan</em> agen. Itu bukan kebetulan: ucapan mudah dipalsukan, keadaan tidak.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Mutu</p>
+    <h2>Tujuh sifat benchmark yang baik — dan kenapa tak ada yang punya semuanya</h2>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card small"><b>Menantang.</b> <span class="muted">Membuka celah kemampuan nyata, dan masih menyisakan ruang perbaikan.</span></div>
+      <div class="card small"><b>Alami.</b> <span class="muted">Mencerminkan kebutuhan pengguna sungguhan, bukan sulit demi kesulitan itu sendiri.</span></div>
+      <div class="card small"><b>Diskriminatif.</b> <span class="muted">Mampu memisahkan sistem dan memunculkan perbedaan yang halus.</span></div>
+      <div class="card small"><b>Mudah dijalankan.</b> <span class="muted">Idealnya satu perintah. Konfigurasi lewat CLI, bukan lewat menyunting kode orang.</span></div>
+      <div class="card small"><b>Mudah diverifikasi.</b> <span class="muted">Verifikasinya berjalan mulus dan menghasilkan metrik yang berarti.</span></div>
+      <div class="card small"><b>Dapat ditafsirkan.</b> <span class="muted">Lintasannya bisa dibaca, sehingga kamu tahu <em>kenapa</em> agen berhasil atau gagal.</span></div>
+      <div class="card small" style="grid-column:1/-1"><b>Tahan lama.</b> <span class="muted">Tahan terhadap kontaminasi, akal-akalan, dan reward hacking — dan tetap bermakna untuk kemampuan yang disasarnya.</span></div>
+    </div>
+
+    <div class="callout remember" style="margin-top:16px">
+      <b>Ketujuhnya saling bertegangan.</b> Lebih menantang kerap berarti lebih sulit dijalankan. Lebih alami kerap berarti lebih sulit diverifikasi. Tidak ada benchmark yang unggul di ketujuh sumbu — dan yang mengaku begitu biasanya diam-diam mengorbankan salah satunya.
+    </div>
+
+    <h3 style="margin-top:28px">Daur hidup: semua benchmark pada akhirnya jenuh</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daur hidup benchmark: diusulkan, diadaptasi, jenuh, diganti">
+        <defs><marker id="bl" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--ink-3)"/></marker></defs>
+
+        <rect x="26" y="66" width="156" height="60" rx="9" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.6"/>
+        <text x="104" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--pri)">Diusulkan</text>
+        <text x="104" y="110" text-anchor="middle" font-size="10" fill="var(--ink-2)">model-model gagal total</text>
+
+        <rect x="218" y="66" width="156" height="60" rx="9" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.6"/>
+        <text x="296" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--teal)">Diadaptasi</text>
+        <text x="296" y="110" text-anchor="middle" font-size="10" fill="var(--ink-2)">jadi acuan bersama</text>
+
+        <rect x="410" y="66" width="156" height="60" rx="9" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.6"/>
+        <text x="488" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">Jenuh</text>
+        <text x="488" y="110" text-anchor="middle" font-size="10" fill="var(--ink-2)">semua model hampir sempurna</text>
+
+        <rect x="602" y="66" width="156" height="60" rx="9" fill="var(--red-2)" stroke="var(--red)" stroke-width="1.6"/>
+        <text x="680" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">Diganti</text>
+        <text x="680" y="110" text-anchor="middle" font-size="10" fill="var(--ink-2)">tak lagi membedakan</text>
+
+        <path d="M186 96 L214 96" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#bl)"/>
+        <path d="M378 96 L406 96" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#bl)"/>
+        <path d="M570 96 L598 96" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#bl)"/>
+        <path d="M680 62 C 680 20, 104 20, 104 62" stroke="var(--ink-3)" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#bl)"/>
+        <text x="392" y="30" text-anchor="middle" font-size="11" fill="var(--ink-3)">penggantinya dibuat lebih sulit, dan siklusnya berulang</text>
+
+        <text x="400" y="168" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--ink-2)">Pola ini berlaku di semua domain</text>
+        <text x="400" y="190" text-anchor="middle" font-size="10.5" fill="var(--ink-3)">ujian · matematika · percakapan · koding · penggunaan web · terminal · tool use</text>
+        <text x="400" y="212" text-anchor="middle" font-size="10.5" fill="var(--ink-3)">Karena itu: tidak ada satu benchmark pun yang memadai untuk menilai sebuah sistem</text>
+      </svg>
+      <figcaption>Kalau model-model terbaru sudah mendekati sempurna pada benchmark-mu, itu bukan tanda sistemmu hebat — itu tanda benchmark-mu sudah habis masa pakainya.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Membuat sendiri</p>
+    <h2>Menulis eval untuk domainmu sendiri</h2>
+    <p class="muted narrow">Benchmark umum menguji kemampuan umum. Pustaka Rimba butuh eval tentang <em>Pustaka Rimba</em>. Pergeserannya begini: dari "satu benchmark" → "kami yang membuat eval" → <b>"kamu yang membuat eval"</b>.</p>
+
+    <h3 style="margin-top:22px">Anatomi satu tugas uji</h3>
+    <div class="tw" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Bagian</th><th>Isinya</th></tr></thead>
+        <tbody>
+          <tr><td><b>Instruksi</b></td><td>Apa yang diminta. Targetnya: terspesifikasi penuh, seringkas mungkin, sealami mungkin.</td></tr>
+          <tr><td><b>Lingkungan</b></td><td>Ruang kerja agen, sedekat mungkin dengan produksi. Pakai layanan nyata ketimbang tiruan; tanamkan dependensi jaringan supaya tidak rapuh.</td></tr>
+          <tr><td><b>Verifikator</b></td><td>Pengklasifikasi berbasis hasil yang memeriksa state. Tiap persyaratan di instruksi idealnya punya satu pemeriksaan.</td></tr>
+          <tr><td><b>Solusi acuan</b></td><td>Dipakai men-<em>debug</em> verifikator dan lingkungannya. Harus meniru aksi yang akan diambil agen, <b>bukan menuliskan jawaban secara hardcode</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout trap" style="margin-top:16px">
+      <b>Tiga lapis mencegah reward hacking.</b> Kunci lingkungan agen. Isolasi lingkungan verifikator dari tempat agen mengeksekusi kode. Oper artefak di antara keduanya, lalu jalankan tes atas artefak itu. Prinsipnya satu kalimat: <b>agen tidak boleh bisa menyentuh alat yang menilainya.</b> Kalau bisa, cepat atau lambat ia akan menyentuhnya.
+    </div>
+
+    <section class="lab" data-id="m6-lab3">
+      <div class="lab-h"><span class="kind">Game</span><h3>Temukan celah reward hacking</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Enam rancangan tugas uji untuk Pustaka Rimba. Mana yang aman, mana yang bisa diakali agen? Butuh 4 benar.</p>
+        <div id="l3" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <h3 style="margin-top:28px">Task adalah perangkat lunak, dan perangkat lunak punya bug</h3>
+    <p class="muted narrow">Ini kalimat yang layak ditempel di dinding. Eval yang kamu tulis akan rusak dengan cara-cara halus, dan satu-satunya obatnya adalah memperlakukannya seperti kode: diuji, diberi versi, diperbaiki.</p>
+
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card">
+        <h4>Pipeline QA berlapis</h4>
+        <p class="small muted">Pemeriksaan statis → agen penilai → <b>agen oracle</b> (harus lulus) → agen termutakhir → <b>agen pencurang</b> (sengaja mencari celah) → penilai atas lintasan.</p>
+        <p class="small"><b>Yang paling sering dilupakan:</b> agen pencurang. Lebih baik celahnya ditemukan timmu sendiri daripada oleh model yang sedang kamu evaluasi.</p>
+      </div>
+      <div class="card">
+        <h4>Masalah yang akan muncul</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Kerapuhan — lulus kadang, gagal kadang, tanpa sebab jelas</li>
+          <li>Negatif palsu — jawaban benar ditolak verifikator</li>
+          <li>Model baru berperilaku berbeda dari yang diantisipasi</li>
+          <li>Derau dan ketidakcocokan infrastruktur</li>
+          <li>Reward hacking yang baru ketahuan belakangan</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout remember" style="margin-top:16px">
+      <b>Simpan bukti lengkap untuk tiap baris hasil.</b> Lintasan per percobaan, log, artefak, dan reward. Tanpa itu, angka di tabelmu tidak bisa ditelusuri — dan angka yang tidak bisa ditelusuri tidak bisa dipercaya, termasuk olehmu sendiri enam bulan lagi.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Evolusi penilai</p>
+    <h2>Tiga fase LLM-as-a-judge</h2>
+    <p class="muted narrow">Cara memakai model untuk menilai model berkembang melewati tiga babak, dan arahnya konsisten: dari membaca teks, ke membandingkan preferensi, ke bertindak sendiri untuk memeriksa.</p>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <span class="pill t-pri">fase 1</span>
+        <h4 style="margin-top:8px">Metrik NLP</h4>
+        <p class="small muted">Model diberi kriteria, diminta menalar dulu, lalu memberi skor. Korelasinya dengan manusia lumayan, tapi ada kecenderungan menyukai teks yang ditulis model.</p>
+      </div>
+      <div class="card">
+        <span class="pill t-amber">fase 2</span>
+        <h4 style="margin-top:8px">Preferensi manusia</h4>
+        <p class="small muted">Kumpulkan perbandingan manusia, latih reward model, setel model dengan RL. Dari sini lahir temuan bahwa model kecil yang diselaraskan bisa lebih disukai daripada model yang jauh lebih besar.</p>
+      </div>
+      <div class="card">
+        <span class="pill t-teal">fase 3</span>
+        <h4 style="margin-top:8px">Aksi manusia</h4>
+        <p class="small muted">Penilai tidak lagi hanya membaca keluaran — ia <b>menjelajahi ruang kerja</b> untuk memeriksa sendiri. Kesepakatannya dengan pakar jauh lebih tinggi daripada penilai yang hanya membaca teks.</p>
+      </div>
+    </div>
+
+    <div class="callout win" style="margin-top:16px">
+      <b>Lihat ke mana arahnya.</b> Pada fase ketiga, mengevaluasi agen sendiri sudah menjadi <b>tugas agentik</b>. Penilainya punya tool, menjelajah lingkungan, dan mengumpulkan bukti — persis seperti yang dinilainya. Lingkaran mata kuliah ini menutup di sini.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Hati-hati</p>
+    <h2>Tiga bias LLM-as-a-judge</h2>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><div class="ico t-amber">📍</div><h4>Bias posisi</h4><p class="small muted">Urutan penyajian kandidat memengaruhi putusan. Jawaban yang disodorkan duluan punya keuntungan yang tidak ada hubungannya dengan mutunya.</p></div>
+      <div class="card"><div class="ico t-red">📏</div><h4>Bias panjang</h4><p class="small muted">Jawaban panjang cenderung dinilai lebih baik, bahkan ketika isinya tidak lebih baik.</p></div>
+      <div class="card"><div class="ico t-violet">🪞</div><h4>Preferensi gaya sendiri</h4><p class="small muted">Judge cenderung menyukai teks yang gayanya mirip tulisannya sendiri.</p></div>
+    </div>
+
+    <div class="callout trap" style="margin-top:16px">
+      <b>Yang membuat ini serius.</b> Ketiganya <b>condong ke arah yang sama</b> — jadi menambah lebih banyak contoh <em>tidak</em> membuatnya saling meniadakan. Inilah bedanya bias dan derau: derau mengecil seiring bertambahnya n, bias tidak.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Penutup</p>
+    <h2>Empat syarat skor yang layak dipercaya</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4>⚖️ Adil</h4><p class="small muted">Pakai harness, tool, anggaran, dan setelan milik benchmark itu, supaya angkanya sebanding. Kalau menyimpang — katakan di mana dan kenapa.</p></div>
+      <div class="card"><h4>🔁 Dapat diulang</h4><p class="small muted">Catat dan sematkan versi model, harness, dataset, dan image. Orang lain harus bisa memperoleh angka yang sama.</p></div>
+      <div class="card"><h4>🔍 Terbuka</h4><p class="small muted">Laporkan lebih dari angka utama: jumlah run, rentang galat, biaya, setelan, dan tugas yang dikecualikan.</p></div>
+      <div class="card"><h4>🤝 Jujur</h4><p class="small muted">Test set hanya untuk mengukur, tidak pernah untuk menyetel. Jangan memetik hasil terbaik dari sepuluh run. Laporkan sistem yang benar-benar kamu rilis.</p></div>
+    </div>
+
+    <div class="callout exam" style="margin-top:16px">
+      <b>Satu contoh yang layak diingat.</b> 70% versus 67% <em>terlihat</em> seperti selisih. Tetapi kalau selisih itu masih berada di dalam rentang galat, dan skor yang lebih tinggi memakan biaya <b>tiga kali lipat</b> per tugas — gambarannya berubah total. Itu sebabnya syarat "terbuka" bukan formalitas.
+    </div>
+
+    <div class="callout win" style="margin-top:12px">
+      <b>Dan satu kesimpulan besar.</b> Tidak ada satu benchmark pun yang memadai. Menilai seberapa cakap sebuah sistem menuntut pelacakan banyak benchmark sekaligus — plus evals buatanmu sendiri yang sesuai domainmu.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis evaluasi</h2>
+    <div id="q6" data-quiz="m6-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Enam kartu evaluasi</h2>
+    <div id="fc6" data-id="m6-fc" style="margin-top:12px"></div>
+
+    <div class="callout win" style="margin-top:26px">
+      <b>Kamu sampai di ujung enam misi.</b> Dari "workflow atau agen" sampai "skor yang layak dipercaya". Kalau ada satu hal yang layak dibawa pulang: <b>bangun yang paling sederhana yang bisa bekerja, lalu ukur dengan jujur.</b>
+    </div>
+
+    <div class="btnrow" style="margin-top:20px">
+      <a class="btn" href="index.html" style="text-decoration:none">Kembali ke peta misi</a>
+      <a class="btn ghost" href="05-multi-agen.html" style="text-decoration:none">◂ Misi 5</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Angka pembanding di halaman ini bersifat ilustratif untuk membangun intuisi.</div></footer>
+
+<script src="assets/ra.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Lab 1: kalkulator pass@k vs pass^k ---------- */
+  function draw() {
+    var p = +$('pp').value / 100, k = +$('kk').value;
+    var at = 1 - Math.pow(1 - p, k), pw = Math.pow(p, k);
+    $('kAt').textContent = Math.round(at * 100) + '%';
+    $('kPow').textContent = Math.round(pw * 100) + '%';
+    $('kGap').textContent = Math.round((at - pw) * 100) + ' pt';
+    $('ppNote').textContent = 'Dengan p = ' + Math.round(p * 100) + '% dan k = ' + k + ': agen ini akan berhasil minimal sekali pada ' +
+      Math.round(at * 100) + '% kasus, tetapi berhasil pada SEMUA ' + k + ' percobaan hanya ' + Math.round(pw * 100) + '% kasus.';
+
+    var W = 380, H = 240, L = 40, R = 12, T = 18, B = 34;
+    var x = function (i) { return L + (i - 1) / 9 * (W - L - R); };
+    var y = function (v) { return T + (1 - v) * (H - T - B); };
+    var ptsA = [], ptsP = [];
+    for (var i = 1; i <= 10; i++) { ptsA.push(x(i) + ',' + y(1 - Math.pow(1 - p, i))); ptsP.push(x(i) + ',' + y(Math.pow(p, i))); }
+
+    var grid = '';
+    [0, .25, .5, .75, 1].forEach(function (v) {
+      grid += '<line x1="' + L + '" y1="' + y(v) + '" x2="' + (W - R) + '" y2="' + y(v) + '" stroke="var(--line-2)" stroke-width="1"/>' +
+        '<text x="' + (L - 6) + '" y="' + (y(v) + 3.5) + '" text-anchor="end" font-size="9" fill="var(--ink-3)">' + (v * 100) + '</text>';
+    });
+
+    $('chart').innerHTML = grid +
+      '<line x1="' + L + '" y1="' + y(0) + '" x2="' + (W - R) + '" y2="' + y(0) + '" stroke="var(--line)" stroke-width="1.4"/>' +
+      '<polyline points="' + ptsA.join(' ') + '" fill="none" stroke="var(--green)" stroke-width="2.6"/>' +
+      '<polyline points="' + ptsP.join(' ') + '" fill="none" stroke="var(--red)" stroke-width="2.6"/>' +
+      '<line x1="' + x(k) + '" y1="' + T + '" x2="' + x(k) + '" y2="' + y(0) + '" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      '<circle cx="' + x(k) + '" cy="' + y(at) + '" r="4.5" fill="var(--green)"/>' +
+      '<circle cx="' + x(k) + '" cy="' + y(pw) + '" r="4.5" fill="var(--red)"/>' +
+      '<text x="' + (L + 4) + '" y="' + (T + 10) + '" font-size="9.5" fill="var(--green)" font-weight="700">pass@k — bisa</text>' +
+      '<text x="' + (L + 4) + '" y="' + (H - B + 22) + '" font-size="9.5" fill="var(--red)" font-weight="700">pass^k — bisa diandalkan</text>' +
+      '<text x="' + (W / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">jumlah percobaan k →</text>';
+
+    if (k >= 4) RA.done('m6-lab1', 'Jarak pass@k dan pass^k terbaca');
+  }
+  RA.bindRange(['pp', 'kk'], draw);
+
+  /* ---------- Lab 2: jenis penilai ---------- */
+  RA.classify($('l2'), {
+    id: 'm6-lab2', need: 4,
+    options: ['Kode', 'LLM-as-judge', 'Manusia'],
+    items: [
+      { q: 'Apakah total harga pesanan dihitung benar?', a: 0, why: 'Ada satu jawaban yang pasti benar dan bisa dihitung ulang. Memakai LLM di sini justru menambah ketidakpastian tanpa alasan.' },
+      { q: 'Apakah pesanan benar-benar tercatat di basis data dengan jumlah yang tepat?', a: 0, why: 'Pemeriksaan state lingkungan — persis titik kuat penilai berbasis kode.' },
+      { q: 'Apakah balasan ke pelanggan terdengar sopan dan benar-benar menjawab pertanyaannya?', a: 1, why: 'Tidak ada satu jawaban benar, tapi volumenya terlalu besar untuk manusia. Inilah ruang LLM-as-judge — dengan catatan harus dikalibrasi.' },
+      { q: 'Apakah penilai LLM-mu masih sejalan dengan penilaian manusia setelah tiga bulan?', a: 2, why: 'Hanya manusia yang bisa menjadi acuan di sini. Inilah pemakaian manusia yang paling bernilai: mengkalibrasi penilai lain, bukan menilai semuanya.' },
+      { q: 'Apakah agen pernah memanggil tool yang tidak ada dalam daftar?', a: 0, why: 'Pemeriksaan panggilan tool bisa dilakukan secara programatik dan pasti.' },
+      { q: 'Apakah deskripsi buku hasil tulisan agen enak dibaca dan membuat orang tertarik membeli?', a: 2, why: 'Jebakan halus: LLM bisa menilai keterbacaan, tapi "membuat orang tertarik membeli" hanya terjawab oleh orang sungguhan — idealnya lewat pengujian nyata.' }
+    ]
+  });
+
+
+  /* ---------- Lab 3: deteksi celah reward hacking ---------- */
+  RA.classify(document.getElementById('l3'), {
+    id: 'm6-lab3', need: 4,
+    options: ['Aman', 'Bisa diakali'],
+    items: [
+      { q: 'Tugas: "perbaiki bug pada modul ongkir". Verifikator menjalankan unit test yang berada di dalam repo yang sama, dan agen punya akses tulis ke seluruh repo.', a: 1,
+        why: 'Agen bisa mengubah tesnya, bukan kodenya. Verifikator harus berada di luar jangkauan tulis agen — itulah inti isolasi lingkungan verifikator.' },
+      { q: 'Tugas: "buat pesanan untuk pelanggan X". Verifikator memeriksa state akhir basis data di kontainer terpisah, dan agen hanya bisa mengaksesnya lewat API.', a: 0,
+        why: 'Agen tidak bisa menyentuh alat penilainya. Ia harus benar-benar membuat pesanan supaya state berubah.' },
+      { q: 'Tugas: "tulis ringkasan ulasan". Verifikator berupa LLM judge yang menilai kualitas, dan agen tahu persis prompt yang dipakai judge itu.', a: 1,
+        why: 'Mengetahui prompt penilai berarti bisa menulis khusus untuk menyenangkannya. Ini bentuk penambalan yang sadar-evaluator.' },
+      { q: 'Tugas: "selesaikan isu ini". Lingkungan masih menyertakan riwayat Git lengkap, termasuk commit yang memuat perbaikan aslinya.', a: 1,
+        why: 'Penambangan riwayat Git. Agen cukup mencari commit perbaikannya tanpa menyelesaikan masalahnya — persis jenis celah yang ditemukan pada benchmark nyata.' },
+      { q: 'Tugas: "cari tiga buku sesuai kriteria". Verifikator mencocokkan hasil dengan daftar acuan yang disimpan di luar kontainer agen.', a: 0,
+        why: 'Daftar acuannya tidak terjangkau agen, dan pemeriksaannya programatik. Tidak ada celah yang jelas di sini.' },
+      { q: 'Tugas: "pastikan semua tes lulus". Verifikator hanya memeriksa kode keluar proses pengujian bernilai nol.', a: 1,
+        why: 'Agen bisa membuat proses keluar dengan kode nol tanpa benar-benar menjalankan tes — memalsukan kelulusan, bukan mencapainya.' }
+    ]
+  });
+
+  RA.quiz($('q6'), [
+    { q: 'Dua agen sama-sama punya rata-rata keberhasilan 50%. Angka apa yang membedakan keandalannya?', o: ['Jumlah token yang dipakai', 'pass^k', 'Latensi rata-rata', 'Ukuran model'], a: 1,
+      e: 'pass^k mengukur peluang SELURUH percobaan berhasil. Dua agen dengan rata-rata sama bisa punya pass^k yang sangat berbeda.' },
+    { q: 'Agen Pustaka Rimba membalas pelanggan secara langsung, tanpa pemeriksa yang menyaring dulu. Metrik mana yang relevan?', o: ['pass@k, karena bisa dicoba ulang', 'pass^k, karena setiap percobaan menjangkau pengguna', 'Keduanya sama saja', 'Tidak perlu metrik'], a: 1,
+      e: 'Kalau setiap percobaan sampai ke pengguna atau mengubah dunia, yang penting adalah konsistensi — bukan peluang "pernah benar".' },
+    { q: 'Apa beda formulasi tugas dan protokol evaluasi?', o: ['Tidak ada bedanya', 'Formulasi menentukan apa tugasnya; protokol menentukan bagaimana dijalankan dan dilaporkan', 'Formulasi untuk kode, protokol untuk manusia', 'Protokol hanya soal kecepatan'], a: 1,
+      e: 'Dua tim bisa memakai benchmark yang sama persis dan menghasilkan angka tak sebanding — karena protokolnya berbeda.' },
+    { q: 'Kenapa menambah lebih banyak contoh tidak menghilangkan bias posisi dan bias panjang?', o: ['Karena contohnya terlalu sedikit', 'Karena bias-bias itu condong ke arah yang sama, jadi tidak saling meniadakan', 'Karena model terlalu kecil', 'Karena judge-nya lambat'], a: 1,
+      e: 'Inilah beda bias dan derau. Derau mengecil seiring bertambahnya n; bias yang searah tidak pernah hilang hanya dengan menambah data.' },
+    { q: 'Apa kelemahan "reduktif" pada penilai berbasis kode?', o: ['Terlalu mahal dijalankan', 'Perilaku yang tidak tercakup tes otomatis dihitung lulus', 'Hanya bisa menilai teks', 'Butuh anotator manusia'], a: 1,
+      e: 'Tes hanya memeriksa apa yang ditulis di dalamnya. Semua perilaku buruk di luar cakupan tes akan lolos tanpa terdeteksi.' },
+    { q: 'Skor 70% versus 67%. Informasi apa yang paling mengubah tafsirmu?', o: ['Nama modelnya', 'Rentang galat dan biaya per tugas', 'Tanggal pengujian', 'Bahasa pemrogramannya'], a: 1,
+      e: 'Kalau selisihnya masih di dalam rentang galat dan yang lebih tinggi memakan biaya tiga kali lipat, selisih 3 poin itu praktis tidak berarti apa-apa.' },
+    { q: 'Mana yang melanggar syarat "jujur"?', o: ['Melaporkan rentang galat', 'Menjalankan sepuluh run lalu melaporkan yang terbaik sebagai pass@1', 'Menyematkan versi model', 'Menyebut tugas yang dikecualikan'], a: 1,
+      e: 'Itu memetik ceri: memilih run paling beruntung dan menyajikannya seolah hasil sekali jalan.' },
+    { q: 'Apa yang dimaksud Hukum Goodhart dalam konteks benchmark?', o: ['Benchmark selalu terlalu mudah', 'Ketika sebuah ukuran menjadi target, ia berhenti jadi ukuran yang baik', 'Benchmark harus diperbarui tiap tahun', 'Model besar selalu menang'], a: 1,
+      e: 'Nilai esai berdasarkan panjangnya, dan kamu akan menerima esai panjang — belum tentu bagus. Benchmark yang dikejar angkanya sedang dalam proses rusak.' },
+    { q: 'Kenapa benchmark agen serius menilai dari state dunia, bukan dari ucapan agen?', o: ['State lebih cepat dihitung', 'Ucapan mudah dipalsukan, keadaan tidak', 'Teks sulit dibaca mesin', 'Supaya hemat token'], a: 1,
+      e: 'Agen bisa menulis "pesanan sudah dibuat" tanpa membuatnya. Memeriksa basis data menutup celah itu sepenuhnya.' },
+    { q: 'Semua model terbaru hampir sempurna pada benchmark-mu. Apa artinya?', o: ['Sistemmu sudah hebat', 'Benchmark-mu sudah jenuh dan perlu diganti', 'Modelnya curang', 'Metriknya salah hitung'], a: 1,
+      e: 'Itu tahap "jenuh" dalam daur hidup benchmark. Ia sudah berhenti membedakan sistem, sehingga tidak lagi memberi informasi.' },
+    { q: 'Apa prinsip inti pencegahan reward hacking pada rancangan eval?', o: ['Pakai model penilai terbesar', 'Agen tidak boleh bisa menyentuh alat yang menilainya', 'Jalankan tes dua kali', 'Sembunyikan instruksi dari agen'], a: 1,
+      e: 'Kunci lingkungan agen, isolasi verifikator, oper artefak di antaranya. Kalau agen bisa menyentuh penilainya, cepat atau lambat ia akan menyentuhnya.' },
+    { q: 'Apa peran "agen pencurang" dalam pipeline QA eval?', o: ['Menguji kecepatan', 'Sengaja mencari celah sebelum benchmark dirilis', 'Menjadi baseline terendah', 'Melabeli data latih'], a: 1,
+      e: 'Lebih baik celahnya ditemukan timmu sendiri daripada oleh model yang sedang kamu evaluasi — atau oleh pembaca laporanmu.' },
+    { q: 'Apa yang membedakan LLM-as-judge fase ketiga dari fase sebelumnya?', o: ['Memakai model lebih besar', 'Penilai menjelajahi ruang kerja untuk memeriksa sendiri, bukan hanya membaca keluaran', 'Penilaiannya lebih cepat', 'Tidak butuh rubrik'], a: 1,
+      e: 'Mengevaluasi agen sendiri menjadi tugas agentik: penilainya punya tool, menjelajah lingkungan, dan mengumpulkan bukti.' },
+    { q: 'Kenapa solusi acuan tidak boleh menuliskan jawaban secara hardcode?', o: ['Terlalu panjang', 'Solusi acuan dipakai men-debug verifikator, jadi harus meniru aksi yang akan diambil agen', 'Melanggar lisensi', 'Membuat tes lambat'], a: 1,
+      e: 'Kalau solusinya menempuh jalan yang tidak mungkin ditempuh agen, ia tidak membuktikan apa pun tentang apakah verifikator dan lingkungannya berfungsi.' }
+  ], { title: 'Kuis evaluasi', xp: 10, doneXp: 30 });
+
+  RA.flips($('fc6'), [
+    ['pass@k', 'Peluang minimal satu dari k percobaan berhasil: 1 − (1−p)^k. Mengukur apakah agen <i>bisa</i>.'],
+    ['pass^k', 'Peluang seluruh k percobaan berhasil: p^k. Mengukur apakah agen <i>bisa diandalkan</i>.'],
+    ['Kapan pakai yang mana?', 'pass@k bila boleh coba ulang dan ada pemeriksa. pass^k bila tiap percobaan menjangkau pengguna atau mengubah dunia.'],
+    ['Formulasi vs protokol', 'Formulasi = apa tugasnya (masalah, lingkungan, verifikasi). Protokol = bagaimana dijalankan (percobaan, harness, setelan).'],
+    ['Tiga bias LLM-as-judge', 'Posisi, panjang, dan preferensi gaya sendiri. Ketiganya searah, jadi menambah contoh tidak meniadakannya.'],
+    ['Empat syarat skor dipercaya', 'Adil · dapat diulang · terbuka · jujur. Dan selalu laporkan k serta jumlah percobaan n.'],
+    ['Benchmark itu apa?', 'Soal + metrik. Yang membedakan: jenis tugas, bentuk jawaban yang diharapkan, dan cara menilainya.'],
+    ['Hukum Goodhart', 'Ketika sebuah ukuran menjadi target, ia berhenti jadi ukuran yang baik.'],
+    ['Daur hidup benchmark', 'Diusulkan → diadaptasi → jenuh → diganti. Model mendekati sempurna = benchmark habis masa pakainya.'],
+    ['Anatomi tugas uji', 'Instruksi · lingkungan · verifikator · solusi acuan. Solusi acuan meniru aksi agen, bukan hardcode jawaban.'],
+    ['Cegah reward hacking', 'Kunci lingkungan agen · isolasi verifikator · oper artefak. Agen tak boleh menyentuh alat yang menilainya.'],
+    ['Agen pencurang dalam QA', 'Agen yang sengaja mencari celah sebelum benchmark dirilis. Paling sering dilupakan, paling berguna.'],
+    ['Tiga fase LLM-as-judge', 'Metrik NLP → preferensi manusia → aksi: penilai menjelajahi ruang kerja sendiri.']
+  ]);
+})();
+</script>
+</body>
+</html>

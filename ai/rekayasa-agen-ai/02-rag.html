@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG — Memberi Agen Akses Pengetahuan — Rekayasa Agen AI</title>
+<meta name="description" content="Kenapa retrieval perlu, pipeline RAG, chunking dan tumpang tindih, BM25 vs vektor, dan langit-langit yang jarang disebut orang.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body data-mod="m2">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 2 · RAG</span>
+  <h1>RAG — Memberi Agen Akses Pengetahuan</h1>
+  <p class="lede">Bayangkan dua ujian. Yang pertama <b>tutup buku</b>: kamu hanya boleh mengandalkan ingatan. Yang kedua <b>buka buku</b>: kamu boleh mencari. RAG mengubah ujian agen dari yang pertama jadi yang kedua.</p>
+
+  <figure class="banner">
+    <img src="assets/img/m2-rag.webp" width="1344" height="768" loading="lazy" decoding="async"
+         alt="Satu meja baca berlampu kuningan di tengah perpustakaan gelap yang luas, rak buku menjulang memudar ke kegelapan di kedua sisi, satu buku terbuka disorot seberkas cahaya">
+    <figcaption><b>Pengetahuannya ada di rak — masalahnya menemukan halaman yang tepat.</b> Itulah pekerjaan retriever, dan kenapa posisinya sebelum model sangat menentukan.</figcaption>
+  </figure>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Agen Pustaka Rimba mulai dipakai, dan langsung bermasalah. Ditanya <em>"ongkir ke Papua berapa?"</em> ia menjawab dengan angka yang <b>terdengar meyakinkan tapi salah</b> — karena model tidak pernah melihat tabel ongkir Pustaka Rimba. Ia menebak. Tugasmu: berhenti menebak, mulai mencari.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m2-lab1">Menyetel ukuran potongan sampai fakta kunci selamat</li>
+    <li data-obj="m2-lab2">Memilih retriever yang tepat untuk tiap jenis pertanyaan</li>
+    <li data-obj="m2-lab3">Menelusuri cara HNSW mencari tanpa memeriksa semua</li>
+    <li data-obj="m2-lab4">Menghitung metrik retriever dan tahu kapan memakai yang mana</li>
+    <li data-obj="m2-quiz:done">Lulus kuis RAG</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kenapa perlu</p>
+    <h2>Tiga alasan, satu kalimat masing-masing</h2>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><div class="ico t-teal">⏱️</div><h4>Tepat waktu</h4><p class="small muted">Informasi yang relevan disodorkan <em>saat dibutuhkan</em>, bukan dijejalkan sejak awal.</p></div>
+      <div class="card"><div class="ico t-pri">♻️</div><h4>Mudah diperbarui</h4><p class="small muted">Tarif ongkir berubah? Ubah satu dokumen. Tidak perlu melatih ulang model apa pun.</p></div>
+      <div class="card"><div class="ico t-green">🔗</div><h4>Bisa disitasi</h4><p class="small muted">Jawaban bisa menunjuk sumbernya, sehingga manusia dapat memverifikasi.</p></div>
+    </div>
+
+    <h3 style="margin-top:30px">Pipeline-nya tiga tahap</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline RAG tiga tahap: retrieve, augment, generate">
+        <defs><marker id="r2a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--ink-3)"/></marker></defs>
+
+        <rect x="18" y="86" width="104" height="58" rx="9" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="70" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Pertanyaan</text>
+        <text x="70" y="130" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">pelanggan</text>
+
+        <rect x="162" y="70" width="150" height="90" rx="10" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.8"/>
+        <text x="237" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="var(--pri)" letter-spacing="1" font-family="var(--mono)">① RETRIEVE</text>
+        <text x="237" y="118" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Cari potongan</text>
+        <text x="237" y="136" text-anchor="middle" font-size="11" fill="var(--ink-2)">paling relevan</text>
+
+        <rect x="352" y="70" width="150" height="90" rx="10" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.8"/>
+        <text x="427" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="var(--amber)" letter-spacing="1" font-family="var(--mono)">② AUGMENT</text>
+        <text x="427" y="118" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Sisipkan</text>
+        <text x="427" y="136" text-anchor="middle" font-size="11" fill="var(--ink-2)">ke dalam konteks</text>
+
+        <rect x="542" y="70" width="150" height="90" rx="10" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.8"/>
+        <text x="617" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="var(--teal)" letter-spacing="1" font-family="var(--mono)">③ GENERATE</text>
+        <text x="617" y="118" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Jawab</text>
+        <text x="617" y="136" text-anchor="middle" font-size="11" fill="var(--ink-2)">berdasar bukti itu</text>
+
+        <rect x="722" y="86" width="60" height="58" rx="9" fill="var(--green-2)" stroke="var(--green)" stroke-width="1.4"/>
+        <text x="752" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--green)">✓</text>
+
+        <path d="M126 115 L156 115" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#r2a)"/>
+        <path d="M316 115 L346 115" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#r2a)"/>
+        <path d="M506 115 L536 115" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#r2a)"/>
+        <path d="M696 115 L718 115" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#r2a)"/>
+
+        <rect x="162" y="186" width="150" height="40" rx="8" fill="var(--bg-2)" stroke="var(--line)" stroke-dasharray="4 3"/>
+        <text x="237" y="203" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--ink-2)">Indeks 40.000 judul</text>
+        <text x="237" y="217" text-anchor="middle" font-size="10" fill="var(--ink-3)">+ kebijakan + tarif</text>
+        <path d="M237 182 L237 164" stroke="var(--ink-3)" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#r2a)"/>
+
+        <text x="400" y="42" text-anchor="middle" font-size="12.5" fill="var(--ink-3)">Retriever berada SEBELUM model — kualitas jawaban dibatasi oleh apa yang berhasil ia temukan</text>
+      </svg>
+      <figcaption>Posisi retriever itu penting. Dokumen yang tidak pernah terambil tidak mungkin dipakai model, sebagus apa pun modelnya.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Bagian yang paling sering salah</p>
+    <h2>Chunking: memotong dokumen tanpa memotong maknanya</h2>
+    <p class="muted narrow">Dokumen dipotong jadi potongan kecil sebelum diindeks. Potong terlalu kecil, konteksnya hilang. Terlalu besar, satu potongan memuat banyak topik dan jadi kabur. Coba sendiri di bawah.</p>
+
+    <section class="lab" data-id="m2-lab1">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Selamatkan fakta kunci</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Ini kebijakan pengiriman Pustaka Rimba. Pelanggan akan bertanya: <b>"berapa minimal belanja supaya gratis ongkir ke Jawa?"</b> Fakta yang menjawab itu <span class="pill t-green">disorot hijau</span> kalau selamat utuh dalam satu potongan, dan <span class="pill t-red">merah</span> kalau terbelah.</p>
+
+        <div class="grid g2" style="margin-top:14px;align-items:start">
+          <div>
+            <div class="ctrl">
+              <label for="cs">Ukuran potongan <output for="cs">12</output></label>
+              <input type="range" id="cs" min="4" max="40" step="1" value="12">
+            </div>
+            <div class="ctrl">
+              <label for="ov">Tumpang tindih <output for="ov">0</output></label>
+              <input type="range" id="ov" min="0" max="60" step="10" value="0" data-fmt="pct">
+            </div>
+            <div class="kpis">
+              <div class="kpi"><div class="lab">Potongan</div><div class="val" id="kN">—</div></div>
+              <div class="kpi" id="kHitBox"><div class="lab">Fakta kunci</div><div class="val" id="kHit">—</div></div>
+              <div class="kpi"><div class="lab">Kata terduplikasi</div><div class="val" id="kDup">—</div></div>
+            </div>
+            <p class="small faint" id="csNote" style="margin-top:10px"></p>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px">Hasil pemotongan</div>
+            <div id="chunks" class="chunks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout remember">
+      <b>Aturan praktisnya.</b> Potongan 100–500 token, dengan tumpang tindih 10–20%. Tumpang tindih itu menyelamatkan fakta yang kebetulan jatuh di batas potongan — harganya: sebagian teks terduplikasi di indeks.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Memilih alat</p>
+    <h2>BM25 atau vektor? Keduanya punya titik buta</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>BM25 — cocokkan kata</h4>
+        <p class="small muted">Menghitung tumpang tindih kata antara pertanyaan dan dokumen. Kata yang langka diberi bobot lebih besar.</p>
+        <p class="small"><b>Jago:</b> istilah persis — kode pesanan, ISBN, nomor galat.<br><b>Buta:</b> parafrase. "Buku tentang Jawa kolonial" tidak cocok dengan dokumen yang menulis "novel era Hindia Belanda".</p>
+      </div>
+      <div class="card">
+        <h4>Vektor — cocokkan makna</h4>
+        <p class="small muted">Mengubah teks jadi angka, lalu mencari yang paling berdekatan maknanya.</p>
+        <p class="small"><b>Jago:</b> parafrase dan sinonim.<br><b>Buta:</b> literal langka. Ditanya kode <code>PR-4471</code>, ia bisa mengembalikan <code>PR-4417</code> karena "mirip".</p>
+      </div>
+    </div>
+
+    <div class="callout exam" style="margin-top:14px">
+      <b>Jalan keluarnya: hybrid.</b> Jalankan keduanya, lalu gabungkan peringkatnya. Rumus penggabung yang paling umum, <b>Reciprocal Rank Fusion</b>, bahkan tidak perlu disetel per-korpus:
+    </div>
+    <div class="formula">skor(dokumen) = Σ  1 / (60 + peringkat dokumen pada retriever itu)</div>
+
+    <section class="lab" data-id="m2-lab2">
+      <div class="lab-h"><span class="kind">Game</span><h3>Retriever mana yang menang?</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Enam pertanyaan masuk ke Pustaka Rimba. Pilih retriever yang lebih mungkin menemukannya. Butuh 4 benar.</p>
+        <div id="l2" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Indexing lanjutan</p>
+    <h2>Kalau jawabannya tersebar, satu potongan tidak cukup</h2>
+    <p class="muted narrow">Chunking biasa punya kelemahan mendasar: ia mengandaikan jawaban ada di <em>satu</em> potongan. Padahal pertanyaan seperti "bagaimana kebijakan pengembalian Pustaka Rimba secara keseluruhan?" jawabannya tersebar di belasan paragraf.</p>
+
+    <h3 style="margin-top:24px">RAPTOR — bangun pohon ringkasan</h3>
+    <p>Idenya: jangan cuma indeks potongan mentahnya, tapi juga <b>ringkasan dari kelompok potongan</b> — bertingkat sampai ke atas.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pohon RAPTOR: potongan mentah di daun, ringkasan bertingkat ke atas">
+        <defs><marker id="rp" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink-3)"/></marker></defs>
+
+        <rect x="330" y="46" width="140" height="38" rx="8" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.8"/>
+        <text x="400" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--violet)">ringkasan akar</text>
+
+        <rect x="168" y="134" width="130" height="34" rx="7" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.5"/>
+        <text x="233" y="156" text-anchor="middle" font-size="11" font-weight="650" fill="var(--pri)">ringkasan klaster</text>
+        <rect x="502" y="134" width="130" height="34" rx="7" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.5"/>
+        <text x="567" y="156" text-anchor="middle" font-size="11" font-weight="650" fill="var(--pri)">ringkasan klaster</text>
+
+        <rect x="68" y="218" width="104" height="32" rx="6" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="120" y="238" text-anchor="middle" font-size="10" fill="var(--ink-2)">potongan</text>
+        <rect x="186" y="218" width="104" height="32" rx="6" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="238" y="238" text-anchor="middle" font-size="10" fill="var(--ink-2)">potongan</text>
+        <rect x="304" y="218" width="104" height="32" rx="6" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="356" y="238" text-anchor="middle" font-size="10" fill="var(--ink-2)">potongan</text>
+        <rect x="440" y="218" width="104" height="32" rx="6" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="492" y="238" text-anchor="middle" font-size="10" fill="var(--ink-2)">potongan</text>
+        <rect x="558" y="218" width="104" height="32" rx="6" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="610" y="238" text-anchor="middle" font-size="10" fill="var(--ink-2)">potongan</text>
+        <rect x="676" y="218" width="56" height="32" rx="6" fill="var(--bg-2)" stroke="var(--line)" stroke-dasharray="3 2"/>
+        <text x="704" y="238" text-anchor="middle" font-size="10" fill="var(--ink-3)">…</text>
+
+        <path d="M120 214 L210 172" stroke="var(--ink-3)" stroke-width="1.3" marker-end="url(#rp)"/>
+        <path d="M238 214 L238 172" stroke="var(--ink-3)" stroke-width="1.3" marker-end="url(#rp)"/>
+        <path d="M356 214 L262 172" stroke="var(--ink-3)" stroke-width="1.3" marker-end="url(#rp)"/>
+        <path d="M492 214 L548 172" stroke="var(--ink-3)" stroke-width="1.3" marker-end="url(#rp)"/>
+        <path d="M610 214 L580 172" stroke="var(--ink-3)" stroke-width="1.3" marker-end="url(#rp)"/>
+        <path d="M233 130 L376 88" stroke="var(--ink-3)" stroke-width="1.3" marker-end="url(#rp)"/>
+        <path d="M567 130 L424 88" stroke="var(--ink-3)" stroke-width="1.3" marker-end="url(#rp)"/>
+
+        <text x="756" y="66" text-anchor="end" font-size="10.5" font-weight="650" fill="var(--violet)">pertanyaan tematik</text>
+        <text x="756" y="80" text-anchor="end" font-size="9.5" fill="var(--ink-3)">cocok di sini</text>
+        <text x="756" y="244" text-anchor="end" font-size="10.5" font-weight="650" fill="var(--ink-2)">pertanyaan detail</text>
+        <text x="756" y="258" text-anchor="end" font-size="9.5" fill="var(--ink-3)">cocok di daun</text>
+
+        <text x="20" y="66" font-size="10" fill="var(--ink-3)">level 2</text>
+        <text x="20" y="155" font-size="10" fill="var(--ink-3)">level 1</text>
+        <text x="20" y="238" font-size="10" fill="var(--ink-3)">daun</text>
+      </svg>
+      <figcaption>Dibangun dari bawah: potongan dikelompokkan, tiap kelompok diringkas model, ringkasannya diindeks lagi, lalu diulang. Pencarian menjangkau <b>semua level sekaligus</b>.</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4>GraphRAG</h4><p class="small muted">Pendekatan lain untuk masalah yang sama: model membangun <b>graf entitas dan relasi</b> dari dokumen, lalu mendeteksi komunitas di dalamnya. Pertanyaan menyeluruh dijawab dari ringkasan komunitas, bukan dari potongan.</p></div>
+      <div class="card"><h4>Late chunking</h4><p class="small muted">Trik hemat: enkode <b>seluruh dokumen</b> dulu dengan encoder konteks panjang, baru rata-ratakan vektor token per potongan. Konteksnya sudah masuk ke dalam vektor — <b>tanpa panggilan model tambahan</b>, tanpa token ekstra.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Vector search</p>
+    <h2>Mencari di antara 40.000 tanpa memeriksa semuanya</h2>
+    <p class="muted narrow">Pencarian eksak berarti membandingkan kueri dengan <b>setiap</b> vektor — biayanya tumbuh lurus dengan ukuran korpus. Untuk 40.000 judul masih sanggup; untuk 40 juta, tidak. Jawabannya: menukar sedikit ketepatan demi kecepatan.</p>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><div class="ico t-teal">🗂️</div><h4>IVF</h4><p class="small muted">Kelompokkan vektor jadi klaster lebih dulu. Saat mencari, hanya periksa beberapa klaster yang pusatnya paling dekat.</p></div>
+      <div class="card"><div class="ico t-amber">🗜️</div><h4>PQ</h4><p class="small muted">Mampatkan tiap vektor jadi kode pendek. Indeksnya mengecil drastis, perbandingannya jadi jauh lebih murah.</p></div>
+      <div class="card"><div class="ico t-violet">🕸️</div><h4>HNSW</h4><p class="small muted">Bangun graf ketetanggaan berlapis. Mulai dari lapisan atas yang jarang, lalu turun. Inilah yang dipakai sebagian besar basis data vektor.</p></div>
+    </div>
+
+    <h3 style="margin-top:28px">HNSW — melompat jauh dulu, baru mengendap</h3>
+    <p class="muted narrow">Analoginya seperti mencari rumah di kota asing. Kamu tidak menyusuri tiap gang satu per satu. Kamu naik jalan tol dulu untuk mendekat ke kecamatan yang benar, baru turun ke jalan besar, baru masuk gang.</p>
+
+    <section class="lab" data-id="m2-lab3">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Telusuri pencarian HNSW</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Tekan tombol untuk melangkah. Perhatikan: lapisan atas melompat jauh, lapisan bawah bergerak kecil-kecil.</p>
+        <svg id="hnsw" viewBox="0 0 760 310" style="width:100%;height:auto;margin-top:10px" role="img" aria-label="Simulasi pencarian HNSW berlapis"></svg>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn" id="hNext">Langkah berikutnya ▸</button>
+          <button class="btn ghost" id="hReset">Ulang</button>
+        </div>
+        <div id="hNote" class="callout" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <div class="callout remember">
+      <b>Mengapa ini penting dipahami.</b> HNSW bersifat <b>aproksimatif</b> — ia bisa melewatkan tetangga terdekat yang sebenarnya. Itu pertukaran yang disengaja. Kalau retrievermu tiba-tiba melewatkan dokumen yang jelas relevan, parameter indeks adalah tempat pertama yang harus kamu periksa, bukan modelnya.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Mengukur</p>
+    <h2>Retriever-mu bagus? Buktikan dengan angka</h2>
+    <p class="muted narrow">"Kelihatannya sudah oke" bukan pengukuran. Ada empat metrik baku, dan masing-masing menjawab pertanyaan yang berbeda.</p>
+
+    <section class="lab" data-id="m2-lab4">
+      <div class="lab-h"><span class="kind">Kalkulator</span><h3>Hitung sendiri metriknya</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Sepuluh hasil pencarian. <span class="pill t-green">Hijau</span> berarti relevan. Klik untuk mengubah status tiap hasil, dan geser <b>k</b> untuk melihat metriknya bergerak.</p>
+        <div id="ranks" style="display:flex;gap:5px;flex-wrap:wrap;margin:14px 0"></div>
+        <div class="ctrl">
+          <label for="kcut">Ambil k teratas <output for="kcut">5</output></label>
+          <input type="range" id="kcut" min="1" max="10" step="1" value="5">
+        </div>
+        <div class="kpis" style="margin-top:12px">
+          <div class="kpi"><div class="lab">Hit@k</div><div class="val" id="mHit">—</div></div>
+          <div class="kpi"><div class="lab">Recall@k</div><div class="val" id="mRec">—</div></div>
+          <div class="kpi"><div class="lab">MRR@k</div><div class="val" id="mMrr">—</div></div>
+          <div class="kpi"><div class="lab">Failed@k</div><div class="val" id="mFail">—</div></div>
+        </div>
+        <p class="small faint" id="mNote" style="margin-top:10px"></p>
+      </div>
+    </section>
+
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Metrik</th><th>Menjawab pertanyaan</th><th>Kapan paling berguna</th></tr></thead>
+        <tbody>
+          <tr><td><b>Hit@k</b></td><td>Apakah ada <em>setidaknya satu</em> dokumen relevan di k teratas?</td><td>Ketika satu bukti saja sudah cukup menjawab</td></tr>
+          <tr><td><b>Recall@k</b></td><td>Berapa persen dari <em>seluruh</em> dokumen relevan yang berhasil terambil?</td><td>Ketika jawaban butuh banyak bukti sekaligus</td></tr>
+          <tr><td><b>MRR@k</b></td><td>Seberapa <em>tinggi</em> peringkat dokumen relevan pertama?</td><td>Ketika urutan penting — model membaca yang atas lebih dulu</td></tr>
+          <tr><td><b>nDCG@k</b></td><td>Seperti MRR, tapi memperhitungkan <em>derajat</em> relevansi, bukan sekadar ya/tidak</td><td>Ketika ada dokumen yang "agak relevan"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout exam" style="margin-top:14px">
+      <b>Hubungkan ke Misi 6.</b> Perhatikan Hit@k dan Recall@k: polanya sama persis dengan pass@k dan pass^k. Satu menanyakan "apakah pernah kena", satu lagi "seberapa lengkap". Memilih metrik yang salah membuatmu merayakan kemajuan yang tidak ada.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Peringkat ulang</p>
+    <h2>Dua tahap: jaring lebar dulu, saring ketat kemudian</h2>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>Bi-encoder — cepat, untuk menjaring</h4>
+        <p class="small muted">Kueri dan dokumen dienkode <b>terpisah</b>. Vektor dokumen bisa dihitung di muka dan disimpan, jadi saat pencarian tinggal membandingkan. Sanggup memindai seluruh korpus.</p>
+        <span class="pill t-green">cepat</span> <span class="pill">kurang teliti</span>
+      </div>
+      <div class="card">
+        <h4>Cross-encoder — teliti, untuk menyaring</h4>
+        <p class="small muted">Kueri dan dokumen diproses <b>bersama</b> dengan atensi penuh, sehingga model bisa membandingkan keduanya kata per kata. Tidak ada yang bisa dihitung di muka.</p>
+        <span class="pill t-red">lambat</span> <span class="pill t-green">paling akurat</span>
+      </div>
+    </div>
+
+    <div class="callout remember" style="margin-top:14px">
+      <b>Pola bakunya.</b> Bi-encoder mengambil 100 kandidat dari 40.000 dokumen, lalu cross-encoder memeringkat ulang 100 itu untuk memilih 10 terbaik. Cross-encoder tidak pernah dipakai memindai seluruh korpus — terlalu mahal.
+    </div>
+
+    <h3 style="margin-top:28px">ColBERT — jalan tengah yang cerdik</h3>
+    <p class="muted narrow">Bagaimana kalau kita simpan vektor <b>per token</b>, bukan per dokumen? Kueri dan dokumen tetap dienkode terpisah seperti bi-encoder, tapi perbandingannya terjadi di tingkat token.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skema MaxSim pada ColBERT: tiap token kueri mencari kecocokan terbaiknya di dokumen">
+        <text x="110" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--pri)">token kueri</text>
+        <rect x="58" y="60" width="104" height="30" rx="6" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.4"/>
+        <text x="110" y="80" text-anchor="middle" font-size="11" fill="var(--pri)">gratis</text>
+        <rect x="58" y="110" width="104" height="30" rx="6" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.4"/>
+        <text x="110" y="130" text-anchor="middle" font-size="11" fill="var(--pri)">ongkir</text>
+        <rect x="58" y="160" width="104" height="30" rx="6" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.4"/>
+        <text x="110" y="180" text-anchor="middle" font-size="11" fill="var(--pri)">Jawa</text>
+
+        <text x="580" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-2)">token dokumen</text>
+        <rect x="490" y="52" width="180" height="26" rx="5" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="580" y="70" text-anchor="middle" font-size="10" fill="var(--ink-2)">bebas</text>
+        <rect x="490" y="86" width="180" height="26" rx="5" fill="var(--bg-3)" stroke="var(--green)" stroke-width="1.6"/>
+        <text x="580" y="104" text-anchor="middle" font-size="10" font-weight="650" fill="var(--green)">cuma-cuma</text>
+        <rect x="490" y="120" width="180" height="26" rx="5" fill="var(--bg-3)" stroke="var(--green)" stroke-width="1.6"/>
+        <text x="580" y="138" text-anchor="middle" font-size="10" font-weight="650" fill="var(--green)">biaya kirim</text>
+        <rect x="490" y="154" width="180" height="26" rx="5" fill="var(--bg-3)" stroke="var(--green)" stroke-width="1.6"/>
+        <text x="580" y="172" text-anchor="middle" font-size="10" font-weight="650" fill="var(--green)">pulau Jawa</text>
+        <rect x="490" y="188" width="180" height="26" rx="5" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="580" y="206" text-anchor="middle" font-size="10" fill="var(--ink-2)">syarat berlaku</text>
+
+        <path d="M166 75 L486 99" stroke="var(--green)" stroke-width="2.2" fill="none"/>
+        <path d="M166 125 L486 133" stroke="var(--green)" stroke-width="2.2" fill="none"/>
+        <path d="M166 175 L486 167" stroke="var(--green)" stroke-width="2.2" fill="none"/>
+        <path d="M166 80 L486 65" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M166 130 L486 201" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M166 170 L486 70" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <text x="326" y="238" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--green)">Tiap token kueri mengambil kecocokan TERBAIKNYA saja</text>
+        <text x="326" y="256" text-anchor="middle" font-size="11" fill="var(--ink-3)">lalu seluruh nilai terbaik itu dijumlahkan — itulah MaxSim</text>
+      </svg>
+      <figcaption>Perhatikan: "gratis" cocok dengan "cuma-cuma", bukan dengan kata yang sama persis. Pencocokan terjadi pada makna token, bukan pada huruf — dan buktinya bisa ditunjuk per kata.</figcaption>
+    </figure>
+
+    <div class="tw" style="margin-top:4px">
+      <table>
+        <thead><tr><th>Retriever</th><th>Disimpan</th><th>Latensi kasar</th><th>Kekuatan</th></tr></thead>
+        <tbody>
+          <tr><td><b>BM25</b></td><td>Inverted index</td><td>puluhan ms</td><td>Istilah persis</td></tr>
+          <tr><td><b>DPR</b></td><td>1 vektor per dokumen</td><td>puluhan ms</td><td>Kecocokan makna</td></tr>
+          <tr><td><b>ColBERT</b></td><td>1 vektor per token</td><td>ratusan ms</td><td>Bukti tingkat kata; indeks besar</td></tr>
+          <tr><td><b>Cross-encoder</b></td><td>Tidak ada yang bisa disiapkan</td><td>detik, untuk ribuan dokumen</td><td>Paling akurat; tak bisa memindai korpus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Agentic RAG</p>
+    <h2>Ketika retrieval berhenti jadi langkah, dan jadi keputusan</h2>
+    <p class="muted narrow">Semua yang kamu pelajari sejauh ini adalah RAG <em>standar</em>: selalu mengambil, sekali, dengan kueri apa adanya. Ia tidak pernah bertanya apakah pengambilan itu perlu, atau apakah hasilnya sudah cukup.</p>
+
+    <div class="callout trap">
+      <b>Tiga hal yang tidak diputuskan RAG standar.</b> Perlukah mengambil dokumen sama sekali, atau langsung jawab saja? Kueri apa yang sebaiknya diajukan — kata-kata pengguna jarang jadi kueri terbaik. Dan apakah hasil yang didapat sudah cukup, atau perlu mencari lagi dengan sudut lain?
+    </div>
+
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card">
+        <div class="ico t-pri">🔎</div><h4>Self-RAG</h4>
+        <p class="small muted">Model belajar tiga hal sekaligus: kapan <b>mengambil</b>, bagaimana <b>mengkritik</b> hasil ambilannya sendiri, dan baru kemudian <b>menjawab</b>. Hasilnya lebih faktual dan lebih bisa diverifikasi.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-amber">⚖️</div><h4>CRAG</h4>
+        <p class="small muted">Ada <b>penilai khusus</b> yang menaksir relevansi dan tingkat keyakinan hasil retrieval. Nilai itu memicu tindakan berbeda — pakai, buang, atau cari lagi di sumber lain.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-violet">🎯</div><h4>Search-R1</h4>
+        <p class="small muted">Melangkah lebih jauh: <b>kebijakan pencariannya dilatih dengan reinforcement learning</b>, lewat banyak giliran interaksi. Agen belajar sendiri kueri seperti apa yang membuahkan hasil.</p>
+      </div>
+    </div>
+
+    <div class="callout win" style="margin-top:16px">
+      <b>Di sinilah dua misi bertemu.</b> Begitu retrieval jadi <em>aksi</em> yang diputuskan model — bukan langkah tetap dalam program — kamu sudah tidak membangun pipeline RAG lagi. Kamu membangun agen. Persis pembedaan yang kamu pelajari di Misi 1.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Yang jarang disebut</p>
+    <h2>Menambah dokumen tidak selamanya menambah akurasi</h2>
+    <p class="muted narrow">Ini temuan yang membatasi harapan banyak orang terhadap RAG, dan layak kamu ingat sebelum menaikkan parameter K.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik akurasi RAG yang jenuh setelah sekitar 10 sampai 20 dokumen">
+        <line x1="78" y1="248" x2="752" y2="248" stroke="var(--line)" stroke-width="1.5"/>
+        <line x1="78" y1="44" x2="78" y2="248" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="68" y="252" text-anchor="end" font-size="10.5" fill="var(--ink-3)">0</text>
+        <text x="68" y="152" text-anchor="end" font-size="10.5" fill="var(--ink-3)">50%</text>
+        <text x="68" y="52" text-anchor="end" font-size="10.5" fill="var(--ink-3)">100%</text>
+        <line x1="78" y1="148" x2="752" y2="148" stroke="var(--line-2)" stroke-width="1"/>
+
+        <path d="M78 192 C 150 120, 220 86, 300 80 C 420 72, 580 70, 752 68" fill="none" stroke="var(--pri)" stroke-width="3"/>
+        <circle cx="78" cy="192" r="4.5" fill="var(--pri)"/>
+        <circle cx="300" cy="80" r="4.5" fill="var(--pri)"/>
+
+        <line x1="300" y1="70" x2="300" y2="248" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="310" y="232" font-size="11.5" font-weight="700" fill="var(--amber)">titik jenuh ≈ 10–20 dokumen</text>
+        <text x="310" y="248" font-size="10.5" fill="var(--ink-3)">setelah ini, dokumen tambahan nyaris tak membeli apa-apa</text>
+
+        <text x="92" y="186" font-size="11" fill="var(--ink-2)">tanpa dokumen</text>
+        <text x="92" y="172" font-size="10.5" fill="var(--ink-3)">agen menebak</text>
+
+        <text x="415" y="300" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">Jumlah dokumen yang disodorkan ke model →</text>
+        <text x="400" y="26" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Akurasi jawaban terhadap banyaknya dokumen</text>
+      </svg>
+      <figcaption>Bentuk kurvanya ilustratif, tetapi polanya nyata: naik tajam di awal, lalu mendatar. Menaikkan K dari 20 ke 100 umumnya hanya menambah biaya token.</figcaption>
+    </figure>
+
+    <div class="callout trap">
+      <b>Masalah kedua: sitasinya sendiri bisa halusinasi.</b> Keunggulan RAG adalah bisa menunjuk sumber — tapi yang menuliskan sitasi itu tetap model. Jawaban bisa terasa meyakinkan bagi pembaca, sementara sitasinya menunjuk ke dokumen yang sebenarnya tidak memuat klaim itu.
+    </div>
+
+    <h3 style="margin-top:28px">Lima cara RAG gagal di dunia nyata</h3>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card small"><b>Langit-langit recall.</b> <span class="muted">Dokumen yang tidak pernah terambil mustahil dipakai. Ini batas atas yang tidak bisa ditembus model sebagus apa pun.</span></div>
+      <div class="card small"><b>Indeks usang.</b> <span class="muted">Tarif ongkir sudah berubah, indeksnya belum. Agen menjawab percaya diri dengan data lama.</span></div>
+      <div class="card small"><b>Hilang di tengah.</b> <span class="muted">Bukti yang terletak di tengah konteks panjang cenderung terabaikan dibanding yang di awal atau akhir.</span></div>
+      <div class="card small"><b>Kebocoran hak akses.</b> <span class="muted">Retriever mengambil dokumen internal yang seharusnya tidak boleh dilihat pelanggan.</span></div>
+      <div class="card small"><b>Penyusupan prompt.</b> <span class="muted">Teks hasil retrieval berisi perintah yang mengarahkan agen. Ini dibahas lebih jauh saat kamu belajar keselamatan.</span></div>
+      <div class="card small"><b>Bukti bentrok.</b> <span class="muted">Dua dokumen menyebut angka berbeda. Agen harus memutuskan mana yang dipercaya — dan sering memilih sembarang.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis RAG</h2>
+    <div id="q2" data-quiz="m2-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Enam kartu RAG</h2>
+    <div id="fc2" data-id="m2-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="03-tool-use.html" style="text-decoration:none">Lanjut ke Misi 3 · Tool Use ▸</a>
+      <a class="btn ghost" href="01-fondasi.html" style="text-decoration:none">◂ Misi 1</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba, tarif, dan kebijakan di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Lab 1: simulator chunking ---------- */
+  var DOC = ('Pustaka Rimba mengirim ke seluruh Indonesia lewat tiga mitra kurir. Pengiriman reguler ke Pulau Jawa memakan waktu dua sampai empat hari kerja, sedangkan luar Jawa tiga sampai tujuh hari kerja. ' +
+    'Pesanan di atas dua ratus lima puluh ribu rupiah mendapat gratis ongkir ke seluruh Jawa. ' +
+    'Untuk luar Jawa berlaku potongan ongkir tiga puluh persen dengan syarat yang sama. Paket yang belum sampai setelah tenggat dapat dilacak lewat halaman pesanan saya.').split(/\s+/);
+  var KEY = 'Pesanan di atas dua ratus lima puluh ribu rupiah mendapat gratis ongkir ke seluruh Jawa.';
+
+  function build() {
+    var size = +$('cs').value, ov = +$('ov').value / 100;
+    var step = Math.max(1, Math.round(size * (1 - ov)));
+    var out = [], i = 0;
+    while (i < DOC.length) { out.push(DOC.slice(i, i + size)); if (i + size >= DOC.length) break; i += step; }
+    var totalWords = out.reduce(function (a, c) { return a + c.length; }, 0);
+    var dup = totalWords - DOC.length;
+
+    var hitIdx = -1;
+    out.forEach(function (c, k) { if (hitIdx < 0 && c.join(' ').indexOf(KEY) >= 0) hitIdx = k; });
+
+    $('chunks').innerHTML = out.map(function (c, k) {
+      var cls = k === hitIdx ? 'hit' : (c.join(' ').indexOf('gratis ongkir') >= 0 || c.join(' ').indexOf('dua ratus lima puluh') >= 0 ? 'cut' : '');
+      return '<div class="chunk ' + cls + '"><span class="cn">#' + (k + 1) + ' · ' + c.length + ' kata</span>' + c.join(' ') + '</div>';
+    }).join('');
+
+    $('kN').textContent = out.length;
+    $('kDup').textContent = dup > 0 ? '+' + dup : '0';
+    var box = $('kHitBox');
+    box.classList.remove('good', 'bad');
+    if (hitIdx >= 0) { $('kHit').textContent = 'utuh'; box.classList.add('good'); $('csNote').textContent = 'Fakta kunci selamat utuh di potongan #' + (hitIdx + 1) + '. Pertanyaan pelanggan bisa dijawab dengan benar.'; }
+    else { $('kHit').textContent = 'terbelah'; box.classList.add('bad'); $('csNote').textContent = 'Fakta kunci terbelah antar-potongan. Retriever mungkin menemukan separuhnya saja — dan agen akan menjawab setengah benar, yang justru lebih berbahaya daripada tidak menjawab.'; }
+
+    if (hitIdx >= 0 && ov > 0) RA.done('m2-lab1', 'Fakta kunci berhasil diselamatkan');
+  }
+  RA.bindRange(['cs', 'ov'], build);
+
+  /* ---------- Lab 2: BM25 vs vektor ---------- */
+  RA.classify($('l2'), {
+    id: 'm2-lab2', need: 4,
+    options: ['BM25 (kata persis)', 'Vektor (makna)'],
+    items: [
+      { q: '"Status pesanan PR-4471 bagaimana?"', a: 0, why: 'Kode pesanan adalah literal langka. Pencarian vektor bisa mengembalikan kode yang mirip tapi salah — persis hal yang paling tidak kamu inginkan di sini.' },
+      { q: '"Ada novel tentang keluarga yang berjuang di masa penjajahan?"', a: 1, why: 'Tidak ada satu pun kata kunci yang pasti cocok dengan deskripsi buku. Yang dibutuhkan adalah kecocokan makna.' },
+      { q: '"Cari buku ISBN 978-979-3062-79-2"', a: 0, why: 'ISBN harus cocok persis. Kemiripan bukan hanya tidak membantu di sini, tapi berbahaya.' },
+      { q: '"Buku yang bagus buat anak yang baru mulai suka membaca"', a: 1, why: 'Pertanyaan seperti ini penuh parafrase dan tidak punya istilah teknis. Vektor jauh lebih unggul.' },
+      { q: '"Kenapa muncul error PAYMENT_DECLINED_03 waktu checkout?"', a: 0, why: 'Kode galat adalah istilah persis yang hampir pasti ada di dokumentasi internal.' },
+      { q: '"Apa bedanya sampul hardcover sama paperback?"', a: 1, why: 'Pertanyaan konseptual sehari-hari. Dokumen yang menjawabnya mungkin tidak memakai kata-kata ini sama sekali.' }
+    ]
+  });
+
+
+  /* ---------- Lab 3: telusur HNSW ---------- */
+  var L2 = [80, 340, 620], L1 = [60, 180, 300, 420, 540, 660],
+      L0 = [50, 110, 170, 230, 290, 350, 410, 470, 530, 590, 650, 710];
+  var YS = { 2: 60, 1: 155, 0: 250 }, TGT = 9;
+  var PATH = [
+    { l: 2, i: 0, t: 'Masuk lewat titik awal di lapisan paling atas. Lapisan ini paling jarang isinya — sedikit simpul, tapi sambungannya berjarak jauh.' },
+    { l: 2, i: 1, t: 'Lompatan besar. Di lapisan atas satu langkah memindahkan kita jauh sekali, seperti naik jalan tol.' },
+    { l: 2, i: 2, t: 'Masih mendekat. Sekarang kita sudah berada di wilayah yang benar, meski belum tahu rumahnya yang mana.' },
+    { l: 1, i: 5, t: 'Tidak ada tetangga di lapisan ini yang lebih dekat lagi. Saatnya turun satu lapis — sambungannya jadi lebih rapat.' },
+    { l: 1, i: 4, t: 'Bergerak lebih kecil sekarang. Kita sedang mengendap, bukan melompat.' },
+    { l: 0, i: 8, t: 'Turun ke lapisan dasar. Di sini semua vektor hadir, dan jaraknya rapat-rapat.' },
+    { l: 0, i: 9, t: 'Ketemu. Tujuh langkah, bukan dua belas perbandingan — dan bedanya makin menganga seiring membesarnya korpus.' }
+  ];
+  var hi = 0;
+  function xOf(l, i) { return (l === 2 ? L2 : l === 1 ? L1 : L0)[i]; }
+
+  function hnsw() {
+    var s = '', k;
+    for (k = 0; k < 3; k++) {
+      var y = YS[k], arr = k === 2 ? L2 : k === 1 ? L1 : L0;
+      s += '<line x1="30" y1="' + y + '" x2="740" y2="' + y + '" stroke="var(--line-2)" stroke-width="1"/>';
+      s += '<text x="22" y="' + (y + 4) + '" text-anchor="end" font-size="9.5" fill="var(--ink-3)">L' + k + '</text>';
+      for (var j = 0; j + 1 < arr.length; j++)
+        s += '<line x1="' + arr[j] + '" y1="' + y + '" x2="' + arr[j + 1] + '" y2="' + y + '" stroke="var(--line)" stroke-width="1.2"/>';
+      for (var j2 = 0; j2 < arr.length; j2++) {
+        var isT = (k === 0 && j2 === TGT);
+        s += '<circle cx="' + arr[j2] + '" cy="' + y + '" r="' + (isT ? 9 : 6) + '" fill="' + (isT ? 'var(--amber-2)' : 'var(--bg-2)') +
+             '" stroke="' + (isT ? 'var(--amber)' : 'var(--ink-3)') + '" stroke-width="' + (isT ? 2.2 : 1.2) + '"/>';
+      }
+    }
+    for (var p = 1; p <= hi && p < PATH.length + 1; p++) {
+      var a = PATH[p - 2], b = PATH[p - 1];
+      if (p >= 2 && a) s += '<line x1="' + xOf(a.l, a.i) + '" y1="' + YS[a.l] + '" x2="' + xOf(b.l, b.i) + '" y2="' + YS[b.l] +
+        '" stroke="var(--pri)" stroke-width="2.6" opacity=".85"/>';
+    }
+    for (var q = 0; q < hi; q++) {
+      var n = PATH[q], last = (q === hi - 1);
+      s += '<circle cx="' + xOf(n.l, n.i) + '" cy="' + YS[n.l] + '" r="' + (last ? 10 : 7) + '" fill="var(--pri)" stroke="var(--bg-2)" stroke-width="2"/>';
+    }
+    s += '<text x="' + L0[TGT] + '" y="' + (YS[0] + 28) + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--amber)">target</text>';
+    document.getElementById('hnsw').innerHTML = s;
+
+    var note = document.getElementById('hNote');
+    if (hi === 0) note.innerHTML = '<b>Siap.</b> Tekan tombol untuk memulai pencarian dari lapisan paling atas.';
+    else {
+      var cur = PATH[hi - 1], done = (hi === PATH.length);
+      note.className = 'callout ' + (done ? 'win' : '');
+      note.innerHTML = '<b>Langkah ' + hi + ' dari ' + PATH.length + ' — lapisan L' + cur.l + '.</b> ' + cur.t;
+      if (done) { document.getElementById('hNext').disabled = true; RA.done('m2-lab3', 'Pencarian HNSW ditelusuri'); }
+    }
+  }
+  document.getElementById('hNext').onclick = function () { if (hi < PATH.length) { hi++; hnsw(); } };
+  document.getElementById('hReset').onclick = function () { hi = 0; document.getElementById('hNext').disabled = false; hnsw(); };
+  hnsw();
+
+  /* ---------- Lab 4: kalkulator metrik retriever ---------- */
+  var rel = [0, 0, 1, 0, 1, 0, 0, 0, 1, 0];
+  function metrics() {
+    var k = +document.getElementById('kcut').value;
+    document.getElementById('ranks').innerHTML = rel.map(function (r, i) {
+      return '<button class="chip' + (r ? ' right' : '') + (i < k ? '' : ' faded') + '" data-i="' + i + '" style="' +
+        (i < k ? '' : 'opacity:.35;') + '">#' + (i + 1) + '</button>';
+    }).join('');
+    document.getElementById('ranks').querySelectorAll('.chip').forEach(function (c) {
+      c.onclick = function () { var i = +c.getAttribute('data-i'); rel[i] = rel[i] ? 0 : 1; metrics(); };
+    });
+
+    var top = rel.slice(0, k), totalRel = rel.reduce(function (a, b) { return a + b; }, 0);
+    var hitRel = top.reduce(function (a, b) { return a + b; }, 0);
+    var first = top.indexOf(1);
+    var hit = hitRel > 0 ? 1 : 0;
+    var recall = totalRel ? hitRel / totalRel : 0;
+    var mrr = first >= 0 ? 1 / (first + 1) : 0;
+
+    document.getElementById('mHit').textContent = hit ? '1,00' : '0,00';
+    document.getElementById('mRec').textContent = recall.toFixed(2).replace('.', ',');
+    document.getElementById('mMrr').textContent = mrr.toFixed(2).replace('.', ',');
+    document.getElementById('mFail').textContent = hit ? '0,00' : '1,00';
+
+    var n = document.getElementById('mNote');
+    if (!totalRel) n.textContent = 'Belum ada hasil yang ditandai relevan. Klik beberapa nomor untuk menandainya.';
+    else if (!hit) n.textContent = 'Tidak ada dokumen relevan di ' + k + ' teratas. Hit@k nol — dan model tidak akan pernah melihat buktinya, sebagus apa pun modelnya.';
+    else n.textContent = 'Dokumen relevan pertama di peringkat ' + (first + 1) + ', dan ' + hitRel + ' dari ' + totalRel +
+      ' dokumen relevan masuk ke k teratas. Perhatikan: Hit@k bisa sempurna sementara Recall@k masih jauh dari penuh.';
+
+    if (k >= 3) RA.done('m2-lab4', 'Metrik retriever dihitung');
+  }
+  RA.bindRange(['kcut'], metrics);
+
+  /* ---------- Kuis ---------- */
+  RA.quiz($('q2'), [
+    { q: 'Apa batas atas yang tidak bisa ditembus oleh model sebagus apa pun dalam sistem RAG?', o: ['Panjang konteks model', 'Dokumen yang tidak berhasil diambil retriever', 'Kecepatan basis data vektor', 'Jumlah parameter model'], a: 1,
+      e: 'Inilah "langit-langit recall". Retriever berada sebelum model — apa yang tidak ia temukan tidak akan pernah sampai ke model.' },
+    { q: 'Kenapa tumpang tindih antar-potongan berguna?', o: ['Mempercepat pencarian', 'Menyelamatkan fakta yang kebetulan jatuh di batas potongan', 'Mengurangi ukuran indeks', 'Membuat embedding lebih akurat'], a: 1,
+      e: 'Tanpa tumpang tindih, satu kalimat penting bisa terbelah dua dan tidak utuh di potongan mana pun. Harganya: sebagian teks terduplikasi.' },
+    { q: 'Pelanggan menanyakan status pesanan dengan kode "PR-4471". Retriever mana yang paling tepat?', o: ['Vektor, karena lebih modern', 'BM25, karena kode harus cocok persis', 'Keduanya sama saja', 'Tidak perlu retriever'], a: 1,
+      e: 'Literal langka seperti kode pesanan adalah titik kuat BM25 dan titik buta pencarian vektor, yang bisa mengembalikan kode mirip tapi keliru.' },
+    { q: 'Apa yang terjadi pada akurasi ketika kamu terus menambah jumlah dokumen yang disodorkan ke model?', o: ['Naik terus secara linear', 'Naik tajam lalu mendatar setelah sekitar 10–20 dokumen', 'Turun sejak dokumen pertama', 'Tidak berpengaruh sama sekali'], a: 1,
+      e: 'Kurvanya jenuh. Setelah titik itu, dokumen tambahan umumnya hanya menambah biaya token tanpa menambah akurasi.' },
+    { q: 'Mengapa sitasi yang dihasilkan sistem RAG perlu diperlakukan dengan hati-hati?', o: ['Sitasi selalu benar karena berasal dari dokumen', 'Sitasi tetap dihasilkan model, jadi bisa menunjuk ke dokumen yang tidak memuat klaim itu', 'Sitasi memperlambat sistem', 'Sitasi hanya berlaku untuk dokumen ilmiah'], a: 1,
+      e: 'Dokumennya nyata, tetapi pemetaan antara klaim dan sumbernya tetap ditulis model — dan bisa keliru meski jawabannya terasa meyakinkan.' },
+    { q: 'Apa inti dari pencarian hybrid?', o: ['Memakai dua model bahasa sekaligus', 'Menjalankan BM25 dan vektor lalu menggabungkan peringkatnya', 'Memotong dokumen dua kali', 'Mengindeks dokumen dua kali sehari'], a: 1,
+      e: 'Keduanya punya titik buta yang berbeda. Menggabungkan peringkat — misalnya dengan Reciprocal Rank Fusion — menutup titik buta satu sama lain.' },
+    { q: 'Kenapa HNSW bisa jauh lebih cepat daripada memeriksa seluruh vektor?', o: ['Karena vektornya dimampatkan', 'Karena ia melompat jauh di lapisan atas yang jarang, lalu mengendap di lapisan bawah yang rapat', 'Karena hanya memeriksa dokumen terbaru', 'Karena memakai BM25 lebih dulu'], a: 1,
+      e: 'Lapisan atas berfungsi seperti jalan tol: sedikit simpul, sambungan berjarak jauh. Jumlah lompatannya tumbuh seperti logaritma ukuran korpus, bukan lurus.' },
+    { q: 'Apa yang perlu kamu sadari tentang sifat aproksimatif HNSW?', o: ['Hasilnya selalu sama dengan pencarian eksak', 'Ia bisa melewatkan tetangga terdekat yang sebenarnya', 'Ia hanya bekerja untuk korpus kecil', 'Ia tidak butuh embedding'], a: 1,
+      e: 'Itu pertukaran yang disengaja: sedikit recall ditukar dengan kecepatan. Kalau dokumen jelas relevan tiba-tiba terlewat, parameter indeks adalah tempat pertama yang diperiksa.' },
+    { q: 'RAPTOR mengatasi masalah apa yang tidak bisa diatasi chunking biasa?', o: ['Dokumen yang terlalu pendek', 'Jawaban yang tersebar di banyak bagian dokumen', 'Dokumen berbahasa asing', 'Indeks yang terlalu besar'], a: 1,
+      e: 'Chunking biasa mengandaikan jawaban ada di satu potongan. RAPTOR membangun ringkasan bertingkat, sehingga pertanyaan tematik bisa cocok dengan simpul ringkasan.' },
+    { q: 'Retriever-mu punya Hit@10 = 1,00 tapi Recall@10 = 0,30. Apa artinya?', o: ['Retrievernya sempurna', 'Ada bukti relevan yang terambil, tapi 70% bukti lain terlewat', 'Tidak ada dokumen relevan sama sekali', 'Peringkatnya terbalik'], a: 1,
+      e: 'Hit@k hanya menanyakan "apakah ada minimal satu". Untuk pertanyaan yang butuh banyak bukti sekaligus, Recall@k yang menentukan — dan di sini ia buruk.' },
+    { q: 'Kenapa cross-encoder tidak dipakai memindai seluruh korpus?', o: ['Akurasinya rendah', 'Tidak ada yang bisa dihitung di muka, jadi biayanya tak terjangkau untuk ribuan dokumen', 'Hanya bekerja untuk bahasa Inggris', 'Butuh GPU khusus'], a: 1,
+      e: 'Bi-encoder bisa menyiapkan vektor dokumen di muka. Cross-encoder harus memproses pasangan kueri-dokumen bersama-sama, setiap kali. Karena itu ia dipakai memeringkat ulang daftar pendek.' },
+    { q: 'Apa yang membedakan agentic RAG dari RAG standar?', o: ['Memakai model lebih besar', 'Retrieval jadi aksi yang diputuskan model: perlu tidaknya mengambil, kueri apa, dan kapan cukup', 'Indeksnya diperbarui tiap jam', 'Dokumennya disimpan dalam graf'], a: 1,
+      e: 'RAG standar selalu mengambil, sekali, dengan kueri apa adanya. Begitu keputusan itu diserahkan ke model, kamu sudah membangun agen — persis pembedaan di Misi 1.' }
+  ], { title: 'Kuis RAG', xp: 10, doneXp: 25 });
+
+  /* ---------- Flashcard ---------- */
+  RA.flips($('fc2'), [
+    ['Tiga tahap RAG', 'Retrieve (cari potongan relevan) → Augment (sisipkan ke konteks) → Generate (jawab berdasar bukti itu).'],
+    ['Langit-langit recall', 'Dokumen yang tidak pernah terambil mustahil dipakai model. Batas atas yang tidak bisa ditembus dengan mengganti model.'],
+    ['Ukuran potongan yang lazim', '100–500 token, tumpang tindih 10–20%. Terlalu kecil kehilangan konteks, terlalu besar jadi kabur.'],
+    ['BM25 vs vektor', 'BM25 jago istilah persis (kode, ISBN), buta parafrase. Vektor sebaliknya. Hybrid menutup keduanya.'],
+    ['Reciprocal Rank Fusion', 'Gabung peringkat dua retriever: skor = Σ 1/(60 + peringkat). Tidak perlu disetel per-korpus.'],
+    ['Lost in the middle', 'Bukti di tengah konteks panjang cenderung terabaikan dibanding yang di awal atau akhir.'],
+    ['HNSW', 'Graf ketetanggaan berlapis. Lapisan atas jarang untuk melompat jauh, lapisan bawah rapat untuk presisi. Aproksimatif — bisa melewatkan.'],
+    ['RAPTOR', 'Pohon ringkasan bertingkat. Pertanyaan detail cocok di daun, pertanyaan tematik cocok di simpul ringkasan.'],
+    ['Hit@k vs Recall@k', 'Hit@k: apakah ada minimal satu yang relevan. Recall@k: berapa persen dari seluruh yang relevan berhasil terambil.'],
+    ['Bi-encoder vs cross-encoder', 'Bi-encoder menjaring (cepat, bisa disiapkan di muka). Cross-encoder menyaring daftar pendek (teliti, mahal).'],
+    ['MaxSim pada ColBERT', 'Tiap token kueri mengambil kecocokan terbaiknya di dokumen, lalu semuanya dijumlahkan. Bukti bisa ditunjuk per kata.'],
+    ['Agentic RAG', 'Retrieval jadi aksi: perlu ambil atau tidak, kueri apa, sudah cukup belum. Contoh: Self-RAG, CRAG, Search-R1.']
+  ]);
+})();
+</script>
+</body>
+</html>

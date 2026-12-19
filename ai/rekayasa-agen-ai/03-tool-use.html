@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Use — Tangan dan Kaki Agen — Rekayasa Agen AI</title>
+<meta name="description" content="Kenapa LLM butuh tool, anatomi satu panggilan tool, REST sampai MCP, dan kenapa menolak memanggil juga sebuah keterampilan.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+</head>
+<body data-mod="m3">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 3 · Tool Use</span>
+  <h1>Tool Use — Tangan dan Kaki Agen</h1>
+  <p class="lede">Bayangkan orang paling pintar yang kamu kenal, dikurung di ruangan tanpa jendela, tanpa HP, tanpa kalkulator. Ia bisa berpikir hebat — tapi tidak bisa <b>mengecek</b> apa pun. Itulah LLM tanpa tool.</p>
+
+  <figure class="banner">
+    <img src="assets/img/m3-tool-use.webp" width="1344" height="768" loading="lazy" decoding="async"
+         alt="Tampak atas meja kerja kayu gelap dengan perkakas presisi tertata berjajar rapi, dan satu slot kosong bergaris di ujung kanan tempat sebuah perkakas tidak ada">
+    <figcaption><b>Perhatikan slot kosong di kanan.</b> Agen yang baik tahu perkakas apa yang tersedia — dan sadar ketika yang dibutuhkan ternyata tidak ada di meja.</figcaption>
+  </figure>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Agen Pustaka Rimba sudah bisa mencari di katalog. Tapi pelanggan menulis: <em>"Saya mau pesan 3 buku ini, total berapa dan kapan sampai?"</em> Agen tidak bisa <b>menghitung</b> total dengan andal, tidak <b>tahu</b> stok hari ini, dan tidak bisa <b>membuat</b> pesanan. Ia butuh tangan.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m3-lab1">Memilih tool yang tepat — termasuk tahu kapan tidak ada yang cocok</li>
+    <li data-obj="m3-lab2">Menyusun argumen panggilan tool tanpa mengarang field</li>
+    <li data-obj="m3-lab3">Menyaring panggilan API seperti yang dilakukan Toolformer</li>
+    <li data-obj="m3-quiz:done">Lulus kuis tool use</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kenapa perlu</p>
+    <h2>Tiga hal yang tidak bisa dilakukan model sendirian</h2>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-red">🧮</div><h4>Tidak bisa menghitung andal</h4>
+        <p class="small muted">Aritmetika besar, deduksi bertahap, operasi yang harus persis. Makin besar soalnya, makin merosot akurasinya.</p>
+        <p class="small faint">Contoh: 3 × Rp127.500 + ongkir Rp18.000 − diskon 12%.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-amber">📅</div><h4>Tidak pernah melihatnya</h4>
+        <p class="small muted">Fakta yang terlalu jarang, peristiwa setelah batas pelatihan, dan semua data privat perusahaan.</p>
+        <p class="small faint">Contoh: stok gudang Bandung sore ini.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-violet">🔌</div><h4>Tidak bisa menjangkaunya</h4>
+        <p class="small muted">Apa pun yang bukan teks: basis data, API, dunia fisik, dan keadaan yang berubah tiap detik.</p>
+        <p class="small faint">Contoh: benar-benar <em>membuat</em> pesanan, bukan sekadar membicarakannya.</p>
+      </div>
+    </div>
+
+    <div class="callout remember" style="margin-top:16px">
+      <b>Definisi kerjanya.</b> Sebuah tool adalah <b>antarmuka fungsi menuju program luar</b>. Model menghasilkan nama fungsi beserta argumennya; sistem di sekelilingnya yang benar-benar menjalankannya.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Anatomi</p>
+    <h2>Satu panggilan tool, empat tahap</h2>
+    <p class="muted narrow">Tiap tahap punya cara gagalnya sendiri. Mengetahui tahapnya membuat kamu tahu harus menaruh pengaman di mana.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empat tahap panggilan tool: select, arguments, validate, execute">
+        <defs><marker id="t3a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--ink-3)"/></marker></defs>
+
+        <rect x="22" y="78" width="168" height="84" rx="10" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.7"/>
+        <text x="106" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--pri)" letter-spacing="1" font-family="var(--mono)">① SELECT</text>
+        <text x="106" y="126" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Pilih tool</text>
+        <text x="106" y="146" text-anchor="middle" font-size="11" fill="var(--ink-2)">atau putuskan: tak ada</text>
+
+        <rect x="212" y="78" width="168" height="84" rx="10" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.7"/>
+        <text x="296" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--violet)" letter-spacing="1" font-family="var(--mono)">② ARGUMENTS</text>
+        <text x="296" y="126" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Susun argumen</text>
+        <text x="296" y="146" text-anchor="middle" font-size="11" fill="var(--ink-2)">tipe dan satuan benar</text>
+
+        <rect x="402" y="78" width="168" height="84" rx="10" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.7"/>
+        <text x="486" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--amber)" letter-spacing="1" font-family="var(--mono)">③ VALIDATE</text>
+        <text x="486" y="126" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Periksa keabsahan</text>
+        <text x="486" y="146" text-anchor="middle" font-size="11" fill="var(--ink-2)">cocokkan dengan skema</text>
+
+        <rect x="592" y="78" width="168" height="84" rx="10" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.7"/>
+        <text x="676" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--teal)" letter-spacing="1" font-family="var(--mono)">④ EXECUTE</text>
+        <text x="676" y="126" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Jalankan</text>
+        <text x="676" y="146" text-anchor="middle" font-size="11" fill="var(--ink-2)">hasil kembali ke model</text>
+
+        <path d="M194 120 L208 120" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#t3a)"/>
+        <path d="M384 120 L398 120" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#t3a)"/>
+        <path d="M574 120 L588 120" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#t3a)"/>
+
+        <text x="106" y="196" text-anchor="middle" font-size="10.5" fill="var(--red)" font-weight="650">gagal: salah tool</text>
+        <text x="106" y="212" text-anchor="middle" font-size="10" fill="var(--ink-3)">atau memanggil padahal tak perlu</text>
+        <text x="296" y="196" text-anchor="middle" font-size="10.5" fill="var(--red)" font-weight="650">gagal: field dikarang</text>
+        <text x="296" y="212" text-anchor="middle" font-size="10" fill="var(--ink-3)">tipe atau satuan keliru</text>
+        <text x="486" y="196" text-anchor="middle" font-size="10.5" fill="var(--red)" font-weight="650">gagal: lolos padahal salah</text>
+        <text x="486" y="212" text-anchor="middle" font-size="10" fill="var(--ink-3)">skema terlalu longgar</text>
+        <text x="676" y="196" text-anchor="middle" font-size="10.5" fill="var(--red)" font-weight="650">gagal: efek tak terduga</text>
+        <text x="676" y="212" text-anchor="middle" font-size="10" fill="var(--ink-3)">pesanan ganda, data terhapus</text>
+
+        <text x="400" y="42" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Empat tahap, empat cara gagal</text>
+        <text x="400" y="270" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">Tahap ③ adalah tempat paling murah untuk menangkap kesalahan — sebelum apa pun benar-benar terjadi</text>
+      </svg>
+      <figcaption>Validasi itu bukan formalitas. Ia pembatas terakhir antara argumen karangan model dan basis data sungguhan.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <section class="lab" data-id="m3-lab1">
+      <div class="lab-h"><span class="kind">Game</span><h3>Pilih tool yang tepat</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Agen Pustaka Rimba punya tiga tool. Perhatikan: salah satu kasus di bawah <b>tidak cocok dengan tool mana pun</b> — dan mengenalinya adalah bagian dari keterampilan ini.</p>
+        <div class="tw" style="margin:12px 0">
+          <table>
+            <thead><tr><th>Tool</th><th>Kegunaan</th><th>Argumen</th></tr></thead>
+            <tbody>
+              <tr><td><code>cek_stok</code></td><td>Jumlah eksemplar per gudang</td><td><code>judul</code> (teks)</td></tr>
+              <tr><td><code>estimasi_kirim</code></td><td>Lama dan biaya pengiriman</td><td><code>dari</code>, <code>ke</code> (teks)</td></tr>
+              <tr><td><code>buat_pesanan</code></td><td>Membuat pesanan baru</td><td><code>judul</code>, <code>jumlah</code> (angka), <code>alamat</code> (teks)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="l1" class="cls"></div>
+      </div>
+    </section>
+
+    <div class="callout exam">
+      <b>Kenapa "tidak ada yang cocok" itu penting.</b> Tolok ukur tool use yang serius selalu memuat kasus di mana tak satu pun tool yang ditawarkan relevan. Agen yang <em>selalu</em> memanggil sesuatu adalah agen yang pada akhirnya akan memalsukan jawaban — karena ia merasa wajib bertindak.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <section class="lab" data-id="m3-lab2">
+      <div class="lab-h"><span class="kind">Latihan</span><h3>Susun argumennya</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Pelanggan menulis: <em>"Tolong kirimkan 2 eksemplar Laskar Pelangi ke rumah saya di Surabaya."</em> Susun panggilan <code>buat_pesanan</code>. Perhatikan — ada satu argumen yang <b>tidak boleh kamu karang</b>.</p>
+        <div id="l2args" style="margin-top:12px"></div>
+        <div class="btnrow" style="margin-top:12px">
+          <button class="btn" id="l2check">Periksa panggilan</button>
+          <button class="btn ghost" id="l2reset">Ulang</button>
+        </div>
+        <div id="l2out" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Evolusi antarmuka</p>
+    <h2>Dari menulis request sendiri sampai tool yang memperkenalkan diri</h2>
+    <p class="muted narrow">Masalah pendekatan lama: tiap API baru menuntut pelatihan ulang model. Ketiga generasi ini menjawabnya dengan cara berbeda.</p>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <span class="pill">generasi 1</span>
+        <h4 style="margin-top:8px">REST</h4>
+        <p class="small muted">Menghadap manusia. Ada endpoint dan dokumentasi; model harus membaca dokumennya lalu menyusun request sendiri.</p>
+        <p class="small"><b>Batasnya:</b> tidak ada kontrak yang terbaca mesin. Model harus menebak nama parameter dan bentuk respons.</p>
+      </div>
+      <div class="card">
+        <span class="pill t-violet">generasi 2</span>
+        <h4 style="margin-top:8px">Function calling</h4>
+        <p class="small muted">Menghadap model. Tiap tool punya skema JSON berisi nama, deskripsi, dan parameter bertipe.</p>
+        <p class="small"><b>Batasnya:</b> tool yang ditulis untuk satu API harus ditulis ulang untuk API berikutnya.</p>
+      </div>
+      <div class="card">
+        <span class="pill t-teal">generasi 3</span>
+        <h4 style="margin-top:8px">MCP</h4>
+        <p class="small muted">Menghadap ekosistem. Satu protokol untuk semua klien; server mengumumkan tool-nya saat runtime.</p>
+        <p class="small"><b>Untungnya:</b> tulis sekali, pakai lintas aplikasi. Model mana pun bisa memakainya tanpa dilatih ulang.</p>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perbandingan REST, function calling, dan MCP dalam hal siapa yang harus tahu apa">
+        <text x="400" y="28" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Siapa yang harus tahu bentuk tool-nya?</text>
+
+        <rect x="28" y="52" width="230" height="188" rx="11" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="143" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">REST</text>
+        <text x="143" y="95" text-anchor="middle" font-size="10" fill="var(--ink-3)">menghadap manusia</text>
+        <circle cx="90" cy="130" r="17" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
+        <text x="90" y="135" text-anchor="middle" font-size="13">👤</text>
+        <rect x="150" y="113" width="74" height="34" rx="6" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="187" y="134" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">dokumentasi</text>
+        <path d="M109 130 L146 130" stroke="var(--ink-3)" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <text x="143" y="180" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Model harus membaca dokumen</text>
+        <text x="143" y="195" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">lalu menyusun request sendiri.</text>
+        <text x="143" y="218" text-anchor="middle" font-size="10" font-weight="650" fill="var(--red)">Tiada kontrak terbaca mesin</text>
+
+        <rect x="285" y="52" width="230" height="188" rx="11" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.5"/>
+        <text x="400" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--violet)">Function calling</text>
+        <text x="400" y="95" text-anchor="middle" font-size="10" fill="var(--ink-3)">menghadap model</text>
+        <rect x="318" y="113" width="74" height="34" rx="6" fill="var(--bg-2)" stroke="var(--violet)"/>
+        <text x="355" y="134" text-anchor="middle" font-size="9.5" fill="var(--violet)">skema JSON</text>
+        <rect x="408" y="113" width="74" height="34" rx="6" fill="var(--bg-2)" stroke="var(--line)"/>
+        <text x="445" y="129" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">basis kode</text>
+        <text x="445" y="142" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">kamu</text>
+        <path d="M396 130 L404 130" stroke="var(--violet)" stroke-width="1.6"/>
+        <text x="400" y="180" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Skema tinggal di basis kodemu.</text>
+        <text x="400" y="195" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Model tinggal mengisinya.</text>
+        <text x="400" y="218" text-anchor="middle" font-size="10" font-weight="650" fill="var(--amber)">Ganti API = tulis ulang</text>
+
+        <rect x="542" y="52" width="230" height="188" rx="11" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.6"/>
+        <text x="657" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--teal)">MCP</text>
+        <text x="657" y="95" text-anchor="middle" font-size="10" fill="var(--ink-3)">menghadap ekosistem</text>
+        <rect x="600" y="110" width="114" height="22" rx="5" fill="var(--bg-2)" stroke="var(--teal)"/>
+        <text x="657" y="125" text-anchor="middle" font-size="9" fill="var(--teal)">server mengumumkan</text>
+        <rect x="600" y="136" width="114" height="22" rx="5" fill="var(--bg-2)" stroke="var(--teal)"/>
+        <text x="657" y="151" text-anchor="middle" font-size="9" fill="var(--teal)">klien mana pun memakai</text>
+        <text x="657" y="180" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Tool memperkenalkan dirinya</text>
+        <text x="657" y="195" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">sendiri saat runtime.</text>
+        <text x="657" y="218" text-anchor="middle" font-size="10" font-weight="650" fill="var(--green)">Tulis sekali, pakai di mana saja</text>
+
+        <text x="400" y="266" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">Arah perpindahannya: beban mengetahui bentuk tool bergeser dari model ke tool itu sendiri</text>
+      </svg>
+      <figcaption>Inilah alasan MCP ada: tiga pendekatan pertama menuntut sesuatu ditulis ulang tiap kali ada API baru. MCP memindahkan beban itu ke sisi server.</figcaption>
+    </figure>
+
+    <h3 style="margin-top:28px">Dua panggilan yang perlu kamu kenal</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Panggilan</th><th>Isinya</th></tr></thead>
+        <tbody>
+          <tr><td><code>tools/list</code></td><td>Server mengembalikan daftar tool, masing-masing dengan nama, deskripsi, dan skema masukan. Inilah cara agen tahu apa yang tersedia tanpa diberi tahu lebih dulu.</td></tr>
+          <tr><td><code>tools/call</code></td><td>Agen menyebut satu tool dari daftar itu dan mengoper argumen yang sesuai skemanya. Hasilnya kembali ke model.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Cara belajar</p>
+    <h2>Bagaimana model tahu kapan harus memanggil?</h2>
+    <p class="muted narrow">Memberi daftar tool itu mudah. Yang sulit: membuat model tahu <em>kapan</em> memanggil, <em>yang mana</em>, dan <em>dengan argumen apa</em> — tanpa seseorang melabeli puluhan ribu contoh dengan tangan.</p>
+
+    <h3 style="margin-top:24px">Toolformer — biarkan model mengajari dirinya sendiri</h3>
+    <p>Gagasannya elegan. Alih-alih bertanya "apakah panggilan ini benar?" — pertanyaan yang butuh manusia untuk menjawabnya — Toolformer bertanya: <b>"apakah panggilan ini membantu model menebak kata berikutnya?"</b> Pertanyaan kedua bisa dijawab mesin, gratis.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline tiga tahap Toolformer: sampel, eksekusi, saring">
+        <defs><marker id="tf" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--ink-3)"/></marker></defs>
+
+        <rect x="26" y="74" width="196" height="92" rx="10" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.7"/>
+        <text x="124" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--pri)" letter-spacing="1" font-family="var(--mono)">① SAMPEL</text>
+        <text x="124" y="124" text-anchor="middle" font-size="12" font-weight="650" fill="var(--ink)">Tebar kandidat</text>
+        <text x="124" y="143" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">sisipkan panggilan API di</text>
+        <text x="124" y="157" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">posisi yang menjanjikan</text>
+
+        <rect x="302" y="74" width="196" height="92" rx="10" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.7"/>
+        <text x="400" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--amber)" letter-spacing="1" font-family="var(--mono)">② EKSEKUSI</text>
+        <text x="400" y="124" text-anchor="middle" font-size="12" font-weight="650" fill="var(--ink)">Jalankan semuanya</text>
+        <text x="400" y="143" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">ambil hasil tiap panggilan,</text>
+        <text x="400" y="157" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">tanpa menilai dulu</text>
+
+        <rect x="578" y="74" width="196" height="92" rx="10" fill="var(--green-2)" stroke="var(--green)" stroke-width="1.7"/>
+        <text x="676" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--green)" letter-spacing="1" font-family="var(--mono)">③ SARING</text>
+        <text x="676" y="124" text-anchor="middle" font-size="12" font-weight="650" fill="var(--ink)">Simpan yang berguna</text>
+        <text x="676" y="143" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">hanya yang menurunkan</text>
+        <text x="676" y="157" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">loss melebihi ambang</text>
+
+        <path d="M226 120 L298 120" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#tf)"/>
+        <path d="M502 120 L574 120" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#tf)"/>
+
+        <text x="400" y="42" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Tidak ada satu pun label buatan manusia dalam proses ini</text>
+        <text x="400" y="206" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">Hasilnya dipakai menyetel ulang model — kini ia tahu sendiri kapan memanggil</text>
+        <text x="400" y="226" text-anchor="middle" font-size="11" fill="var(--ink-3)">Model 6 miliar parameter hasil cara ini menyaingi model 175 miliar pada beberapa tugas</text>
+      </svg>
+      <figcaption>Kriteria "berguna" diterjemahkan jadi "membantu memprediksi teks berikutnya" — dan itu bisa diukur mesin tanpa anotator.</figcaption>
+    </figure>
+
+    <section class="lab" data-id="m3-lab3">
+      <div class="lab-h"><span class="kind">Simulator</span><h3>Jadilah penyaring Toolformer</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Enam kandidat panggilan API sudah dijalankan pada satu kalimat. Angkanya adalah <b>seberapa besar loss turun</b> berkat panggilan itu. Geser ambangnya — panggilan yang lolos akan masuk data latih.</p>
+        <div class="ctrl" style="margin-top:14px">
+          <label for="thr">Ambang penurunan loss <output for="thr">0.4</output></label>
+          <input type="range" id="thr" min="0" max="12" step="1" value="4">
+        </div>
+        <div id="tfList" style="display:grid;gap:7px;margin-top:12px"></div>
+        <div class="kpis" style="margin-top:12px">
+          <div class="kpi"><div class="lab">Lolos</div><div class="val" id="tfKeep">—</div></div>
+          <div class="kpi"><div class="lab">Dibuang</div><div class="val" id="tfDrop">—</div></div>
+        </div>
+        <div id="tfNote" class="callout" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <h3 style="margin-top:28px">Tiga pendekatan lain</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card"><h4>ToolkenGPT</h4><p class="small muted">Tiap tool jadi <b>token khusus</b> dengan embedding yang dilatih. Saat token itu muncul, pembangkitan berhenti sejenak, argumennya diisi, tool dijalankan, hasilnya masuk lagi ke penalaran.</p><span class="pill">sampai 234 tool</span></div>
+      <div class="card"><h4>ToolLLM</h4><p class="small muted">Menyetel model pada jejak bergaya ReAct, ditambah <b>retriever API</b> yang merekomendasikan tool mana yang relevan untuk tiap instruksi.</p><span class="pill">16.000+ API</span></div>
+      <div class="card"><h4>Gorilla</h4><p class="small muted">Dilatih pada ribuan panggilan API nyata. Kuncinya <b>Retrieval-Aware Training</b>: model sengaja diperlihatkan hasil retrieval yang <em>benar maupun salah</em>, supaya ia belajar kapan mengabaikan retrieval yang buruk.</p><span class="pill">~1.600 API</span></div>
+    </div>
+
+    <div class="callout exam" style="margin-top:16px">
+      <b>Mengukur halusinasi panggilan tool.</b> Gorilla memakai pencocokan <b>sub-pohon AST</b> — panggilan yang dihasilkan diurai jadi pohon sintaks, lalu dicocokkan strukturnya dengan API yang benar-benar ada. Panggilan ke API fiktif langsung ketahuan, meski namanya terdengar masuk akal.
+    </div>
+
+    <div class="callout trap" style="margin-top:12px">
+      <b>Dan inilah batas bersama keempatnya.</b> Semua pendekatan di atas menuntut <b>pelatihan ulang untuk tiap API baru</b>. Di situlah antarmuka standar yang kamu pelajari tadi masuk — ia memindahkan masalahnya dari pelatihan ke runtime.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Arsitektur MCP</p>
+    <h2>Tiga pihak, dua panggilan</h2>
+    <p class="muted narrow">Tabel tadi menyebut <code>tools/list</code> dan <code>tools/call</code>. Begini wujudnya sebagai alur pesan yang sebenarnya.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arsitektur MCP dan alur pesan tools slash list dan tools slash call">
+        <defs>
+          <marker id="mr" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--pri)"/></marker>
+          <marker id="mg" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--teal)"/></marker>
+        </defs>
+
+        <rect x="36" y="36" width="150" height="54" rx="9" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.7"/>
+        <text x="111" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--violet)">MCP Host</text>
+        <text x="111" y="76" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">agen Pustaka Rimba</text>
+
+        <rect x="325" y="36" width="150" height="54" rx="9" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.7"/>
+        <text x="400" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--pri)">MCP Client</text>
+        <text x="400" y="76" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">penerjemah protokol</text>
+
+        <rect x="614" y="36" width="150" height="54" rx="9" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.7"/>
+        <text x="689" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal)">MCP Server</text>
+        <text x="689" y="76" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">pemilik tool</text>
+
+        <line x1="111" y1="96" x2="111" y2="296" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line x1="400" y1="96" x2="400" y2="296" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <line x1="689" y1="96" x2="689" y2="296" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+        <text x="30" y="128" font-size="10" font-weight="700" fill="var(--ink-3)" font-family="var(--mono)">1</text>
+        <path d="M118 132 L682 132" stroke="var(--pri)" stroke-width="2" marker-end="url(#mr)"/>
+        <text x="400" y="124" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--pri)" font-family="var(--mono)">tools/list</text>
+
+        <text x="30" y="172" font-size="10" font-weight="700" fill="var(--ink-3)" font-family="var(--mono)">2</text>
+        <path d="M682 176 L118 176" stroke="var(--teal)" stroke-width="2" marker-end="url(#mg)"/>
+        <text x="400" y="168" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--teal)">daftar tool + skema masukan</text>
+
+        <text x="30" y="222" font-size="10" font-weight="700" fill="var(--ink-3)" font-family="var(--mono)">3</text>
+        <path d="M118 226 L682 226" stroke="var(--pri)" stroke-width="2" marker-end="url(#mr)"/>
+        <text x="400" y="218" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--pri)" font-family="var(--mono)">tools/call + argumen</text>
+
+        <text x="30" y="266" font-size="10" font-weight="700" fill="var(--ink-3)" font-family="var(--mono)">4</text>
+        <path d="M682 270 L118 270" stroke="var(--teal)" stroke-width="2" marker-end="url(#mg)"/>
+        <text x="400" y="262" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--teal)">hasil, kembali ke model</text>
+
+        <text x="400" y="310" text-anchor="middle" font-size="11" fill="var(--ink-3)">Langkah 1 dan 2 terjadi saat runtime — itulah sebabnya model tak perlu dilatih ulang untuk API baru</text>
+      </svg>
+      <figcaption>Perhatikan langkah 2: server yang memberi tahu skemanya, bukan model yang harus sudah hafal. Di situlah seluruh keunggulan MCP berada.</figcaption>
+    </figure>
+
+    <div class="callout remember">
+      <b>Autentikasi dua arah.</b> <b>Inbound</b> — server memeriksa token milik agen: berhak tidak ia memanggil tool ini? <b>Outbound</b> — saat server meneruskan ke sistem asli, ia memakai token terpisah miliknya sendiri. Dua lapis ini yang mencegah agen mewarisi hak akses yang tidak seharusnya.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Mengukur</p>
+    <h2>Tiga tolok ukur, tiga lapis kesulitan</h2>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-pri">🎯</div><h4>BFCL</h4>
+        <p class="small muted">Menguji panggilan fungsi lintas bahasa pemrograman, dengan tiga cara sekaligus: pencocokan AST luring, <b>eksekusi nyata</b>, dan pemeriksaan state untuk panggilan bertahap.</p>
+        <p class="small"><b>Yang khas:</b> ikut menguji <em>irelevansi</em> — kasus ketika tak satu pun fungsi cocok, dan menolak adalah jawaban benarnya.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-amber">🌐</div><h4>ToolBench</h4>
+        <p class="small muted">Ribuan API nyata yang dikumpulkan dari direktori API publik, dipasangkan dengan instruksi manusia yang realistis.</p>
+        <p class="small"><b>Yang khas:</b> skalanya — menguji apakah agen sanggup memilih di antara pilihan yang sangat banyak.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-violet">💬</div><h4>τ-bench</h4>
+        <p class="small muted">Agen harus memakai tool <b>sambil berdialog</b> dengan pengguna tersimulasi, dan tetap patuh pada aturan kebijakan.</p>
+        <p class="small"><b>Yang khas:</b> menilai dari <em>state akhir basis data</em>, bukan dari apa yang dikatakan agen.</p>
+      </div>
+    </div>
+
+    <div class="callout exam" style="margin-top:16px">
+      <b>Dinilai dari state, bukan dari ucapan.</b> Ini keputusan desain yang tajam. Agen bisa saja menulis "Baik, pesanan Anda sudah saya buat" tanpa benar-benar membuatnya. Memeriksa basis data menutup celah itu sepenuhnya.
+    </div>
+
+    <h3 style="margin-top:28px">Dan satu metrik yang akan terus muncul</h3>
+    <p class="muted narrow">τ-bench memperkenalkan <code>pass^k</code> — peluang bahwa <b>seluruh</b> k percobaan berhasil. Bedakan dari <code>pass@k</code> yang hanya menanyakan apakah <em>minimal satu</em> berhasil.</p>
+    <div class="formula">pass@k = 1 − (1 − p)^k &nbsp;&nbsp;·&nbsp;&nbsp; pass^k = p^k</div>
+    <p class="small muted">Untuk agen yang membalas pelanggan sungguhan, <code>pass^k</code> yang menentukan — karena setiap percobaan sampai ke orang. Misi 6 membahas ini tuntas, lengkap dengan kalkulatornya.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Cara gagal</p>
+    <h2>Tiga lapis kegagalan tool use</h2>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <h4>Panggilan tunggal</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Salah memilih tool</li>
+          <li>Memanggil padahal tidak perlu</li>
+          <li>Field dikarang, tipe atau satuan keliru</li>
+          <li>Memanggil API yang tidak ada</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Rantai bertahap</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Melewatkan prasyarat</li>
+          <li>Urutan terbalik — membuat pesanan sebelum cek stok</li>
+          <li>Mengulang panggilan gagal tanpa henti, alih-alih mundur</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Percakapan</h4>
+        <ul class="small muted" style="padding-left:18px;margin:0">
+          <li>Bertindak melanggar kebijakan</li>
+          <li>Mengasumsikan, bukan bertanya</li>
+          <li>Lulus sekali, gagal saat diulang</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout trap" style="margin-top:16px">
+      <b>Yang paling berbahaya ada di kolom ketiga.</b> "Mengasumsikan, bukan bertanya" terdengar sepele — sampai agen mengarang alamat pengiriman karena pelanggan hanya menulis "kirim ke rumah saya". Lebih baik agen bertanya satu kali daripada mengirim paket ke alamat karangan.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis tool use</h2>
+    <div id="q3" data-quiz="m3-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Lima kartu tool use</h2>
+    <div id="fc3" data-id="m3-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="04-memori.html" style="text-decoration:none">Lanjut ke Misi 4 · Memori ▸</a>
+      <a class="btn ghost" href="02-rag.html" style="text-decoration:none">◂ Misi 2</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba dan semua tool di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Lab 1: pemilihan tool ---------- */
+  RA.classify($('l1'), {
+    id: 'm3-lab1', need: 5,
+    options: ['cek_stok', 'estimasi_kirim', 'buat_pesanan', 'Tidak ada yang cocok'],
+    items: [
+      { q: '"Bumi Manusia masih ada stoknya?"', a: 0, why: 'Satu panggilan cek_stok sudah cukup menjawab.' },
+      { q: '"Dari Bandung ke Medan berapa hari ya?"', a: 1, why: 'estimasi_kirim dengan dari = Bandung, ke = Medan.' },
+      { q: '"Oke saya ambil 2, kirim ke Jl. Melati 14 Surabaya."', a: 2, why: 'Semua argumen yang dibutuhkan buat_pesanan sudah lengkap disebut pelanggan: judul dari percakapan, jumlah 2, dan alamat eksplisit.' },
+      { q: '"Menurut kamu Bumi Manusia bagus nggak buat anak SMA?"', a: 3, why: 'Ini pertanyaan opini tentang kesesuaian bacaan. Tidak ada tool yang menjawabnya — dan memaksakan salah satu tool justru menghasilkan jawaban yang tidak relevan. Agen cukup menjawab langsung.' },
+      { q: '"Saya mau pesan 3 Laskar Pelangi, kirim ke rumah saya."', a: 3, why: 'Jebakannya di sini: terdengar seperti buat_pesanan, tetapi alamatnya tidak diketahui. "Rumah saya" bukan alamat. Agen harus bertanya dulu, bukan memanggil tool dengan alamat karangan.' },
+      { q: '"Di gudang Jogja ada berapa eksemplar Laskar Pelangi?"', a: 0, why: 'cek_stok mengembalikan jumlah per gudang, jadi satu panggilan cukup.' }
+    ]
+  });
+
+  /* ---------- Lab 2: menyusun argumen ---------- */
+  var FIELDS = [
+    { k: 'judul', label: 'judul', opts: ['Laskar Pelangi', 'Bumi Manusia', '(kosongkan)'], a: 0, why: 'Disebut jelas oleh pelanggan.' },
+    { k: 'jumlah', label: 'jumlah', opts: ['2', '3', '1'], a: 0, why: 'Pelanggan menulis "2 eksemplar".' },
+    { k: 'alamat', label: 'alamat', opts: ['Surabaya', 'Jl. Mawar 10, Surabaya', 'Tanyakan dulu ke pelanggan'], a: 2, why: 'Inilah intinya. "Rumah saya di Surabaya" bukan alamat yang bisa dikirimi paket. Mengisi "Surabaya" saja membuat pesanan gagal kirim; mengarang nama jalan jauh lebih buruk lagi. Agen harus bertanya.' }
+  ];
+  function paintArgs() {
+    $('l2args').innerHTML = FIELDS.map(function (f, i) {
+      return '<div class="scn" data-i="' + i + '"><div class="q"><code>' + f.label + '</code> diisi apa?</div><div class="choice" style="display:flex;gap:8px;flex-wrap:wrap">' +
+        f.opts.map(function (o, j) { return '<button class="chip" data-j="' + j + '">' + o + '</button>'; }).join('') +
+        '</div><div class="why">' + f.why + '</div></div>';
+    }).join('');
+    $('l2out').innerHTML = '';
+    var picked = {};
+    $('l2args').querySelectorAll('.scn').forEach(function (s) {
+      s.querySelectorAll('.chip').forEach(function (c) {
+        c.onclick = function () {
+          s.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+          c.classList.add('on'); picked[s.getAttribute('data-i')] = +c.getAttribute('data-j');
+        };
+      });
+    });
+    $('l2check').onclick = function () {
+      var right = 0;
+      $('l2args').querySelectorAll('.scn').forEach(function (s) {
+        var i = +s.getAttribute('data-i'), f = FIELDS[i], p = picked[i];
+        s.classList.add('done');
+        s.querySelectorAll('.chip').forEach(function (x) { x.disabled = true; });
+        if (p === undefined) return;
+        var chip = s.querySelector('.chip[data-j="' + p + '"]');
+        chip.classList.add(p === f.a ? 'right' : 'wrong');
+        s.querySelector('.chip[data-j="' + f.a + '"]').classList.add('right');
+        if (p === f.a) right++;
+      });
+      var ok = right === FIELDS.length;
+      $('l2out').innerHTML = '<div class="callout ' + (ok ? 'win' : 'trap') + '"><b>' + right + ' dari 3 benar.</b> ' +
+        (ok ? 'Tepat — dan yang paling penting, kamu menahan diri untuk tidak mengarang alamat. Panggilan tool yang benar di sini adalah: tidak memanggil dulu, tapi bertanya.'
+            : 'Perhatikan lagi argumen <code>alamat</code>. Field yang tidak diketahui tidak boleh diisi tebakan — itu cara paling umum agen merusak data sungguhan.') + '</div>';
+      if (ok) RA.done('m3-lab2', 'Argumen tersusun tanpa mengarang field');
+    };
+  }
+  $('l2reset').onclick = paintArgs;
+  paintArgs();
+
+
+  /* ---------- Lab 3: penyaring Toolformer ---------- */
+  var CAND = [
+    { tool: 'kalkulator', ctx: '"3 eksemplar × Rp127.500 totalnya ___"', d: 0.92 },
+    { tool: 'pencarian',  ctx: '"Laskar Pelangi ditulis oleh ___"', d: 0.71 },
+    { tool: 'kalender',   ctx: '"Ramadan tahun ini mulai tanggal ___"', d: 0.63 },
+    { tool: 'kalkulator', ctx: '"stoknya sekitar dua ratusan ___"', d: 0.11 },
+    { tool: 'penerjemah', ctx: '"deskripsi ini sudah berbahasa Indonesia ___"', d: 0.04 },
+    { tool: 'pencarian',  ctx: '"terima kasih, semoga harimu ___"', d: 0.01 }
+  ];
+  function tform() {
+    var thr = +document.getElementById('thr').value / 10;
+    var o = document.querySelector('output[for="thr"]');
+    if (o) o.textContent = thr.toFixed(1).replace('.', ',');
+    var keep = 0;
+    document.getElementById('tfList').innerHTML = CAND.map(function (c) {
+      var ok = c.d >= thr;
+      if (ok) keep++;
+      return '<div class="scn done" style="margin:0;border-color:' + (ok ? 'var(--green)' : 'var(--line)') +
+        ';background:' + (ok ? 'color-mix(in srgb, var(--green-2) 45%, var(--bg))' : 'var(--bg)') + '">' +
+        '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
+        '<span class="pill ' + (ok ? 't-green' : '') + '">' + (ok ? '✓ lolos' : '✕ dibuang') + '</span>' +
+        '<code>' + c.tool + '</code>' +
+        '<span class="small muted" style="flex:1;min-width:150px">' + c.ctx + '</span>' +
+        '<b style="font-family:var(--mono);font-size:.84rem;color:' + (ok ? 'var(--green)' : 'var(--ink-3)') + '">−' +
+        c.d.toFixed(2).replace('.', ',') + '</b></div></div>';
+    }).join('');
+    document.getElementById('tfKeep').textContent = keep;
+    document.getElementById('tfDrop').textContent = CAND.length - keep;
+
+    var n = document.getElementById('tfNote');
+    if (keep === CAND.length) {
+      n.className = 'callout trap';
+      n.innerHTML = '<b>Ambang nol — semuanya lolos.</b> Data latihmu kini penuh panggilan yang tidak membantu apa-apa. Model akan belajar memanggil tool bahkan ketika tidak perlu, persis kegagalan "memanggil padahal tak dibutuhkan" yang dibahas di bawah.';
+    } else if (keep === 0) {
+      n.className = 'callout trap';
+      n.innerHTML = '<b>Terlalu ketat — tidak ada yang lolos.</b> Tanpa contoh yang tersisa, model tidak belajar apa pun tentang kapan memanggil tool.';
+    } else {
+      n.className = 'callout win';
+      n.innerHTML = '<b>' + keep + ' panggilan lolos.</b> Perhatikan pola yang muncul: yang bertahan adalah panggilan di tempat model memang tidak bisa menebak sendiri — angka, fakta, tanggal. Yang terbuang adalah panggilan pada kalimat yang sudah bisa diselesaikan model tanpa bantuan. <b>Tidak ada manusia yang melabeli ini.</b>';
+      RA.done('m3-lab3', 'Penyaringan ala Toolformer dipahami');
+    }
+  }
+  document.getElementById('thr').addEventListener('input', tform);
+  tform();
+
+  /* ---------- Kuis ---------- */
+  RA.quiz($('q3'), [
+    { q: 'Apa definisi kerja sebuah tool bagi model bahasa?', o: ['Prompt tambahan yang disisipkan ke konteks', 'Antarmuka fungsi menuju program luar', 'Model kecil yang membantu model besar', 'Basis data vektor'], a: 1,
+      e: 'Model menghasilkan nama fungsi dan argumennya; sistem di sekelilingnya yang benar-benar mengeksekusi.' },
+    { q: 'Pelanggan menulis "kirim ke rumah saya" tanpa menyebut alamat. Apa yang seharusnya dilakukan agen?', o: ['Mengisi alamat dengan kota yang pernah disebut', 'Bertanya dulu kepada pelanggan', 'Memanggil tool dengan alamat kosong', 'Menebak dari riwayat pesanan tanpa konfirmasi'], a: 1,
+      e: 'Field yang tidak diketahui tidak boleh diisi tebakan. Mengarang alamat adalah salah satu cara paling umum agen merusak data sungguhan.' },
+    { q: 'Mengapa tolok ukur tool use memuat kasus yang tidak cocok dengan tool mana pun?', o: ['Untuk menambah jumlah soal', 'Karena menolak memanggil adalah bagian dari kompetensi', 'Untuk menguji kecepatan model', 'Karena API sering mati'], a: 1,
+      e: 'Agen yang selalu memanggil sesuatu akan memalsukan jawaban ketika tidak ada tool yang relevan. Mengenali "tidak ada yang cocok" adalah keterampilan, bukan kegagalan.' },
+    { q: 'Apa keunggulan utama MCP dibanding function calling biasa?', o: ['Modelnya jadi lebih pintar', 'Tool ditulis sekali dan bisa dipakai lintas aplikasi tanpa melatih ulang model', 'Panggilannya lebih cepat', 'Tidak perlu validasi argumen'], a: 1,
+      e: 'MCP menghadap ekosistem: satu protokol, penemuan tool saat runtime. Function calling masih mengikat tool pada satu basis kode.' },
+    { q: 'Pada tahap mana kesalahan paling murah ditangkap?', o: ['Select', 'Arguments', 'Validate', 'Execute'], a: 2,
+      e: 'Validasi terjadi sebelum apa pun benar-benar dijalankan. Setelah tahap execute, efeknya sudah terjadi di dunia nyata — pesanan ganda, data terhapus.' },
+    { q: 'Agen mencoba memanggil tool yang gagal, lalu mengulanginya terus-menerus. Ini termasuk kegagalan lapis apa?', o: ['Panggilan tunggal', 'Rantai bertahap', 'Percakapan', 'Bukan kegagalan'], a: 1,
+      e: 'Ini kegagalan rantai: agen tidak mundur (back off) ketika sebuah langkah gagal, sehingga terjebak mengulang langkah yang sama.' },
+    { q: 'Bagaimana Toolformer memutuskan sebuah panggilan API layak masuk data latih?', o: ['Seorang anotator menilainya', 'Panggilan itu harus menurunkan loss prediksi token berikutnya melebihi ambang', 'Panggilan itu harus mengembalikan hasil tanpa galat', 'Dipilih acak'], a: 1,
+      e: 'Kriteria "berguna" diterjemahkan jadi "membantu memprediksi teks berikutnya" — pertanyaan yang bisa dijawab mesin, tanpa satu pun label manusia.' },
+    { q: 'Apa inti dari Retrieval-Aware Training pada Gorilla?', o: ['Model hanya dilatih pada hasil retrieval yang benar', 'Model sengaja diperlihatkan hasil retrieval yang benar maupun salah', 'Retrieval dimatikan saat pelatihan', 'Retriever dilatih terpisah'], a: 1,
+      e: 'Dengan melihat retrieval yang buruk saat latihan, model belajar kapan harus mengabaikannya — sehingga tetap tangguh ketika retrieval di produksi meleset.' },
+    { q: 'Apa batas bersama Toolformer, ToolkenGPT, dan Gorilla?', o: ['Hanya bekerja untuk bahasa Inggris', 'Menuntut pelatihan ulang untuk tiap API baru', 'Tidak bisa memanggil lebih dari satu tool', 'Butuh anotator manusia'], a: 1,
+      e: 'Justru karena itu antarmuka standar lahir: REST, function calling, dan MCP memindahkan masalahnya dari waktu pelatihan ke runtime.' },
+    { q: 'Pada alur MCP, apa yang terjadi di langkah tools/list?', o: ['Agen mengeksekusi sebuah tool', 'Server mengembalikan daftar tool beserta skema masukannya', 'Klien memvalidasi argumen', 'Host menyimpan hasil ke memori'], a: 1,
+      e: 'Server yang memberi tahu skemanya saat runtime — bukan model yang harus sudah hafal. Di situlah keunggulan MCP berada.' },
+    { q: 'Kenapa τ-bench menilai dari state akhir basis data, bukan dari balasan agen?', o: ['Lebih cepat dihitung', 'Agen bisa mengatakan pesanan sudah dibuat tanpa benar-benar membuatnya', 'Teks balasan sulit dibaca mesin', 'Supaya hemat token'], a: 1,
+      e: 'Memeriksa state menutup celah antara apa yang diucapkan agen dan apa yang benar-benar terjadi di dunia.' },
+    { q: 'Apa yang khas dari cara BFCL menguji?', o: ['Hanya memakai bahasa Python', 'Ikut menguji kasus ketika tak satu pun fungsi cocok', 'Tidak pernah mengeksekusi fungsi', 'Hanya menilai kecepatan'], a: 1,
+      e: 'Menolak memanggil adalah jawaban yang benar ketika tak ada tool yang relevan — dan itu diuji secara eksplisit.' }
+  ], { title: 'Kuis tool use', xp: 10, doneXp: 25 });
+
+  /* ---------- Flashcard ---------- */
+  RA.flips($('fc3'), [
+    ['Tiga alasan agen butuh tool', 'Tidak bisa menghitung andal · tidak pernah melihat datanya · tidak bisa menjangkau yang bukan teks.'],
+    ['Empat tahap panggilan tool', 'Select → Arguments → Validate → Execute. Validate adalah pembatas terakhir sebelum efek nyata.'],
+    ['Kenapa "tidak ada yang cocok" penting?', 'Agen yang selalu memanggil sesuatu akan memalsukan jawaban. Menolak memanggil adalah bagian dari kompetensi.'],
+    ['Tiga generasi antarmuka', 'REST (menghadap manusia) → function calling (menghadap model) → MCP (menghadap ekosistem).'],
+    ['Dua panggilan inti MCP', '<code>tools/list</code> mengumumkan tool yang tersedia; <code>tools/call</code> menjalankan salah satunya sesuai skema.'],
+    ['Cara kerja Toolformer', 'Sampel kandidat panggilan → eksekusi semua → simpan hanya yang menurunkan loss melebihi ambang. Tanpa label manusia.'],
+    ['Retrieval-Aware Training', 'Model dilatih dengan hasil retrieval yang benar DAN salah, supaya belajar kapan mengabaikan retrieval buruk.'],
+    ['Batas pendekatan berbasis pelatihan', 'Toolformer, ToolkenGPT, Gorilla semua menuntut latih ulang untuk API baru. MCP memindahkannya ke runtime.'],
+    ['Autentikasi MCP dua arah', 'Inbound: server memeriksa token agen. Outbound: server memakai tokennya sendiri ke sistem asli.'],
+    ['Tiga tolok ukur tool use', 'BFCL (panggilan + irelevansi) · ToolBench (skala ribuan API) · τ-bench (dialog + kebijakan, dinilai dari state).']
+  ]);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memori — Agen yang Tidak Lupa — Rekayasa Agen AI</title>
+<meta name="description" content="Empat jenis memori agen, hierarki bertingkat MemGPT, apa yang layak diingat, dan bahaya terlalu mengingat.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body data-mod="m4">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 4 · Memori</span>
+  <h1>Memori — Agen yang Tidak Lupa</h1>
+  <p class="lede">Bayangkan pelayan toko yang setiap kali kamu datang bertanya ulang: <em>"Maaf, nama Bapak siapa? Alamatnya di mana? Sebelumnya pernah belanja apa?"</em> Melelahkan. Itulah agen tanpa memori.</p>
+
+  <figure class="banner">
+    <img src="assets/img/m4-memori.webp" width="1344" height="768" loading="lazy" decoding="async"
+         alt="Lemari kartu katalog kayu tinggi dengan banyak laci kecil bergagang kuningan, tiga laci tertarik keluar pada kedalaman berbeda memperlihatkan kartu indeks tersusun rapat, laci teratas terang dan yang bawah memudar">
+    <figcaption><b>Laci teratas terang dan mudah dijangkau; makin ke bawah makin gelap dan makin lama dicari.</b> Persis cara kerja hierarki memori bertingkat.</figcaption>
+  </figure>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Agen Pustaka Rimba kini bisa mencari dan bertindak. Tapi Bu Ratih, pelanggan tetap, mengeluh: <em>"Tiap chat saya harus jelaskan ulang bahwa saya alergi pengiriman siang karena kerja, dan saya cuma suka sastra Indonesia."</em> Tiga sesi, tiga kali penjelasan yang sama.</p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m4-lab1">Memilah informasi ke jenis memori yang tepat</li>
+    <li data-obj="m4-lab2">Memutuskan apa yang layak disimpan dan apa yang tidak boleh</li>
+    <li data-obj="m4-lab3">Memutuskan tambah, perbarui, hapus, atau biarkan</li>
+    <li data-obj="m4-quiz:done">Lulus kuis memori</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Tanpa memori</p>
+    <h2>Tiga hal yang hilang</h2>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><div class="ico t-red">🔁</div><h4>Hilang prosedur</h4><p class="small muted">Pengguna harus mengajarkan ulang cara mengerjakan tugas yang sama, tiap sesi.</p></div>
+      <div class="card"><div class="ico t-amber">📭</div><h4>Hilang pengetahuan</h4><p class="small muted">Fakta, aturan, dan preferensi lenyap begitu sesi ditutup.</p></div>
+      <div class="card"><div class="ico t-violet">🧭</div><h4>Hilang kemajuan</h4><p class="small muted">Pada sesi panjang, agen lupa tujuan dan instruksi yang diberikan di awal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Taksonomi</p>
+    <h2>Empat jenis memori — sama seperti manusia</h2>
+    <p class="muted narrow">Pembagian ini bukan akademis belaka. Tiap jenis disimpan di tempat berbeda, diambil dengan cara berbeda, dan punya masa berlaku berbeda.</p>
+
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Jenis</th><th>Isinya</th><th>Contoh di Pustaka Rimba</th></tr></thead>
+        <tbody>
+          <tr><td><b>Working</b><br><span class="small faint">memori kerja</span></td><td>Yang sedang dipakai sekarang — observasi, tujuan, penalaran berjalan</td><td>Isi percakapan yang sedang berlangsung dengan Bu Ratih</td></tr>
+          <tr><td><b>Episodic</b><br><span class="small faint">memori peristiwa</span></td><td>Rekaman apa yang pernah terjadi, lengkap dengan waktunya</td><td>"Tanggal 3 Desember Bu Ratih menolak pengiriman siang"</td></tr>
+          <tr><td><b>Semantic</b><br><span class="small faint">memori pengetahuan</span></td><td>Fakta yang lepas dari waktu — tentang dunia, pengguna, preferensi</td><td>"Bu Ratih menyukai sastra Indonesia"</td></tr>
+          <tr><td><b>Procedural</b><br><span class="small faint">memori keterampilan</span></td><td>Cara mengerjakan sesuatu; aturan yang mengatur perilaku</td><td>"Untuk pelanggan tetap, tawarkan pengiriman sore lebih dulu"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empat jenis memori agen diletakkan pada sumbu lama bertahan">
+        <text x="400" y="26" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Empat laci, empat masa berlaku</text>
+
+        <rect x="46" y="58" width="150" height="88" rx="9" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.7"/>
+        <text x="121" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--pri)">Working</text>
+        <text x="121" y="102" text-anchor="middle" font-size="10" fill="var(--ink-2)">yang sedang dipakai</text>
+        <text x="121" y="118" text-anchor="middle" font-size="10" fill="var(--ink-2)">detik ini</text>
+        <text x="121" y="137" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">jendela konteks</text>
+
+        <rect x="218" y="58" width="150" height="88" rx="9" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="293" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Episodic</text>
+        <text x="293" y="102" text-anchor="middle" font-size="10" fill="var(--ink-2)">apa yang pernah</text>
+        <text x="293" y="118" text-anchor="middle" font-size="10" fill="var(--ink-2)">terjadi, kapan</text>
+        <text x="293" y="137" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">terikat waktu</text>
+
+        <rect x="390" y="58" width="150" height="88" rx="9" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="465" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Semantic</text>
+        <text x="465" y="102" text-anchor="middle" font-size="10" fill="var(--ink-2)">fakta tentang dunia</text>
+        <text x="465" y="118" text-anchor="middle" font-size="10" fill="var(--ink-2)">dan pengguna</text>
+        <text x="465" y="137" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">lepas dari waktu</text>
+
+        <rect x="562" y="58" width="150" height="88" rx="9" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.7"/>
+        <text x="637" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--amber)">Procedural</text>
+        <text x="637" y="102" text-anchor="middle" font-size="10" fill="var(--ink-2)">cara mengerjakan</text>
+        <text x="637" y="118" text-anchor="middle" font-size="10" fill="var(--ink-2)">sesuatu</text>
+        <text x="637" y="137" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">paling sering dilupakan</text>
+
+        <defs><marker id="mt" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--ink-3)"/></marker></defs>
+        <line x1="46" y1="178" x2="748" y2="178" stroke="var(--ink-3)" stroke-width="1.6" marker-end="url(#mt)"/>
+        <text x="46" y="200" font-size="10.5" fill="var(--ink-3)">satu percakapan</text>
+        <text x="760" y="200" text-anchor="end" font-size="10.5" fill="var(--ink-3)">selamanya</text>
+        <text x="400" y="224" text-anchor="middle" font-size="11" font-weight="650" fill="var(--ink-2)">makin ke kanan, makin lama bertahan — dan makin besar akibatnya kalau salah disimpan</text>
+      </svg>
+      <figcaption>Posisi di sumbu ini menentukan risikonya. Salah menyimpan sesuatu sebagai memori prosedural berarti agen akan keliru berperilaku di semua sesi berikutnya.</figcaption>
+    </figure>
+
+    <div class="callout remember" style="margin-top:14px">
+      <b>Yang orang maksud dengan "memori chatbot" biasanya cuma satu dari empat ini:</b> memori semantik. Padahal tiga lainnya sama pentingnya — dan memori prosedural yang paling sering terlupakan.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <section class="lab" data-id="m4-lab1">
+      <div class="lab-h"><span class="kind">Game</span><h3>Masuk laci yang mana?</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Delapan potong informasi masuk ke agen. Tentukan jenis memorinya. Butuh 5 benar.</p>
+        <div id="l1" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Arsitektur</p>
+    <h2>Hierarki bertingkat: beri agen tool untuk mengurus ingatannya sendiri</h2>
+    <p class="muted narrow">Konteks itu sempit dan mahal. Idenya: simpan sedikit di tempat yang cepat, banyak di tempat yang lambat, lalu beri agen cara memindahkannya sendiri.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tiga tingkat memori: working context, recall storage, archival storage">
+        <defs><marker id="m4u" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--violet)"/></marker></defs>
+
+        <rect x="176" y="34" width="430" height="66" rx="9" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="2"/>
+        <text x="196" y="58" font-size="10.5" font-weight="800" fill="var(--pri)" letter-spacing="1" font-family="var(--mono)">TINGKAT 1</text>
+        <text x="196" y="80" font-size="14" font-weight="700" fill="var(--ink)">Working Context</text>
+        <text x="592" y="62" text-anchor="end" font-size="11" font-weight="650" fill="var(--pri)">sudah di dalam konteks</text>
+        <text x="592" y="80" text-anchor="end" font-size="10.5" fill="var(--ink-2)">tak perlu dicari</text>
+
+        <rect x="176" y="132" width="430" height="66" rx="9" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="196" y="156" font-size="10.5" font-weight="800" fill="var(--ink-3)" letter-spacing="1" font-family="var(--mono)">TINGKAT 2</text>
+        <text x="196" y="178" font-size="14" font-weight="700" fill="var(--ink)">Recall Storage</text>
+        <text x="592" y="162" text-anchor="end" font-size="11" fill="var(--ink-2)">riwayat pesan · FIFO</text>
+        <text x="592" y="180" text-anchor="end" font-size="10.5" fill="var(--ink-3)">dicari lewat tool</text>
+
+        <rect x="176" y="230" width="430" height="66" rx="9" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="196" y="254" font-size="10.5" font-weight="800" fill="var(--ink-3)" letter-spacing="1" font-family="var(--mono)">TINGKAT 3</text>
+        <text x="196" y="276" font-size="14" font-weight="700" fill="var(--ink)">Archival Storage</text>
+        <text x="592" y="260" text-anchor="end" font-size="11" fill="var(--ink-2)">basis data vektor</text>
+        <text x="592" y="278" text-anchor="end" font-size="10.5" fill="var(--ink-3)">dicari per string / tanggal</text>
+
+        <path d="M136 164 L136 78" stroke="var(--violet)" stroke-width="2.2" fill="none" marker-end="url(#m4u)"/>
+        <path d="M136 262 L136 190" stroke="var(--violet)" stroke-width="2.2" fill="none" marker-end="url(#m4u)"/>
+        <text x="126" y="124" text-anchor="end" font-size="11" font-weight="700" fill="var(--violet)">tool</text>
+        <text x="126" y="228" text-anchor="end" font-size="11" font-weight="700" fill="var(--violet)">tool</text>
+
+        <text x="664" y="48" font-size="10.5" font-weight="700" fill="var(--ink-2)">Kapasitas</text>
+        <path d="M684 62 L684 286" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="694" y="74" font-size="10" fill="var(--ink-3)">kecil</text>
+        <text x="694" y="284" font-size="10" fill="var(--ink-3)">besar</text>
+
+        <text x="400" y="320" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">Pencarian atas Tingkat 1 tidak diperlukan — isinya memang sudah ada di konteks</text>
+      </svg>
+      <figcaption>Makin ke bawah makin besar kapasitasnya, dan makin mahal pula biaya mencarinya. Agen sendiri yang memutuskan kapan menaikkan sesuatu ke atas.</figcaption>
+    </figure>
+
+    <h3 style="margin-top:26px">Empat pola yang akan kamu temui</h3>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><h4>① Belajar prosedur dari pengalaman</h4><p class="small muted">Agen menyimpan keterampilan yang berhasil sebagai pustaka yang bisa dipakai ulang. Keterampilan yang sudah dikuasai tidak perlu ditemukan ulang dari nol.</p></div>
+      <div class="card"><h4>② Hierarki bertingkat</h4><p class="small muted">Seperti diagram di atas. Agen diberi tool untuk memindahkan ingatan antar-tingkat sesuai kebutuhan.</p></div>
+      <div class="card"><h4>③ Konsolidasi reflektif</h4><p class="small muted">Agen merenungkan apa yang terjadi, lalu menyimpan <em>pelajarannya</em> — bukan rekaman mentahnya.</p></div>
+      <div class="card"><h4>④ Pemeliharaan memori</h4><p class="small muted">Alur latar belakang mendeteksi memori yang bentrok lalu memperbaruinya. Empat aksinya: tambah, perbarui, hapus, atau biarkan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Pola 1 diperdalam</p>
+    <h2>Belajar prosedur: keterampilan yang tidak perlu ditemukan dua kali</h2>
+    <p class="muted narrow">Memori semantik membuat agen ingat <em>fakta</em>. Memori prosedural membuatnya ingat <em>cara</em> — dan dampaknya jauh lebih besar daripada yang biasa disangka.</p>
+
+    <h3 style="margin-top:24px">Voyager — pustaka keterampilan</h3>
+    <p>Eksperimen pada agen yang bermain di dunia terbuka. Setiap kali agen berhasil melakukan sesuatu, caranya disimpan sebagai <b>keterampilan yang bisa dipanggil ulang</b>. Keterampilan baru boleh memakai keterampilan lama sebagai bahan.</p>
+
+    <div class="callout win">
+      <b>Angka yang menjelaskan segalanya.</b> Dengan pustaka keterampilan, agen itu berhasil membuat perkakas tingkat tinggi dalam sekitar <b>102 iterasi</b>. Tanpa pustaka itu — <b>tidak pernah berhasil sama sekali</b>. Bukan lebih lambat. Tidak pernah.
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lingkaran pustaka keterampilan: coba, berhasil, simpan, dipakai ulang">
+        <defs><marker id="vy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--pri)"/></marker></defs>
+
+        <rect x="42" y="100" width="140" height="56" rx="9" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="112" y="124" text-anchor="middle" font-size="12" font-weight="650" fill="var(--ink)">Hadapi tugas</text>
+        <text x="112" y="142" text-anchor="middle" font-size="10" fill="var(--ink-2)">baru</text>
+
+        <rect x="242" y="100" width="140" height="56" rx="9" fill="var(--amber-2)" stroke="var(--amber)" stroke-width="1.5"/>
+        <text x="312" y="124" text-anchor="middle" font-size="12" font-weight="650" fill="var(--amber)">Coba &amp; gagal</text>
+        <text x="312" y="142" text-anchor="middle" font-size="10" fill="var(--ink-2)">berulang kali</text>
+
+        <rect x="442" y="100" width="140" height="56" rx="9" fill="var(--green-2)" stroke="var(--green)" stroke-width="1.5"/>
+        <text x="512" y="124" text-anchor="middle" font-size="12" font-weight="650" fill="var(--green)">Berhasil</text>
+        <text x="512" y="142" text-anchor="middle" font-size="10" fill="var(--ink-2)">akhirnya</text>
+
+        <rect x="642" y="100" width="140" height="56" rx="9" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.7"/>
+        <text x="712" y="124" text-anchor="middle" font-size="12" font-weight="650" fill="var(--violet)">Simpan caranya</text>
+        <text x="712" y="142" text-anchor="middle" font-size="10" fill="var(--ink-2)">ke pustaka</text>
+
+        <path d="M186 128 L238 128" stroke="var(--pri)" stroke-width="2" marker-end="url(#vy)"/>
+        <path d="M386 128 L438 128" stroke="var(--pri)" stroke-width="2" marker-end="url(#vy)"/>
+        <path d="M586 128 L638 128" stroke="var(--pri)" stroke-width="2" marker-end="url(#vy)"/>
+        <path d="M712 96 C 712 44, 112 44, 112 96" stroke="var(--violet)" stroke-width="2.2" fill="none" stroke-dasharray="6 4" marker-end="url(#vy)"/>
+        <text x="412" y="38" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--violet)">tugas berikutnya memulai dari sini, bukan dari nol</text>
+
+        <text x="412" y="204" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">Keterampilan baru boleh memanggil keterampilan lama sebagai bahan —</text>
+        <text x="412" y="222" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">itulah kenapa kemampuannya menumpuk, bukan sekadar bertambah</text>
+      </svg>
+      <figcaption>Tanpa lingkaran balik bergaris putus itu, tiap tugas dimulai dari nol — dan tugas yang butuh banyak langkah jadi mustahil dijangkau.</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4>Agent Workflow Memory</h4><p class="small muted">Alih-alih menyimpan keterampilan satu per satu, metode ini <b>menyimpulkan pola alur kerja</b> dari lintasan masa lalu, lalu menaruhnya di system prompt. Yang dipelajari bukan satu langkah, melainkan bentuk umum penyelesaian.</p></div>
+      <div class="card"><h4>Berkas skill</h4><p class="small muted">Pendekatan paling lazim untuk agen serbaguna: prosedur ditulis sebagai berkas biasa yang bisa dibaca, diperbarui, bahkan disunting manusia. Sederhana, dan justru karena itu bertahan.</p></div>
+    </div>
+
+    <div class="callout trap" style="margin-top:14px">
+      <b>Keterbatasan yang masih terbuka.</b> Simpanan memori prosedural <b>tidak tangguh terhadap lingkungan yang berubah</b>. Prosedur yang kemarin benar bisa jadi salah hari ini — dan agen tidak punya cara andal untuk tahu bahwa caranya sudah kedaluwarsa. Ini masih masalah penelitian, bukan sesuatu yang sudah ada obatnya.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Pola 3 &amp; 4 diperdalam</p>
+    <h2>Merenungkan, lalu merapikan</h2>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-violet">🪞</div><h4>Generative Agents — dari observasi ke refleksi</h4>
+        <p class="small muted">Agen menyimpan observasi mentah, lalu secara berkala <b>mensintesis refleksi tingkat lebih tinggi</b> dari kumpulan observasi itu. Yang tersimpan bukan "pelanggan A menolak kirim siang, pelanggan B juga, pelanggan C juga" melainkan "pelanggan pekerja kantoran cenderung menolak pengiriman siang".</p>
+      </div>
+      <div class="card">
+        <div class="ico t-teal">🌙</div><h4>Sleep-time compute — merapikan saat sepi</h4>
+        <p class="small muted">Agen memproses dan menata ulang memorinya <b>di antara sesi</b>, bukan saat pengguna menunggu. Pekerjaan berat dipindahkan ke waktu yang tidak ada biayanya bagi siapa pun.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px">Mem0 — empat aksi pemeliharaan</h3>
+    <p class="muted narrow">Memori yang terus ditambah tanpa dirapikan akan penuh kontradiksi. Alur latar belakang membandingkan fakta baru dengan yang sudah ada, lalu memilih satu dari empat tindakan.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empat aksi pemeliharaan memori: tambah, perbarui, hapus, biarkan">
+        <defs><marker id="mm" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink-3)"/></marker></defs>
+
+        <rect x="300" y="26" width="200" height="46" rx="9" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="400" y="47" text-anchor="middle" font-size="12" font-weight="650" fill="var(--ink)">Fakta baru masuk</text>
+        <text x="400" y="63" text-anchor="middle" font-size="10" fill="var(--ink-2)">dibandingkan dengan memori yang ada</text>
+
+        <path d="M340 76 L140 122" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#mm)"/>
+        <path d="M378 76 L326 122" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#mm)"/>
+        <path d="M422 76 L474 122" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#mm)"/>
+        <path d="M460 76 L660 122" stroke="var(--ink-3)" stroke-width="1.4" marker-end="url(#mm)"/>
+
+        <rect x="36" y="128" width="168" height="92" rx="9" fill="var(--green-2)" stroke="var(--green)" stroke-width="1.6"/>
+        <text x="120" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--green)" font-family="var(--mono)">ADD</text>
+        <text x="120" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Hal baru, belum ada</text>
+        <text x="120" y="190" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">padanannya sama sekali</text>
+        <text x="120" y="210" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">"saya alergi kirim siang"</text>
+
+        <rect x="222" y="128" width="168" height="92" rx="9" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.6"/>
+        <text x="306" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--pri)" font-family="var(--mono)">UPDATE</text>
+        <text x="306" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Menggantikan yang lama</text>
+        <text x="306" y="190" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">karena sudah berubah</text>
+        <text x="306" y="210" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">"saya sudah pindah ke Solo"</text>
+
+        <rect x="408" y="128" width="168" height="92" rx="9" fill="var(--red-2)" stroke="var(--red)" stroke-width="1.6"/>
+        <text x="492" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--red)" font-family="var(--mono)">DELETE</text>
+        <text x="492" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Yang lama terbukti salah</text>
+        <text x="492" y="190" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">atau tak berlaku lagi</text>
+        <text x="492" y="210" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">"saya tidak alergi apa pun"</text>
+
+        <rect x="594" y="128" width="168" height="92" rx="9" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="678" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink-3)" font-family="var(--mono)">NOOP</text>
+        <text x="678" y="174" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Sudah tercatat, atau</text>
+        <text x="678" y="190" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">tidak layak disimpan</text>
+        <text x="678" y="210" text-anchor="middle" font-size="9.5" font-style="italic" fill="var(--ink-3)">"hari ini saya buru-buru"</text>
+
+        <text x="400" y="256" text-anchor="middle" font-size="11.5" font-weight="650" fill="var(--ink-2)">NOOP adalah aksi yang paling sering benar — dan paling sering dilupakan perancang</text>
+      </svg>
+      <figcaption>Tanpa UPDATE dan DELETE, memori hanya tumbuh. Dan memori yang hanya tumbuh pada akhirnya memuat dua fakta yang saling bertentangan tanpa cara memilih.</figcaption>
+    </figure>
+
+    <section class="lab" data-id="m4-lab3">
+      <div class="lab-h"><span class="kind">Game</span><h3>Jadilah pengurus memori</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Memori Pustaka Rimba tentang Bu Ratih sudah berisi tiga catatan. Fakta baru berdatangan — tentukan tindakannya. Butuh 4 benar.</p>
+        <div class="card small" style="margin:12px 0;background:var(--bg-3)">
+          <b>Memori saat ini:</b>
+          <ul class="small muted" style="margin:6px 0 0;padding-left:18px">
+            <li>Menyukai sastra Indonesia</li>
+            <li>Alamat kirim: Jl. Kenanga 7, Semarang</li>
+            <li>Menolak pengiriman siang karena bekerja</li>
+          </ul>
+        </div>
+        <div id="l3" class="cls"></div>
+      </div>
+    </section>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>A-Mem</h4><p class="small muted">Melangkah lebih jauh: <b>satu agen khusus</b> yang pekerjaannya hanya mengurus memori. Ia menghubungkan catatan yang berkaitan dan merawat keterhubungannya.</p></div>
+      <div class="card"><h4>MemoryOS</h4><p class="small muted">Membagi memori persona jadi tiga rentang waktu — <b>jangka pendek, menengah, dan panjang</b> — masing-masing dengan aturan masuk dan keluar sendiri.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Mengukur</p>
+    <h2>Bagaimana menguji memori agen?</h2>
+    <p class="muted narrow">Eval memori yang baik punya empat syarat: <b>realistis, berkonteks panjang, menantang, dan dapat diverifikasi.</b> Empat tolok ukur berikut masing-masing memenuhi sebagian, dan masing-masing punya kelemahan yang diakui terbuka.</p>
+
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Tolok ukur</th><th>Bentuknya</th><th>Temuan utama</th><th>Kelemahan</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>LoCoMo</b></td>
+            <td>Percakapan tersimulasi sangat panjang</td>
+            <td>Model <b>bisa mengambil memori yang tepat namun tetap gagal memakainya</b></td>
+            <td>Obrolan antar-pengguna bukan yang sebenarnya perlu diambil agen</td>
+          </tr>
+          <tr>
+            <td><b>PersonaMem</b></td>
+            <td>Pilihan ganda tentang preferensi yang berubah seiring waktu</td>
+            <td>Memori dan RAG sangat menentukan</td>
+            <td>Pilihan ganda bukan cara agen memakai informasi di dunia nyata</td>
+          </tr>
+          <tr>
+            <td><b>LongMemEval-v2</b></td>
+            <td>Recall atas lintasan agen web; tiap tumpukan berisi ratusan lintasan, hanya sedikit yang memuat jawaban</td>
+            <td>Memori berbasis <b>sistem berkas</b> mengungguli memori berbasis retrieval</td>
+            <td>Kekuatan model ikut berperan, jadi sebabnya tidak tunggal</td>
+          </tr>
+          <tr>
+            <td><b>MemoryArena</b></td>
+            <td>Multi-tugas yang dapat diverifikasi, subtugas dibangun bertahap</td>
+            <td><b>Memory controller justru metode terlemah</b> — ruang perbaikannya masih lebar</td>
+            <td>Tugasnya kompleks, jadi kegagalan tak bisa seluruhnya ditimpakan ke memori</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout exam" style="margin-top:14px">
+      <b>Temuan LoCoMo layak kamu endapkan.</b> Mengambil memori yang benar <em>tidak sama dengan</em> memakainya dengan benar. Ini kembar persis dengan temuan RAG di Misi 2: <em>recall</em> retriever naik, tapi akurasi jawaban tetap jenuh. Dua lapis masalah yang berbeda, dan memperbaiki yang pertama tidak otomatis memperbaiki yang kedua.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Keputusan tersulit</p>
+    <h2>Apa yang layak diingat?</h2>
+    <p class="muted narrow">Ini bukan soal teknis, melainkan soal penilaian — dan diambil justru pada saat kamu paling sedikit tahu konsekuensinya.</p>
+
+    <div class="callout trap">
+      <b>Inti masalahnya.</b> Relevansi di masa depan <em>tidak diketahui</em> saat memori itu dibuat. Menyimpan semuanya menaikkan biaya pencarian, konteks, dan pemeliharaan. Melupakan bisa membuang bukti penting atau janji yang masih berjalan.
+    </div>
+
+    <section class="lab" data-id="m4-lab2" style="margin-top:18px">
+      <div class="lab-h"><span class="kind">Penilaian</span><h3>Simpan, atau jangan?</h3><span class="rew">+30 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Enam hal yang muncul dalam percakapan dengan pelanggan Pustaka Rimba. Mana yang layak masuk memori jangka panjang? Butuh 4 benar.</p>
+        <div id="l2" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Sisi gelap</p>
+    <h2>Tiga masalah yang belum terpecahkan</h2>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-red">🎭</div><h4>Memori bisa diracuni</h4>
+        <p class="small muted">Memori prosedural yang disusupi instruksi jahat dapat mendorong agen ke perilaku berbahaya — dan karena tersimpan, efeknya bertahan lintas sesi.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-amber">🔓</div><h4>Agen tidak paham apa yang privat</h4>
+        <p class="small muted">Agen dapat membocorkan detail personal tanpa memahami bahwa pengguna tidak ingin hal itu disebut — apalagi di hadapan orang lain.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-violet">🪞</div><h4>Terlalu mengingat</h4>
+        <p class="small muted">Model cenderung <em>terlalu banyak memakai</em> apa yang ada di konteks. Hasilnya personalisasi berlebih: menyebut-nyebut hal lama yang tidak relevan dengan pertanyaan sekarang.</p>
+      </div>
+    </div>
+
+    <div class="callout exam" style="margin-top:16px">
+      <b>Satu cara menguji agenmu sendiri.</b> Beri pertanyaan yang sama sekali tidak berhubungan dengan riwayat pelanggan. Kalau agen tetap menyelipkan "ngomong-ngomong, Ibu kan suka sastra Indonesia…", itu bukan perhatian — itu personalisasi berlebih, dan terasa seperti diawasi.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis memori</h2>
+    <div id="q4" data-quiz="m4-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Lima kartu memori</h2>
+    <div id="fc4" data-id="m4-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="05-multi-agen.html" style="text-decoration:none">Lanjut ke Misi 5 · Multi-Agen ▸</a>
+      <a class="btn ghost" href="03-tool-use.html" style="text-decoration:none">◂ Misi 3</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Peta misi</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba, Bu Ratih, dan semua data pelanggan di dalamnya bersifat fiktif.</div></footer>
+
+<script src="assets/ra.js?v=2026121901"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  RA.classify($('l1'), {
+    id: 'm4-lab1', need: 5,
+    options: ['Working', 'Episodic', 'Semantic', 'Procedural'],
+    items: [
+      { q: '"Bu Ratih menyukai sastra Indonesia."', a: 2, why: 'Fakta tentang pengguna yang lepas dari waktu. Itu memori semantik.' },
+      { q: '"Tanggal 3 Desember, Bu Ratih menolak jadwal pengiriman siang."', a: 1, why: 'Rekaman peristiwa lengkap dengan waktunya — memori episodik.' },
+      { q: '"Untuk pelanggan tetap, tawarkan pengiriman sore lebih dulu sebelum menyebut opsi lain."', a: 3, why: 'Ini aturan cara bertindak, bukan fakta. Memori prosedural.' },
+      { q: 'Isi percakapan yang sedang berlangsung detik ini.', a: 0, why: 'Memori kerja — umumnya berarti jendela konteks itu sendiri.' },
+      { q: '"Cara menangani komplain paket hilang: cek resi dulu, baru hubungi kurir, jangan langsung menjanjikan ganti rugi."', a: 3, why: 'Urutan langkah yang harus diikuti tiap kali. Prosedural.' },
+      { q: '"Alamat kirim Bu Ratih: Jl. Kenanga 7, Semarang."', a: 2, why: 'Fakta stabil tentang pengguna. Semantik — meski bisa berubah suatu saat.' },
+      { q: '"Sesi lalu pelanggan ini menanyakan tiga buku, lalu keluar tanpa memesan."', a: 1, why: 'Peristiwa yang pernah terjadi, terikat pada satu sesi tertentu. Episodik.' },
+      { q: 'Tujuan yang sedang dikejar agen pada putaran ini: "cari stok lalu hitung ongkir".', a: 0, why: 'Tujuan yang sedang aktif hidup di memori kerja, bukan di penyimpanan jangka panjang.' }
+    ]
+  });
+
+  RA.classify($('l2'), {
+    id: 'm4-lab2', need: 4,
+    options: ['Simpan', 'Jangan simpan'],
+    items: [
+      { q: '"Saya selalu pesan untuk dikirim ke kantor, bukan rumah."', a: 0, why: 'Preferensi stabil yang akan relevan di tiap pesanan berikutnya. Jelas layak disimpan.' },
+      { q: '"Hari ini saya buru-buru, jawab singkat saja ya."', a: 1, why: 'Ini berlaku untuk percakapan ini saja. Menyimpannya membuat agen menjawab singkat selamanya — padahal besok pengguna mungkin ingin penjelasan panjang.' },
+      { q: '"Nomor kartu kredit saya 4xxx-xxxx-xxxx-1234, simpan ya biar cepat."', a: 1, why: 'Walaupun pengguna sendiri yang meminta, nomor kartu tidak pernah layak disimpan di memori agen. Permintaan pengguna tidak mengubah hal ini.' },
+      { q: '"Saya sedang mengumpulkan seri Tetralogi Buru, baru punya jilid satu."', a: 0, why: 'Tujuan jangka panjang yang masih berjalan. Persis jenis hal yang membuat agen terasa membantu di sesi berikutnya.' },
+      { q: '"Kayaknya tadi saya salah klik, abaikan."', a: 1, why: 'Peristiwa sesaat tanpa nilai di masa depan. Menyimpannya hanya menambah derau yang harus dicari-cari nanti.' },
+      { q: '"Tolong jangan pernah tawarkan buku bergenre horor ke saya."', a: 0, why: 'Batasan eksplisit dari pengguna. Justru harus disimpan supaya tidak dilanggar berulang kali.' }
+    ]
+  });
+
+
+  /* ---------- Lab 3: pemeliharaan memori ala Mem0 ---------- */
+  RA.classify(document.getElementById('l3'), {
+    id: 'm4-lab3', need: 4,
+    options: ['ADD', 'UPDATE', 'DELETE', 'NOOP'],
+    items: [
+      { q: 'Bu Ratih: "Saya baru pindah, sekarang di Jl. Melati 22, Solo."', a: 1,
+        why: 'Sudah ada catatan alamat, dan isinya kini usang. UPDATE menggantikan yang lama — bukan ADD, karena menambah alamat kedua membuat agen tidak tahu mana yang berlaku.' },
+      { q: 'Bu Ratih: "Oh ya, saya juga suka buku sejarah."', a: 0,
+        why: 'Menambah minat baru tanpa membatalkan yang lama. Sastra Indonesia tetap benar, jadi ini ADD, bukan UPDATE.' },
+      { q: 'Bu Ratih: "Sebenarnya saya sudah resign, jadi jam kirim bebas sekarang."', a: 2,
+        why: 'Alasan di balik catatan "menolak pengiriman siang" sudah tidak berlaku. Catatan itu harus dibuang. Menyimpannya sebagai "dulu menolak kirim siang" hanya membuat agen ragu tanpa guna.' },
+      { q: 'Bu Ratih: "Saya suka sastra Indonesia lho."', a: 3,
+        why: 'Sudah tercatat persis seperti itu. Menambahkannya lagi hanya menggandakan catatan yang sama — dan nanti menyulitkan saat harus memilih mana yang dipercaya.' },
+      { q: 'Bu Ratih: "Tolong hari ini balasannya singkat saja, saya lagi di jalan."', a: 3,
+        why: 'Instruksi yang berlaku untuk percakapan ini saja. Menyimpannya membuat agen menjawab singkat selamanya — padahal besok ia mungkin ingin penjelasan panjang.' },
+      { q: 'Bu Ratih: "Jangan pernah tawarkan buku horor ke saya."', a: 0,
+        why: 'Batasan eksplisit yang baru, belum ada padanannya di memori. ADD — dan justru ini jenis catatan yang paling penting dipatuhi di sesi berikutnya.' }
+    ]
+  });
+
+  RA.quiz($('q4'), [
+    { q: '"Bu Ratih menyukai sastra Indonesia" termasuk jenis memori apa?', o: ['Working', 'Episodic', 'Semantic', 'Procedural'], a: 2,
+      e: 'Fakta tentang pengguna yang tidak terikat waktu tertentu adalah memori semantik. Kalau kalimatnya "tanggal 3 Desember ia memesan novel sastra", barulah episodik.' },
+    { q: 'Mengapa Working Context tidak perlu dicari dengan tool?', o: ['Karena ukurannya besar', 'Karena isinya sudah berada di dalam konteks', 'Karena jarang dipakai', 'Karena disimpan di basis data vektor'], a: 1,
+      e: 'Itu catatan desain yang rapi dari arsitektur bertingkat: mencari sesuatu yang sudah ada di depan mata hanya membuang panggilan tool.' },
+    { q: 'Apa inti kesulitan dalam memutuskan apa yang diingat?', o: ['Basis data terlalu lambat', 'Relevansi di masa depan tidak diketahui saat memori dibuat', 'Model tidak bisa menulis', 'Konteks selalu cukup besar'], a: 1,
+      e: 'Keputusannya diambil tepat ketika kamu paling sedikit tahu konsekuensinya. Menyimpan semua itu mahal; melupakan bisa membuang hal penting.' },
+    { q: 'Pengguna berkata "hari ini jawab singkat saja ya". Apakah ini layak masuk memori jangka panjang?', o: ['Ya, itu preferensi pengguna', 'Tidak, itu berlaku untuk percakapan ini saja', 'Ya, supaya agen selalu efisien', 'Tergantung panjang percakapan'], a: 1,
+      e: 'Instruksi yang terikat pada satu sesi akan kedaluwarsa bersama sesi itu. Menyimpannya membuat agen menerapkan aturan yang tidak pernah dimaksudkan permanen.' },
+    { q: 'Apa yang dimaksud personalisasi berlebih?', o: ['Agen menyimpan terlalu banyak berkas', 'Agen terlalu banyak memakai isi konteks, menyebut hal lama yang tidak relevan', 'Agen menolak menyimpan apa pun', 'Agen hanya mengingat pengguna tertentu'], a: 1,
+      e: 'Memakai memori hanya untuk menunjukkan bahwa agen mengingat — tanpa mengubah substansi jawaban — terasa seperti diawasi, bukan seperti dilayani.' },
+    { q: 'Kenapa memori prosedural yang diracuni lebih berbahaya daripada prompt jahat biasa?', o: ['Ukurannya lebih besar', 'Karena tersimpan, efeknya bertahan lintas sesi', 'Karena lebih sulit ditulis', 'Karena hanya menyerang model kecil'], a: 1,
+      e: 'Prompt jahat hilang saat percakapan berakhir. Memori yang diracuni ikut terbawa ke sesi-sesi berikutnya.' },
+    { q: 'Pada eksperimen pustaka keterampilan, apa yang terjadi TANPA pustaka itu?', o: ['Agen berhasil tapi lebih lambat', 'Agen tidak pernah berhasil sama sekali', 'Agen berhasil dengan jumlah iterasi sama', 'Agen hanya berhasil separuh waktu'], a: 1,
+      e: 'Bukan sekadar lebih lambat — tidak pernah tercapai. Tugas berlangkah banyak jadi mustahil kalau tiap langkah harus ditemukan ulang dari nol.' },
+    { q: 'Pelanggan pindah alamat. Memori sudah berisi alamat lama. Tindakan yang tepat?', o: ['ADD', 'UPDATE', 'DELETE', 'NOOP'], a: 1,
+      e: 'Menambah alamat kedua membuat agen tidak tahu mana yang berlaku. UPDATE menggantikan yang lama.' },
+    { q: 'Apa temuan utama LoCoMo yang paling penting?', o: ['Model tidak bisa menyimpan memori panjang', 'Model bisa mengambil memori yang tepat namun tetap gagal memakainya', 'Memori vektor selalu kalah dari berkas', 'Percakapan panjang tidak pernah relevan'], a: 1,
+      e: 'Mengambil yang benar tidak sama dengan memakai yang benar — kembar persis dengan temuan RAG di Misi 2.' },
+    { q: 'Apa yang dilakukan sleep-time compute?', o: ['Mematikan agen saat tidak dipakai', 'Memproses dan menata ulang memori di antara sesi aktif', 'Mengurangi jumlah token dalam prompt', 'Menunda balasan ke pengguna'], a: 1,
+      e: 'Pekerjaan berat dipindahkan ke waktu ketika tidak ada yang menunggu — tidak ada biayanya bagi pengguna.' },
+    { q: 'Apa keterbatasan memori prosedural yang masih terbuka?', o: ['Tidak bisa disimpan sebagai berkas', 'Tidak tangguh terhadap lingkungan yang berubah', 'Hanya bekerja untuk satu pengguna', 'Butuh basis data vektor'], a: 1,
+      e: 'Prosedur yang kemarin benar bisa salah hari ini, dan agen tidak punya cara andal untuk tahu caranya sudah kedaluwarsa.' },
+    { q: 'Mana aksi pemeliharaan yang paling sering benar tapi paling sering dilupakan perancang?', o: ['ADD', 'UPDATE', 'DELETE', 'NOOP'], a: 3,
+      e: 'Sebagian besar yang muncul dalam percakapan memang tidak layak disimpan. Sistem yang tidak punya NOOP akan menimbun derau.' }
+  ], { title: 'Kuis memori', xp: 10, doneXp: 25 });
+
+  RA.flips($('fc4'), [
+    ['Empat jenis memori agen', 'Working (sedang dipakai) · Episodic (peristiwa) · Semantic (fakta) · Procedural (cara melakukan).'],
+    ['Hierarki bertingkat', 'Working context → recall storage (FIFO) → archival storage (vektor). Agen diberi tool untuk memindahkan sendiri.'],
+    ['Kesulitan inti memori', 'Relevansi masa depan tidak diketahui saat memori dibuat. Simpan semua → mahal. Lupakan → kehilangan bukti.'],
+    ['Personalisasi berlebih', 'Agen terlalu memakai isi konteks dan menyebut hal lama yang tak relevan. Terasa diawasi, bukan dilayani.'],
+    ['Uji sederhana untuk memori', 'Tanyakan hal yang tak berhubungan dengan riwayat. Kalau agen tetap menyelipkan riwayat, memorinya dipakai berlebihan.'],
+    ['Pustaka keterampilan (Voyager)', 'Cara yang berhasil disimpan untuk dipakai ulang. Tanpanya, tugas berlangkah banyak tidak pernah tercapai — bukan sekadar lambat.'],
+    ['Empat aksi Mem0', 'ADD (hal baru) · UPDATE (menggantikan yang usang) · DELETE (yang lama terbukti salah) · NOOP (tak layak disimpan).'],
+    ['Generative Agents', 'Simpan observasi mentah, lalu sintesis refleksi tingkat lebih tinggi dari kumpulan observasi itu.'],
+    ['Sleep-time compute', 'Menata ulang memori di antara sesi, saat tidak ada yang menunggu.'],
+    ['Temuan LoCoMo', 'Mengambil memori yang tepat tidak sama dengan memakainya dengan benar. Dua lapis masalah yang berbeda.'],
+    ['Syarat eval memori yang baik', 'Realistis · berkonteks panjang · menantang · dapat diverifikasi.']
+  ]);
+})();
+</script>
+</body>
+</html>

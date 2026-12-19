@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dari Model ke Sistem Agentik — Rekayasa Agen AI</title>
+<meta name="description" content="Beda workflow dan agen, anatomi agen, lingkaran aksi-observasi, dan jurang antara bisa dan bisa diandalkan.">
+<link rel="stylesheet" href="assets/ra.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+</head>
+<body data-mod="m1">
+<header id="top"></header>
+
+<main>
+<section class="wrap hero">
+  <span class="mission-tag">Misi 1 · Fondasi</span>
+  <h1>Dari Model ke Sistem Agentik</h1>
+  <p class="lede">Bedanya resep masak dan seorang koki bukan pada bahannya — tapi pada <b>siapa yang memutuskan langkah berikutnya</b>. Satu kalimat itu adalah seluruh isi misi ini.</p>
+
+  <figure class="banner">
+    <img src="assets/img/m1-fondasi.webp" width="1344" height="768" loading="lazy" decoding="async"
+         alt="Daftar periksa tercetak di bawah penjepit logam dengan cahaya dingin, berhadapan dengan tangan koki memegang sendok cicip di atas panci tembaga yang mengepul hangat">
+    <figcaption><b>Kiri: langkahnya sudah tertulis, tinggal diikuti. Kanan: langkah berikutnya baru ditentukan setelah mencicipi.</b> Seluruh misi ini berputar pada satu beda itu.</figcaption>
+  </figure>
+
+  <div class="brief">
+    <div class="who">Situasi</div>
+    <p>Kamu baru direkrut <b>Pustaka Rimba</b>, toko buku daring fiktif dengan 40.000 judul. Tiap hari masuk 2.000 pertanyaan pelanggan: stok, ongkir, rekomendasi, komplain. Atasanmu bilang: <em>"Bikin AI yang bisa menangani ini."</em> Pertanyaan pertamamu seharusnya bukan "model apa", tapi <b>"ini perlu workflow atau agen?"</b></p>
+  </div>
+
+  <ul class="objectives">
+    <li data-obj="m1-lab1">Memilah mana masalah yang cocok untuk workflow, mana untuk agen</li>
+    <li data-obj="m1-lab2">Menelusuri satu putaran penuh lingkaran agen</li>
+    <li data-obj="m1-quiz:done">Lulus kuis fondasi</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Inti persoalan</p>
+    <h2>Resep atau koki?</h2>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-teal">📋</div>
+        <h4>Workflow = resep tertulis</h4>
+        <p class="small muted">Langkahnya kamu yang tentukan, urut, di dalam kode. "Ambil email → klasifikasi → balas pakai template." Model hanya mengisi bagian yang kosong.</p>
+        <p class="small"><b>Untung:</b> bisa ditebak, mudah diuji, murah.<br><b>Rugi:</b> kaku. Kasus di luar dugaan langsung buntu.</p>
+      </div>
+      <div class="card">
+        <div class="ico t-violet">👨‍🍳</div>
+        <h4>Agen = koki</h4>
+        <p class="small muted">Kamu cuma bilang "buat makan malam". Koki yang memutuskan belanja apa, masak duluan yang mana, dan kapan berhenti mencicipi.</p>
+        <p class="small"><b>Untung:</b> luwes, tahan kejutan.<br><b>Rugi:</b> sulit ditebak, lebih mahal, dan kalau salah — susah dilacak salahnya di mana.</p>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perbandingan alur workflow yang lurus dengan alur agen yang bercabang">
+        <defs>
+          <marker id="wf1" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--teal)"/></marker>
+          <marker id="wf2" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--violet)"/></marker>
+        </defs>
+
+        <text x="196" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--teal)">WORKFLOW</text>
+        <text x="196" y="52" text-anchor="middle" font-size="11" fill="var(--ink-2)">program yang menentukan langkah</text>
+        <rect x="40" y="96" width="60" height="34" rx="7" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.5"/>
+        <rect x="136" y="96" width="60" height="34" rx="7" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.5"/>
+        <rect x="232" y="96" width="60" height="34" rx="7" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="1.5"/>
+        <rect x="328" y="96" width="24" height="34" rx="7" fill="var(--green-2)" stroke="var(--green)" stroke-width="1.5"/>
+        <path d="M104 113 L132 113" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf1)"/>
+        <path d="M200 113 L228 113" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf1)"/>
+        <path d="M296 113 L324 113" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf1)"/>
+        <text x="196" y="170" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">Satu jalur, selalu sama.</text>
+        <text x="196" y="188" text-anchor="middle" font-size="11" fill="var(--ink-3)">Bisa ditebak, mudah diuji, murah —</text>
+        <text x="196" y="204" text-anchor="middle" font-size="11" fill="var(--ink-3)">dan buntu kalau kasusnya di luar dugaan.</text>
+
+        <line x1="400" y1="70" x2="400" y2="216" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+        <text x="604" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--violet)">AGEN</text>
+        <text x="604" y="52" text-anchor="middle" font-size="11" fill="var(--ink-2)">model yang menentukan langkah</text>
+        <rect x="448" y="96" width="54" height="34" rx="7" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.5"/>
+        <path d="M475 80 L475 94 M468 87 L482 87" stroke="var(--violet)" stroke-width="1.6"/>
+        <rect x="546" y="62" width="54" height="30" rx="7" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.4"/>
+        <rect x="546" y="134" width="54" height="30" rx="7" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.4"/>
+        <rect x="644" y="96" width="54" height="34" rx="7" fill="var(--violet-2)" stroke="var(--violet)" stroke-width="1.4"/>
+        <rect x="736" y="96" width="24" height="34" rx="7" fill="var(--green-2)" stroke="var(--green)" stroke-width="1.5"/>
+        <path d="M506 106 L542 82" stroke="var(--violet)" stroke-width="1.8" fill="none" marker-end="url(#wf2)"/>
+        <path d="M506 120 L542 146" stroke="var(--violet)" stroke-width="1.8" fill="none" marker-end="url(#wf2)"/>
+        <path d="M604 82 L640 106" stroke="var(--violet)" stroke-width="1.8" fill="none" marker-end="url(#wf2)"/>
+        <path d="M604 146 L640 122" stroke="var(--violet)" stroke-width="1.8" fill="none" marker-end="url(#wf2)"/>
+        <path d="M702 113 L732 113" stroke="var(--violet)" stroke-width="1.8" marker-end="url(#wf2)"/>
+        <path d="M671 92 C 640 60, 500 60, 472 92" stroke="var(--amber)" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#wf2)"/>
+        <text x="572" y="196" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">Jalurnya diputuskan saat berjalan,</text>
+        <text x="604" y="212" text-anchor="middle" font-size="11" fill="var(--ink-3)">bisa berbalik dan mencoba lagi. Luwes —</text>
+        <text x="604" y="228" text-anchor="middle" font-size="11" fill="var(--ink-3)">dan sulit ditebak, mahal, susah dilacak.</text>
+      </svg>
+      <figcaption>Garis putus-putus oranye adalah yang tidak dimiliki workflow: kemampuan kembali ke langkah sebelumnya karena observasi berkata demikian.</figcaption>
+    </figure>
+
+    <div class="callout remember" style="margin-top:16px">
+      <b>Yang perlu dihafal.</b> Pertanyaan pembedanya cuma satu: <b>siapa yang memutuskan langkah berikutnya?</b> Kalau program → itu workflow. Kalau model, sambil melihat hasil langkah sebelumnya → itu agen.
+    </div>
+
+    <div class="callout trap" style="margin-top:12px">
+      <b>Jebakan yang paling sering.</b> Menyangka workflow itu versi "primitif" dari agen, jadi yang keren pasti agen. Keliru. Banyak masalah produksi <em>justru lebih baik</em> sebagai workflow. Memberi model kendali atas alur itu ada harganya: dibayar dengan keandalan.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Anatomi</p>
+    <h2>Lima komponen, satu lingkaran</h2>
+    <p class="muted narrow">Apa pun framework-nya, agen selalu tersusun dari bagian yang sama. Empat hidup di dalam agen, satu di luar.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram agen dengan lima komponen dan lingkaran aksi-observasi">
+        <rect x="24" y="24" width="430" height="230" rx="14" fill="var(--bg-3)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="46" y="52" font-size="12" font-weight="800" fill="var(--ink-3)" letter-spacing="1.4" font-family="var(--mono)">AGEN</text>
+
+        <rect x="48" y="68" width="188" height="66" rx="9" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="1.8"/>
+        <text x="142" y="96" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--pri)">① LLM Core</text>
+        <text x="142" y="117" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">yang mengambil keputusan</text>
+
+        <rect x="248" y="68" width="188" height="66" rx="9" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="342" y="96" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">② Planning</text>
+        <text x="342" y="117" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">memecah tujuan jadi langkah</text>
+
+        <rect x="48" y="150" width="188" height="66" rx="9" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="142" y="178" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">③ Memory</text>
+        <text x="142" y="199" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">ingatan lintas waktu</text>
+
+        <rect x="248" y="150" width="188" height="66" rx="9" fill="var(--bg-2)" stroke="var(--line)" stroke-width="1.4"/>
+        <text x="342" y="178" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">④ Tools</text>
+        <text x="342" y="199" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">API, kode, pencarian</text>
+
+        <rect x="592" y="76" width="184" height="132" rx="14" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="2"/>
+        <text x="684" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="var(--teal)" letter-spacing="1.2" font-family="var(--mono)">⑤ ENVIRONMENT</text>
+        <text x="684" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Lingkungan</text>
+        <text x="684" y="162" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">katalog, basis data,</text>
+        <text x="684" y="180" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">pelanggan, dunia luar</text>
+
+        <defs>
+          <marker id="f1a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--pri)"/></marker>
+          <marker id="f1b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--teal)"/></marker>
+        </defs>
+        <path d="M462 112 L584 112" stroke="var(--pri)" stroke-width="2.4" fill="none" marker-end="url(#f1a)"/>
+        <text x="523" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--pri)">aksi</text>
+        <path d="M584 176 L462 176" stroke="var(--teal)" stroke-width="2.4" fill="none" marker-end="url(#f1b)"/>
+        <text x="523" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--teal)">observasi</text>
+
+        <text x="400" y="296" text-anchor="middle" font-size="12.5" fill="var(--ink-3)">Lingkaran aksi–observasi inilah yang membedakan agen dari satu panggilan model biasa</text>
+      </svg>
+      <figcaption>Agen bertindak, dunia membalas, agen membaca balasan itu lalu memutuskan lagi. Terus berulang sampai ia memutuskan berhenti.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <section class="lab" data-id="m1-lab2">
+      <div class="lab-h"><span class="kind">Lab</span><h3>Satu putaran penuh di Pustaka Rimba</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Pelanggan menulis: <em>"Buku Bumi Manusia ada? Kalau ada tolong kirim ke Jogja, saya butuh minggu depan."</em> Tekan tombol untuk melangkah satu per satu. Perhatikan kolom konteks di kanan — itu yang terus membengkak.</p>
+        <div class="grid g2" style="margin-top:12px;align-items:start">
+          <div>
+            <div id="l2step" class="stepbox"></div>
+            <div class="btnrow" style="margin-top:12px">
+              <button class="btn" id="l2next">Langkah berikutnya ▸</button>
+              <button class="btn ghost" id="l2reset">Ulang</button>
+            </div>
+            <div class="meter" style="margin-top:12px"><b id="l2bar" style="width:0"></b></div>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px">Isi konteks agen</div>
+            <div id="l2ctx" class="ctxbox"></div>
+            <p class="small faint" id="l2note" style="margin-top:8px"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout exam" style="margin-top:4px">
+      <b>Yang baru saja kamu lihat.</b> Agen tidak "tahu" jawabannya di awal. Ia mengumpulkan bukti selangkah demi selangkah, dan tiap langkah menambah isi konteks. Di Misi 4 kamu akan lihat kenapa pembengkakan ini jadi masalah serius — dan apa obatnya.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <section class="lab" data-id="m1-lab1">
+      <div class="lab-h"><span class="kind">Game</span><h3>Workflow atau Agen?</h3><span class="rew">+25 XP</span></div>
+      <div class="lab-b">
+        <p class="small muted">Delapan kasus nyata di Pustaka Rimba. Pilih yang menurutmu lebih tepat. Butuh 5 benar untuk dapat XP.</p>
+        <div id="l1" class="cls" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Silsilah</p>
+    <h2>Hampir tidak ada yang benar-benar baru</h2>
+    <p class="muted narrow">Gagasan agen jauh lebih tua daripada LLM. Mengetahui ini menyelamatkanmu dari menyangka setiap istilah baru adalah penemuan baru.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Garis waktu sejarah agen dari sebelum 1990 sampai era LLM">
+        <line x1="60" y1="150" x2="752" y2="150" stroke="var(--line)" stroke-width="2.5"/>
+
+        <circle cx="130" cy="150" r="8" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-width="2.4"/>
+        <text x="130" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">pra-1990</text>
+        <text x="130" y="186" text-anchor="middle" font-size="10" fill="var(--ink-2)">entitas berkirim pesan ·</text>
+        <text x="130" y="200" text-anchor="middle" font-size="10" fill="var(--ink-2)">negosiasi tugas antar-node ·</text>
+        <text x="130" y="214" text-anchor="middle" font-size="10" fill="var(--ink-2)">kecerdasan dari banyak</text>
+        <text x="130" y="228" text-anchor="middle" font-size="10" fill="var(--ink-2)">agen sederhana</text>
+
+        <circle cx="320" cy="150" r="8" fill="var(--bg-2)" stroke="var(--ink-3)" stroke-width="2.4"/>
+        <text x="320" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">1990-an</text>
+        <text x="320" y="186" text-anchor="middle" font-size="10" fill="var(--ink-2)">definisi formal agen:</text>
+        <text x="320" y="200" text-anchor="middle" font-size="10" fill="var(--ink-2)">otonom · reaktif ·</text>
+        <text x="320" y="214" text-anchor="middle" font-size="10" fill="var(--ink-2)">proaktif · sosial</text>
+
+        <circle cx="510" cy="150" r="8" fill="var(--teal-2)" stroke="var(--teal)" stroke-width="2.4"/>
+        <text x="510" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal)">era RL</text>
+        <text x="510" y="186" text-anchor="middle" font-size="10" fill="var(--ink-2)">lingkaran agen-lingkungan:</text>
+        <text x="510" y="200" text-anchor="middle" font-size="10" fill="var(--ink-2)">amati state → pilih aksi →</text>
+        <text x="510" y="214" text-anchor="middle" font-size="10" fill="var(--ink-2)">terima reward → berulang</text>
+
+        <circle cx="700" cy="150" r="10" fill="var(--pri-2)" stroke="var(--pri)" stroke-width="2.8"/>
+        <text x="700" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--pri)">era LLM</text>
+        <text x="700" y="186" text-anchor="middle" font-size="10" fill="var(--ink-2)">belajar dari contoh</text>
+        <text x="700" y="200" text-anchor="middle" font-size="10" fill="var(--ink-2)">di dalam prompt ·</text>
+        <text x="700" y="214" text-anchor="middle" font-size="10" fill="var(--ink-2)">menalar sambil bertindak ·</text>
+        <text x="700" y="228" text-anchor="middle" font-size="10" fill="var(--ink-2)">agen otonom</text>
+
+        <text x="400" y="52" text-anchor="middle" font-size="12.5" font-weight="650" fill="var(--ink)">Yang berubah bukan idenya, melainkan tersedianya komponen untuk mengisinya</text>
+        <text x="400" y="76" text-anchor="middle" font-size="11" fill="var(--ink-3)">Kerangka agen-lingkungan sudah matang puluhan tahun. Yang baru: otak yang cukup umum untuk ditaruh di dalamnya.</text>
+        <text x="400" y="278" text-anchor="middle" font-size="11" fill="var(--ink-3)">Ketika bertemu istilah agentic yang terdengar mutakhir, pertanyaan bagusnya: leluhur konseptualnya yang mana?</text>
+      </svg>
+      <figcaption>Lingkaran aksi–observasi yang kamu lihat di diagram sebelumnya adalah keturunan langsung dari lingkaran agen-lingkungan era RL.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kerangka induk</p>
+    <h2>Tiga pilar yang menyusun seluruh mata kuliah ini</h2>
+    <p class="muted narrow">Kalau kamu hanya mengingat satu kerangka dari seluruh empat belas misi, pilih yang ini. Setiap keputusan rekayasa agen jatuh ke salah satu dari tiga kotak berikut.</p>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card">
+        <div class="ico t-amber">📦</div><h4>Data</h4>
+        <p class="small muted">Lintasan, demonstrasi, umpan balik manusia, data latih. Bahan bakar yang menentukan sejauh mana sistemmu bisa diperbaiki.</p>
+        <p class="small faint">Misi 11</p>
+      </div>
+      <div class="card">
+        <div class="ico t-pri">⚙️</div><h4>System</h4>
+        <p class="small muted">Model, compound AI system, arsitektur agentik, scaffold, orkestrasi. Yang biasanya dikira orang sebagai "pekerjaannya" — padahal cuma sepertiga.</p>
+        <p class="small faint">Misi 1–9</p>
+      </div>
+      <div class="card">
+        <div class="ico t-teal">📏</div><h4>Evaluation</h4>
+        <p class="small muted">Tingkat keberhasilan, kecocokan persis, penilai LLM, biaya, latensi. Tanpa ini, dua kotak lainnya cuma tebakan yang rapi.</p>
+        <p class="small faint">Misi 6</p>
+      </div>
+    </div>
+
+    <div class="callout remember" style="margin-top:16px">
+      <b>Dan satu aturan yang mengikat ketiganya.</b> Untuk bisa <em>mengoptimalkan</em> apa pun, kamu butuh ketiganya sekaligus. Punya data tanpa metrik berarti tidak tahu arah mana yang membaik. Punya metrik tanpa data berarti tidak punya bahan untuk belajar. Ini akan kembali secara eksplisit di Misi 10.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Pola penalaran</p>
+    <h2>Empat cara agen berpikir sebelum bertindak</h2>
+    <p class="muted narrow">Pengantar singkat — masing-masing dibahas tuntas di Misi 9. Yang penting sekarang: menyadari bahwa "agen berpikir" itu punya bentuk-bentuk yang bisa dipilih, bukan satu hal tunggal.</p>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>ReAct — menalar lalu bertindak</h4>
+        <p class="small muted">Berselang-seling: pikir, bertindak, amati hasilnya, pikir lagi. Pola induk yang dipakai hampir semua agen modern, termasuk agen koding.</p>
+      </div>
+      <div class="card">
+        <h4>Self-consistency — suara mayoritas</h4>
+        <p class="small muted">Ambil banyak jalur penalaran untuk soal yang sama, lalu pilih jawaban yang paling sering muncul. Mahal, tapi tidak butuh verifikator.</p>
+      </div>
+      <div class="card">
+        <h4>Reflexion — mengkritik diri sendiri</h4>
+        <p class="small muted">Agen merenungkan kegagalannya, menyimpan pelajarannya, lalu mencoba lagi dengan pelajaran itu di konteks. Catatan penting: yang membuatnya bekerja adalah <b>umpan balik dari lingkungan</b>, bukan introspeksi murni.</p>
+      </div>
+      <div class="card">
+        <h4>Multi-agent debate — beradu argumen</h4>
+        <p class="small muted">Beberapa agen berdebat, dan perbedaan pendapat dipakai menyaring jawaban. Terdengar menjanjikan — Misi 5 menunjukkan kenapa hasilnya sering mengecewakan.</p>
+      </div>
+    </div>
+
+    <div class="callout trap" style="margin-top:16px">
+      <b>Batas refleksi-diri.</b> Meminta model menilai jawabannya sendiri <em>bisa menurunkan</em> performa. Model cenderung membenarkan apa yang sudah ditulisnya. Yang bekerja adalah refleksi yang berpijak pada bukti eksternal — hasil tes yang gagal, galat dari tool, data yang bertentangan.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Yang perlu disadari sejak awal</p>
+    <h2>Satu temuan yang layak mengganggu kenyamananmu</h2>
+    <div class="callout trap">
+      <b>Bantuan AI punya ongkos tersembunyi.</b> Sebuah studi menemukan bahwa pengguna yang dibantu AI memperoleh skor <b>lebih rendah</b> pada kuis susulan — dan selisih paling tajamnya muncul pada kemampuan <b>men-debug</b>.
+    </div>
+    <p class="muted narrow" style="margin-top:14px">Renungkan posisinya: kemampuan mendiagnosis kegagalan sistem adalah keterampilan yang paling cepat mengalami atrofi justru ketika kita paling bergantung pada asisten AI. Padahal seluruh mata kuliah ini — mencari tahu kenapa agen gagal, kenapa retrieval meleset, kenapa evalnya bohong — bertumpu persis pada keterampilan itu.</p>
+    <div class="callout exam" style="margin-top:12px">
+      <b>Saran praktis untuk memakai situs ini.</b> Pada tiap simulator, tebak dulu hasilnya sebelum menggeser. Pada tiap kuis, rumuskan jawabanmu sebelum membaca pilihannya. Selisih antara tebakanmu dan kenyataan itulah yang sebenarnya kamu pelajari — bukan kalimat yang kamu baca.
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kenyataan pahit</p>
+    <h2>Jurang antara "bisa" dan "bisa diandalkan"</h2>
+    <p class="muted narrow">Ini alasan nomor satu kenapa demo agen memukau tapi produknya mengecewakan.</p>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h4>Agenmu <em>bisa</em> menyelesaikan tugas</h4>
+        <p class="small muted">Dicoba sekali, berhasil. Direkam, dipamerkan ke atasan, semua bertepuk tangan.</p>
+        <span class="pill t-green">demo lolos</span>
+      </div>
+      <div class="card">
+        <h4>Tapi tidak <em>konsisten</em> menyelesaikannya</h4>
+        <p class="small muted">Dijalankan 10 kali dengan masukan sama: 6 berhasil, 4 melenceng. Untuk 2.000 pertanyaan sehari, itu 800 pelanggan kecewa.</p>
+        <span class="pill t-red">produksi gagal</span>
+      </div>
+    </div>
+
+    <div class="callout remember" style="margin-top:16px">
+      <b>Capability–reliability gap.</b> Jurang kemampuan–keandalan. Mengukur "pernah berhasil" itu mudah; mengukur "selalu berhasil" jauh lebih sulit dan jauh lebih penting. Di Misi 6 kamu akan bertemu dua angka yang memisahkan keduanya secara tegas.
+    </div>
+
+    <h3 style="margin-top:28px">Empat tantangan besar yang akan terus muncul</h3>
+    <div class="grid g4" style="margin-top:12px">
+      <div class="card"><div class="ico t-red">🎯</div><h4>Keandalan</h4><p class="small muted">Hasil sama untuk masukan sama. Kalau gagal, gagal dengan cara yang bisa diantisipasi.</p></div>
+      <div class="card"><div class="ico t-amber">🧵</div><h4>Konteks melar</h4><p class="small muted">Makin panjang tugasnya, makin jauh agen melenceng dari tujuan awal.</p></div>
+      <div class="card"><div class="ico t-violet">🛡️</div><h4>Keselamatan</h4><p class="small muted">Agen yang terlalu patuh pada tujuan bisa menempuh cara yang tidak kamu inginkan.</p></div>
+      <div class="card"><div class="ico t-teal">📏</div><h4>Evaluasi</h4><p class="small muted">Bagaimana kamu tahu versi baru lebih baik, bukan cuma terasa lebih baik?</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Uji diri</p>
+    <h2>Kuis fondasi</h2>
+    <div id="q1" data-quiz="m1-quiz" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <p class="eyebrow">Kartu ingatan</p>
+    <h2>Lima kartu untuk diulang besok</h2>
+    <div id="fc1" data-id="m1-fc" style="margin-top:12px"></div>
+    <div class="btnrow" style="margin-top:26px">
+      <a class="btn" href="02-rag.html" style="text-decoration:none">Lanjut ke Misi 2 · RAG ▸</a>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">Kembali ke peta</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">Rekayasa Agen AI · materi belajar terbuka. Pustaka Rimba, angka, dan semua kasus di dalamnya bersifat fiktif dan ilustratif.</div></footer>
+
+<script src="assets/ra.js?v=2026121901"></script>
+<script>
+(function () {
+  /* ---------- Lab 2: penelusuran lingkaran agen ---------- */
+  var STEPS = [
+    { t: 'Pesan masuk', k: 'observasi', d: 'Pelanggan bertanya soal ketersediaan Bumi Manusia, minta kirim ke Jogja, butuh minggu depan.', ctx: 'pertanyaan pelanggan' },
+    { t: 'Agen menalar', k: 'pikiran', d: 'Ada tiga hal yang ditanya sekaligus: stok, tujuan kirim, dan tenggat. Saya perlu cek stok dulu — tanpa itu dua pertanyaan lain tidak ada gunanya.', ctx: 'rencana: cek stok dulu' },
+    { t: 'Agen bertindak', k: 'aksi', d: 'Memanggil tool cek_stok(judul: "Bumi Manusia")', ctx: 'panggilan tool #1' },
+    { t: 'Dunia membalas', k: 'observasi', d: 'Tersisa 3 eksemplar di gudang Bandung. Tidak ada di gudang Jogja.', ctx: 'hasil: 3 di Bandung, 0 di Jogja' },
+    { t: 'Agen menalar', k: 'pikiran', d: 'Stok ada tapi bukan di kota tujuan. Berarti harus kirim antar-kota — saya perlu tahu berapa lama Bandung ke Jogja.', ctx: 'rencana: cek estimasi kirim' },
+    { t: 'Agen bertindak', k: 'aksi', d: 'Memanggil tool estimasi_kirim(dari: "Bandung", ke: "Jogja")', ctx: 'panggilan tool #2' },
+    { t: 'Dunia membalas', k: 'observasi', d: 'Reguler 4–6 hari kerja. Ekspres 2 hari, biaya tambahan Rp24.000.', ctx: 'hasil: reguler 4-6 hari, ekspres 2 hari' },
+    { t: 'Agen memutuskan berhenti', k: 'selesai', d: 'Sudah cukup bukti untuk menjawab utuh: stok ada, pengiriman memungkinkan, dan tenggat minggu depan bisa dikejar — bahkan dengan reguler. Saya jawab sekarang, dan sebutkan opsi ekspres sebagai jaminan.', ctx: 'jawaban akhir tersusun' }
+  ];
+  var i = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var KIND = { observasi: ['t-teal', '👁'], pikiran: ['t-violet', '💭'], aksi: ['t-pri', '⚡'], selesai: ['t-green', '✓'] };
+
+  function paint() {
+    if (i === 0) {
+      $('l2step').innerHTML = '<div class="stepcard idle"><div class="eyebrow">Siap</div><p class="small muted" style="margin:0">Tekan <b>Langkah berikutnya</b> untuk memulai putaran.</p></div>';
+      $('l2ctx').innerHTML = '<div class="small faint">Masih kosong.</div>';
+      $('l2note').textContent = '';
+      $('l2bar').style.width = '0';
+      return;
+    }
+    var s = STEPS[i - 1], kk = KIND[s.k];
+    $('l2step').innerHTML = '<div class="stepcard"><div class="sh"><span class="ico ' + kk[0] + '" style="width:30px;height:30px;font-size:.95rem;margin:0">' + kk[1] + '</span>' +
+      '<div><b>' + s.t + '</b><span class="pill ' + kk[0] + '" style="margin-left:8px">' + s.k + '</span></div></div>' +
+      '<p style="margin:10px 0 0">' + s.d + '</p></div>';
+    $('l2ctx').innerHTML = STEPS.slice(0, i).map(function (x, n) {
+      return '<div class="ctxrow"><span class="n">' + (n + 1) + '</span>' + x.ctx + '</div>';
+    }).join('');
+    $('l2bar').style.width = (i / STEPS.length * 100) + '%';
+    $('l2note').textContent = 'Konteks sekarang berisi ' + i + ' potong informasi. Di tugas nyata, angka ini bisa menembus ratusan.';
+    if (i === STEPS.length) {
+      $('l2next').disabled = true;
+      $('l2next').textContent = 'Putaran selesai';
+      RA.done('m1-lab2', 'Satu putaran lingkaran agen ditelusuri');
+    }
+  }
+  $('l2next').onclick = function () { if (i < STEPS.length) { i++; paint(); } };
+  $('l2reset').onclick = function () { i = 0; $('l2next').disabled = false; $('l2next').textContent = 'Langkah berikutnya ▸'; paint(); };
+  paint();
+
+  /* ---------- Lab 1: klasifikasi ---------- */
+  RA.classify($('l1'), {
+    id: 'm1-lab1', need: 5,
+    options: ['Workflow', 'Agen'],
+    items: [
+      { q: 'Setiap email komplain yang masuk dikategorikan jadi salah satu dari 5 jenis, lalu dibalas pakai template yang sesuai.', a: 0, why: 'Langkahnya tetap dan sudah diketahui semua: klasifikasi lalu balas. Tidak ada yang perlu diputuskan model soal urutan.' },
+      { q: 'Pelanggan komplain paketnya belum sampai. Agen harus menelusuri sendiri: cek resi, cek gudang, cek kurir, hubungi vendor, sampai ketemu penyebabnya.', a: 1, why: 'Berapa langkah yang dibutuhkan tidak diketahui di muka, dan langkah berikutnya bergantung pada temuan sebelumnya.' },
+      { q: 'Tiap malam, ringkas 50 ulasan buku terbaru jadi satu laporan.', a: 0, why: 'Satu masukan, satu keluaran, urutan tetap. Tidak perlu memberi model kendali atas alur.' },
+      { q: 'Menerjemahkan deskripsi buku dari Inggris ke Indonesia.', a: 0, why: 'Tugas satu langkah. Memakai agen di sini hanya menambah biaya dan ketidakpastian.' },
+      { q: 'Mencari buku untuk pelanggan yang cuma ingat "sampulnya biru, tentang keluarga di Jawa, terbit lama".', a: 1, why: 'Perlu mencoba beberapa kueri, menilai hasilnya, lalu memutuskan apakah sudah cukup atau perlu mencari dengan sudut lain.' },
+      { q: 'Mengubah semua harga buku dari rupiah ke dolar pada halaman ekspor.', a: 0, why: 'Ini bahkan tidak butuh model — cukup kode biasa. Kalau jawabanmu "agen", perhatikan: tidak semua masalah butuh AI.' },
+      { q: 'Memeriksa apakah naskah yang diunggah penulis melanggar pedoman konten, lalu memberi catatan revisi.', a: 0, why: 'Alurnya tetap: periksa, lalu beri catatan. Isinya butuh penilaian model, tapi urutannya tidak perlu diputuskan model.' },
+      { q: 'Menyiapkan laporan stok gabungan dari tiga gudang yang formatnya berbeda-beda dan kadang datanya bentrok.', a: 1, why: 'Data bentrok berarti agen harus memutuskan sendiri mana yang dipercaya dan kapan perlu memverifikasi ulang.' }
+    ]
+  });
+
+  /* ---------- Kuis ---------- */
+  RA.quiz($('q1'), [
+    { q: 'Apa pembeda paling mendasar antara workflow dan agen?', o: ['Agen memakai model yang lebih besar', 'Siapa yang menentukan langkah berikutnya', 'Agen selalu lebih akurat', 'Workflow tidak memakai LLM sama sekali'], a: 1,
+      e: 'Pada workflow, alur ditentukan logika program. Pada agen, model yang memilih langkah berikutnya berdasarkan apa yang baru saja diamatinya. Ukuran model dan akurasi bukan pembedanya.' },
+    { q: 'Pustaka Rimba punya anggaran terbatas dan butuh sistem yang hasilnya bisa diprediksi untuk membalas pertanyaan ongkir. Pilihan paling masuk akal?', o: ['Agen otonom dengan banyak tool', 'Workflow sederhana', 'Sistem multi-agen', 'Agen dengan memori jangka panjang'], a: 1,
+      e: 'Pertanyaan ongkir punya pola tetap. Workflow memberi keterprediksian dan biaya rendah — persis yang dibutuhkan. Menambah keotonoman di sini membeli masalah, bukan manfaat.' },
+    { q: 'Apa itu capability–reliability gap?', o: ['Model besar lebih mahal daripada model kecil', 'Agen mampu menyelesaikan tugas tapi tidak konsisten melakukannya', 'Agen cepat tapi tidak akurat', 'Kemampuan agen menurun seiring waktu'], a: 1,
+      e: 'Jurang antara "pernah berhasil" dan "selalu berhasil". Inilah yang memisahkan demo yang memukau dari produk yang bisa dipakai.' },
+    { q: 'Dalam lingkaran agen, apa yang dimaksud "observasi"?', o: ['Agen membaca ulang promptnya', 'Balasan dari lingkungan atas aksi yang baru dilakukan agen', 'Catatan pengembang tentang perilaku agen', 'Log yang disimpan untuk audit'], a: 1,
+      e: 'Observasi adalah umpan balik dari dunia: hasil panggilan tool, isi basis data, pesan galat. Itulah bahan baku keputusan agen berikutnya.' },
+    { q: 'Mana yang BUKAN salah satu dari lima komponen inti agen?', o: ['Memory', 'Tools', 'Compiler', 'Environment'], a: 2,
+      e: 'Lima komponennya: LLM core, planning, memory, tools, dan environment. Compiler bukan bagian dari anatomi agen.' },
+    { q: 'Apa tiga pilar yang menyusun rekayasa sistem AI?', o: ['Model, prompt, dan GPU', 'Data, System, dan Evaluation', 'Retrieval, memori, dan tool', 'Kecepatan, biaya, dan akurasi'], a: 1,
+      e: 'Untuk bisa mengoptimalkan apa pun kamu butuh ketiganya. Data tanpa metrik berarti tidak tahu arah mana yang membaik.' },
+    { q: 'Apa yang sebenarnya baru pada era LLM dibanding era-era agen sebelumnya?', o: ['Gagasan lingkaran agen-lingkungan', 'Tersedianya otak yang cukup umum untuk mengisi kerangka yang sudah lama ada', 'Konsep otonomi', 'Negosiasi antar-agen'], a: 1,
+      e: 'Kerangka agen-lingkungan sudah matang puluhan tahun. Yang berubah adalah tersedianya komponen yang cukup umum untuk mengisinya.' },
+    { q: 'Kenapa refleksi-diri murni bisa menurunkan performa agen?', o: ['Terlalu lambat', 'Model cenderung membenarkan apa yang sudah ditulisnya', 'Butuh terlalu banyak token', 'Hanya bekerja pada model besar'], a: 1,
+      e: 'Yang bekerja adalah refleksi yang berpijak pada bukti eksternal — tes yang gagal, galat tool, data yang bertentangan.' },
+    { q: 'Apa temuan studi tentang ongkos tersembunyi bantuan AI?', o: ['Pengguna bekerja lebih lambat', 'Skor kuis susulan lebih rendah, paling tajam pada kemampuan debugging', 'Pengguna jadi lebih percaya diri', 'Tidak ada pengaruh terukur'], a: 1,
+      e: 'Kemampuan mendiagnosis kegagalan justru paling cepat atrofi ketika kita paling bergantung pada asisten AI.' }
+  ], { title: 'Kuis fondasi', xp: 10, doneXp: 25 });
+
+  /* ---------- Flashcard ---------- */
+  RA.flips($('fc1'), [
+    ['Workflow vs agen — pembedanya?', 'Siapa yang memutuskan langkah berikutnya. Program → workflow. Model, sambil melihat observasi → agen.'],
+    ['Lima komponen agen', 'LLM core, planning &amp; reasoning, memory, tools, environment. Empat di dalam agen, environment di luar.'],
+    ['Capability–reliability gap', 'Agen <i>mampu</i> menyelesaikan tugas tetapi tidak <i>konsisten</i>. Jurang inilah yang memisahkan demo dari produk.'],
+    ['Kenapa workflow sering lebih baik?', 'Bisa ditebak, mudah diuji, murah. Memberi model kendali alur itu dibayar dengan keandalan.'],
+    ['Apa yang membengkak tiap putaran agen?', 'Konteks. Tiap aksi dan observasi menambah isinya — sumber masalah yang dibahas di Misi 4.'],
+    ['Tiga pilar rekayasa sistem AI', 'Data · System · Evaluation. Butuh ketiganya sekaligus untuk bisa mengoptimalkan apa pun.'],
+    ['Apa yang baru di era LLM?', 'Bukan idenya. Kerangka agen-lingkungan sudah lama ada; yang baru adalah otak yang cukup umum untuk mengisinya.'],
+    ['Batas refleksi-diri', 'Menilai jawaban sendiri bisa menurunkan performa. Yang bekerja: refleksi berpijak bukti eksternal.'],
+    ['Ongkos tersembunyi bantuan AI', 'Skor kuis susulan lebih rendah, paling tajam pada debugging — keterampilan yang justru paling dibutuhkan di sini.']
+  ]);
+})();
+</script>
+</body>
+</html>
